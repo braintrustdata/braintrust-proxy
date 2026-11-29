@@ -20428,9 +20428,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.25,
             "input_cache_write_5m_cost_per_mil_tokens": 6.25,
             "input_cache_write_1h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20440,9 +20437,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.875,
             "input_cache_write_5m_cost_per_mil_tokens": 6.875,
             "input_cache_write_1h_cost_per_mil_tokens": 11,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -20488,9 +20482,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_5m_cost_per_mil_tokens": 5,
             "input_cache_write_1h_cost_per_mil_tokens": 8,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20500,9 +20491,6 @@
             "input_cache_write_cost_per_mil_tokens": 5.5,
             "input_cache_write_5m_cost_per_mil_tokens": 5.5,
             "input_cache_write_1h_cost_per_mil_tokens": 8.8,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ],
@@ -20577,9 +20565,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_5m_cost_per_mil_tokens": 5,
             "input_cache_write_1h_cost_per_mil_tokens": 8,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20589,9 +20574,6 @@
             "input_cache_write_cost_per_mil_tokens": 5.5,
             "input_cache_write_5m_cost_per_mil_tokens": 5.5,
             "input_cache_write_1h_cost_per_mil_tokens": 8.8,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -20632,9 +20614,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.25,
             "input_cache_write_5m_cost_per_mil_tokens": 6.25,
             "input_cache_write_1h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20644,9 +20623,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.875,
             "input_cache_write_5m_cost_per_mil_tokens": 6.875,
             "input_cache_write_1h_cost_per_mil_tokens": 11,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -20694,9 +20670,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.25,
             "input_cache_write_5m_cost_per_mil_tokens": 6.25,
             "input_cache_write_1h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20706,9 +20679,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.875,
             "input_cache_write_5m_cost_per_mil_tokens": 6.875,
             "input_cache_write_1h_cost_per_mil_tokens": 11,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -20761,9 +20731,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_5m_cost_per_mil_tokens": 2.5,
             "input_cache_write_1h_cost_per_mil_tokens": 4,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20773,9 +20740,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.75,
             "input_cache_write_5m_cost_per_mil_tokens": 2.75,
             "input_cache_write_1h_cost_per_mil_tokens": 4.4,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ],
@@ -20852,9 +20816,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.125,
             "input_cache_write_5m_cost_per_mil_tokens": 3.125,
             "input_cache_write_1h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20864,9 +20825,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.4375,
             "input_cache_write_5m_cost_per_mil_tokens": 3.4375,
             "input_cache_write_1h_cost_per_mil_tokens": 5.5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ],
@@ -20978,9 +20936,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_5m_cost_per_mil_tokens": 1.25,
             "input_cache_write_1h_cost_per_mil_tokens": 2,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -20990,9 +20945,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.375,
             "input_cache_write_5m_cost_per_mil_tokens": 1.375,
             "input_cache_write_1h_cost_per_mil_tokens": 2.2,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -21040,9 +20992,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_5m_cost_per_mil_tokens": 1.25,
             "input_cache_write_1h_cost_per_mil_tokens": 2,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -21052,9 +21001,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.375,
             "input_cache_write_5m_cost_per_mil_tokens": 1.375,
             "input_cache_write_1h_cost_per_mil_tokens": 2.2,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -21109,9 +21055,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.0625,
             "input_cache_write_5m_cost_per_mil_tokens": 0.0625,
             "input_cache_write_1h_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global",
             "max_input_tokens": 100000
           },
@@ -21122,9 +21065,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.06875,
             "input_cache_write_5m_cost_per_mil_tokens": 0.06875,
             "input_cache_write_1h_cost_per_mil_tokens": 0.11,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us",
             "max_input_tokens": 100000
           },
@@ -21135,9 +21075,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.3125,
             "input_cache_write_5m_cost_per_mil_tokens": 0.3125,
             "input_cache_write_1h_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global",
             "min_input_tokens": 100001
           },
@@ -21148,9 +21085,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.34375,
             "input_cache_write_5m_cost_per_mil_tokens": 0.34375,
             "input_cache_write_1h_cost_per_mil_tokens": 0.55,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us",
             "min_input_tokens": 100001
           }
@@ -21202,10 +21136,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.05,
             "input_cache_write_cost_per_mil_tokens": 0.625,
             "input_cache_write_5m_cost_per_mil_tokens": 0.625,
-            "input_cache_write_1h_cost_per_mil_tokens": 1,
-            "endpoints": [
-              "api.anthropic.com"
-            ]
+            "input_cache_write_1h_cost_per_mil_tokens": 1
           }
         ]
       }
@@ -21247,10 +21178,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.05,
             "input_cache_write_cost_per_mil_tokens": 0.625,
             "input_cache_write_5m_cost_per_mil_tokens": 0.625,
-            "input_cache_write_1h_cost_per_mil_tokens": 1,
-            "endpoints": [
-              "api.anthropic.com"
-            ]
+            "input_cache_write_1h_cost_per_mil_tokens": 1
           }
         ]
       }
@@ -21291,9 +21219,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.125,
             "input_cache_write_5m_cost_per_mil_tokens": 3.125,
             "input_cache_write_1h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -21303,9 +21228,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.4375,
             "input_cache_write_5m_cost_per_mil_tokens": 3.4375,
             "input_cache_write_1h_cost_per_mil_tokens": 5.5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ],
@@ -21381,9 +21303,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.875,
             "input_cache_write_5m_cost_per_mil_tokens": 1.875,
             "input_cache_write_1h_cost_per_mil_tokens": 3,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -21393,9 +21312,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.0625,
             "input_cache_write_5m_cost_per_mil_tokens": 2.0625,
             "input_cache_write_1h_cost_per_mil_tokens": 3.3,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -21443,9 +21359,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.125,
             "input_cache_write_5m_cost_per_mil_tokens": 3.125,
             "input_cache_write_1h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -21455,9 +21368,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.4375,
             "input_cache_write_5m_cost_per_mil_tokens": 3.4375,
             "input_cache_write_1h_cost_per_mil_tokens": 5.5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -21505,9 +21415,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.875,
             "input_cache_write_5m_cost_per_mil_tokens": 1.875,
             "input_cache_write_1h_cost_per_mil_tokens": 3,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "max_input_tokens": 200000
           }
         ]
@@ -21547,9 +21454,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.875,
             "input_cache_write_5m_cost_per_mil_tokens": 1.875,
             "input_cache_write_1h_cost_per_mil_tokens": 3,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "max_input_tokens": 200000
           }
         ]
@@ -21587,9 +21491,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.125,
             "input_cache_write_5m_cost_per_mil_tokens": 3.125,
             "input_cache_write_1h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -21599,9 +21500,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.4375,
             "input_cache_write_5m_cost_per_mil_tokens": 3.4375,
             "input_cache_write_1h_cost_per_mil_tokens": 5.5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -21646,9 +21544,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.125,
             "input_cache_write_5m_cost_per_mil_tokens": 3.125,
             "input_cache_write_1h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "max_input_tokens": 200000
           }
         ]
@@ -21690,9 +21585,6 @@
             "input_cache_write_cost_per_mil_tokens": 3.125,
             "input_cache_write_5m_cost_per_mil_tokens": 3.125,
             "input_cache_write_1h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "max_input_tokens": 200000
           }
         ]

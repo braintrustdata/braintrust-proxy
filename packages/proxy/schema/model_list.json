@@ -41390,16 +41390,6 @@
               "sail-research/fp4"
             ]
           }
-        ],
-        "ultrafast": [
-          {
-            "input_cost_per_mil_tokens": 1.5,
-            "output_cost_per_mil_tokens": 6,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "endpoints": [
-              "venice/ultrafast"
-            ]
-          }
         ]
       }
     },

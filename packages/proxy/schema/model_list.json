@@ -17075,7 +17075,6 @@
     "input_cache_write_cost_per_mil_tokens": 2.5,
     "displayName": "Claude Sonnet 5.5",
     "reasoning": true,
-    "reasoning_budget": true,
     "locations": [
       "global"
     ],
@@ -19146,7 +19145,6 @@
     },
     "displayName": "Global Claude Sonnet 5.5",
     "reasoning": true,
-    "reasoning_budget": true,
     "parent": "anthropic.claude-sonnet-5-5",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
@@ -19166,7 +19164,6 @@
     },
     "displayName": "US Claude Sonnet 5.5",
     "reasoning": true,
-    "reasoning_budget": true,
     "parent": "anthropic.claude-sonnet-5-5",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
@@ -19215,7 +19212,6 @@
     },
     "displayName": "Claude Sonnet 5.5",
     "reasoning": true,
-    "reasoning_budget": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -21349,7 +21345,6 @@
     },
     "displayName": "Claude Sonnet 5.5",
     "reasoning": true,
-    "reasoning_budget": true,
     "deprecation_date": "2027-09-28",
     "fallback_models": [
       "anthropic.claude-sonnet-5-5",
@@ -36706,7 +36701,6 @@
     },
     "displayName": "Claude Sonnet 5.5",
     "reasoning": true,
-    "reasoning_budget": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "available_providers": [

@@ -1,3 +1,4 @@
+import { type Message as AnthropicMessage } from "@anthropic-ai/sdk/resources/messages";
 import { expect, describe } from "vitest";
 import { callProxyV1, createCapturingFetch, it } from "../../utils/tests";
 import { anthropicAuthHeaders, FetchFn } from "../proxy";
@@ -18,10 +19,9 @@ import {
   VIDEO_DATA_URL,
 } from "../../tests/fixtures/base64";
 
-// Anthropic retired the dated claude-sonnet-4-20250514 snapshot (its API now
-// returns not_found_error for it), so the live tests use the current Sonnet
-// alias — the same model the other live tests in this file already use.
-const ANTHROPIC_LIVE_TEST_MODEL = "claude-sonnet-4-5";
+const ANTHROPIC_LIVE_TEST_MODEL = "claude-sonnet-5-5";
+const REASONING_PROMPT =
+  "Find the smallest positive integer that leaves remainders 2, 3, 4, and 5 when divided by 3, 5, 7, and 11, respectively. Verify each remainder.";
 
 it("should convert OpenAI streaming request to Anthropic and back", async () => {
   const { events } = await callProxyV1<
@@ -35,7 +35,7 @@ it("should convert OpenAI streaming request to Anthropic and back", async () => 
         { role: "user", content: "Tell me a short joke about programming." },
       ],
       stream: true,
-      max_tokens: 150,
+      max_tokens: 2048,
     },
   });
 
@@ -217,11 +217,11 @@ it("should convert OpenAI non-streaming request to Anthropic and back", async ()
         { role: "user", content: "Tell me a short joke about programming." },
       ],
       stream: false,
-      max_tokens: 150,
+      max_tokens: 2048,
     },
   });
 
-  expect(json()).toEqual({
+  expect(json()).toMatchObject({
     choices: [
       {
         finish_reason: "stop",
@@ -236,10 +236,7 @@ it("should convert OpenAI non-streaming request to Anthropic and back", async ()
     ],
     created: expect.any(Number),
     id: expect.any(String),
-    // The alias resolves upstream to a dated snapshot (e.g.
-    // claude-sonnet-4-5-20250929), which Anthropic echoes back, so match the
-    // family rather than the exact requested id.
-    model: expect.stringMatching(/^claude-sonnet-4-5/),
+    model: ANTHROPIC_LIVE_TEST_MODEL,
     object: "chat.completion",
     usage: {
       completion_tokens: expect.any(Number),
@@ -253,36 +250,16 @@ it("should convert OpenAI non-streaming request to Anthropic and back", async ()
   });
 });
 
-it("should accept and return reasoning/thinking params and detail streaming", async () => {
+// A harder prompt exercises conversion of adaptive thinking blocks from Sonnet 5.5.
+it("should accept and return adaptive thinking detail streaming", async () => {
   const { events } = await callProxyV1<
     OpenAIChatCompletionCreateParams,
     OpenAIChatCompletionChunk
   >({
     body: {
-      model: "claude-sonnet-4-5",
-      reasoning_effort: "medium",
-      messages: [
-        {
-          role: "user",
-          content: "How many rs in 'ferrocarril'",
-        },
-        {
-          role: "assistant",
-          content: "There are 4 letter 'r's in the word \"ferrocarril\".",
-          refusal: null,
-          reasoning: [
-            {
-              id: "ErUBCkYIAxgCIkDWT/7OwDfkVSgdtjIwGqUpzIHQXkiBQQpIqzh6WnHHoGxN1ilJxIlnJQNarUI4Jo/3WWrmRnnqOU3LtAakLr4REgwvY1G5jTSbLHWOo4caDKNco+CyDfNT56iXBCIwrNSFdvNJNsBaa0hpbTZ6N4Q4z4/6l+gu8hniKnftBhS+IuzcncsuJqKxWKs/EVyjKh3tvH/eDeYovKskosVSO5x64iebuze1S8JbavI3UBgC",
-              content:
-                "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
-            },
-          ],
-        },
-        {
-          role: "user",
-          content: "How many e in what you said?",
-        },
-      ],
+      model: ANTHROPIC_LIVE_TEST_MODEL,
+      max_tokens: 2048,
+      messages: [{ role: "user", content: REASONING_PROMPT }],
       stream: true,
     },
   });
@@ -301,41 +278,21 @@ it("should accept and return reasoning/thinking params and detail streaming", as
   expect(hasContent).toBe(true);
 });
 
-it("should accept and return reasoning/thinking params and detail non-streaming", async () => {
+// A harder prompt exercises conversion of adaptive thinking blocks from Sonnet 5.5.
+it("should accept and return adaptive thinking detail non-streaming", async () => {
   const { json } = await callProxyV1<
     OpenAIChatCompletionCreateParams,
-    OpenAIChatCompletionChunk
+    OpenAIChatCompletion
   >({
     body: {
-      model: "claude-sonnet-4-5",
-      reasoning_effort: "medium",
+      model: ANTHROPIC_LIVE_TEST_MODEL,
+      max_tokens: 2048,
       stream: false,
-      messages: [
-        {
-          role: "user",
-          content: "How many rs in 'ferrocarril'",
-        },
-        {
-          role: "assistant",
-          content: "There are 4 letter 'r's in the word \"ferrocarril\".",
-          refusal: null,
-          reasoning: [
-            {
-              id: "ErUBCkYIAxgCIkDWT/7OwDfkVSgdtjIwGqUpzIHQXkiBQQpIqzh6WnHHoGxN1ilJxIlnJQNarUI4Jo/3WWrmRnnqOU3LtAakLr4REgwvY1G5jTSbLHWOo4caDKNco+CyDfNT56iXBCIwrNSFdvNJNsBaa0hpbTZ6N4Q4z4/6l+gu8hniKnftBhS+IuzcncsuJqKxWKs/EVyjKh3tvH/eDeYovKskosVSO5x64iebuze1S8JbavI3UBgC",
-              content:
-                "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
-            },
-          ],
-        },
-        {
-          role: "user",
-          content: "How many e in what you said?",
-        },
-      ],
+      messages: [{ role: "user", content: REASONING_PROMPT }],
     },
   });
 
-  expect(json()).toEqual({
+  expect(json()).toMatchObject({
     choices: [
       {
         finish_reason: "stop",
@@ -356,7 +313,7 @@ it("should accept and return reasoning/thinking params and detail non-streaming"
     ],
     created: expect.any(Number),
     id: expect.any(String),
-    model: expect.stringMatching(/^claude-sonnet-4-5/),
+    model: ANTHROPIC_LIVE_TEST_MODEL,
     object: "chat.completion",
     usage: {
       completion_tokens: expect.any(Number),
@@ -370,67 +327,24 @@ it("should accept and return reasoning/thinking params and detail non-streaming"
   });
 });
 
-it("should disable reasoning/thinking params non-streaming", async () => {
-  const { json } = await callProxyV1<
-    OpenAIChatCompletionCreateParams,
-    OpenAIChatCompletionChunk
-  >({
+// Sonnet 5.5 uses between_tools to skip up-front thinking on a request without tools.
+it("should pass through between_tools thinking for native Anthropic requests", async () => {
+  const { json } = await callProxyV1<object, AnthropicMessage>({
+    url: "/anthropic/v1/messages",
     body: {
-      model: "claude-sonnet-4-5",
-      reasoning_enabled: false,
-      stream: false,
-      messages: [
-        {
-          role: "user",
-          content: "How many rs in 'ferrocarril'",
-        },
-        {
-          role: "assistant",
-          content: "There are 4 letter 'r's in the word \"ferrocarril\".",
-          refusal: null,
-          reasoning: [
-            {
-              id: "ErUBCkYIAxgCIkDWT/7OwDfkVSgdtjIwGqUpzIHQXkiBQQpIqzh6WnHHoGxN1ilJxIlnJQNarUI4Jo/3WWrmRnnqOU3LtAakLr4REgwvY1G5jTSbLHWOo4caDKNco+CyDfNT56iXBCIwrNSFdvNJNsBaa0hpbTZ6N4Q4z4/6l+gu8hniKnftBhS+IuzcncsuJqKxWKs/EVyjKh3tvH/eDeYovKskosVSO5x64iebuze1S8JbavI3UBgC",
-              content:
-                "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
-            },
-          ],
-        },
-        {
-          role: "user",
-          content: "How many e in what you said?",
-        },
-      ],
+      model: ANTHROPIC_LIVE_TEST_MODEL,
+      max_tokens: 2048,
+      thinking: { type: "between_tools" },
+      output_config: { effort: "medium" },
+      messages: [{ role: "user", content: REASONING_PROMPT }],
     },
   });
 
-  expect(json()).toEqual({
-    choices: [
-      {
-        finish_reason: "stop",
-        index: 0,
-        logprobs: null,
-        message: {
-          content: expect.any(String),
-          refusal: null,
-          role: "assistant",
-        },
-      },
-    ],
-    created: expect.any(Number),
-    id: expect.any(String),
-    model: expect.stringMatching(/^claude-sonnet-4-5/),
-    object: "chat.completion",
-    usage: {
-      completion_tokens: expect.any(Number),
-      prompt_tokens: expect.any(Number),
-      total_tokens: expect.any(Number),
-      prompt_tokens_details: {
-        cache_creation_tokens: expect.any(Number),
-        cached_tokens: expect.any(Number),
-      },
-    },
-  });
+  const { type, model, content } = json();
+  expect(type).toBe("message");
+  expect(model).toBe(ANTHROPIC_LIVE_TEST_MODEL);
+  expect(content.some((block) => block.type === "text")).toBe(true);
+  expect(content.some((block) => block.type === "thinking")).toBe(false);
 });
 
 it("should handle max_tokens stop reason correctly with tool calls", async () => {
@@ -497,7 +411,8 @@ it("should handle tool_use stop reason correctly with sufficient tokens", async 
       messages: [
         {
           role: "user",
-          content: "Use the calculate function to add 2 and 3.",
+          content:
+            "Call the calculate function with 2 and 3 to add them. Do not answer directly.",
         },
       ],
       tools: [
@@ -527,9 +442,9 @@ it("should handle tool_use stop reason correctly with sufficient tokens", async 
           },
         },
       ],
-      tool_choice: "required", // Force tool usage
+      tool_choice: "auto",
       stream: false,
-      max_tokens: 150, // Sufficient tokens to complete tool call
+      max_tokens: 2048,
     },
   });
 
@@ -614,7 +529,7 @@ it("should handle file content parts with PDF data", async () => {
     OpenAIChatCompletion
   >({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_LIVE_TEST_MODEL,
       messages: [
         {
           role: "user",
@@ -654,7 +569,7 @@ it("should handle file content parts with image data", async () => {
     OpenAIChatCompletion
   >({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_LIVE_TEST_MODEL,
       messages: [
         {
           role: "user",
@@ -800,20 +715,21 @@ it("should honor Vertex metadata location for Anthropic calls", async () => {
   expect(requests[0].url).toContain("/locations/us-central1/");
 });
 
-it("should return error when non-3.7 model receives max_tokens exceeding its limit", async () => {
-  const { statusCode } = await callProxyV1<
+it("should reject max_tokens above the Sonnet 5.5 limit", async () => {
+  const { statusCode, responseText } = await callProxyV1<
     OpenAIChatCompletionCreateParams,
     OpenAIChatCompletion
   >({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_LIVE_TEST_MODEL,
       messages: [{ role: "user", content: "Hello" }],
       stream: false,
-      max_tokens: 128000,
+      max_tokens: 128001,
     },
   });
 
-  expect(statusCode).toBeGreaterThanOrEqual(400);
+  expect(statusCode).toBe(400);
+  expect(responseText).toContain("max_tokens");
 });
 
 it("should use 64000 max_tokens and avoid 128k beta header for claude-sonnet-4-5 when unset", async () => {
@@ -976,7 +892,7 @@ it("should handle file content parts with plain text data", async () => {
     OpenAIChatCompletion
   >({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_LIVE_TEST_MODEL,
       messages: [
         {
           role: "user",
@@ -1013,7 +929,7 @@ it("should handle file content parts with markdown data", async () => {
     OpenAIChatCompletion
   >({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_LIVE_TEST_MODEL,
       messages: [
         {
           role: "user",

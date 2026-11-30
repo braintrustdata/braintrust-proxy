@@ -250,6 +250,7 @@ export const PROVIDER_APIS: Record<string, ProviderApi> = {
   xAI: openAiCompatible("https://api.x.ai/v1"),
   mistral: openAiCompatible("https://api.mistral.ai/v1"),
   cerebras: openAiCompatible("https://api.cerebras.ai/v1"),
+  relace: openAiCompatible("https://models.relace.ai/v1"),
   baseten: openAiCompatible("https://inference.baseten.co/v1"),
   // Perplexity has no public /models list, but its chat endpoint probes fine.
   perplexity: {

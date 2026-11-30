@@ -2503,7 +2503,8 @@ async function fetchOpenAI(
           bodyData.model.startsWith("gpt") ||
           bodyData.model.startsWith("o1") ||
           bodyData.model.startsWith("o3") ||
-          secret.type === "fireworks"
+          secret.type === "fireworks" ||
+          secret.type === "relace"
         ) {
           // Supports structured output, so we do not need to manage it.
           break;

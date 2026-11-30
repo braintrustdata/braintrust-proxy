@@ -80,6 +80,7 @@ const pricingRoutes: Record<
   bedrock: { domains: ["aws.amazon.com"], surfaces: ["On-Demand"] },
   braintrust: null,
   cerebras: { domains: ["cerebras.ai"], surfaces: ["Cerebras Inference"] },
+  relace: { domains: ["relace.ai"], surfaces: ["Open Models"] },
   cohere: null,
   databricks: {
     domains: ["databricks.com"],

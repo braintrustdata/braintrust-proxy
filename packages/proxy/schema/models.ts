@@ -48,10 +48,12 @@ export const ModelEndpointType = [
   "databricks",
   "lepton",
   "cerebras",
+  "relace",
   "ollama",
   "replicate",
   "cohere",
   "typesafe",
+  "nace",
   "openrouter",
   "js",
 ] as const;

@@ -28185,6 +28185,18 @@
             ]
           }
         ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.5,
+            "output_cost_per_mil_tokens": 2,
+            "input_cache_read_cost_per_mil_tokens": 0.05,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
       }
     },
     "providers": {
@@ -28195,16 +28207,21 @@
       "baseten": {
         "max_input_tokens": 1048576,
         "max_output_tokens": 262144
+      },
+      "relace": {
+        "max_input_tokens": 1000000
       }
     },
     "displayName": "DeepSeek V4 Pro (0813)",
     "reasoning": true,
     "parent": "deepseek-ai/DeepSeek-V4-Pro",
-    "max_input_tokens": 1048576,
+    "max_input_tokens": 1000000,
     "max_output_tokens": 262144,
+    "supports_streaming": true,
     "available_providers": [
       "together",
-      "baseten"
+      "baseten",
+      "relace"
     ]
   },
   "deepseek-ai/DeepSeek-V4-Pro": {
@@ -28213,13 +28230,38 @@
     "input_cost_per_mil_tokens": 1.74,
     "output_cost_per_mil_tokens": 3.48,
     "input_cache_read_cost_per_mil_tokens": 0.145,
+    "pricing": {
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.45,
+            "output_cost_per_mil_tokens": 3,
+            "input_cache_read_cost_per_mil_tokens": 0.09,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "together": {
+        "retirement_date": "2026-08-27",
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      },
+      "relace": {
+        "max_input_tokens": 1000000
+      }
+    },
     "displayName": "DeepSeek V4 Pro",
     "reasoning": true,
-    "retirement_date": "2026-08-27",
-    "max_input_tokens": 1048576,
+    "max_input_tokens": 1000000,
     "max_output_tokens": 262144,
+    "supports_streaming": true,
     "available_providers": [
-      "together"
+      "together",
+      "relace"
     ]
   },
   "deepseek-ai/DeepSeek-V3": {
@@ -29185,10 +29227,27 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 1.2,
     "input_cache_read_cost_per_mil_tokens": 0.007,
+    "pricing": {
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.2,
+            "output_cost_per_mil_tokens": 0.6,
+            "input_cache_read_cost_per_mil_tokens": 0.008,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
     "providers": {
       "baseten": {
         "max_input_tokens": 1048576,
         "max_output_tokens": 262144
+      },
+      "relace": {
+        "max_input_tokens": 1000000
       }
     },
     "displayName": "DeepSeek V4.1 Flash 1017",
@@ -29198,10 +29257,12 @@
       "databricks-deepseek-v4-1-flash-1017",
       "deepseek/deepseek-v4.1-flash-1017"
     ],
-    "max_input_tokens": 1048576,
+    "max_input_tokens": 1000000,
     "max_output_tokens": 262144,
+    "supports_streaming": true,
     "available_providers": [
-      "baseten"
+      "baseten",
+      "relace"
     ]
   },
   "accounts/fireworks/models/deepseek-v4p1-flash-1017": {
@@ -29340,16 +29401,47 @@
             ]
           }
         ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.2,
+            "output_cost_per_mil_tokens": 0.6,
+            "input_cache_read_cost_per_mil_tokens": 0.008,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "baseten": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      },
+      "fireworks": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      },
+      "together": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      },
+      "relace": {
+        "max_input_tokens": 1000000
       }
     },
     "displayName": "DeepSeek V4.1 Flash",
     "reasoning": true,
-    "max_input_tokens": 1048576,
+    "max_input_tokens": 1000000,
     "max_output_tokens": 262144,
+    "supports_streaming": true,
     "available_providers": [
       "baseten",
       "fireworks",
-      "together"
+      "together",
+      "relace"
     ]
   },
   "deepseek-ai/DeepSeek-V4-Flash-0731": {
@@ -29358,6 +29450,20 @@
     "input_cost_per_mil_tokens": 0.13,
     "output_cost_per_mil_tokens": 0.26,
     "input_cache_read_cost_per_mil_tokens": 0.028,
+    "pricing": {
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.07,
+            "output_cost_per_mil_tokens": 0.14,
+            "input_cache_read_cost_per_mil_tokens": 0.014,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
     "providers": {
       "baseten": {
         "max_input_tokens": 1048576,
@@ -29367,15 +29473,20 @@
         "retirement_date": "2026-10-22",
         "max_input_tokens": 1048576,
         "max_output_tokens": 1048576
+      },
+      "relace": {
+        "max_input_tokens": 1000000
       }
     },
     "displayName": "DeepSeek V4 Flash (0731)",
     "reasoning": true,
-    "max_input_tokens": 1048576,
+    "max_input_tokens": 1000000,
     "max_output_tokens": 384000,
+    "supports_streaming": true,
     "available_providers": [
       "baseten",
-      "together"
+      "together",
+      "relace"
     ]
   },
   "zai-org/GLM-5.3-Fast": {
@@ -38151,6 +38262,48 @@
       "openrouter"
     ]
   },
+  "drex-max-v1.1": {
+    "format": "openai",
+    "flavor": "decisions",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.03,
+    "output_cost_per_mil_tokens": 0,
+    "displayName": "Nace: Drex Max v1.1",
+    "max_input_tokens": 262144,
+    "supports_streaming": false,
+    "supports_decisions": true,
+    "available_providers": [
+      "nace"
+    ]
+  },
+  "drex-max-finance": {
+    "format": "openai",
+    "flavor": "decisions",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.03,
+    "output_cost_per_mil_tokens": 0,
+    "displayName": "Nace: Drex Max Finance",
+    "max_input_tokens": 262144,
+    "supports_streaming": false,
+    "supports_decisions": true,
+    "available_providers": [
+      "nace"
+    ]
+  },
+  "drex-v2.0": {
+    "format": "openai",
+    "flavor": "decisions",
+    "multimodal": false,
+    "input_cost_per_mil_tokens": 0.03,
+    "output_cost_per_mil_tokens": 0,
+    "displayName": "Nace: Drex 2.0",
+    "max_input_tokens": 131072,
+    "supports_streaming": false,
+    "supports_decisions": true,
+    "available_providers": [
+      "nace"
+    ]
+  },
   "jev-1.14.0": {
     "format": "typesafe",
     "flavor": "decisions",
@@ -40785,9 +40938,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.051,
-    "output_cost_per_mil_tokens": 0.567,
-    "input_cache_read_cost_per_mil_tokens": 0.018,
+    "input_cost_per_mil_tokens": 0.0507,
+    "output_cost_per_mil_tokens": 0.2028,
+    "input_cache_read_cost_per_mil_tokens": 0.001014,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -41182,8 +41335,8 @@
   "deepseek/deepseek-v4-pro": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.888188,
-    "output_cost_per_mil_tokens": 1.5069,
+    "input_cost_per_mil_tokens": 0.821372,
+    "output_cost_per_mil_tokens": 1.5546,
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "pricing": {
       "openrouter": {
@@ -41960,9 +42113,24 @@
             ]
           }
         ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.075,
+            "output_cost_per_mil_tokens": 0.5,
+            "input_cache_read_cost_per_mil_tokens": 0.0075,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
       }
     },
     "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
       "openrouter": {
         "max_input_tokens": 32768,
         "max_output_tokens": 29491
@@ -41972,7 +42140,9 @@
     "reasoning": true,
     "max_input_tokens": 32768,
     "max_output_tokens": 29491,
+    "supports_streaming": true,
     "available_providers": [
+      "relace",
       "openrouter"
     ]
   },
@@ -42047,9 +42217,24 @@
             ]
           }
         ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 2.4,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
       }
     },
     "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
       "openrouter": {
         "max_input_tokens": 262144,
         "max_output_tokens": 32768
@@ -42059,7 +42244,9 @@
     "reasoning": true,
     "max_input_tokens": 262144,
     "max_output_tokens": 32768,
+    "supports_streaming": true,
     "available_providers": [
+      "relace",
       "openrouter"
     ]
   },
@@ -42375,9 +42562,24 @@
             ]
           }
         ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.4,
+            "output_cost_per_mil_tokens": 4,
+            "input_cache_read_cost_per_mil_tokens": 0.08,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
       }
     },
     "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
       "openrouter": {
         "max_input_tokens": 262144,
         "max_output_tokens": 32768
@@ -42387,7 +42589,9 @@
     "reasoning": true,
     "max_input_tokens": 262144,
     "max_output_tokens": 32768,
+    "supports_streaming": true,
     "available_providers": [
+      "relace",
       "openrouter"
     ]
   },
@@ -45201,9 +45405,24 @@
             ]
           }
         ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 14,
+            "input_cache_read_cost_per_mil_tokens": 0.3,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
       }
     },
     "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
       "openrouter": {
         "max_input_tokens": 1000000,
         "max_output_tokens": 65535
@@ -45213,7 +45432,9 @@
     "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 65535,
+    "supports_streaming": true,
     "available_providers": [
+      "relace",
       "openrouter"
     ]
   },
@@ -46893,6 +47114,38 @@
     "max_output_tokens": 65536,
     "available_providers": [
       "openrouter"
+    ]
+  },
+  "deepseek-ai/DeepSeek-V4-Flash-0423": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.0277,
+    "output_cost_per_mil_tokens": 1.28,
+    "input_cache_read_cost_per_mil_tokens": 0.0277,
+    "pricing": {
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.0277,
+            "output_cost_per_mil_tokens": 1.28,
+            "input_cache_read_cost_per_mil_tokens": 0.0277,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      }
+    },
+    "displayName": "DeepSeek V4 Flash (0423)",
+    "max_input_tokens": 1000000,
+    "supports_streaming": true,
+    "available_providers": [
+      "relace"
     ]
   }
 }

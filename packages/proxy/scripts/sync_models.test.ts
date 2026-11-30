@@ -64,6 +64,52 @@ const legacyFireworksModel = {
 } satisfies ModelSpec;
 
 describe("sync_models", () => {
+  it.each(["relace", "openai", undefined])(
+    "generates exact Relace model IDs with provider %s",
+    (provider) => {
+      const remote = {
+        "relace/deepseek-ai/DeepSeek-V4-Pro-0813": {
+          litellm_provider: provider,
+          mode: "chat",
+          input_cost_per_token: 0.0000005,
+          output_cost_per_token: 0.000002,
+          cache_read_input_token_cost: 0.00000005,
+          max_input_tokens: 1_000_000,
+        },
+      };
+      const resolved = resolveRemoteModels(remote, "relace");
+      expect([...resolved.keys()]).toEqual([
+        "deepseek-ai/DeepSeek-V4-Pro-0813",
+      ]);
+      const entry = resolved.get("deepseek-ai/DeepSeek-V4-Pro-0813")!;
+      expect(entry.mergedProviders).toEqual(["relace"]);
+      expect(
+        convertRemoteToLocalModel(entry.remoteModelName, entry.remoteModel),
+      ).toMatchObject({
+        format: "openai",
+        flavor: "chat",
+        available_providers: ["relace"],
+        input_cost_per_mil_tokens: 0.5,
+        output_cost_per_mil_tokens: 2,
+        input_cache_read_cost_per_mil_tokens: 0.05,
+      });
+      expect(
+        getUpdatedAvailableProviders(
+          ["together", "baseten"],
+          entry.mergedProviders,
+          true,
+        ),
+      ).toEqual(["together", "baseten", "relace"]);
+    },
+  );
+
+  it("keeps the full catalog stable through generation, including Relace standard prices", () => {
+    const content = JSON.stringify(modelList, null, 2) + "\n";
+    expect(canonicalizeLocalModelsContent(content).canonicalContent).toBe(
+      content,
+    );
+  });
+
   it("preserves existing catalog order even when the input is reordered", () => {
     const model = {
       format: "openai",

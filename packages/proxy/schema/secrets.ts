@@ -235,6 +235,7 @@ export const APISecretSchema = z.union([
         "lepton",
         "fireworks",
         "cerebras",
+        "relace",
         "xAI",
         "openrouter",
         "typesafe",

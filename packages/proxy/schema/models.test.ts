@@ -38,6 +38,26 @@ it("model list lifecycle dates are valid and ordered", () => {
   expect(problems).toEqual([]);
 });
 
+// Retiring OpenAI is endpoint metadata, not a change to the legacy route list.
+it("preserves the routes for a catalog model with retired OpenAI", () => {
+  const name = "o4-mini";
+  expect(getAvailableModels()[name]).toMatchObject({
+    available_providers: ["openai", "azure", "openrouter"],
+    providers: {
+      openai: {
+        deprecation_date: expect.any(String),
+        retirement_date: expect.any(String),
+        retired: true,
+      },
+    },
+  });
+  expect(getDirectModelEndpointTypes(name)).toEqual([
+    "openai",
+    "azure",
+    "openrouter",
+  ]);
+});
+
 it("parse model list", () => {
   const models = z.record(z.unknown()).parse(raw_models);
   for (const [key, value] of Object.entries(models)) {

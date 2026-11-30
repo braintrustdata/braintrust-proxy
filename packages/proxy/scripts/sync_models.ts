@@ -1825,7 +1825,10 @@ export function normalizeLocalModels(localModels: LocalModelList): {
 
 function normalizeModelProviders(model: ModelSpec): ModelSpec {
   if (!model.providers) return model;
-  const summary = summarizeModelProviders(model.providers);
+  const summary = summarizeModelProviders(
+    model.providers,
+    model.available_providers ?? [],
+  );
   return {
     ...model,
     ...summary,
@@ -2245,7 +2248,8 @@ async function syncProviderMappingsForLocalModels(
     if (!model?.providers) return [];
     const providers = providersForExactModelName(
       name,
-      summarizeModelProviders(model.providers).available_providers,
+      summarizeModelProviders(model.providers, model.available_providers ?? [])
+        .available_providers,
     );
     const direct = getDirectModelEndpointTypes(name);
     return providers.length === direct.length &&

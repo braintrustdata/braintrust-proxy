@@ -183,6 +183,7 @@ describe("sync_models", () => {
     expect(JSON.parse(canonicalContent)["gpt-6.1-sol"]).toEqual(model);
   });
 
+  // Keep explicitly listed routes without using retired providers for token limits.
   it("derives the latest shutdown and smallest active provider limits", () => {
     const providers = {
       openai: {
@@ -225,7 +226,7 @@ describe("sync_models", () => {
       retirement_date: "2027-04-14",
       max_input_tokens: 100_000,
       max_output_tokens: 32_768,
-      available_providers: ["azure", "openrouter"],
+      available_providers: ["openai", "azure", "openrouter"],
     });
   });
 

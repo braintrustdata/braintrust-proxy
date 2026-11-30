@@ -270,6 +270,27 @@ describe("applyDeprecations", () => {
     expect(out.catalog["model-c"].pricing).toBeUndefined();
   });
 
+  // A repeated audit must not remove an explicitly retained retired route.
+  it("leaves an explicitly listed retired provider in the catalog and index", () => {
+    const catalog = {
+      "model-c": {
+        available_providers: ["openai", "azure"],
+        providers: {
+          openai: { retired: true, retirement_date: "2026-07-23" },
+          azure: {},
+        },
+      },
+    };
+    const out = applyDeprecations(catalog, baseIndex, baseDeprecatedIds, [
+      { model: "model-c", provider: "openai", reason: "gone" },
+    ]);
+    expect(out.catalog["model-c"].available_providers).toEqual([
+      "openai",
+      "azure",
+    ]);
+    expect(out.indexContent).toBe(baseIndex);
+  });
+
   it("narrows providers when a model survives on another provider", () => {
     const catalog = {
       "model-a": {

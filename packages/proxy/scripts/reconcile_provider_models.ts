@@ -493,6 +493,8 @@ export async function runAudit(args: {
   const allProviders = Array.from(byProvider.keys())
     .filter((p) => !args.providerFilter || args.providerFilter.includes(p))
     .sort();
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
 
   const report: AuditReport = {
     deprecations: [],
@@ -529,15 +531,34 @@ export async function runAudit(args: {
     report.retirements.push(
       ...retirements.filter((r) => !NEVER_DEPRECATE_MODELS.has(r.model)),
     );
+    const updatedRetirementDates = new Map(
+      retirements.map((r) => [r.model, r.retirement_date]),
+    );
     report.reviewNotes.push(...reviewNotes);
     for (const deprecation of deprecations) {
-      if (isRetired(args.catalog[deprecation.model], new Date())) {
+      const spec = args.catalog[deprecation.model];
+      if (spec?.retired) {
         continue;
       }
       if (NEVER_DEPRECATE_MODELS.has(deprecation.model)) {
         console.log(
           `  [PRESERVED] ${deprecation.provider}/${deprecation.model} is in NEVER_DEPRECATE_MODELS — not deprecating`,
         );
+        continue;
+      }
+      const date =
+        spec?.providers?.[provider as ModelEndpointType]?.retirement_date ??
+        spec?.retirement_date;
+      const updatedDate = updatedRetirementDates.get(deprecation.model);
+      if (date && date > today && (!updatedDate || updatedDate > today)) {
+        report.reviewNotes.push({
+          model: deprecation.model,
+          provider,
+          note: `not removing before retirement_date ${date}: ${deprecation.reason}${deprecation.status ? ` (HTTP ${deprecation.status})` : ""}`,
+        });
+        continue;
+      }
+      if (isRetired(spec, now)) {
         continue;
       }
       report.deprecations.push(deprecation);

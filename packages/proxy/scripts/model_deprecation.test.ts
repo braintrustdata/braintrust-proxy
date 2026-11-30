@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
 import { describe, expect, it, vi } from "vitest";
 import * as braintrustSecrets from "./braintrust_secrets";
 import {
@@ -143,6 +145,203 @@ it("keeps account-scoped 404s in review unless public lifecycle confirms removal
     lifecycle.mockRestore();
     probe.mockRestore();
     list.mockRestore();
+    fetchSecrets.mockRestore();
+  }
+});
+
+it("keeps invalid-model responses in review when the applicable retirement date is in the future", async () => {
+  const secret = { type: "mistral", secret: "test", metadata: {} };
+  const fetchSecrets = vi
+    .spyOn(braintrustSecrets, "fetchProviderSecrets")
+    .mockResolvedValue(new Map([["mistral", secret]]));
+  const adapter = PROVIDER_APIS.mistral;
+  PROVIDER_APIS.mistral = {
+    ...adapter,
+    listModels: async () => new Set(),
+    probeModel: async (_, model) => ({
+      status: 400,
+      body: JSON.stringify({
+        message: `Invalid model: ${model}`,
+        type: "invalid_model",
+      }),
+    }),
+  };
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+
+  try {
+    const report = await runAudit({
+      braintrustApiKey: "",
+      catalog: {
+        "model-level-future": {
+          available_providers: ["mistral"],
+          providers: { mistral: {} },
+          retirement_date: "2027-04-30",
+        },
+        "provider-level-future": {
+          available_providers: ["mistral", "openrouter"],
+          providers: { mistral: { retirement_date: "2027-03-31" } },
+        },
+        "provider-level-past": {
+          available_providers: ["mistral", "openrouter"],
+          providers: { mistral: { retirement_date: "2026-10-31" } },
+          retirement_date: "2027-04-30",
+        },
+        undated: { available_providers: ["mistral"] },
+      },
+      indexContent: "",
+      concurrency: 1,
+      providerFilter: ["mistral"],
+    });
+
+    expect(report.deprecations.map((d) => d.model)).toEqual([
+      "provider-level-past",
+      "undated",
+    ]);
+    expect(report.reviewNotes).toEqual([
+      {
+        model: "model-level-future",
+        provider: "mistral",
+        note: "not removing before retirement_date 2027-04-30: absent from list + probe not-found (HTTP 400)",
+      },
+      {
+        model: "provider-level-future",
+        provider: "mistral",
+        note: "not removing before retirement_date 2027-03-31: absent from list + probe not-found (HTTP 400)",
+      },
+    ]);
+  } finally {
+    vi.useRealTimers();
+    PROVIDER_APIS.mistral = adapter;
+    fetchSecrets.mockRestore();
+  }
+});
+
+it("allows an updated provider-published retirement date to supersede a future catalog date", async () => {
+  const fetchSecrets = vi
+    .spyOn(braintrustSecrets, "fetchProviderSecrets")
+    .mockResolvedValue(new Map());
+  const adapter = PROVIDER_APIS.openrouter;
+  PROVIDER_APIS.openrouter = {
+    ...adapter,
+    listModels: async () => new Set(["vendor/other-model"]),
+    listRetirementDates: async () => new Map([["vendor/model", "2026-11-30"]]),
+  };
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+
+  try {
+    const report = await runAudit({
+      braintrustApiKey: "",
+      catalog: {
+        "vendor/model": {
+          available_providers: ["openrouter"],
+          retirement_date: "2027-04-30",
+        },
+      },
+      indexContent: "",
+      concurrency: 1,
+      providerFilter: ["openrouter"],
+    });
+
+    expect(report.retirements).toMatchObject([
+      { model: "vendor/model", retirement_date: "2026-11-30" },
+    ]);
+    expect(report.deprecations).toMatchObject([{ model: "vendor/model" }]);
+    expect(report.reviewNotes).toEqual([]);
+  } finally {
+    vi.useRealTimers();
+    PROVIDER_APIS.openrouter = adapter;
+    fetchSecrets.mockRestore();
+  }
+});
+
+it("keeps an undated model in review when the provider publishes a future retirement date", async () => {
+  const model = "vendor/model";
+  const catalog = { [model]: { available_providers: ["openrouter"] } };
+  const url = "https://openrouter.ai/api/v1/models";
+  const server = setupServer(
+    http.get(
+      url,
+      () => HttpResponse.json({ data: [{ id: "vendor/other-model" }] }),
+      { once: true },
+    ),
+    http.get(url, () =>
+      HttpResponse.json({
+        data: [{ id: model, expiration_date: "2027-04-30" }],
+      }),
+    ),
+  );
+  const fetchSecrets = vi
+    .spyOn(braintrustSecrets, "fetchProviderSecrets")
+    .mockResolvedValue(new Map());
+  server.listen({ onUnhandledRequest: "error" });
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+
+  try {
+    const report = await runAudit({
+      braintrustApiKey: "",
+      catalog,
+      indexContent: "",
+      concurrency: 1,
+      providerFilter: ["openrouter"],
+    });
+
+    expect(report.retirements).toMatchObject([
+      { model, retirement_date: "2027-04-30", previous_retirement_date: null },
+    ]);
+    expect(report.deprecations).toEqual([]);
+    expect(report.reviewNotes).toEqual([
+      {
+        model,
+        provider: "openrouter",
+        note: "not removing before retirement_date 2027-04-30: absent from provider model list",
+      },
+    ]);
+  } finally {
+    vi.useRealTimers();
+    server.close();
+    fetchSecrets.mockRestore();
+  }
+});
+
+it("counts Mistral aliases from the model list as served without probing them", async () => {
+  const alias = "mistral-medium-3-5-26-04";
+  const server = setupServer(
+    http.get("https://api.mistral.ai/v1/models", () =>
+      HttpResponse.json({
+        data: [{ id: "mistral-medium-3-5", aliases: [alias] }],
+      }),
+    ),
+  );
+  const secret = { type: "mistral", secret: "test", metadata: {} };
+  const fetchSecrets = vi
+    .spyOn(braintrustSecrets, "fetchProviderSecrets")
+    .mockResolvedValue(new Map([["mistral", secret]]));
+  const adapter = PROVIDER_APIS.mistral;
+  const probe = vi.fn(async () => ({
+    status: 400,
+    body: `Invalid model: ${alias}`,
+  }));
+  PROVIDER_APIS.mistral = { ...adapter, probeModel: probe };
+  server.listen({ onUnhandledRequest: "error" });
+
+  try {
+    const report = await runAudit({
+      braintrustApiKey: "",
+      catalog: { [alias]: { available_providers: ["mistral"] } },
+      indexContent: "",
+      concurrency: 1,
+      providerFilter: ["mistral"],
+    });
+
+    expect(probe).not.toHaveBeenCalled();
+    expect(report.deprecations).toEqual([]);
+    expect(report.skipped).toEqual([]);
+  } finally {
+    server.close();
+    PROVIDER_APIS.mistral = adapter;
     fetchSecrets.mockRestore();
   }
 });

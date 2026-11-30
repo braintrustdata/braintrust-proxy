@@ -353,12 +353,12 @@ async function main(): Promise<void> {
   );
 
   const now = new Date();
+  const retired = applyRetirements(catalog, report.retirements ?? []);
   const retirementNotes = retirementReviewNotes(
     catalog,
     planRetirements(catalog, indexContent, report.deprecations),
     now,
   );
-  const retired = applyRetirements(catalog, report.retirements ?? []);
   const out = applyDeprecations(
     catalog,
     indexContent,

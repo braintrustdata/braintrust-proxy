@@ -1764,6 +1764,31 @@ describe("OpenRouter standard price verification", () => {
     });
   });
 
+  it("holds the rate and retains the first response when confirmation fails", async () => {
+    const first = snapshot([newEndpoint]);
+    const error = new Error(`GET ${first.evidence.url} returned HTTP 429`);
+    const result = await confirmOpenRouterPriceRefresh(
+      before,
+      proposed,
+      first,
+      vi.fn().mockRejectedValue(error),
+    );
+
+    expect(result).toMatchObject({
+      initial: {
+        decision: "refresh",
+        response: first.evidence,
+        matchingEndpoint: newEndpoint,
+      },
+      confirmation: {
+        decision: "hold",
+        response: null,
+        matchingEndpoint: null,
+        error: error.message,
+      },
+    });
+  });
+
   it.each([
     ["refresh", [newEndpoint]],
     ["hold", []],

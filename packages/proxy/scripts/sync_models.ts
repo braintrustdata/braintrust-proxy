@@ -3014,7 +3014,22 @@ export async function confirmOpenRouterPriceRefresh(
   };
   if (initial.decision === "hold") return { initial, confirmation: null };
 
-  const secondSnapshot = await refetch();
+  let secondSnapshot: OpenRouterEndpointSnapshot;
+  try {
+    secondSnapshot = await refetch();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return {
+      initial,
+      confirmation: {
+        decision: "hold" as const,
+        reason: "the confirmation endpoint request failed",
+        response: null,
+        matchingEndpoint: null,
+        error: message,
+      },
+    };
+  }
   return {
     initial,
     confirmation: {

@@ -347,8 +347,8 @@ jobs:
           git fetch --no-tags --prune origin
           remote_head=$(git rev-parse --verify --quiet "refs/remotes/origin/$BRANCH_NAME" || true)
           if [ -n "$remote_head" ]; then
-            manual_commits=$(git log --format='%h %ae %ce' "origin/main..$remote_head" |
-              awk -v bot="$SYNC_BOT_EMAIL" '$2 != bot || $3 != bot { print $1 }' |
+            manual_commits=$(git log --format='%h %ce' "origin/main..$remote_head" |
+              awk -v bot="$SYNC_BOT_EMAIL" '$2 != bot { print $1 }' |
               paste -sd ',' -)
             if [ -n "$manual_commits" ]; then
               echo "::warning::Skipping sync PR update: $BRANCH_NAME contains non-workflow commits ($manual_commits)."

@@ -4,6 +4,7 @@ const PREFIXED_PROVIDERS = new Set([
   "groq",
   "together_ai",
   "cerebras",
+  "relace",
   "mistral",
   "perplexity",
   "databricks",

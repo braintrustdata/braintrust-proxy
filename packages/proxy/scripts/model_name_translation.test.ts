@@ -7,6 +7,18 @@ import {
 } from "./model_name_translation";
 
 describe("translateToBraintrust", () => {
+  it("strips only the Relace access prefix and preserves upstream IDs", () => {
+    expect(
+      translateToBraintrust("relace/deepseek-ai/DeepSeek-V4-Pro", "relace"),
+    ).toBe("deepseek-ai/DeepSeek-V4-Pro");
+    expect(translateToBraintrust("z-ai/glm-5.3", "relace")).toBe(
+      "z-ai/glm-5.3",
+    );
+    expect(translateToBraintrust("relace/relace-search", "openrouter")).toBe(
+      "relace/relace-search",
+    );
+  });
+
   it("strips fireworks_ai prefixes from Fireworks model ids", () => {
     expect(
       translateToBraintrust(

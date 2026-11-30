@@ -22,6 +22,7 @@ type ModelEndpointType =
   | "databricks"
   | "lepton"
   | "cerebras"
+  | "relace"
   | "ollama"
   | "replicate"
   | "typesafe"

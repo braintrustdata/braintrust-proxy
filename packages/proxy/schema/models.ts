@@ -48,6 +48,7 @@ export const ModelEndpointType = [
   "databricks",
   "lepton",
   "cerebras",
+  "relace",
   "ollama",
   "replicate",
   "cohere",

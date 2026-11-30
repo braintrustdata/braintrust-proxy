@@ -75,6 +75,9 @@ function normalizeProviderName(providerName?: string): string | undefined {
   if (lowerProvider === "cerebras" || lowerProvider.includes("cerebras")) {
     return "cerebras";
   }
+  if (lowerProvider === "relace") {
+    return "relace";
+  }
   if (lowerProvider === "baseten" || lowerProvider.includes("baseten")) {
     return "baseten";
   }
@@ -236,6 +239,16 @@ export function getRemoteAccessProvider(
     return "bedrock";
   }
 
+  if (lowerModelName.startsWith("relace/")) {
+    // OpenRouter also uses this namespace for Relace's specialized models.
+    // Infer an access prefix only when it wraps a publisher/model ID.
+    return remoteModel.litellm_provider === "relace" ||
+      (remoteModel.litellm_provider !== "openrouter" &&
+        /^relace\/[^/]+\//.test(lowerModelName))
+      ? "relace"
+      : undefined;
+  }
+
   if (lowerModelName.startsWith("baseten/")) {
     return "baseten";
   }
@@ -321,6 +334,9 @@ export function getProviderMappingForModel(
   }
   if (accessProvider === "cerebras") {
     return ["cerebras"];
+  }
+  if (accessProvider === "relace") {
+    return ["relace"];
   }
   if (accessProvider === "baseten") {
     return ["baseten"];

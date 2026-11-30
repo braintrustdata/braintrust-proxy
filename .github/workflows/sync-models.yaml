@@ -34,6 +34,7 @@ jobs:
         x-bt-spend-control-tags: {"job_name":"sync-models"}
       DEFAULT_PROVIDERS: "fireworks openai anthropic baseten xai"
       BRANCH_NAME: chore/sync-new-models
+      SYNC_BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
       COMMIT_MESSAGE: "chore: sync new models"
       PR_TITLE: "chore: sync new models"
       PR_BODY: "Automated sync of model metadata and newly available models from the approved provider allowlist."
@@ -137,8 +138,8 @@ jobs:
           set -euo pipefail
 
           # The directory supplies model IDs and initial prices. For existing
-          # OpenRouter-only entries, refresh prices only when a standard
-          # endpoint confirms the new price and none still offer the old one.
+          # OpenRouter-only entries, require two endpoint responses that both
+          # confirm the new price and don't offer the old one.
           pnpm exec tsx packages/proxy/scripts/sync_models.ts sync-openrouter --write \
             --litellm-snapshot "$RUNNER_TEMP/litellm-models.json" \
             --price-audit "$RUNNER_TEMP/openrouter-price-audit.json"
@@ -338,12 +339,53 @@ jobs:
             } >> "$RUNNER_TEMP/pr-body.md"
           fi
 
+      - name: Protect manual changes on the sync branch
+        id: publish_guard
+        if: ${{ steps.changes.outputs.changed == 'true' }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --prune origin
+          remote_head=$(git rev-parse --verify --quiet "refs/remotes/origin/$BRANCH_NAME" || true)
+          if [ -n "$remote_head" ]; then
+            manual_commits=$(git log --format='%h %ce' "origin/main..$remote_head" |
+              awk -v bot="$SYNC_BOT_EMAIL" '$2 != bot { print $1 }' |
+              paste -sd ',' -)
+            if [ -n "$manual_commits" ]; then
+              echo "::warning::Skipping sync PR update: $BRANCH_NAME contains non-workflow commits ($manual_commits)."
+              exit 0
+            fi
+          fi
+
+          mkdir -p "$RUNNER_TEMP/model-sync-hooks"
+          cat > "$RUNNER_TEMP/model-sync-hooks/pre-push" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          while read -r _ _ remote_ref remote_oid; do
+            [[ "$remote_ref" == "refs/heads/$BRANCH_NAME" ]] || continue
+            if [[ "$remote_oid" =~ ^0+$ ]]; then remote_oid=""; fi
+            if [[ "$remote_oid" != "$SYNC_EXPECTED_REMOTE_HEAD" ]]; then
+              echo "::warning::Not pushing $BRANCH_NAME: its remote head changed after the sync branch check." >&2
+              exit 1
+            fi
+          done
+          EOF
+          chmod +x "$RUNNER_TEMP/model-sync-hooks/pre-push"
+          echo "remote_head=$remote_head" >> "$GITHUB_OUTPUT"
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
       - name: Create PR
         id: pr
-        if: ${{ steps.changes.outputs.changed == 'true' }}
+        if: ${{ steps.publish_guard.outputs.publish == 'true' }}
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: core.hooksPath
+          GIT_CONFIG_VALUE_0: ${{ runner.temp }}/model-sync-hooks
+          SYNC_EXPECTED_REMOTE_HEAD: ${{ steps.publish_guard.outputs.remote_head }}
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
           token: ${{ github.token }}
+          author: github-actions[bot] <${{ env.SYNC_BOT_EMAIL }}>
+          committer: github-actions[bot] <${{ env.SYNC_BOT_EMAIL }}>
           base: main
           branch: ${{ env.BRANCH_NAME }}
           commit-message: ${{ env.COMMIT_MESSAGE }}

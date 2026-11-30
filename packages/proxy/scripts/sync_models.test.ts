@@ -21,8 +21,9 @@ import {
   applyBasetenPricing,
   applyOpenRouterPricing,
   assertUnchangedTopLevelPrices,
+  confirmOpenRouterPriceRefresh,
   openRouterPriceAuditEntry,
-  openRouterPriceHoldReason,
+  openRouterPriceDecision,
   convertOpenRouterToLocalModel,
   openRouterCanonicalId,
   isOpenRouterSlugExcluded,
@@ -64,6 +65,52 @@ const legacyFireworksModel = {
 } satisfies ModelSpec;
 
 describe("sync_models", () => {
+  it.each(["relace", "openai", undefined])(
+    "generates exact Relace model IDs with provider %s",
+    (provider) => {
+      const remote = {
+        "relace/deepseek-ai/DeepSeek-V4-Pro-0813": {
+          litellm_provider: provider,
+          mode: "chat",
+          input_cost_per_token: 0.0000005,
+          output_cost_per_token: 0.000002,
+          cache_read_input_token_cost: 0.00000005,
+          max_input_tokens: 1_000_000,
+        },
+      };
+      const resolved = resolveRemoteModels(remote, "relace");
+      expect([...resolved.keys()]).toEqual([
+        "deepseek-ai/DeepSeek-V4-Pro-0813",
+      ]);
+      const entry = resolved.get("deepseek-ai/DeepSeek-V4-Pro-0813")!;
+      expect(entry.mergedProviders).toEqual(["relace"]);
+      expect(
+        convertRemoteToLocalModel(entry.remoteModelName, entry.remoteModel),
+      ).toMatchObject({
+        format: "openai",
+        flavor: "chat",
+        available_providers: ["relace"],
+        input_cost_per_mil_tokens: 0.5,
+        output_cost_per_mil_tokens: 2,
+        input_cache_read_cost_per_mil_tokens: 0.05,
+      });
+      expect(
+        getUpdatedAvailableProviders(
+          ["together", "baseten"],
+          entry.mergedProviders,
+          true,
+        ),
+      ).toEqual(["together", "baseten", "relace"]);
+    },
+  );
+
+  it("keeps the full catalog stable through generation, including Relace standard prices", () => {
+    const content = JSON.stringify(modelList, null, 2) + "\n";
+    expect(canonicalizeLocalModelsContent(content).canonicalContent).toBe(
+      content,
+    );
+  });
+
   it("preserves existing catalog order even when the input is reordered", () => {
     const model = {
       format: "openai",
@@ -137,6 +184,7 @@ describe("sync_models", () => {
     expect(JSON.parse(canonicalContent)["gpt-6.1-sol"]).toEqual(model);
   });
 
+  // Keep explicitly listed routes without using retired providers for token limits.
   it("derives the latest shutdown and smallest active provider limits", () => {
     const providers = {
       openai: {
@@ -179,7 +227,7 @@ describe("sync_models", () => {
       retirement_date: "2027-04-14",
       max_input_tokens: 100_000,
       max_output_tokens: 32_768,
-      available_providers: ["azure", "openrouter"],
+      available_providers: ["openai", "azure", "openrouter"],
     });
   });
 
@@ -1598,7 +1646,7 @@ describe("applyOpenRouterPricing", () => {
   });
 });
 
-describe("openRouterPriceHoldReason", () => {
+describe("OpenRouter standard price verification", () => {
   const before: ModelSpec = {
     format: "openai",
     flavor: "chat",
@@ -1608,6 +1656,7 @@ describe("openRouterPriceHoldReason", () => {
     input_cache_read_cost_per_mil_tokens: 0.001014,
   };
   const currentEndpoint = {
+    tag: "baidu/fp8",
     service_tier: null,
     pricing: {
       prompt: "0.0000000507",
@@ -1629,15 +1678,27 @@ describe("openRouterPriceHoldReason", () => {
     output_cost_per_mil_tokens: 0.42,
     input_cache_read_cost_per_mil_tokens: 0.0042,
   };
-  const newEndpoint = { service_tier: null, pricing: directory.pricing };
+  const newEndpoint = {
+    tag: "deepinfra/fp8",
+    service_tier: null,
+    pricing: directory.pricing,
+  };
+  function snapshot(endpoints: Parameters<typeof openRouterPriceDecision>[2]) {
+    return {
+      endpoints,
+      evidence: {
+        url: `https://openrouter.ai/api/v1/models/${directory.id}/endpoints`,
+        fetchedAt: "2026-11-30T11:08:08.000Z",
+        status: 200,
+        body: { data: { endpoints } },
+      },
+    };
+  }
 
   it("keeps the catalog price when the directory switches standard endpoints", () => {
     expect(
-      openRouterPriceHoldReason(before, proposed, [
-        currentEndpoint,
-        newEndpoint,
-      ]),
-    ).toBeDefined();
+      openRouterPriceDecision(before, proposed, [currentEndpoint, newEndpoint]),
+    ).toMatchObject({ decision: "hold", matchingEndpoint: currentEndpoint });
   });
 
   it.each([
@@ -1654,18 +1715,101 @@ describe("openRouterPriceHoldReason", () => {
     ],
   ] as const)("holds the proposal with %s", (_, endpoints) => {
     expect(
-      openRouterPriceHoldReason(before, proposed, [...endpoints]),
-    ).toBeDefined();
+      openRouterPriceDecision(before, proposed, [...endpoints]),
+    ).toMatchObject({ decision: "hold", matchingEndpoint: null });
   });
 
   it("allows a confirmed replacement when the previous standard rate is gone", () => {
     expect(
-      openRouterPriceHoldReason(before, proposed, [
+      openRouterPriceDecision(before, proposed, [
         { ...currentEndpoint, service_tier: "flex" },
         newEndpoint,
       ]),
-    ).toBeUndefined();
+    ).toMatchObject({ decision: "refresh", matchingEndpoint: newEndpoint });
   });
+
+  it("does not refetch an existing rate that a standard endpoint still offers", async () => {
+    const refetch = vi.fn();
+    const result = await confirmOpenRouterPriceRefresh(
+      before,
+      proposed,
+      snapshot([currentEndpoint, newEndpoint]),
+      refetch,
+    );
+    expect(result.initial.decision).toBe("hold");
+    expect(result.confirmation).toBeNull();
+    expect(refetch).not.toHaveBeenCalled();
+  });
+
+  it("keeps the previous rate if it reappears on the confirmation fetch", async () => {
+    const first = snapshot([newEndpoint]);
+    const second = snapshot([currentEndpoint, newEndpoint]);
+    const refetch = vi.fn().mockResolvedValue(second);
+    const result = await confirmOpenRouterPriceRefresh(
+      before,
+      proposed,
+      first,
+      refetch,
+    );
+
+    expect(refetch).toHaveBeenCalledTimes(1);
+    expect(result.initial).toMatchObject({
+      decision: "refresh",
+      matchingEndpoint: newEndpoint,
+      response: first.evidence,
+    });
+    expect(result.confirmation).toMatchObject({
+      decision: "hold",
+      matchingEndpoint: currentEndpoint,
+      response: second.evidence,
+    });
+  });
+
+  it("holds the rate and retains the first response when confirmation fails", async () => {
+    const first = snapshot([newEndpoint]);
+    const error = new Error(`GET ${first.evidence.url} returned HTTP 429`);
+    const result = await confirmOpenRouterPriceRefresh(
+      before,
+      proposed,
+      first,
+      vi.fn().mockRejectedValue(error),
+    );
+
+    expect(result).toMatchObject({
+      initial: {
+        decision: "refresh",
+        response: first.evidence,
+        matchingEndpoint: newEndpoint,
+      },
+      confirmation: {
+        decision: "hold",
+        response: null,
+        matchingEndpoint: null,
+        error: error.message,
+      },
+    });
+  });
+
+  it.each([
+    ["refresh", [newEndpoint]],
+    ["hold", []],
+  ] as const)(
+    "decides %s from the confirmation response",
+    async (decision, endpoints) => {
+      const second = snapshot([...endpoints]);
+      const result = await confirmOpenRouterPriceRefresh(
+        before,
+        proposed,
+        snapshot([newEndpoint]),
+        vi.fn().mockResolvedValue(second),
+      );
+      expect(result.confirmation).toMatchObject({
+        decision,
+        matchingEndpoint: decision === "refresh" ? newEndpoint : null,
+        response: second.evidence,
+      });
+    },
+  );
 });
 
 describe("assertUnchangedTopLevelPrices", () => {

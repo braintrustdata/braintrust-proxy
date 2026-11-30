@@ -9,6 +9,31 @@ import {
 } from "./sync_model_catalog";
 
 describe("sync_model_catalog", () => {
+  it("maps Relace's access platform without changing its OpenRouter namespace", () => {
+    expect(
+      getProviderMappingForModel("deepseek-ai/DeepSeek-V4-Pro", {
+        litellm_provider: "relace",
+      }),
+    ).toEqual(["relace"]);
+    expect(
+      getRemoteAccessProvider("relace/deepseek-ai/DeepSeek-V4-Pro", {
+        litellm_provider: "openai",
+      }),
+    ).toBe("relace");
+    expect(matchesProviderFilter("relace/z-ai/glm-5.3", {}, "relace")).toBe(
+      true,
+    );
+    for (const id of ["relace/relace-apply-3", "relace/relace-search"]) {
+      expect(getProviderMappingForModel(id, {})).not.toContain("relace");
+      expect(
+        matchesProviderFilter(id, { litellm_provider: "openrouter" }, "relace"),
+      ).toBe(false);
+      expect(
+        getProviderMappingForModel(id, { litellm_provider: "openrouter" }),
+      ).not.toContain("relace");
+    }
+  });
+
   it("keeps provider filtering scoped to the access platform", () => {
     expect(
       matchesProviderFilter(

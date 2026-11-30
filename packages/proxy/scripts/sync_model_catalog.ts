@@ -1,3 +1,5 @@
+import { hasRelaceAccessPrefix } from "./model_name_translation";
+
 export type RemoteModelDescriptor = {
   litellm_provider?: string;
 };
@@ -74,6 +76,9 @@ function normalizeProviderName(providerName?: string): string | undefined {
   }
   if (lowerProvider === "cerebras" || lowerProvider.includes("cerebras")) {
     return "cerebras";
+  }
+  if (lowerProvider === "relace") {
+    return "relace";
   }
   if (lowerProvider === "baseten" || lowerProvider.includes("baseten")) {
     return "baseten";
@@ -236,6 +241,12 @@ export function getRemoteAccessProvider(
     return "bedrock";
   }
 
+  if (lowerModelName.startsWith("relace/")) {
+    return hasRelaceAccessPrefix(remoteModelName, remoteModel.litellm_provider)
+      ? "relace"
+      : undefined;
+  }
+
   if (lowerModelName.startsWith("baseten/")) {
     return "baseten";
   }
@@ -321,6 +332,9 @@ export function getProviderMappingForModel(
   }
   if (accessProvider === "cerebras") {
     return ["cerebras"];
+  }
+  if (accessProvider === "relace") {
+    return ["relace"];
   }
   if (accessProvider === "baseten") {
     return ["baseten"];

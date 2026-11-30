@@ -145,7 +145,10 @@ const cohereListSchema = z
 
 // OpenAI-compatible /models responses come back either as { data: [{id}] } or,
 // for some providers (e.g. Together), as a bare array of { id }.
-function extractOpenAiModelIds(body: string): Set<string> {
+function extractOpenAiModelIds(
+  body: string,
+  includeAliases: boolean,
+): Set<string> {
   const json: unknown = JSON.parse(body);
   const arr = Array.isArray(json) ? json : listSchema.parse(json).data ?? [];
   const ids = new Set<string>();
@@ -154,6 +157,17 @@ function extractOpenAiModelIds(body: string): Set<string> {
       const id = (entry as { id: unknown }).id;
       if (typeof id === "string" && id) {
         ids.add(id);
+      }
+      if (
+        includeAliases &&
+        "aliases" in entry &&
+        Array.isArray(entry.aliases)
+      ) {
+        for (const alias of entry.aliases) {
+          if (typeof alias === "string" && alias) {
+            ids.add(alias);
+          }
+        }
       }
     }
   }
@@ -192,7 +206,10 @@ export type ProviderApi = {
 
 // OpenAI-compatible providers: GET /models to list, POST /chat/completions to
 // probe. The list narrows the probe set; the direct probe confirms.
-function openAiCompatible(defaultBase: string): ProviderApi {
+function openAiCompatible(
+  defaultBase: string,
+  { includeAliases = false } = {},
+): ProviderApi {
   return {
     listModels: async (secret) => {
       const base = metaApiBase(secret, defaultBase);
@@ -204,7 +221,7 @@ function openAiCompatible(defaultBase: string): ProviderApi {
           `list ${base}/models -> HTTP ${status}: ${body.slice(0, 160)}`,
         );
       }
-      return extractOpenAiModelIds(body);
+      return extractOpenAiModelIds(body, includeAliases);
     },
     probeModel: async (secret, modelId) => {
       const base = metaApiBase(secret, defaultBase);
@@ -248,8 +265,11 @@ export const PROVIDER_APIS: Record<string, ProviderApi> = {
   fireworks: openAiCompatible("https://api.fireworks.ai/inference/v1"),
   groq: openAiCompatible("https://api.groq.com/openai/v1"),
   xAI: openAiCompatible("https://api.x.ai/v1"),
-  mistral: openAiCompatible("https://api.mistral.ai/v1"),
+  mistral: openAiCompatible("https://api.mistral.ai/v1", {
+    includeAliases: true,
+  }),
   cerebras: openAiCompatible("https://api.cerebras.ai/v1"),
+  relace: openAiCompatible("https://models.relace.ai/v1"),
   baseten: openAiCompatible("https://inference.baseten.co/v1"),
   // Perplexity has no public /models list, but its chat endpoint probes fine.
   perplexity: {

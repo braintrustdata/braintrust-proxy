@@ -2,6 +2,7 @@ import fs from "fs";
 import { pathToFileURL } from "url";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+import type { ModelFlavor } from "../schema/models";
 import { classifyProbe, type ProbeOutcome } from "./model_probe";
 
 type ModelEndpointType =
@@ -22,9 +23,11 @@ type ModelEndpointType =
   | "databricks"
   | "lepton"
   | "cerebras"
+  | "relace"
   | "ollama"
   | "replicate"
   | "typesafe"
+  | "nace"
   | "js";
 
 type ModelFormat =
@@ -39,6 +42,7 @@ type ModelFormat =
 type VerificationModelSpec = {
   available_providers?: ModelEndpointType[];
   endpoint_types?: ModelEndpointType[];
+  flavor?: ModelFlavor;
   format?: ModelFormat;
   streaming_only?: boolean;
 };
@@ -166,6 +170,23 @@ export function buildVerificationRequest(
   modelCatalog: ModelCatalog = readModelCatalog(),
 ): VerificationRequest {
   const modelSpec = modelCatalog[model];
+  if (modelSpec?.flavor === "decisions") {
+    return {
+      endpoint: "decisions",
+      body: {
+        model,
+        input: "The invoice has been paid.",
+        questions: [
+          {
+            type: "predicate",
+            name: "invoice_paid",
+            instructions: "Has the invoice been paid?",
+          },
+        ],
+      },
+    };
+  }
+
   return {
     endpoint: "chat/completions",
     body: {

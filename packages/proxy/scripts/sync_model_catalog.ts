@@ -1,3 +1,5 @@
+import { hasRelaceAccessPrefix } from "./model_name_translation";
+
 export type RemoteModelDescriptor = {
   litellm_provider?: string;
 };
@@ -240,11 +242,7 @@ export function getRemoteAccessProvider(
   }
 
   if (lowerModelName.startsWith("relace/")) {
-    // OpenRouter also uses this namespace for Relace's specialized models.
-    // Infer an access prefix only when it wraps a publisher/model ID.
-    return remoteModel.litellm_provider === "relace" ||
-      (remoteModel.litellm_provider !== "openrouter" &&
-        /^relace\/[^/]+\//.test(lowerModelName))
+    return hasRelaceAccessPrefix(remoteModelName, remoteModel.litellm_provider)
       ? "relace"
       : undefined;
   }

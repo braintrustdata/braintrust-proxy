@@ -4,7 +4,6 @@ const PREFIXED_PROVIDERS = new Set([
   "groq",
   "together_ai",
   "cerebras",
-  "relace",
   "mistral",
   "perplexity",
   "databricks",
@@ -17,10 +16,23 @@ const EMBEDDING_MODEL_NAME_PATTERN =
   /(^|[\/:_-])(embedding|embed)(?=($|[\/:_-]))/i;
 const GENERATED_MODEL_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:/@+~-]{0,255}$/;
 
+// OpenRouter uses relace/ as a publisher namespace for Apply and Search.
+export function hasRelaceAccessPrefix(modelName: string, provider?: string) {
+  return (
+    /^relace\//i.test(modelName) &&
+    (provider === "relace" ||
+      (provider !== "openrouter" && /^relace\/[^/]+\//i.test(modelName)))
+  );
+}
+
 export function translateToBraintrust(
   modelName: string,
   provider?: string,
 ): string {
+  if (hasRelaceAccessPrefix(modelName, provider)) {
+    return modelName.slice("relace/".length);
+  }
+
   if (provider && PREFIXED_PROVIDERS.has(provider)) {
     const prefix = `${provider}/`;
     if (modelName.startsWith(prefix)) {

@@ -4248,6 +4248,7 @@
     "max_input_tokens": 111616,
     "max_output_tokens": 16384,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -4446,6 +4447,7 @@
     "max_input_tokens": 111616,
     "max_output_tokens": 16384,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -4722,6 +4724,7 @@
     "max_input_tokens": 111616,
     "max_output_tokens": 16384,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -4958,6 +4961,7 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 16384,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -5577,6 +5581,7 @@
     "max_input_tokens": 8192,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure",
       "openrouter"
     ]
@@ -5620,6 +5625,7 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure",
       "openrouter"
     ]
@@ -5686,6 +5692,14 @@
     "input_cost_per_mil_tokens": 2.5,
     "output_cost_per_mil_tokens": 10,
     "pricing": {
+      "openai": {
+        "standard": [
+          {
+            "input_audio_cost_per_mil_tokens": 40,
+            "output_audio_cost_per_mil_tokens": 80
+          }
+        ]
+      },
       "azure": {
         "standard": [
           {
@@ -5713,6 +5727,7 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 16384,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -5778,6 +5793,14 @@
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.6,
     "pricing": {
+      "openai": {
+        "standard": [
+          {
+            "input_audio_cost_per_mil_tokens": 10,
+            "output_audio_cost_per_mil_tokens": 20
+          }
+        ]
+      },
       "azure": {
         "standard": [
           {
@@ -5805,6 +5828,7 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 16384,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6371,6 +6395,7 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6396,6 +6421,7 @@
     "max_input_tokens": 8192,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6457,6 +6483,7 @@
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure",
       "openrouter"
     ]
@@ -6510,6 +6537,7 @@
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6563,6 +6591,7 @@
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6664,6 +6693,18 @@
     "output_cost_per_mil_tokens": 4.4,
     "input_cache_read_cost_per_mil_tokens": 0.275,
     "pricing": {
+      "openai": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.55,
+            "output_cost_per_mil_tokens": 2.2,
+            "input_cache_read_cost_per_mil_tokens": 0.138,
+            "endpoints": [
+              "api.openai.com"
+            ]
+          }
+        ]
+      },
       "openrouter": {
         "batch": [
           {
@@ -6698,6 +6739,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure",
       "openrouter"
     ]
@@ -6725,6 +6767,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6752,6 +6795,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6762,6 +6806,20 @@
     "input_cost_per_mil_tokens": 1.1,
     "output_cost_per_mil_tokens": 4.4,
     "input_cache_read_cost_per_mil_tokens": 0.275,
+    "pricing": {
+      "openai": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.55,
+            "output_cost_per_mil_tokens": 2.2,
+            "input_cache_read_cost_per_mil_tokens": 0.138,
+            "endpoints": [
+              "api.openai.com"
+            ]
+          }
+        ]
+      }
+    },
     "providers": {
       "openai": {
         "deprecation_date": "2026-04-22",
@@ -6780,6 +6838,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6873,6 +6932,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -6918,6 +6978,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure",
       "openrouter"
     ]
@@ -6977,6 +7038,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -7056,6 +7118,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -7087,6 +7150,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure",
       "openrouter"
     ]
@@ -7118,6 +7182,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure",
       "openrouter"
     ]
@@ -7146,6 +7211,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -7174,6 +7240,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -7349,6 +7416,16 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.6,
     "output_cost_per_mil_tokens": 2.4,
+    "pricing": {
+      "openai": {
+        "standard": [
+          {
+            "input_audio_cost_per_mil_tokens": 10,
+            "output_audio_cost_per_mil_tokens": 20
+          }
+        ]
+      }
+    },
     "providers": {
       "openai": {
         "deprecation_date": "2026-04-22",
@@ -7366,6 +7443,7 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 16384,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -7932,6 +8010,7 @@
     "displayName": "GPT Image 1",
     "deprecation_date": "2026-04-22",
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8141,6 +8220,7 @@
     "displayName": "DALL-E 3",
     "deprecation_date": "2025-11-14",
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8257,6 +8337,7 @@
     "displayName": "DALL-E 2",
     "deprecation_date": "2025-11-14",
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8306,6 +8387,7 @@
     "displayName": "Sora 2",
     "deprecation_date": "2026-03-24",
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8323,6 +8405,7 @@
     "displayName": "Sora 2 Pro",
     "deprecation_date": "2026-03-24",
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8429,6 +8512,7 @@
     "deprecation_date": "2025-04-28",
     "max_input_tokens": 32768,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8449,6 +8533,7 @@
     "deprecation_date": "2025-04-28",
     "max_input_tokens": 32768,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8469,6 +8554,7 @@
     "deprecation_date": "2025-04-28",
     "max_input_tokens": 32768,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8493,6 +8579,7 @@
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8517,6 +8604,7 @@
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -8783,6 +8871,7 @@
     "max_input_tokens": 8192,
     "max_output_tokens": 1024,
     "available_providers": [
+      "openai",
       "azure"
     ]
   },
@@ -17610,6 +17699,7 @@
     "deprecated": true,
     "deprecation_date": "2023-07-06",
     "available_providers": [
+      "openai",
       "azure"
     ]
   },

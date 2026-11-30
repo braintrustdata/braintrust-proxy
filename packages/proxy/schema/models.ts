@@ -281,6 +281,7 @@ export type StoredModelSpec = z.infer<typeof StoredModelSchema>;
 
 export function summarizeModelProviders(
   providers: NonNullable<ModelSpec["providers"]>,
+  listedProviders: readonly string[] = [],
 ) {
   const entries = Object.entries(providers) as [
     ModelEndpointType,
@@ -298,7 +299,11 @@ export function summarizeModelProviders(
   };
 
   return {
-    available_providers: active.map(([provider]) => provider),
+    available_providers: entries.flatMap(([provider, metadata]) =>
+      metadata.retired !== true || listedProviders.includes(provider)
+        ? [provider]
+        : [],
+    ),
     retirement_date: active.some(([, provider]) => !provider.retirement_date)
       ? undefined
       : latestRetirement,

@@ -89,7 +89,10 @@ export function applyRetirements(
         spec.providers[r.provider as keyof typeof spec.providers];
       if (!provider || provider.retirement_date === r.retirement_date) continue;
       provider.retirement_date = r.retirement_date;
-      Object.assign(spec, summarizeModelProviders(spec.providers));
+      Object.assign(
+        spec,
+        summarizeModelProviders(spec.providers, spec.available_providers),
+      );
     } else {
       if (spec.retirement_date === r.retirement_date) continue;
       spec.retirement_date = r.retirement_date;
@@ -223,11 +226,16 @@ export function applyDeprecations(
     // routed only via index.ts has no available_providers but must still be
     // removable when its index mapping is the dead route.
     const effective = Array.from(new Set([...avail, ...idx]));
-    const dropped = effective.filter((p) => dead.has(p));
+    const dropped = effective.filter(
+      (p) =>
+        dead.has(p) &&
+        spec?.providers?.[p as keyof NonNullable<ModelSpec["providers"]>]
+          ?.retired !== true,
+    );
     if (dropped.length === 0) {
       continue;
     }
-    const remaining = effective.filter((p) => !dead.has(p));
+    const remaining = effective.filter((p) => !dropped.includes(p));
     if (spec?.pricing && (spec.providers || remaining.length > 0)) {
       for (const provider of dropped) {
         delete spec.pricing[provider as keyof typeof spec.pricing];
@@ -241,12 +249,15 @@ export function applyDeprecations(
         const provider = spec.providers[name as keyof typeof spec.providers];
         if (provider) provider.retired = true;
       }
-      const summary = summarizeModelProviders(spec.providers);
+      const summary = summarizeModelProviders(
+        spec.providers,
+        avail.filter((p) => !dropped.includes(p)),
+      );
       Object.assign(spec, summary);
       nextIndex = rewriteIndexEntry(
         nextIndex,
         model,
-        idx.filter((p) => !dead.has(p)),
+        idx.filter((p) => !dropped.includes(p)),
         true,
       );
       if (summary.retired) {

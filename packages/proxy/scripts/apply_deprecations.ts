@@ -229,8 +229,11 @@ export function applyDeprecations(
     const dropped = effective.filter(
       (p) =>
         dead.has(p) &&
-        spec?.providers?.[p as keyof NonNullable<ModelSpec["providers"]>]
-          ?.retired !== true,
+        !(
+          avail.includes(p) &&
+          spec?.providers?.[p as keyof NonNullable<ModelSpec["providers"]>]
+            ?.retired === true
+        ),
     );
     if (dropped.length === 0) {
       continue;

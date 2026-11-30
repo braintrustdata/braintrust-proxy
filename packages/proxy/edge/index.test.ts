@@ -69,6 +69,24 @@ describe("makeFetchApiSecrets", () => {
     expect(getSetCalls()).toBe(0);
   });
 
+  it("uses the model's endpoint type for fallback credentials", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("unauthorized", { status: 401 })),
+    );
+    const fetchApiSecrets = makeFetchApiSecrets({
+      ctx: { waitUntil: vi.fn() },
+      opts: {
+        getRelativeURL: () => "/v1/decisions",
+        braintrustApiUrl: "https://example.com",
+      },
+    });
+
+    await expect(
+      fetchApiSecrets(true, "nace-token", "drex-max-finance"),
+    ).resolves.toEqual([{ secret: "nace-token", type: "nace" }]);
+  });
+
   it("accepts embedding custom models from control-plane secrets", async () => {
     const fetchMock = vi.fn().mockImplementation(async () => {
       return new Response(

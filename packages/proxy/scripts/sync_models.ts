@@ -810,6 +810,8 @@ const openRouterEndpointsSchema = z.object({
   data: z.object({
     endpoints: z.array(
       z.object({
+        tag: z.string().nullish().catch(undefined),
+        name: z.string().nullish().catch(undefined),
         context_length: z.number().nullish(),
         max_prompt_tokens: z.number().nullish(),
         max_completion_tokens: z.number().nullish(),
@@ -824,23 +826,39 @@ type OpenRouterEndpoint = z.infer<
   typeof openRouterEndpointsSchema
 >["data"]["endpoints"][number];
 
+type OpenRouterEndpointSnapshot = {
+  endpoints: OpenRouterEndpoint[];
+  evidence: { url: string; fetchedAt: string; status: number; body: unknown };
+};
+
 async function fetchOpenRouterEndpoints(
   slug: string,
-): Promise<OpenRouterEndpoint[]> {
+): Promise<OpenRouterEndpointSnapshot> {
   const id = slug.split("/").map(encodeURIComponent).join("/");
   const url = `${OPENROUTER_MODEL_URL}/${id}/endpoints`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  const response = await fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(30_000),
+  });
+  const fetchedAt = new Date().toISOString();
   if (response.status === 404) {
     console.warn(
       `  [REVIEW] GET ${url} returned HTTP 404; no endpoint data available`,
     );
-    return [];
+    return {
+      endpoints: [],
+      evidence: { url, fetchedAt, status: 404, body: await response.text() },
+    };
   }
   if (!response.ok) {
     throw new Error(`GET ${url} returned HTTP ${response.status}`);
   }
-  const { data } = openRouterEndpointsSchema.parse(await response.json());
-  return data.endpoints;
+  const body: unknown = await response.json();
+  const { data } = openRouterEndpointsSchema.parse(body);
+  return {
+    endpoints: data.endpoints,
+    evidence: { url, fetchedAt, status: response.status, body },
+  };
 }
 
 function getOpenRouterEndpointLimits(
@@ -2932,33 +2950,78 @@ export function applyOpenRouterPricing(
   return changed ? updated : null;
 }
 
-export function openRouterPriceHoldReason(
+function matchingOpenRouterStandardEndpoint(
+  model: ModelSpec,
+  endpoints: OpenRouterEndpoint[],
+) {
+  return endpoints.find((endpoint) => {
+    if (endpoint.service_tier !== null) return false;
+    const prices = openRouterStandardPrices(endpoint.pricing);
+    return (
+      prices.input_cost_per_mil_tokens !== undefined &&
+      prices.output_cost_per_mil_tokens !== undefined &&
+      INPUT_OUTPUT_CACHE_COST_FIELDS.every(
+        (field) => (model[field] ?? undefined) === prices[field],
+      )
+    );
+  });
+}
+
+export function openRouterPriceDecision(
   before: ModelSpec,
   proposed: ModelSpec,
   endpoints: OpenRouterEndpoint[],
-): string | undefined {
-  // The directory can switch between endpoint prices while both are still
-  // offered. Keep a supported catalog rate to avoid publishing those swings.
-  const standardPrices = endpoints
-    .filter((endpoint) => endpoint.service_tier === null)
-    .map((endpoint) => openRouterStandardPrices(endpoint.pricing))
-    .filter(
-      (prices) =>
-        prices.input_cost_per_mil_tokens !== undefined &&
-        prices.output_cost_per_mil_tokens !== undefined,
-    );
-  const matches = (model: ModelSpec) =>
-    standardPrices.some((prices) =>
-      INPUT_OUTPUT_CACHE_COST_FIELDS.every(
-        (field) => (model[field] ?? undefined) === prices[field],
-      ),
-    );
-  if (matches(before)) {
-    return "the catalog price is still offered by a standard endpoint";
+) {
+  const previousEndpoint = matchingOpenRouterStandardEndpoint(
+    before,
+    endpoints,
+  );
+  if (previousEndpoint) {
+    return {
+      decision: "hold" as const,
+      reason: "the catalog price is still offered by a standard endpoint",
+      matchingEndpoint: previousEndpoint,
+    };
   }
-  if (!matches(proposed)) {
-    return "no standard endpoint confirms the proposed price";
+  const matchingEndpoint = matchingOpenRouterStandardEndpoint(
+    proposed,
+    endpoints,
+  );
+  if (!matchingEndpoint) {
+    return {
+      decision: "hold" as const,
+      reason: "no standard endpoint confirms the proposed price",
+      matchingEndpoint: null,
+    };
   }
+  return {
+    decision: "refresh" as const,
+    reason:
+      "a standard endpoint confirms the proposed price and none match the catalog price",
+    matchingEndpoint,
+  };
+}
+
+export async function confirmOpenRouterPriceRefresh(
+  before: ModelSpec,
+  proposed: ModelSpec,
+  firstSnapshot: OpenRouterEndpointSnapshot,
+  refetch: () => Promise<OpenRouterEndpointSnapshot>,
+) {
+  const initial = {
+    response: firstSnapshot.evidence,
+    ...openRouterPriceDecision(before, proposed, firstSnapshot.endpoints),
+  };
+  if (initial.decision === "hold") return { initial, confirmation: null };
+
+  const secondSnapshot = await refetch();
+  return {
+    initial,
+    confirmation: {
+      response: secondSnapshot.evidence,
+      ...openRouterPriceDecision(before, proposed, secondSnapshot.endpoints),
+    },
+  };
 }
 
 const topLevelPriceKeys = Object.keys(ModelSchema.shape).filter((key) =>
@@ -2978,6 +3041,17 @@ export function openRouterPriceAuditEntry(
   before: ModelSpec | undefined,
   after: ModelSpec,
   directory: OpenRouterModel,
+  verification?:
+    | {
+        decision: "add";
+        response: OpenRouterEndpointSnapshot["evidence"];
+        matchingEndpoint: OpenRouterEndpoint | null;
+      }
+    | {
+        decision: "hold" | "refresh";
+        proposedPrices: ReturnType<typeof topLevelPrices>;
+        checks: Awaited<ReturnType<typeof confirmOpenRouterPriceRefresh>>;
+      },
 ) {
   return {
     model,
@@ -2985,6 +3059,7 @@ export function openRouterPriceAuditEntry(
     oldPrices: before ? topLevelPrices(before) : null,
     newPrices: topLevelPrices(after),
     directory,
+    ...(verification ? { verification } : {}),
   };
 }
 
@@ -4369,9 +4444,6 @@ async function syncOpenRouterModelsCommand(argv: any) {
       const model = convertOpenRouterToLocalModel(openRouterModel);
       modelsToAdd.push({ name: slug, model });
       endpointTargets.set(slug, openRouterModel);
-      priceAudit.push(
-        openRouterPriceAuditEntry(slug, undefined, model, openRouterModel),
-      );
       console.log(`  [NEW] ${slug} (openrouter-only)`);
     }
 
@@ -4396,32 +4468,64 @@ async function syncOpenRouterModelsCommand(argv: any) {
     );
     for (let i = 0; i < targets.length; i += 8) {
       const results = await Promise.all(
-        targets
-          .slice(i, i + 8)
-          .map(
-            async ([name, model]) =>
-              [name, model, await fetchOpenRouterEndpoints(model.id)] as const,
-          ),
-      );
-      for (const [name, model, endpoints] of results) {
-        if (priceRefreshSlugs.get(name) === model.id) {
+        targets.slice(i, i + 8).map(async ([name, model]) => {
+          const snapshot = await fetchOpenRouterEndpoints(model.id);
+          const addition = addedModels.get(name);
           const before = localModels[name];
-          const priced = applyOpenRouterPricing(name, before, model);
-          if (priced) {
-            const hold = openRouterPriceHoldReason(before, priced, endpoints);
-            if (hold) {
-              console.warn(
-                `  [REVIEW] Keeping OpenRouter pricing on ${name}: ${hold}`,
-              );
-            } else {
-              localModels[name] = priced;
-              pricingUpdates.push(name);
-              priceAudit.push(
-                openRouterPriceAuditEntry(name, before, priced, model),
-              );
-              console.log(`  [PRICING] refresh OpenRouter pricing on ${name}`);
-            }
+          const proposed =
+            priceRefreshSlugs.get(name) === model.id
+              ? applyOpenRouterPricing(name, before, model)
+              : null;
+          const checks = proposed
+            ? await confirmOpenRouterPriceRefresh(
+                before,
+                proposed,
+                snapshot,
+                () => fetchOpenRouterEndpoints(model.id),
+              )
+            : null;
+          return { name, model, snapshot, addition, before, proposed, checks };
+        }),
+      );
+      for (const {
+        name,
+        model,
+        snapshot,
+        addition,
+        before,
+        proposed,
+        checks,
+      } of results) {
+        const { endpoints, evidence } = snapshot;
+        if (addition) {
+          priceAudit.push(
+            openRouterPriceAuditEntry(name, undefined, addition.model, model, {
+              decision: "add",
+              response: evidence,
+              matchingEndpoint:
+                matchingOpenRouterStandardEndpoint(addition.model, endpoints) ??
+                null,
+            }),
+          );
+        }
+        if (proposed && checks) {
+          const final = checks.confirmation ?? checks.initial;
+          if (final.decision === "hold") {
+            console.warn(
+              `  [REVIEW] Keeping OpenRouter pricing on ${name}: ${final.reason}`,
+            );
+          } else {
+            localModels[name] = proposed;
+            pricingUpdates.push(name);
+            console.log(`  [PRICING] refresh OpenRouter pricing on ${name}`);
           }
+          priceAudit.push(
+            openRouterPriceAuditEntry(name, before, localModels[name], model, {
+              decision: final.decision,
+              proposedPrices: topLevelPrices(proposed),
+              checks,
+            }),
+          );
         }
 
         const limits = getOpenRouterEndpointLimits(endpoints);

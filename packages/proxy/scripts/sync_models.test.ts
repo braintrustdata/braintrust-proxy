@@ -21,8 +21,9 @@ import {
   applyBasetenPricing,
   applyOpenRouterPricing,
   assertUnchangedTopLevelPrices,
+  confirmOpenRouterPriceRefresh,
   openRouterPriceAuditEntry,
-  openRouterPriceHoldReason,
+  openRouterPriceDecision,
   convertOpenRouterToLocalModel,
   openRouterCanonicalId,
   isOpenRouterSlugExcluded,
@@ -1644,7 +1645,7 @@ describe("applyOpenRouterPricing", () => {
   });
 });
 
-describe("openRouterPriceHoldReason", () => {
+describe("OpenRouter standard price verification", () => {
   const before: ModelSpec = {
     format: "openai",
     flavor: "chat",
@@ -1654,6 +1655,7 @@ describe("openRouterPriceHoldReason", () => {
     input_cache_read_cost_per_mil_tokens: 0.001014,
   };
   const currentEndpoint = {
+    tag: "baidu/fp8",
     service_tier: null,
     pricing: {
       prompt: "0.0000000507",
@@ -1675,15 +1677,27 @@ describe("openRouterPriceHoldReason", () => {
     output_cost_per_mil_tokens: 0.42,
     input_cache_read_cost_per_mil_tokens: 0.0042,
   };
-  const newEndpoint = { service_tier: null, pricing: directory.pricing };
+  const newEndpoint = {
+    tag: "deepinfra/fp8",
+    service_tier: null,
+    pricing: directory.pricing,
+  };
+  function snapshot(endpoints: Parameters<typeof openRouterPriceDecision>[2]) {
+    return {
+      endpoints,
+      evidence: {
+        url: `https://openrouter.ai/api/v1/models/${directory.id}/endpoints`,
+        fetchedAt: "2026-11-30T11:08:08.000Z",
+        status: 200,
+        body: { data: { endpoints } },
+      },
+    };
+  }
 
   it("keeps the catalog price when the directory switches standard endpoints", () => {
     expect(
-      openRouterPriceHoldReason(before, proposed, [
-        currentEndpoint,
-        newEndpoint,
-      ]),
-    ).toBeDefined();
+      openRouterPriceDecision(before, proposed, [currentEndpoint, newEndpoint]),
+    ).toMatchObject({ decision: "hold", matchingEndpoint: currentEndpoint });
   });
 
   it.each([
@@ -1700,18 +1714,76 @@ describe("openRouterPriceHoldReason", () => {
     ],
   ] as const)("holds the proposal with %s", (_, endpoints) => {
     expect(
-      openRouterPriceHoldReason(before, proposed, [...endpoints]),
-    ).toBeDefined();
+      openRouterPriceDecision(before, proposed, [...endpoints]),
+    ).toMatchObject({ decision: "hold", matchingEndpoint: null });
   });
 
   it("allows a confirmed replacement when the previous standard rate is gone", () => {
     expect(
-      openRouterPriceHoldReason(before, proposed, [
+      openRouterPriceDecision(before, proposed, [
         { ...currentEndpoint, service_tier: "flex" },
         newEndpoint,
       ]),
-    ).toBeUndefined();
+    ).toMatchObject({ decision: "refresh", matchingEndpoint: newEndpoint });
   });
+
+  it("does not refetch an existing rate that a standard endpoint still offers", async () => {
+    const refetch = vi.fn();
+    const result = await confirmOpenRouterPriceRefresh(
+      before,
+      proposed,
+      snapshot([currentEndpoint, newEndpoint]),
+      refetch,
+    );
+    expect(result.initial.decision).toBe("hold");
+    expect(result.confirmation).toBeNull();
+    expect(refetch).not.toHaveBeenCalled();
+  });
+
+  it("keeps the previous rate if it reappears on the confirmation fetch", async () => {
+    const first = snapshot([newEndpoint]);
+    const second = snapshot([currentEndpoint, newEndpoint]);
+    const refetch = vi.fn().mockResolvedValue(second);
+    const result = await confirmOpenRouterPriceRefresh(
+      before,
+      proposed,
+      first,
+      refetch,
+    );
+
+    expect(refetch).toHaveBeenCalledTimes(1);
+    expect(result.initial).toMatchObject({
+      decision: "refresh",
+      matchingEndpoint: newEndpoint,
+      response: first.evidence,
+    });
+    expect(result.confirmation).toMatchObject({
+      decision: "hold",
+      matchingEndpoint: currentEndpoint,
+      response: second.evidence,
+    });
+  });
+
+  it.each([
+    ["refresh", [newEndpoint]],
+    ["hold", []],
+  ] as const)(
+    "decides %s from the confirmation response",
+    async (decision, endpoints) => {
+      const second = snapshot([...endpoints]);
+      const result = await confirmOpenRouterPriceRefresh(
+        before,
+        proposed,
+        snapshot([newEndpoint]),
+        vi.fn().mockResolvedValue(second),
+      );
+      expect(result.confirmation).toMatchObject({
+        decision,
+        matchingEndpoint: decision === "refresh" ? newEndpoint : null,
+        response: second.evidence,
+      });
+    },
+  );
 });
 
 describe("assertUnchangedTopLevelPrices", () => {

@@ -273,10 +273,12 @@ export function makeFetchApiSecrets({
 
     if (lookupFailed) {
       const endpointTypes = !isEmpty(model) ? getModelEndpointTypes(model) : [];
-      secrets.push({
-        secret: authToken,
-        type: endpointTypes[0] ?? "openai",
-      });
+      secrets.push(
+        APISecretSchema.parse({
+          secret: authToken,
+          type: endpointTypes[0] ?? "openai",
+        }),
+      );
     }
 
     if (opts.credentialsCache && !lookupFailed) {

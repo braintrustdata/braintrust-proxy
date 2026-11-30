@@ -329,7 +329,7 @@ it("should accept and return adaptive thinking detail non-streaming", async () =
 
 // Sonnet 5.5 uses between_tools to skip up-front thinking on a request without tools.
 it("should pass through between_tools thinking for native Anthropic requests", async () => {
-  const { json, statusCode } = await callProxyV1<object, AnthropicMessage>({
+  const { json } = await callProxyV1<object, AnthropicMessage>({
     url: "/anthropic/v1/messages",
     body: {
       model: ANTHROPIC_LIVE_TEST_MODEL,
@@ -340,8 +340,9 @@ it("should pass through between_tools thinking for native Anthropic requests", a
     },
   });
 
-  expect(statusCode).toBe(200);
-  const { content } = json();
+  const { type, model, content } = json();
+  expect(type).toBe("message");
+  expect(model).toBe(ANTHROPIC_LIVE_TEST_MODEL);
   expect(content.some((block) => block.type === "text")).toBe(true);
   expect(content.some((block) => block.type === "thinking")).toBe(false);
 });

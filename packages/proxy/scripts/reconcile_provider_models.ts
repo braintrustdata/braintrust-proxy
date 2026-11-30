@@ -547,10 +547,10 @@ export async function runAudit(args: {
         continue;
       }
       const date =
+        updatedRetirementDates.get(deprecation.model) ??
         spec?.providers?.[provider as ModelEndpointType]?.retirement_date ??
         spec?.retirement_date;
-      const updatedDate = updatedRetirementDates.get(deprecation.model);
-      if (date && date > today && (!updatedDate || updatedDate > today)) {
+      if (date && date > today) {
         report.reviewNotes.push({
           model: deprecation.model,
           provider,

@@ -256,6 +256,56 @@ it("allows an updated provider-published retirement date to supersede a future c
   }
 });
 
+it("keeps an undated model in review when the provider publishes a future retirement date", async () => {
+  const model = "vendor/model";
+  const catalog = { [model]: { available_providers: ["openrouter"] } };
+  const url = "https://openrouter.ai/api/v1/models";
+  const server = setupServer(
+    http.get(
+      url,
+      () => HttpResponse.json({ data: [{ id: "vendor/other-model" }] }),
+      { once: true },
+    ),
+    http.get(url, () =>
+      HttpResponse.json({
+        data: [{ id: model, expiration_date: "2027-04-30" }],
+      }),
+    ),
+  );
+  const fetchSecrets = vi
+    .spyOn(braintrustSecrets, "fetchProviderSecrets")
+    .mockResolvedValue(new Map());
+  server.listen({ onUnhandledRequest: "error" });
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+
+  try {
+    const report = await runAudit({
+      braintrustApiKey: "",
+      catalog,
+      indexContent: "",
+      concurrency: 1,
+      providerFilter: ["openrouter"],
+    });
+
+    expect(report.retirements).toMatchObject([
+      { model, retirement_date: "2027-04-30", previous_retirement_date: null },
+    ]);
+    expect(report.deprecations).toEqual([]);
+    expect(report.reviewNotes).toEqual([
+      {
+        model,
+        provider: "openrouter",
+        note: "not removing before retirement_date 2027-04-30: absent from provider model list",
+      },
+    ]);
+  } finally {
+    vi.useRealTimers();
+    server.close();
+    fetchSecrets.mockRestore();
+  }
+});
+
 it("counts Mistral aliases from the model list as served without probing them", async () => {
   const alias = "mistral-medium-3-5-26-04";
   const server = setupServer(

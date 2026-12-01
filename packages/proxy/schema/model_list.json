@@ -45409,6 +45409,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.004,
     "pricing": {
       "meta": {
         "standard": [

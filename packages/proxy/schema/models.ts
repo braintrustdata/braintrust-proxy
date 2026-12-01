@@ -107,10 +107,6 @@ export const PricingRateSchema = pricingFieldsSchema.extend({
       "Required inference geography, such as Anthropic's global or us.",
     ),
   deployment_type: z.string().nullish(),
-  model_id: z
-    .string()
-    .nullish()
-    .describe("Required upstream model or inference profile ID."),
   model_version: z.string().nullish(),
   min_input_tokens: z
     .number()

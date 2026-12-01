@@ -18317,6 +18317,111 @@
     "flavor": "completion",
     "displayName": "Text-block"
   },
+  "us.zai.glm-5.3": {
+    "format": "converse",
+    "flavor": "chat",
+    "multimodal": false,
+    "input_cost_per_mil_tokens": 1.848,
+    "output_cost_per_mil_tokens": 5.808,
+    "input_cache_read_cost_per_mil_tokens": 0.3432,
+    "input_cache_write_30m_cost_per_mil_tokens": 2.31,
+    "pricing": {
+      "bedrock": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.924,
+            "output_cost_per_mil_tokens": 2.904,
+            "input_cache_read_cost_per_mil_tokens": 0.1716,
+            "input_cache_write_30m_cost_per_mil_tokens": 1.155,
+            "endpoints": [
+              "bedrock-runtime"
+            ],
+            "supported_regions": [
+              "us-east-1",
+              "us-east-2",
+              "us-west-1",
+              "us-west-2"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "GLM 5.3",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "parent": "zai.glm-5.3",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "global.zai.glm-5.3": {
+    "format": "converse",
+    "flavor": "chat",
+    "multimodal": false,
+    "input_cost_per_mil_tokens": 1.68,
+    "output_cost_per_mil_tokens": 5.28,
+    "input_cache_read_cost_per_mil_tokens": 0.312,
+    "input_cache_write_30m_cost_per_mil_tokens": 2.1,
+    "pricing": {
+      "bedrock": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.84,
+            "output_cost_per_mil_tokens": 2.64,
+            "input_cache_read_cost_per_mil_tokens": 0.156,
+            "input_cache_write_30m_cost_per_mil_tokens": 1.05,
+            "endpoints": [
+              "bedrock-runtime"
+            ],
+            "supported_regions": [
+              "af-south-1",
+              "ap-east-2",
+              "ap-northeast-1",
+              "ap-northeast-2",
+              "ap-northeast-3",
+              "ap-south-1",
+              "ap-south-2",
+              "ap-southeast-1",
+              "ap-southeast-2",
+              "ap-southeast-3",
+              "ap-southeast-4",
+              "ap-southeast-5",
+              "ap-southeast-6",
+              "ap-southeast-7",
+              "ca-central-1",
+              "ca-west-1",
+              "eu-central-1",
+              "eu-central-2",
+              "eu-north-1",
+              "eu-south-1",
+              "eu-south-2",
+              "eu-west-1",
+              "eu-west-2",
+              "eu-west-3",
+              "il-central-1",
+              "mx-central-1",
+              "sa-east-1",
+              "us-east-1",
+              "us-east-2",
+              "us-west-1",
+              "us-west-2"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "GLM 5.3",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "parent": "zai.glm-5.3",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
   "zai.glm-5.3": {
     "format": "converse",
     "flavor": "chat",
@@ -19491,6 +19596,47 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Kimi K3",
+    "parent": "moonshotai.kimi-k3",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 131072,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "in.moonshotai.kimi-k3": {
+    "format": "converse",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 3.3,
+    "output_cost_per_mil_tokens": 16.5,
+    "input_cache_read_cost_per_mil_tokens": 0.33,
+    "input_cache_write_cost_per_mil_tokens": 4.125,
+    "pricing": {
+      "bedrock": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 1.65,
+            "output_cost_per_mil_tokens": 8.25,
+            "input_cache_read_cost_per_mil_tokens": 0.165,
+            "input_cache_write_cost_per_mil_tokens": 2.0625,
+            "endpoints": [
+              "bedrock-runtime"
+            ],
+            "supported_regions": [
+              "ap-south-1",
+              "ap-south-2"
             ]
           }
         ]

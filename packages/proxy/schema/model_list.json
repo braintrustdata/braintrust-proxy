@@ -8990,8 +8990,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.375,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/ember-1"
+            ]
           }
         ]
       }
@@ -9032,8 +9031,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.009,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-us"
+            ]
           }
         ],
         "priority": [
@@ -9043,8 +9041,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.0075,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/deepseek-v4p1-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.5625,
@@ -9052,8 +9049,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.01125,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-us"
+            ]
           }
         ]
       }
@@ -9121,8 +9117,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.045,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/glm-5p3-flash-us"
+            ]
           }
         ],
         "priority": [
@@ -9132,8 +9127,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.0375,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/glm-5p3-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.28125,
@@ -9141,8 +9135,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.05625,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/glm-5p3-flash-us"
+            ]
           }
         ]
       }
@@ -9197,8 +9190,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.39,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/glm-5p3-us"
+            ]
           }
         ],
         "priority": [
@@ -9208,8 +9200,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.325,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/glm-5p3"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 2.625,
@@ -9217,8 +9208,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.4875,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/glm-5p3-us"
+            ]
           }
         ],
         "fast": [
@@ -9228,8 +9218,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.39,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/glm-5p3-fast"
+            ]
           }
         ]
       }
@@ -9327,8 +9316,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.225,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/muse-spark-open"
+            ]
           }
         ]
       }
@@ -9389,8 +9377,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.375,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/qwen3p8-max"
+            ]
           }
         ]
       }
@@ -9423,8 +9410,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.09375,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/qwen4-max"
+            ]
           }
         ]
       }
@@ -11445,8 +11431,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.09,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/minimax-m3"
+            ]
           }
         ]
       }
@@ -13172,8 +13157,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.018,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/gpt-oss-120b"
+            ]
           }
         ]
       }
@@ -13631,8 +13615,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.15,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/nemotron-3-ultra-nvfp4"
+            ]
           }
         ]
       }
@@ -14191,8 +14174,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.0375,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/ultramarine-1-flash-us"
+            ]
           }
         ]
       }
@@ -14287,8 +14269,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.45,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/kimi-k3-us"
+            ]
           }
         ],
         "priority": [
@@ -14298,8 +14279,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.375,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/kimi-k3"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 5.625,
@@ -14307,8 +14287,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.5625,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/kimi-k3-us"
+            ]
           }
         ],
         "fast": [
@@ -14318,8 +14297,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.45,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/kimi-k3-fast"
+            ]
           }
         ]
       }
@@ -14362,8 +14340,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.25,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/kimi-k3p1-pro-us"
+            ]
           }
         ],
         "priority": [
@@ -14373,8 +14350,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.3,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/kimi-k3p1-pro"
+            ]
           }
         ]
       }
@@ -14440,8 +14416,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.00375,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/hy4-flash"
+            ]
           }
         ]
       }
@@ -14497,8 +14472,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.01875,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/inkling-2-mini"
+            ]
           }
         ]
       }
@@ -14527,8 +14501,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.0125,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+            ]
           }
         ]
       }
@@ -18363,8 +18336,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.zai.glm-5.3"
+            ]
           },
           {
             "endpoints": [
@@ -18402,8 +18374,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.zai.glm-5.3"
+            ]
           }
         ]
       }
@@ -18577,8 +18548,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.xai.grok-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.32,
@@ -18590,8 +18560,7 @@
             "supported_regions": [
               "us-gov-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "us.xai.grok-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1,
@@ -18629,8 +18598,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.xai.grok-4.7"
+            ]
           }
         ]
       }
@@ -18667,8 +18635,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.xai.grok-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.32,
@@ -18680,8 +18647,7 @@
             "supported_regions": [
               "us-gov-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "us.xai.grok-4.7"
+            ]
           }
         ]
       }
@@ -18741,8 +18707,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.xai.grok-4.7"
+            ]
           }
         ]
       }
@@ -19481,8 +19446,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.moonshotai.kimi-k3"
+            ]
           }
         ]
       }
@@ -19527,8 +19491,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.moonshotai.kimi-k3"
+            ]
           }
         ]
       }
@@ -19573,8 +19536,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.moonshotai.kimi-k3"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.65,
@@ -19587,8 +19549,7 @@
             "supported_regions": [
               "ap-south-1",
               "ap-south-2"
-            ],
-            "model_id": "in.moonshotai.kimi-k3"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.5,
@@ -19631,8 +19592,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.moonshotai.kimi-k3"
+            ]
           }
         ]
       }
@@ -19668,8 +19628,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "endpoints": [
@@ -19683,8 +19642,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.06,
@@ -19696,8 +19654,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.08,
@@ -19707,8 +19664,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -19720,8 +19676,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.06,
@@ -19735,8 +19690,7 @@
               "eu-central-1",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "endpoints": [
@@ -19746,8 +19700,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.06,
@@ -19759,8 +19712,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.0515,
@@ -19770,8 +19722,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.08,
@@ -19781,8 +19732,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -19794,8 +19744,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.voxtral-small-24b-2507"
+            ]
           }
         ]
       }
@@ -19830,8 +19779,7 @@
               "eu-west-1",
               "eu-west-2",
               "sa-east-1"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           },
           {
             "endpoints": [
@@ -19845,8 +19793,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.02,
@@ -19858,8 +19805,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -19874,8 +19820,7 @@
               "eu-west-1",
               "eu-west-2",
               "sa-east-1"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           },
           {
             "endpoints": [
@@ -19885,8 +19830,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.0206,
@@ -19896,8 +19840,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.024,
@@ -19909,8 +19852,7 @@
               "ap-southeast-3",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.02,
@@ -19922,8 +19864,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.voxtral-mini-3b-2507"
+            ]
           }
         ]
       }
@@ -19956,8 +19897,7 @@
               "ap-south-1",
               "sa-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "endpoints": [
@@ -19971,8 +19911,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -19983,8 +19922,7 @@
             "supported_regions": [
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -19994,8 +19932,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
@@ -20007,8 +19944,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -20024,8 +19960,7 @@
               "eu-north-1",
               "sa-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "endpoints": [
@@ -20035,8 +19970,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.103,
@@ -20046,8 +19980,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -20058,8 +19991,7 @@
             "supported_regions": [
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -20069,8 +20001,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
@@ -20082,8 +20013,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-12b-v2"
+            ]
           }
         ]
       }
@@ -20121,8 +20051,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "endpoints": [
@@ -20132,8 +20061,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -20143,8 +20071,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -20154,8 +20081,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -20167,8 +20093,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -20185,8 +20110,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "endpoints": [
@@ -20196,8 +20120,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -20207,8 +20130,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -20218,8 +20140,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -20231,8 +20152,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "writer.palmyra-vision-7b"
+            ]
           }
         ]
       }
@@ -20343,8 +20263,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "endpoints": [
@@ -20358,8 +20277,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.14,
@@ -20371,8 +20289,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.18,
@@ -20382,8 +20299,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -20395,8 +20311,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.14,
@@ -20407,8 +20322,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "endpoints": [
@@ -20418,8 +20332,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.14,
@@ -20431,8 +20344,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.11845,
@@ -20442,8 +20354,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.138,
@@ -20455,8 +20366,7 @@
               "ap-southeast-3",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.18,
@@ -20466,8 +20376,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -20479,8 +20388,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-3-27b-it"
+            ]
           }
         ]
       }
@@ -20576,8 +20484,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.xai.grok-4.6"
+            ]
           }
         ]
       }
@@ -20620,8 +20527,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.xai.grok-4.6"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.32,
@@ -20633,8 +20539,7 @@
             "supported_regions": [
               "us-gov-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "us.xai.grok-4.6"
+            ]
           }
         ]
       }
@@ -20672,8 +20577,7 @@
             ],
             "supported_regions": [
               "us-gov-east-1"
-            ],
-            "model_id": "xai.grok-4.6"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.1,
@@ -20684,8 +20588,7 @@
             ],
             "supported_regions": [
               "us-west-2"
-            ],
-            "model_id": "xai.grok-4.6"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.1,
@@ -20701,8 +20604,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.xai.grok-4.6"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1.32,
@@ -20714,8 +20616,7 @@
             "supported_regions": [
               "us-gov-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "us.xai.grok-4.6"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 1,
@@ -20757,8 +20658,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.xai.grok-4.6"
+            ]
           }
         ]
       }
@@ -22542,8 +22442,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "endpoints": [
@@ -22553,8 +22452,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.205,
@@ -22564,8 +22462,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -22575,8 +22472,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2,
@@ -22588,8 +22484,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.24,
@@ -22606,8 +22501,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "endpoints": [
@@ -22617,8 +22511,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.205,
@@ -22628,8 +22521,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -22639,8 +22531,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2,
@@ -22652,8 +22543,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.devstral-2-123b"
+            ]
           }
         ]
       }
@@ -22685,8 +22575,7 @@
             "supported_regions": [
               "eu-central-1",
               "us-gov-west-1"
-            ],
-            "model_id": "google.gemma-4-31b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -22698,8 +22587,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-4-31b"
+            ]
           }
         ]
       }
@@ -22729,8 +22617,7 @@
             "supported_regions": [
               "eu-central-1",
               "us-gov-west-1"
-            ],
-            "model_id": "google.gemma-4-26b-a4b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.065,
@@ -22742,8 +22629,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-4-26b-a4b"
+            ]
           }
         ]
       }
@@ -22773,8 +22659,7 @@
             "supported_regions": [
               "eu-central-1",
               "us-gov-west-1"
-            ],
-            "model_id": "google.gemma-4-e2b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.02,
@@ -22786,8 +22671,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-4-e2b"
+            ]
           }
         ]
       }
@@ -22820,8 +22704,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "endpoints": [
@@ -22831,8 +22714,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.515,
@@ -22842,8 +22724,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.775,
@@ -22853,8 +22734,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.5,
@@ -22866,8 +22746,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.6,
@@ -22881,8 +22760,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "endpoints": [
@@ -22892,8 +22770,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.515,
@@ -22903,8 +22780,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.775,
@@ -22914,8 +22790,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.5,
@@ -22927,8 +22802,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "zai.glm-5"
+            ]
           }
         ]
       }
@@ -22967,8 +22841,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "endpoints": [
@@ -22978,8 +22851,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -22989,8 +22861,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.465,
@@ -23000,8 +22871,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -23013,8 +22883,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.36,
@@ -23028,8 +22897,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "endpoints": [
@@ -23039,8 +22907,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -23050,8 +22917,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.465,
@@ -23061,8 +22927,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -23074,8 +22939,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "zai.glm-4.7"
+            ]
           }
         ]
       }
@@ -23113,8 +22977,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "endpoints": [
@@ -23124,8 +22987,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.035,
@@ -23135,8 +22997,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.055,
@@ -23146,8 +23007,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.035,
@@ -23159,8 +23019,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.04,
@@ -23177,8 +23036,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "endpoints": [
@@ -23188,8 +23046,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.035,
@@ -23199,8 +23056,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.055,
@@ -23210,8 +23066,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.035,
@@ -23223,8 +23078,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "zai.glm-4.7-flash"
+            ]
           }
         ]
       }
@@ -23283,8 +23137,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "endpoints": [
@@ -23295,8 +23148,7 @@
               "ap-southeast-1",
               "ap-southeast-2",
               "ap-southeast-4"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -23306,8 +23158,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.08,
@@ -23317,8 +23168,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
@@ -23329,8 +23179,7 @@
             "supported_regions": [
               "eu-central-1",
               "eu-south-1"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -23343,8 +23192,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -23354,8 +23202,7 @@
             ],
             "supported_regions": [
               "eu-west-1"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -23365,8 +23212,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -23376,8 +23222,7 @@
             ],
             "supported_regions": [
               "us-gov-west-1"
-            ],
-            "model_id": "openai.gpt-oss-120b-1:0"
+            ]
           }
         ]
       }
@@ -23413,8 +23258,7 @@
               "ap-northeast-1",
               "ap-south-1",
               "sa-east-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "endpoints": [
@@ -23428,8 +23272,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -23440,8 +23283,7 @@
             "supported_regions": [
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -23451,8 +23293,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -23464,8 +23305,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -23480,8 +23320,7 @@
               "eu-central-1",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "endpoints": [
@@ -23491,8 +23330,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07725,
@@ -23502,8 +23340,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -23514,8 +23351,7 @@
             "supported_regions": [
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -23525,8 +23361,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -23538,8 +23373,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-120b"
+            ]
           }
         ]
       }
@@ -23572,8 +23406,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           },
           {
             "endpoints": [
@@ -23584,8 +23417,7 @@
               "ap-southeast-1",
               "ap-southeast-2",
               "ap-southeast-4"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.04,
@@ -23596,8 +23428,7 @@
             "supported_regions": [
               "ap-south-1",
               "eu-west-1"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.035,
@@ -23607,8 +23438,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.045,
@@ -23619,8 +23449,7 @@
             "supported_regions": [
               "eu-central-1",
               "eu-south-1"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.035,
@@ -23633,8 +23462,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.055,
@@ -23644,8 +23472,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.042,
@@ -23655,8 +23482,7 @@
             ],
             "supported_regions": [
               "us-gov-west-1"
-            ],
-            "model_id": "openai.gpt-oss-20b-1:0"
+            ]
           }
         ]
       }
@@ -23694,8 +23520,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "endpoints": [
@@ -23709,8 +23534,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.06,
@@ -23720,8 +23544,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -23733,8 +23556,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.04,
@@ -23748,8 +23570,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "endpoints": [
@@ -23759,8 +23580,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03605,
@@ -23770,8 +23590,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.042,
@@ -23783,8 +23602,7 @@
               "ap-southeast-3",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.06,
@@ -23794,8 +23612,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -23807,8 +23624,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "openai.gpt-oss-safeguard-20b"
+            ]
           }
         ]
       }
@@ -23847,8 +23663,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "xai.grok-4.3"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.75,
@@ -23859,8 +23674,7 @@
             ],
             "supported_regions": [
               "us-gov-west-1"
-            ],
-            "model_id": "xai.grok-4.3"
+            ]
           }
         ]
       }
@@ -23894,8 +23708,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "endpoints": [
@@ -23905,8 +23718,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -23916,8 +23728,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.465,
@@ -23927,8 +23738,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -23940,8 +23750,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.36,
@@ -23955,8 +23764,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "endpoints": [
@@ -23966,8 +23774,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -23977,8 +23784,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.465,
@@ -23988,8 +23794,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -24001,8 +23806,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "moonshotai.kimi-k2.5"
+            ]
           }
         ]
       }
@@ -24039,8 +23843,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "moonshot.kimi-k2-thinking"
+            ]
           },
           {
             "endpoints": [
@@ -24054,8 +23857,7 @@
               "ap-southeast-4",
               "eu-north-1",
               "eu-west-2"
-            ],
-            "model_id": "moonshot.kimi-k2-thinking"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.36,
@@ -24065,8 +23867,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "moonshot.kimi-k2-thinking"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -24078,8 +23879,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "moonshot.kimi-k2-thinking"
+            ]
           }
         ]
       }
@@ -24240,8 +24040,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "endpoints": [
@@ -24255,8 +24054,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -24268,8 +24066,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.39,
@@ -24279,8 +24076,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.25,
@@ -24292,8 +24088,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -24304,8 +24099,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "endpoints": [
@@ -24315,8 +24109,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -24328,8 +24121,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2575,
@@ -24339,8 +24131,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -24352,8 +24143,7 @@
               "ap-southeast-3",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.39,
@@ -24363,8 +24153,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.25,
@@ -24376,8 +24165,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.magistral-small-2509"
+            ]
           }
         ]
       }
@@ -24420,8 +24208,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "endpoints": [
@@ -24431,8 +24218,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.155,
@@ -24442,8 +24228,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.235,
@@ -24453,8 +24238,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -24466,8 +24250,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.18,
@@ -24484,8 +24267,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "endpoints": [
@@ -24495,8 +24277,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.155,
@@ -24506,8 +24287,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.235,
@@ -24517,8 +24297,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -24530,8 +24309,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "minimax.minimax-m2.5"
+            ]
           }
         ]
       }
@@ -24570,8 +24348,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -24585,8 +24362,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -24596,8 +24372,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
@@ -24609,8 +24384,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -24627,8 +24401,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -24638,8 +24411,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.103,
@@ -24649,8 +24421,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -24660,8 +24431,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
@@ -24673,8 +24443,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.ministral-3-14b-instruct"
+            ]
           }
         ]
       }
@@ -24713,8 +24482,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -24728,8 +24496,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -24739,8 +24506,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -24752,8 +24518,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -24770,8 +24535,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -24781,8 +24545,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07725,
@@ -24792,8 +24555,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -24803,8 +24565,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -24816,8 +24577,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.ministral-3-8b-instruct"
+            ]
           }
         ]
       }
@@ -24856,8 +24616,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -24871,8 +24630,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.08,
@@ -24882,8 +24640,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -24895,8 +24652,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.06,
@@ -24913,8 +24669,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -24924,8 +24679,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.0515,
@@ -24935,8 +24689,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.08,
@@ -24946,8 +24699,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -24959,8 +24711,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.ministral-3-3b-instruct"
+            ]
           }
         ]
       }
@@ -25000,8 +24751,7 @@
               "sa-east-1",
               "us-east-1",
               "us-west-2"
-            ],
-            "model_id": "mistral.mistral-7b-instruct-v0:2"
+            ]
           }
         ]
       }
@@ -25033,8 +24783,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -25048,8 +24797,7 @@
               "ap-southeast-4",
               "eu-north-1",
               "eu-west-2"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -25059,8 +24807,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.25,
@@ -25072,8 +24819,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -25084,8 +24830,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "endpoints": [
@@ -25095,8 +24840,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -25106,8 +24850,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2575,
@@ -25117,8 +24860,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -25129,8 +24871,7 @@
             "supported_regions": [
               "ap-southeast-3",
               "eu-north-1"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3875,
@@ -25140,8 +24881,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.25,
@@ -25153,8 +24893,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "mistral.mistral-large-3-675b-instruct"
+            ]
           }
         ]
       }
@@ -25194,8 +24933,7 @@
               "sa-east-1",
               "us-east-1",
               "us-west-2"
-            ],
-            "model_id": "mistral.mistral-large-2402-v1:0"
+            ]
           }
         ]
       }
@@ -25227,8 +24965,7 @@
             ],
             "supported_regions": [
               "us-east-1"
-            ],
-            "model_id": "mistral.mistral-small-2402-v1:0"
+            ]
           }
         ]
       }
@@ -25268,8 +25005,7 @@
               "sa-east-1",
               "us-east-1",
               "us-west-2"
-            ],
-            "model_id": "mistral.mixtral-8x7b-instruct-v0:1"
+            ]
           }
         ]
       }
@@ -25301,8 +25037,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "endpoints": [
@@ -25316,8 +25051,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -25329,8 +25063,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -25340,8 +25073,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -25353,8 +25085,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.036,
@@ -25364,8 +25095,7 @@
             ],
             "supported_regions": [
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -25376,8 +25106,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "endpoints": [
@@ -25387,8 +25116,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -25400,8 +25128,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.0309,
@@ -25411,8 +25138,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.036,
@@ -25425,8 +25151,7 @@
               "eu-central-1",
               "eu-north-1",
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -25436,8 +25161,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -25449,8 +25173,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-3-30b"
+            ]
           }
         ]
       }
@@ -25492,8 +25215,7 @@
               "eu-west-1",
               "sa-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "endpoints": [
@@ -25503,8 +25225,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -25514,8 +25235,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -25525,8 +25245,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -25538,8 +25257,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -25557,8 +25275,7 @@
               "eu-west-1",
               "sa-east-1",
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "endpoints": [
@@ -25568,8 +25285,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -25579,8 +25295,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -25590,8 +25305,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -25603,8 +25317,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-super-3-120b"
+            ]
           }
         ]
       }
@@ -25674,8 +25387,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.amazon.ergo-1.0"
+            ]
           }
         ],
         "flex": [
@@ -25720,8 +25432,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.amazon.ergo-1.0"
+            ]
           }
         ],
         "batch": [
@@ -25766,8 +25477,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "global.amazon.ergo-1.0"
+            ]
           }
         ]
       }
@@ -25811,8 +25521,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.ergo-1.0"
+            ]
           }
         ],
         "flex": [
@@ -25830,8 +25539,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.ergo-1.0"
+            ]
           }
         ],
         "batch": [
@@ -25849,8 +25557,7 @@
               "us-east-2",
               "us-west-1",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.ergo-1.0"
+            ]
           }
         ]
       }
@@ -25886,8 +25593,7 @@
             ],
             "supported_regions": [
               "ca-central-1"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.187,
@@ -25899,8 +25605,7 @@
             ],
             "supported_regions": [
               "ca-west-1"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -25914,8 +25619,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2145,
@@ -25927,8 +25631,7 @@
             ],
             "supported_regions": [
               "us-west-1"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2145,
@@ -25940,8 +25643,7 @@
             ],
             "supported_regions": [
               "eu-central-1"
-            ],
-            "model_id": "eu.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1815,
@@ -25953,8 +25655,7 @@
             ],
             "supported_regions": [
               "eu-north-1"
-            ],
-            "model_id": "eu.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.264,
@@ -25966,8 +25667,7 @@
             ],
             "supported_regions": [
               "eu-south-1"
-            ],
-            "model_id": "eu.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1815,
@@ -25979,8 +25679,7 @@
             ],
             "supported_regions": [
               "eu-south-2"
-            ],
-            "model_id": "eu.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.187,
@@ -25992,8 +25691,7 @@
             ],
             "supported_regions": [
               "eu-west-1"
-            ],
-            "model_id": "eu.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.242,
@@ -26005,8 +25703,7 @@
             ],
             "supported_regions": [
               "eu-west-3"
-            ],
-            "model_id": "eu.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.198,
@@ -26018,8 +25715,7 @@
             ],
             "supported_regions": [
               "ap-northeast-1"
-            ],
-            "model_id": "jp.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.18,
@@ -26032,8 +25728,7 @@
             "supported_regions": [
               "ap-east-2",
               "ap-northeast-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.18,
@@ -26045,8 +25740,7 @@
             ],
             "supported_regions": [
               "ap-northeast-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.175,
@@ -26058,8 +25752,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.205,
@@ -26073,8 +25766,7 @@
               "ap-southeast-1",
               "ap-southeast-5",
               "ap-southeast-7"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.16,
@@ -26087,8 +25779,7 @@
             "supported_regions": [
               "ap-southeast-2",
               "ap-southeast-6"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.16,
@@ -26100,8 +25791,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -26113,8 +25803,7 @@
             ],
             "supported_regions": [
               "ap-southeast-4"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.16,
@@ -26126,8 +25815,7 @@
             ],
             "supported_regions": [
               "ca-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.17,
@@ -26139,8 +25827,7 @@
             ],
             "supported_regions": [
               "ca-west-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.195,
@@ -26152,8 +25839,7 @@
             ],
             "supported_regions": [
               "eu-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -26165,8 +25851,7 @@
             ],
             "supported_regions": [
               "eu-north-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2405,
@@ -26178,8 +25863,7 @@
             ],
             "supported_regions": [
               "eu-south-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -26191,8 +25875,7 @@
             ],
             "supported_regions": [
               "eu-south-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.17,
@@ -26204,8 +25887,7 @@
             ],
             "supported_regions": [
               "eu-west-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.21,
@@ -26217,8 +25899,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.22,
@@ -26230,8 +25911,7 @@
             ],
             "supported_regions": [
               "eu-west-3"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.19,
@@ -26242,8 +25922,7 @@
             ],
             "supported_regions": [
               "il-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -26254,8 +25933,7 @@
             ],
             "supported_regions": [
               "me-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -26269,8 +25947,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.195,
@@ -26282,8 +25959,7 @@
             ],
             "supported_regions": [
               "us-west-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           }
         ]
       }
@@ -26357,8 +26033,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.nova-premier-v1:0"
+            ]
           }
         ]
       }
@@ -26393,8 +26068,7 @@
             "supported_regions": [
               "ap-southeast-2",
               "ap-southeast-3"
-            ],
-            "model_id": "amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.565,
@@ -26406,8 +26080,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.4,
@@ -26420,8 +26093,7 @@
             "supported_regions": [
               "me-central-1",
               "us-east-1"
-            ],
-            "model_id": "amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.48,
@@ -26433,8 +26105,7 @@
             ],
             "supported_regions": [
               "us-gov-west-1"
-            ],
-            "model_id": "amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.4,
@@ -26448,8 +26119,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.515,
@@ -26461,8 +26131,7 @@
             ],
             "supported_regions": [
               "us-west-1"
-            ],
-            "model_id": "us.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.525,
@@ -26474,8 +26143,7 @@
             ],
             "supported_regions": [
               "eu-central-1"
-            ],
-            "model_id": "eu.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.435,
@@ -26487,8 +26155,7 @@
             ],
             "supported_regions": [
               "eu-north-1"
-            ],
-            "model_id": "eu.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.64,
@@ -26500,8 +26167,7 @@
             ],
             "supported_regions": [
               "eu-south-1"
-            ],
-            "model_id": "eu.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.44,
@@ -26513,8 +26179,7 @@
             ],
             "supported_regions": [
               "eu-south-2"
-            ],
-            "model_id": "eu.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.46,
@@ -26526,8 +26191,7 @@
             ],
             "supported_regions": [
               "eu-west-1"
-            ],
-            "model_id": "eu.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.59,
@@ -26539,8 +26203,7 @@
             ],
             "supported_regions": [
               "eu-west-3"
-            ],
-            "model_id": "eu.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.48,
@@ -26555,8 +26218,7 @@
               "ap-northeast-1",
               "ap-southeast-5",
               "ap-southeast-7"
-            ],
-            "model_id": "apac.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.475,
@@ -26568,8 +26230,7 @@
             ],
             "supported_regions": [
               "ap-northeast-2"
-            ],
-            "model_id": "apac.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.47,
@@ -26581,8 +26242,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "apac.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.54,
@@ -26594,22 +26254,7 @@
             ],
             "supported_regions": [
               "ap-southeast-1"
-            ],
-            "model_id": "apac.amazon.nova-pro-v1:0"
-          },
-          {
-            "input_cost_per_mil_tokens": 0.42,
-            "output_cost_per_mil_tokens": 1.68,
-            "input_cache_read_cost_per_mil_tokens": 0.105,
-            "input_cache_write_cost_per_mil_tokens": 0.42,
-            "endpoints": [
-              "bedrock-runtime"
-            ],
-            "supported_regions": [
-              "ap-southeast-2",
-              "ap-southeast-3"
-            ],
-            "model_id": "apac.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.435,
@@ -26621,8 +26266,7 @@
             ],
             "supported_regions": [
               "ap-southeast-4"
-            ],
-            "model_id": "apac.amazon.nova-pro-v1:0"
+            ]
           }
         ]
       }
@@ -26683,8 +26327,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.mistral.pixtral-large-2502-v1:0"
+            ]
           },
           {
             "endpoints": [
@@ -26695,8 +26338,7 @@
               "eu-north-1",
               "eu-west-1",
               "eu-west-3"
-            ],
-            "model_id": "eu.mistral.pixtral-large-2502-v1:0"
+            ]
           }
         ]
       }
@@ -26722,8 +26364,7 @@
             ],
             "supported_regions": [
               "ap-northeast-1"
-            ],
-            "model_id": "qwen.qwen3-coder-480b-a35b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.265,
@@ -26733,8 +26374,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "qwen.qwen3-coder-480b-a35b-v1:0"
+            ]
           },
           {
             "endpoints": [
@@ -26742,8 +26382,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-coder-480b-a35b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.235,
@@ -26753,8 +26392,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "qwen.qwen3-coder-480b-a35b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.225,
@@ -26766,8 +26404,7 @@
               "eu-north-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "qwen.qwen3-coder-480b-a35b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.35,
@@ -26777,8 +26414,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-coder-480b-a35b-v1:0"
+            ]
           }
         ]
       }
@@ -26808,8 +26444,7 @@
             ],
             "supported_regions": [
               "ap-northeast-1"
-            ],
-            "model_id": "qwen.qwen3-235b-a22b-2507-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.13,
@@ -26819,8 +26454,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "qwen.qwen3-235b-a22b-2507-v1:0"
+            ]
           },
           {
             "endpoints": [
@@ -26828,8 +26462,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-235b-a22b-2507-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -26839,8 +26472,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "qwen.qwen3-235b-a22b-2507-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.145,
@@ -26851,8 +26483,7 @@
             "supported_regions": [
               "eu-central-1",
               "eu-south-1"
-            ],
-            "model_id": "qwen.qwen3-235b-a22b-2507-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.11,
@@ -26864,8 +26495,7 @@
               "eu-north-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "qwen.qwen3-235b-a22b-2507-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.17,
@@ -26875,8 +26505,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-235b-a22b-2507-v1:0"
+            ]
           }
         ]
       }
@@ -26911,8 +26540,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "qwen.qwen3-vl-235b-a22b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -26924,8 +26552,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "qwen.qwen3-vl-235b-a22b"
+            ]
           },
           {
             "endpoints": [
@@ -26933,8 +26560,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-vl-235b-a22b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.41,
@@ -26944,8 +26570,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-vl-235b-a22b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.26,
@@ -26957,8 +26582,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "qwen.qwen3-vl-235b-a22b"
+            ]
           }
         ]
       }
@@ -26992,8 +26616,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "qwen.qwen3-next-80b-a3b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -27005,8 +26628,7 @@
               "ap-south-1",
               "eu-south-1",
               "eu-west-1"
-            ],
-            "model_id": "qwen.qwen3-next-80b-a3b"
+            ]
           },
           {
             "endpoints": [
@@ -27014,8 +26636,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-next-80b-a3b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.12,
@@ -27025,8 +26646,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-next-80b-a3b"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -27038,8 +26658,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "qwen.qwen3-next-80b-a3b"
+            ]
           }
         ]
       }
@@ -27074,8 +26693,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -27085,8 +26703,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           },
           {
             "endpoints": [
@@ -27094,8 +26711,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.08,
@@ -27105,8 +26721,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
@@ -27117,8 +26732,7 @@
             "supported_regions": [
               "eu-central-1",
               "eu-south-1"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -27131,8 +26745,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -27142,8 +26755,7 @@
             ],
             "supported_regions": [
               "eu-west-1"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -27153,8 +26765,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-32b-v1:0"
+            ]
           }
         ]
       }
@@ -27184,8 +26795,7 @@
             "supported_regions": [
               "ap-northeast-1",
               "sa-east-1"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -27195,8 +26805,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           },
           {
             "endpoints": [
@@ -27204,8 +26813,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.08,
@@ -27215,8 +26823,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
@@ -27227,8 +26834,7 @@
             "supported_regions": [
               "eu-central-1",
               "eu-south-1"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -27241,8 +26847,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.09,
@@ -27252,8 +26857,7 @@
             ],
             "supported_regions": [
               "eu-west-1"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.115,
@@ -27263,8 +26867,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-coder-30b-a3b-v1:0"
+            ]
           }
         ]
       }
@@ -27293,8 +26896,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.39,
@@ -27304,8 +26906,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.25,
@@ -27315,8 +26916,7 @@
             ],
             "supported_regions": [
               "us-east-1"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.3,
@@ -27333,8 +26933,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           },
           {
             "endpoints": [
@@ -27344,8 +26943,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.26,
@@ -27355,8 +26953,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.39,
@@ -27366,8 +26963,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.25,
@@ -27379,8 +26975,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "qwen.qwen3-coder-next"
+            ]
           }
         ]
       }
@@ -27431,8 +27026,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "endpoints": [
@@ -27442,8 +27036,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.32,
@@ -27453,8 +27046,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.4805,
@@ -27464,8 +27056,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -27477,8 +27068,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.37,
@@ -27492,8 +27082,7 @@
               "ap-southeast-3",
               "eu-north-1",
               "sa-east-1"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "endpoints": [
@@ -27503,8 +27092,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.32,
@@ -27514,8 +27102,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.4805,
@@ -27525,8 +27112,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.31,
@@ -27538,8 +27124,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "deepseek.v3.2"
+            ]
           }
         ]
       }
@@ -27573,8 +27158,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "deepseek.v3-v1:0"
+            ]
           }
         ]
       }
@@ -28308,8 +27892,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.nova-pro-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.515,
@@ -28321,8 +27904,7 @@
             ],
             "supported_regions": [
               "us-west-1"
-            ],
-            "model_id": "us.amazon.nova-pro-v1:0"
+            ]
           }
         ]
       }
@@ -28386,8 +27968,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.mistral.pixtral-large-2502-v1:0"
+            ]
           }
         ]
       }
@@ -28521,8 +28102,7 @@
               "eu-north-1",
               "eu-west-1",
               "eu-west-3"
-            ],
-            "model_id": "eu.mistral.pixtral-large-2502-v1:0"
+            ]
           }
         ]
       }
@@ -29922,8 +29502,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.009,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us"
+            ]
           }
         ],
         "flex": [
@@ -29933,8 +29512,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.003,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex"
+            ]
           }
         ],
         "priority": [
@@ -29944,8 +29522,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.0075,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/models/deepseek-v4p1-flash-1017"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.5625,
@@ -29953,8 +29530,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.01125,
             "endpoints": [
               "us.api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us"
+            ]
           }
         ],
         "ultrafast": [
@@ -29964,8 +29540,7 @@
             "input_cache_read_cost_per_mil_tokens": 0.024,
             "endpoints": [
               "api.fireworks.ai"
-            ],
-            "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast"
+            ]
           }
         ]
       }
@@ -38095,8 +37670,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "endpoints": [
@@ -38110,8 +37684,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -38121,8 +37694,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -38134,8 +37706,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.06,
@@ -38149,8 +37720,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "endpoints": [
@@ -38160,8 +37730,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.04635,
@@ -38171,8 +37740,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.054,
@@ -38184,8 +37752,7 @@
               "ap-southeast-3",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
@@ -38195,8 +37762,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -38208,8 +37774,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-3-12b-it"
+            ]
           }
         ]
       }
@@ -38244,8 +37809,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "endpoints": [
@@ -38259,8 +37823,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -38270,8 +37833,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.02,
@@ -38283,8 +37845,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -38298,8 +37859,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "endpoints": [
@@ -38309,8 +37869,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.0206,
@@ -38320,8 +37879,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.024,
@@ -38333,8 +37891,7 @@
               "ap-southeast-3",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -38344,8 +37901,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.02,
@@ -38357,8 +37913,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "google.gemma-3-4b-it"
+            ]
           }
         ]
       }
@@ -38437,8 +37992,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "endpoints": [
@@ -38452,8 +38006,7 @@
               "ap-southeast-4",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -38463,8 +38016,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -38476,8 +38028,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.036,
@@ -38487,8 +38038,7 @@
             ],
             "supported_regions": [
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -38502,8 +38052,7 @@
               "eu-south-1",
               "eu-west-1",
               "sa-east-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "endpoints": [
@@ -38513,8 +38062,7 @@
               "ap-northeast-2",
               "ap-southeast-1",
               "ap-southeast-4"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.0309,
@@ -38524,8 +38072,7 @@
             ],
             "supported_regions": [
               "ap-southeast-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.036,
@@ -38537,8 +38084,7 @@
               "ap-southeast-3",
               "eu-central-1",
               "eu-north-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.05,
@@ -38548,8 +38094,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.03,
@@ -38561,8 +38106,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.036,
@@ -38572,8 +38116,7 @@
             ],
             "supported_regions": [
               "us-gov-west-1"
-            ],
-            "model_id": "nvidia.nemotron-nano-9b-v2"
+            ]
           }
         ]
       }
@@ -38996,8 +38539,7 @@
             "supported_regions": [
               "ap-east-2",
               "ap-northeast-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.18,
@@ -39009,8 +38551,7 @@
             ],
             "supported_regions": [
               "ap-northeast-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.175,
@@ -39022,8 +38563,7 @@
             ],
             "supported_regions": [
               "ap-south-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.205,
@@ -39037,8 +38577,7 @@
               "ap-southeast-1",
               "ap-southeast-5",
               "ap-southeast-7"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.16,
@@ -39051,8 +38590,7 @@
             "supported_regions": [
               "ap-southeast-2",
               "ap-southeast-6"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.16,
@@ -39064,8 +38602,7 @@
             ],
             "supported_regions": [
               "ap-southeast-3"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -39077,8 +38614,7 @@
             ],
             "supported_regions": [
               "ap-southeast-4"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.16,
@@ -39090,8 +38626,7 @@
             ],
             "supported_regions": [
               "ca-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.17,
@@ -39103,8 +38638,7 @@
             ],
             "supported_regions": [
               "ca-west-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.195,
@@ -39116,8 +38650,7 @@
             ],
             "supported_regions": [
               "eu-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -39129,8 +38662,7 @@
             ],
             "supported_regions": [
               "eu-north-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2405,
@@ -39142,8 +38674,7 @@
             ],
             "supported_regions": [
               "eu-south-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -39155,8 +38686,7 @@
             ],
             "supported_regions": [
               "eu-south-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.17,
@@ -39168,8 +38698,7 @@
             ],
             "supported_regions": [
               "eu-west-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.21,
@@ -39181,8 +38710,7 @@
             ],
             "supported_regions": [
               "eu-west-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.22,
@@ -39194,8 +38722,7 @@
             ],
             "supported_regions": [
               "eu-west-3"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.19,
@@ -39206,8 +38733,7 @@
             ],
             "supported_regions": [
               "il-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -39218,8 +38744,7 @@
             ],
             "supported_regions": [
               "me-central-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.15,
@@ -39233,8 +38758,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.195,
@@ -39246,8 +38770,7 @@
             ],
             "supported_regions": [
               "us-west-1"
-            ],
-            "model_id": "global.amazon.nova-2-lite-v1:0"
+            ]
           }
         ]
       }
@@ -39397,8 +38920,7 @@
             ],
             "supported_regions": [
               "ca-central-1"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.187,
@@ -39410,8 +38932,7 @@
             ],
             "supported_regions": [
               "ca-west-1"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.165,
@@ -39425,8 +38946,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.2145,
@@ -39438,8 +38958,7 @@
             ],
             "supported_regions": [
               "us-west-1"
-            ],
-            "model_id": "us.amazon.nova-2-lite-v1:0"
+            ]
           }
         ]
       }
@@ -39477,8 +38996,7 @@
               "us-east-1",
               "us-east-2",
               "us-west-2"
-            ],
-            "model_id": "us.amazon.nova-premier-v1:0"
+            ]
           }
         ]
       }

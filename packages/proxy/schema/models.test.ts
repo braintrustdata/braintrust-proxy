@@ -184,7 +184,6 @@ it.each(PricingTiers)("preserves %s rates and all cache TTL prices", (tier) => {
     supported_regions: ["global"],
     inference_geo: "us",
     deployment_type: "GlobalStandard",
-    model_id: "upstream-model",
     model_version: "2026-10-01",
     min_input_tokens: 1,
     max_input_tokens: 200000,
@@ -270,14 +269,7 @@ it("keeps Fireworks router prices separate from priority service-tier prices", (
   const models = getAvailableModels();
   const pricing =
     models["accounts/fireworks/models/glm-5p3"].pricing!.fireworks!;
-  expect(pricing.fast![0].model_id).toBe(
-    "accounts/fireworks/routers/glm-5p3-fast",
-  );
   expect(pricing.fast).not.toEqual(pricing.priority);
-  expect(
-    models["accounts/fireworks/models/deepseek-v4p1-flash-1017"].pricing!
-      .fireworks!.ultrafast![0].model_id,
-  ).toBe("accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast");
 });
 
 it("retains provider-specific batch cache prices and context boundaries", () => {

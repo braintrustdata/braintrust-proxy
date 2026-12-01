@@ -26257,19 +26257,6 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.42,
-            "output_cost_per_mil_tokens": 1.68,
-            "input_cache_read_cost_per_mil_tokens": 0.105,
-            "input_cache_write_cost_per_mil_tokens": 0.42,
-            "endpoints": [
-              "bedrock-runtime"
-            ],
-            "supported_regions": [
-              "ap-southeast-2",
-              "ap-southeast-3"
-            ]
-          },
-          {
             "input_cost_per_mil_tokens": 0.435,
             "output_cost_per_mil_tokens": 1.74,
             "input_cache_read_cost_per_mil_tokens": 0.10875,

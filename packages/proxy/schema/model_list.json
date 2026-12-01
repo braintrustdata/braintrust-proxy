@@ -25622,6 +25622,135 @@
       "bedrock"
     ]
   },
+  "global.amazon.ergo-1.0": {
+    "format": "converse",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 3,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "input_cache_write_cost_per_mil_tokens": 1.25,
+    "input_cache_write_30m_cost_per_mil_tokens": 1.25,
+    "pricing": {
+      "bedrock": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1,
+            "output_cost_per_mil_tokens": 3,
+            "input_cache_read_cost_per_mil_tokens": 0.03,
+            "input_cache_write_cost_per_mil_tokens": 1.25,
+            "input_cache_write_30m_cost_per_mil_tokens": 1.25,
+            "endpoints": [
+              "bedrock-runtime"
+            ],
+            "supported_regions": [
+              "af-south-1",
+              "ap-east-2",
+              "ap-northeast-1",
+              "ap-northeast-2",
+              "ap-northeast-3",
+              "ap-south-1",
+              "ap-south-2",
+              "ap-southeast-1",
+              "ap-southeast-2",
+              "ap-southeast-3",
+              "ap-southeast-4",
+              "ap-southeast-5",
+              "ap-southeast-6",
+              "ap-southeast-7",
+              "ca-central-1",
+              "ca-west-1",
+              "eu-central-1",
+              "eu-central-2",
+              "eu-north-1",
+              "eu-south-1",
+              "eu-south-2",
+              "eu-west-1",
+              "eu-west-2",
+              "eu-west-3",
+              "il-central-1",
+              "mx-central-1",
+              "sa-east-1",
+              "us-east-1",
+              "us-east-2",
+              "us-west-1",
+              "us-west-2"
+            ],
+            "model_id": "global.amazon.ergo-1.0"
+          }
+        ],
+        "flex": {
+          "alias": "standard"
+        },
+        "batch": {
+          "alias": "standard"
+        }
+      }
+    },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Amazon Ergo 1.0 (Global)",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 131072,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.amazon.ergo-1.0": {
+    "format": "converse",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.1,
+    "output_cost_per_mil_tokens": 3.3,
+    "input_cache_read_cost_per_mil_tokens": 0.033,
+    "input_cache_write_cost_per_mil_tokens": 1.375,
+    "input_cache_write_30m_cost_per_mil_tokens": 1.375,
+    "pricing": {
+      "bedrock": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.1,
+            "output_cost_per_mil_tokens": 3.3,
+            "input_cache_read_cost_per_mil_tokens": 0.033,
+            "input_cache_write_cost_per_mil_tokens": 1.375,
+            "input_cache_write_30m_cost_per_mil_tokens": 1.375,
+            "endpoints": [
+              "bedrock-runtime"
+            ],
+            "supported_regions": [
+              "us-east-1",
+              "us-east-2",
+              "us-west-1",
+              "us-west-2"
+            ],
+            "model_id": "us.amazon.ergo-1.0"
+          }
+        ],
+        "flex": {
+          "alias": "standard"
+        },
+        "batch": {
+          "alias": "standard"
+        }
+      }
+    },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Amazon Ergo 1.0 (US)",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 131072,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
   "amazon.nova-2-lite-v1:0": {
     "format": "converse",
     "flavor": "chat",

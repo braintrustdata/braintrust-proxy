@@ -1696,6 +1696,8 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "zai.glm-5.3": ["bedrock"],
   "reflection/Beam-1.0-501B-A23B": ["together"],
   "claude-mythos-5-2": ["anthropic"],
+  "global.amazon.ergo-1.0": ["bedrock"],
+  "us.amazon.ergo-1.0": ["bedrock"],
 };
 
 const modelEndpointAvailableModels = getAvailableModels();

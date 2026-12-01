@@ -240,6 +240,7 @@ export const APISecretSchema = z.union([
         "openrouter",
         "typesafe",
         "nace",
+        "meta",
         "js",
       ]),
       metadata: BaseMetadataSchema.nullish(),

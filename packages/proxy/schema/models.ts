@@ -54,6 +54,7 @@ export const ModelEndpointType = [
   "cohere",
   "typesafe",
   "nace",
+  "meta",
   "openrouter",
   "js",
 ] as const;

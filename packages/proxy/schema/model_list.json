@@ -18348,7 +18348,6 @@
     },
     "displayName": "GLM 5.3",
     "reasoning": true,
-    "reasoning_budget": true,
     "parent": "zai.glm-5.3",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
@@ -18414,7 +18413,6 @@
     },
     "displayName": "GLM 5.3",
     "reasoning": true,
-    "reasoning_budget": true,
     "parent": "zai.glm-5.3",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
@@ -18486,7 +18484,6 @@
     },
     "displayName": "GLM 5.3",
     "reasoning": true,
-    "reasoning_budget": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "available_providers": [

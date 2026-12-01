@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import { it } from "vitest";
+import { it, vi } from "vitest";
 import raw_models from "./model_list.json";
 import { getDirectModelEndpointTypes, getModelEndpointTypes } from "./index";
 import {
@@ -39,23 +39,49 @@ it("model list lifecycle dates are valid and ordered", () => {
 });
 
 // Retiring OpenAI is endpoint metadata, not a change to the legacy route list.
-it("preserves the routes for a catalog model with retired OpenAI", () => {
-  const name = "o4-mini";
-  expect(getAvailableModels()[name]).toMatchObject({
-    available_providers: ["openai", "azure", "openrouter"],
-    providers: {
-      openai: {
-        deprecation_date: expect.any(String),
-        retirement_date: expect.any(String),
-        retired: true,
+it("preserves the routes for a catalog model with retired OpenAI", async () => {
+  const name = "test-model-with-retired-openai";
+  vi.resetModules();
+  vi.doMock("./model_list.json", () => ({
+    default: {
+      [name]: {
+        format: "openai",
+        flavor: "chat",
+        available_providers: ["openai", "azure"],
+        providers: {
+          openai: {
+            deprecation_date: "2026-01-01",
+            retirement_date: "2026-06-01",
+            retired: true,
+          },
+          azure: {},
+        },
       },
     },
-  });
-  expect(getDirectModelEndpointTypes(name)).toEqual([
-    "openai",
-    "azure",
-    "openrouter",
-  ]);
+  }));
+
+  try {
+    const schema = await import("./index");
+    schema.AvailableEndpointTypes[name] = ["openai", "azure"];
+
+    expect(schema.getAvailableModels()[name]).toMatchObject({
+      available_providers: ["openai", "azure"],
+      providers: {
+        openai: {
+          deprecation_date: expect.any(String),
+          retirement_date: expect.any(String),
+          retired: true,
+        },
+      },
+    });
+    expect(schema.getDirectModelEndpointTypes(name)).toEqual([
+      "openai",
+      "azure",
+    ]);
+  } finally {
+    vi.doUnmock("./model_list.json");
+    vi.resetModules();
+  }
 });
 
 it("parse model list", () => {

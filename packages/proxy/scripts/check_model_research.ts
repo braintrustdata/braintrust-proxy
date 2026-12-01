@@ -94,6 +94,7 @@ const pricingRoutes: Record<
   groq: { domains: ["groq.com"], surfaces: ["GroqCloud"] },
   js: null,
   lepton: null,
+  meta: { domains: ["dev.meta.ai"], surfaces: ["Model API"] },
   mistral: { domains: ["mistral.ai"], surfaces: ["La Plateforme"] },
   ollama: null,
   openai: { domains: ["openai.com"], surfaces: ["OpenAI API"] },

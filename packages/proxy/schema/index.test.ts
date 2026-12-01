@@ -316,6 +316,13 @@ describe("getModelEndpointTypes", () => {
 });
 
 describe("getDirectModelEndpointTypes", () => {
+  it("keeps direct Muse IDs on Meta and leaves the OpenRouter slug separate", () => {
+    expect(getDirectModelEndpointTypes("muse-wonder-1.0")).toEqual(["meta"]);
+    expect(getDirectModelEndpointTypes("meta/muse-wonder")).toEqual([
+      "openrouter",
+    ]);
+  });
+
   it("maps the short Gemini id to google with openrouter last", () => {
     expect(getDirectModelEndpointTypes("gemini-2.5-flash")).toEqual([
       "google",
@@ -331,6 +338,15 @@ describe("getDirectModelEndpointTypes", () => {
 });
 
 describe("APISecretSchema compatibility", () => {
+  it("accepts Meta credentials and resolves their native endpoint", () => {
+    expect(APISecretSchema.parse({ type: "meta", secret: null })).toEqual({
+      type: "meta",
+      secret: null,
+    });
+    expect(AISecretTypes.META_API_KEY).toBe("meta");
+    expect(EndpointProviderToBaseURL.meta).toBe("https://api.meta.ai/v1");
+  });
+
   it("accepts Nace credentials and resolves their native endpoint", () => {
     expect(APISecretSchema.parse({ type: "nace", secret: null })).toEqual({
       type: "nace",

@@ -293,6 +293,7 @@ jobs:
             # Scope
 
             - This task explicitly authorizes catalog and provider-mapping work in this repository. Edit only `packages/proxy/schema/model_list.json` and `packages/proxy/schema/index.ts`.
+            - Bash is not available. Review your edits with Read, Grep, and Glob instead.
             - The requested model and its cloud/provider companion entries are the only models in scope. Do not remove models or modify unrelated models or source files.
             - Decision models are supported catalog entries. If provider metadata or official documentation identifies the target as a decision model or System One model (typed choices, probabilities, or scores instead of generated text), add it with `flavor: "decisions"` (the exact schema value, not `"decision"` or `"chat"`). This includes `decision-models/*` slugs and `accounts/fireworks/models/rune`. Do not reject a model because it does not generate text. Serverless availability and zero output-token pricing alone do not establish a model's flavor.
             - If a priced endpoint already added or updated the target, skip target availability research, but verify the standard prices as described below. Still verify its flavor, correct a default `"chat"` flavor to `"decisions"` for decision models, check provider/tier pricing, and add its cloud companions.

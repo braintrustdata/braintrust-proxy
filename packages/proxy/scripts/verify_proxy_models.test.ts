@@ -24,22 +24,25 @@ describe("buildVerificationRequest", () => {
     });
   });
 
-  it("builds a Decisions request for Drex Max Finance", () => {
-    expect(buildVerificationRequest("drex-max-finance")).toEqual({
-      endpoint: "decisions",
-      body: {
-        model: "drex-max-finance",
-        input: "The invoice has been paid.",
-        questions: [
-          {
-            type: "predicate",
-            name: "invoice_paid",
-            instructions: "Has the invoice been paid?",
-          },
-        ],
-      },
-    });
-  });
+  it.each(["drex-max-v1.2", "drex-max-finance"])(
+    "builds a Decisions request for %s",
+    (model) => {
+      expect(buildVerificationRequest(model)).toEqual({
+        endpoint: "decisions",
+        body: {
+          model,
+          input: "The invoice has been paid.",
+          questions: [
+            {
+              type: "predicate",
+              name: "invoice_paid",
+              instructions: "Has the invoice been paid?",
+            },
+          ],
+        },
+      });
+    },
+  );
 
   it("forces stream mode for streaming-only models", () => {
     expect(

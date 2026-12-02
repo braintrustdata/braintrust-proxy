@@ -38571,6 +38571,21 @@
       "openrouter"
     ]
   },
+  "drex-max-v1.2": {
+    "format": "openai",
+    "flavor": "decisions",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.03,
+    "output_cost_per_mil_tokens": 0,
+    "displayName": "Drex Max v1.2",
+    "description": "Multimodal decision model. The 262,144-token input budget covers the whole request: state, images, all questions, and formatting. Long states are read as a subset selected for the questions.",
+    "max_input_tokens": 262144,
+    "supports_streaming": false,
+    "supports_decisions": true,
+    "available_providers": [
+      "nace"
+    ]
+  },
   "drex-max-v1.1": {
     "format": "openai",
     "flavor": "decisions",
@@ -38578,6 +38593,9 @@
     "input_cost_per_mil_tokens": 0.03,
     "output_cost_per_mil_tokens": 0,
     "displayName": "Drex Max v1.1",
+    "description": "Compatibility ID served by drex-max-v1.2 at its price and limits. Use drex-max-v1.2 for new integrations.",
+    "deprecated": true,
+    "deprecation_date": "2026-11-25",
     "max_input_tokens": 262144,
     "supports_streaming": false,
     "supports_decisions": true,
@@ -38602,11 +38620,14 @@
   "drex-v2.0": {
     "format": "openai",
     "flavor": "decisions",
-    "multimodal": false,
+    "multimodal": true,
     "input_cost_per_mil_tokens": 0.03,
     "output_cost_per_mil_tokens": 0,
     "displayName": "Drex 2.0",
-    "max_input_tokens": 131072,
+    "description": "Compatibility ID served by drex-max-v1.2 at its price and limits. Use drex-max-v1.2 for new integrations.",
+    "deprecated": true,
+    "deprecation_date": "2026-11-24",
+    "max_input_tokens": 262144,
     "supports_streaming": false,
     "supports_decisions": true,
     "available_providers": [

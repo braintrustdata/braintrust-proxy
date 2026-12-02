@@ -208,6 +208,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "muse-spark-1.2-contributor": ["meta"],
   "muse-spark-1.1": ["meta"],
   "muse-ember-1.0": ["meta"],
+  "drex-max-v1.2": ["nace"],
   "drex-max-v1.1": ["nace"],
   "drex-max-finance": ["nace"],
   "drex-v2.0": ["nace"],

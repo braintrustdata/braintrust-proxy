@@ -683,9 +683,10 @@ it("defines GPT-Live 1.1 like GPT-Live 1 without unverified metadata", () => {
 
 // Nace's /v1/decisions uses the OpenAI wire format, not OpenAI credentials.
 it.each([
+  ["drex-max-v1.2", true, 262144],
   ["drex-max-v1.1", true, 262144],
   ["drex-max-finance", true, 262144],
-  ["drex-v2.0", false, 131072],
+  ["drex-v2.0", true, 262144],
 ] as const)(
   "routes %s only to Nace with decision capabilities and input-only pricing",
   (model, multimodal, maxInputTokens) => {
@@ -702,5 +703,23 @@ it.each([
     });
     expect(getDirectModelEndpointTypes(model)).toEqual(["nace"]);
     expect(getModelEndpointTypes(model)).toEqual(["nace"]);
+  },
+);
+
+it.each([
+  ["drex-max-v1.1", "2026-11-25"],
+  ["drex-v2.0", "2026-11-24"],
+] as const)(
+  "deprecates %s without retiring its working compatibility route",
+  (model, deprecationDate) => {
+    const spec = ModelSchema.parse(raw_models[model]);
+    expect(spec).toMatchObject({
+      deprecated: true,
+      deprecation_date: deprecationDate,
+    });
+    expect(spec.description).toContain("drex-max-v1.2");
+    expect(spec.retired).not.toBe(true);
+    expect(spec.retirement_date).toBeUndefined();
+    expect(getDirectModelEndpointTypes(model)).toEqual(["nace"]);
   },
 );

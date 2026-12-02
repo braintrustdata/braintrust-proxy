@@ -12,7 +12,7 @@ const context = {
   operation: "insert",
   env: {
     BT_TRACE_ROOT_NAME: "provider/model · run 1",
-    BT_TRACE_COPY_SESSION_ID_TO_USER_ID: "1",
+    BT_TRACE_PROJECT: "add-new-model-agent-logs",
   },
 };
 
@@ -33,7 +33,7 @@ test("adds the session field used for counting and preserves trace metadata", ()
 });
 
 test("creates nested metadata even when there is no root name to set", () => {
-  const env = { BT_TRACE_COPY_SESSION_ID_TO_USER_ID: "1" };
+  const env = { BT_TRACE_PROJECT: context.env.BT_TRACE_PROJECT };
   assert.deepEqual(nameRootSpan(root, { ...context, env }), {
     ...root,
     metadata: { ...root.metadata, metadata: { user_id: "session-1" } },
@@ -59,7 +59,10 @@ test("leaves child spans and merges untouched and still renames other roots", ()
   const child = { ...root, span_id: "child", parent_span_ids: ["root"] };
   assert.equal(nameRootSpan(child, context), child);
   assert.equal(nameRootSpan(root, { ...context, operation: "merge" }), root);
-  const env = { BT_TRACE_ROOT_NAME: "Other workflow" };
+  const env = {
+    BT_TRACE_PROJECT: "sync-models",
+    BT_TRACE_ROOT_NAME: "Other workflow",
+  };
   assert.deepEqual(nameRootSpan(root, { ...context, env }), {
     ...root,
     name: env.BT_TRACE_ROOT_NAME,

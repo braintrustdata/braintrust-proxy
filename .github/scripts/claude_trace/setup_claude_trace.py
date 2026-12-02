@@ -140,11 +140,13 @@ def append_runner_lines(name: str, lines: Sequence[str]) -> None:
 
 
 def main() -> None:
-    result = setup(project_from_env(), bt_target_from_env(), runner_temp_from_env())
+    project = project_from_env()
+    result = setup(project, bt_target_from_env(), runner_temp_from_env())
     append_runner_lines("GITHUB_PATH", [str(result.bt_dir)])
     append_runner_lines(
         "GITHUB_ENV",
         [
+            f"BT_TRACE_PROJECT={project}",
             f"BT_DAEMON_CONFIG={result.config_path}",
             f"BT_DAEMON_DATA_DIR={result.data_dir}",
             f"BT_DAEMON_SOCKET={result.socket_path}",

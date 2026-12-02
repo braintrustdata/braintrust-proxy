@@ -30090,7 +30090,7 @@
         "max_output_tokens": 128000
       }
     },
-    "displayName": "Mistral: Z.ai GLM 5.4",
+    "displayName": "GLM 5.4",
     "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,

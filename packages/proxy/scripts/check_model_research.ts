@@ -661,6 +661,7 @@ const executionSchema = z.array(
             z.object({
               type: z.string(),
               is_error: z.boolean().optional(),
+              content: z.unknown().optional(),
             }),
           ),
         ]),
@@ -669,6 +670,29 @@ const executionSchema = z.array(
   }),
 );
 
+const toolResultTextSchema = z.union([
+  z.string(),
+  z.array(z.object({ type: z.literal("text"), text: z.string() })),
+]);
+
+function isUnavailableToolResult(content: unknown): boolean {
+  const parsed = toolResultTextSchema.safeParse(content);
+  if (!parsed.success) {
+    return false;
+  }
+  const text =
+    typeof parsed.data === "string"
+      ? parsed.data
+      : parsed.data.map((block) => block.text).join("\n");
+  const trimmed = text.trim();
+  const error =
+    /^<tool_use_error>([\s\S]*)<\/tool_use_error>$/.exec(trimmed)?.[1] ??
+    trimmed;
+  return /^(?:Error: )?No such tool available: ([\w.-]+)(?:\.\s+\1 is disabled for this session(?:, in subagents as well as here)?\.)?$/.test(
+    error.trim(),
+  );
+}
+
 export function checkModelResearch(execution: unknown): void {
   const messages = executionSchema.parse(execution);
   for (const message of messages) {
@@ -676,7 +700,12 @@ export function checkModelResearch(execution: unknown): void {
       message.is_error ||
       message.error ||
       (Array.isArray(message.message?.content) &&
-        message.message.content.some((block) => block.is_error))
+        message.message.content.some(
+          (block) =>
+            block.is_error &&
+            (block.type !== "tool_result" ||
+              !isUnavailableToolResult(block.content)),
+        ))
     ) {
       throw new Error(
         "Model research encountered an API or tool error; inspect the Claude execution report before retrying.",

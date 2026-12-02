@@ -572,6 +572,55 @@ describe("checkModelResearch", () => {
     expect(() => checkModelResearch([success])).not.toThrow();
   });
 
+  const unavailableToolError =
+    "<tool_use_error>Error: No such tool available: Bash. Bash is disabled for this session, in subagents as well as here.</tool_use_error>";
+
+  it.each([
+    { content: unavailableToolError },
+    { content: [{ type: "text", text: unavailableToolError }] },
+    { content: "No such tool available: Bash" },
+  ])(
+    "accepts an unavailable tool when the agent reports success: %j",
+    ({ content }) => {
+      expect(() =>
+        checkModelResearch([
+          {
+            type: "user",
+            message: {
+              content: [{ type: "tool_result", is_error: true, content }],
+            },
+          },
+          success,
+        ]),
+      ).not.toThrow();
+    },
+  );
+
+  it.each([
+    { content: "HTTP 400: upstream returned No such tool available: Bash" },
+    {
+      content: [
+        { type: "text", text: unavailableToolError },
+        { type: "text", text: "HTTP 400: invalid request" },
+      ],
+    },
+  ])(
+    "blocks other errors that mention an unavailable tool: %j",
+    ({ content }) => {
+      expect(() =>
+        checkModelResearch([
+          {
+            type: "user",
+            message: {
+              content: [{ type: "tool_result", is_error: true, content }],
+            },
+          },
+          success,
+        ]),
+      ).toThrow("API or tool error");
+    },
+  );
+
   it.each(["WebFetch", "WebSearch", "Agent"])(
     "blocks a failed %s even when the agent reports success",
     (tool) => {

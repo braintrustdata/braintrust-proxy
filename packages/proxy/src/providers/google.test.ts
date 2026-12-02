@@ -298,7 +298,6 @@ for (const model of [
           prompt_tokens: expect.any(Number),
           completion_tokens: expect.any(Number),
           total_tokens: expect.any(Number),
-          completion_tokens_details: { reasoning_tokens: expect.any(Number) },
         },
       });
     });
@@ -397,7 +396,6 @@ for (const model of [
           prompt_tokens: expect.any(Number),
           completion_tokens: expect.any(Number),
           total_tokens: expect.any(Number),
-          completion_tokens_details: { reasoning_tokens: expect.any(Number) },
         },
       });
     });

@@ -9,6 +9,7 @@ import { exec } from "child_process";
 import { promisify } from "util";
 import { pathToFileURL } from "url";
 import {
+  fullyRetiredProviderFields,
   StoredModelSchema as ModelSchema,
   type StoredModelSpec as ModelSpec,
   summarizeModelProviders,
@@ -1747,7 +1748,7 @@ export function applyEquivalentModels(
         rest.fallback_models = validFallbacks;
       }
       const provider = managedProviders.get(modelName);
-      if (provider && !rest.available_providers?.length) {
+      if (provider && !rest.retired && !rest.available_providers?.length) {
         rest.available_providers = [provider];
       }
       updatedModels[modelName] = rest;
@@ -1775,6 +1776,7 @@ export function applyEquivalentModels(
     }
 
     if (
+      !canonicalModel.retired &&
       MISTRAL_VERTEX_EQUIVALENT_MODELS.has(canonicalName) &&
       !canonicalModel.available_providers?.length
     ) {
@@ -1842,15 +1844,24 @@ export function normalizeLocalModels(localModels: LocalModelList): {
 }
 
 function normalizeModelProviders(model: ModelSpec): ModelSpec {
-  if (!model.providers) return model;
+  const retiredFields = fullyRetiredProviderFields(
+    model,
+    new Date().toISOString().slice(0, 10),
+  );
+  const providers = retiredFields?.providers ?? model.providers;
+  if (!providers) return { ...model, ...retiredFields };
   const summary = summarizeModelProviders(
-    model.providers,
+    providers,
     model.available_providers ?? [],
   );
   return {
     ...model,
     ...summary,
-    retired: summary.retired || (model.retired == null ? undefined : false),
+    retired: model.retired == null ? undefined : false,
+    ...retiredFields,
+    ...(retiredFields && {
+      retirement_date: model.retirement_date ?? summary.retirement_date,
+    }),
   };
 }
 
@@ -2143,7 +2154,7 @@ export function getMissingProviderMappings(
 
   for (const name of modelNames) {
     const model = localModels[name];
-    if (model?.providers) continue;
+    if (model?.retired || model?.providers) continue;
     const providers = model?.available_providers;
     if (!providers || providers.length === 0) {
       continue;
@@ -2256,14 +2267,12 @@ export function getExplicitProviderMapping(
   model: ModelSpec | undefined,
   direct: NonNullable<ModelSpec["available_providers"]>,
 ): ProviderMappingUpdate | undefined {
-  if (!model?.providers) return;
-  const summary = summarizeModelProviders(
-    model.providers,
-    model.available_providers ?? [],
-  );
-  const providers = summary.retired
+  if (!model) return;
+  const normalized = normalizeModelProviders(model);
+  if (!normalized.retired && !normalized.providers) return;
+  const providers = normalized.retired
     ? []
-    : providersForExactModelName(name, summary.available_providers);
+    : providersForExactModelName(name, normalized.available_providers ?? []);
   if (
     providers.length !== direct.length ||
     providers.some((provider, i) => provider !== direct[i])
@@ -3636,7 +3645,11 @@ async function updateModelsCommand(
           (provider) => provider !== "baseten",
         );
       }
-      if (!modelInUpdatedList.providers && remoteProviders.length > 0) {
+      if (
+        !modelInUpdatedList.retired &&
+        !modelInUpdatedList.providers &&
+        remoteProviders.length > 0
+      ) {
         const currentProviders = (modelInUpdatedList as any)
           .available_providers;
         const same =
@@ -4007,6 +4020,7 @@ async function syncBasetenModelsCommand(argv: any) {
 
       if (existingName) {
         const existing = localModels[existingName];
+        if (existing.retired) continue;
         const currentProviders = existing.available_providers ?? [];
         let next = existing;
 
@@ -4164,6 +4178,7 @@ async function syncGroqModelCommand(argv: any) {
     );
     if (existingName) {
       const existing = localModels[existingName];
+      if (existing.retired) return;
       if (existing.available_providers?.includes("groq")) {
         console.log(
           `${target.id} is already listed for Groq. No changes needed.`,
@@ -4219,6 +4234,7 @@ async function writeTargetedProviderModel(args: {
   );
   if (existingName) {
     const existing = localModels[existingName];
+    if (existing.retired) return;
     if (existing.available_providers?.includes(args.provider)) {
       console.log(`${args.modelId} is already listed for ${args.provider}.`);
       return;
@@ -4410,6 +4426,7 @@ async function syncOpenRouterModelsCommand(argv: any) {
 
       if (target) {
         const existing = localModels[target];
+        if (existing.retired) continue;
         const providers = existing.available_providers ?? [];
         if (!existing.providers && !providers.includes("openrouter")) {
           localModels[target] = {
@@ -4770,6 +4787,7 @@ async function syncCohereModelsCommand(argv: any) {
 
       const existing = localModels[name];
       if (existing) {
+        if (existing.retired) continue;
         let next = existing;
         const providers = next.available_providers ?? [];
         if (!providers.includes("cohere")) {

@@ -328,7 +328,11 @@ it("preserves provider prices and their conditions throughout the catalog", () =
       ModelPricingSchema.parse(model.pricing),
     );
     for (const [provider, tiers] of Object.entries(models[name].pricing!)) {
-      expect(models[name].available_providers, name).toContain(provider);
+      if ("retired" in model && model.retired) {
+        expect(models[name].providers, name).toHaveProperty(provider);
+      } else {
+        expect(models[name].available_providers, name).toContain(provider);
+      }
       for (const [tier, prices] of Object.entries(tiers)) {
         expect(prices.length, `${name}.${provider}.${tier}`).toBeGreaterThan(0);
         for (const price of prices) {

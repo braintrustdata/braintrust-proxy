@@ -276,6 +276,44 @@ export const StoredModelSchema = ModelSchema.extend({
 });
 export type StoredModelSpec = z.infer<typeof StoredModelSchema>;
 
+export function fullyRetiredProviderFields(
+  model: Pick<ModelSpec, "providers" | "retired"> & {
+    available_providers?: readonly string[] | null;
+  },
+  today: string,
+  indexedProviders: readonly string[] = [],
+) {
+  const entries = Object.values(model.providers ?? {});
+  if (
+    !model.retired &&
+    (entries.length === 0 ||
+      !entries.every(
+        (provider) =>
+          provider.retired === true ||
+          (!!provider.retirement_date && provider.retirement_date <= today),
+      ))
+  ) {
+    return;
+  }
+  const names = new Set([
+    ...Object.keys(model.providers ?? {}),
+    ...(model.available_providers ?? []),
+    ...indexedProviders,
+  ]);
+  const providers: NonNullable<ModelSpec["providers"]> = {
+    ...model.providers,
+  };
+  for (const name of names) {
+    const provider = name as ModelEndpointType;
+    providers[provider] = { ...providers[provider], retired: true };
+  }
+  return {
+    retired: true as const,
+    available_providers: [] as ModelEndpointType[],
+    ...(names.size ? { providers } : {}),
+  };
+}
+
 export function summarizeModelProviders(
   providers: NonNullable<ModelSpec["providers"]>,
   listedProviders: readonly string[] = [],

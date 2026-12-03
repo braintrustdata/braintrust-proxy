@@ -536,7 +536,7 @@ describe("applyDeprecations", () => {
       { model: "model-b", provider: "xAI", reason: "probe not-found" },
     ]);
     expect(out.catalog["model-b"]).toEqual({
-      available_providers: ["xAI"],
+      available_providers: [],
       retired: true,
       retirement_date: "2026-11-19",
       max_input_tokens: 64,
@@ -552,6 +552,35 @@ describe("applyDeprecations", () => {
     expect(out.result.retiredModels).toEqual(["model-b"]);
     expect(out.result.removedRoutes).toEqual([]);
     expect(out.deprecatedIds).toContain("model-b");
+  });
+
+  it("clears expired provider routes even without new audit findings", () => {
+    const catalog = {
+      "model-c": {
+        available_providers: ["openai", "azure"],
+        providers: {
+          openai: { retirement_date: "2026-11-16" },
+          azure: { retirement_date: "2026-11-17" },
+        },
+      },
+    };
+    const out = applyDeprecations(
+      catalog,
+      baseIndex,
+      baseDeprecatedIds,
+      [],
+      new Date("2026-11-17"),
+    );
+    expect(out.catalog["model-c"]).toMatchObject({
+      available_providers: [],
+      retired: true,
+      providers: {
+        openai: { retired: true, retirement_date: "2026-11-16" },
+        azure: { retired: true, retirement_date: "2026-11-17" },
+      },
+    });
+    expect(out.indexContent).toContain('"model-c": [],');
+    expect(out.result.retiredModels).toEqual(["model-c"]);
   });
 
   it("keeps past and future retirement dates and drops only an inconsistent deprecation date", () => {

@@ -212,7 +212,7 @@ describe("sync_models", () => {
           format: "openai",
           flavor: "chat",
           providers,
-          retired: true,
+          retired: false,
           retirement_date: "2026-07-23",
           max_input_tokens: 1,
           max_output_tokens: 1,
@@ -293,8 +293,11 @@ describe("sync_models", () => {
     );
     expect(models.example).toMatchObject({
       retired: true,
-      available_providers: ["openrouter"],
+      available_providers: [],
       retirement_date: "2026-11-19",
+      providers: {
+        openrouter: { retired: true, retirement_date: "2026-11-19" },
+      },
     });
     expect(
       getExplicitProviderMapping("example", models.example, []),
@@ -736,7 +739,7 @@ export const AvailableEndpointTypes = {
     expect(models[retiredName]).toMatchObject({
       retired: true,
       retirement_date: "2026-01-01",
-      available_providers: catalog[retiredName].available_providers,
+      available_providers: [],
     });
     expect(models[retiredName].fallback_models).toBeUndefined();
     for (const model of Object.values(models)) {

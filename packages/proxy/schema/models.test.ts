@@ -397,16 +397,21 @@ it("preserves OpenAI cache-write TTL prices without changing legacy prices", () 
   }
 });
 
-it.each(["gpt-5.6", "daybreak-blue-latest", "gpt-daybreak-blue-latest"])(
-  "preserves GPT-5.6 Sol cache-write prices for alias %s",
-  (name) => {
-    expect(getAvailableModels()[name]).toMatchObject({
-      input_cache_write_cost_per_mil_tokens: 5,
-      input_cache_write_30m_cost_per_mil_tokens: 5,
-      input_cache_write_12h_cost_per_mil_tokens: 10,
-    });
-  },
-);
+it.each([
+  "gpt-5.6-sol",
+  "gpt-5.6",
+  "daybreak-blue-latest",
+  "gpt-daybreak-blue-latest",
+])("uses the published GPT-5.6 Sol standard prices for %s", (name) => {
+  expect(getAvailableModels()[name]).toMatchObject({
+    input_cost_per_mil_tokens: 5,
+    output_cost_per_mil_tokens: 30,
+    input_cache_read_cost_per_mil_tokens: 0.5,
+    input_cache_write_cost_per_mil_tokens: 6.25,
+    input_cache_write_30m_cost_per_mil_tokens: 6.25,
+    input_cache_write_12h_cost_per_mil_tokens: 12.5,
+  });
+});
 
 it("does not infer OpenAI TTL prices for unverified provider variants", () => {
   const models = getAvailableModels();

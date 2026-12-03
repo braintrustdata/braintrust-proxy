@@ -7,6 +7,7 @@ import { getAvailableModels } from "./models";
 import {
   getModelEndpointTypes,
   getDirectModelEndpointTypes,
+  AvailableEndpointTypes,
   ModelFormat,
   AISecretTypes,
   EndpointProviderToBaseURL,
@@ -323,11 +324,17 @@ describe("getDirectModelEndpointTypes", () => {
     ]);
   });
 
-  it("maps the short Gemini id to google with openrouter last", () => {
-    expect(getDirectModelEndpointTypes("gemini-2.5-flash")).toEqual([
-      "google",
-      "openrouter",
-    ]);
+  it("preserves the configured order of direct endpoints", () => {
+    const model = "test-model-with-direct-endpoints";
+    AvailableEndpointTypes[model] = ["google", "openrouter"];
+    try {
+      expect(getDirectModelEndpointTypes(model)).toEqual([
+        "google",
+        "openrouter",
+      ]);
+    } finally {
+      delete AvailableEndpointTypes[model];
+    }
   });
 
   it("maps the Vertex publisher id only to vertex", () => {

@@ -279,6 +279,7 @@ export function applyDeprecations(
     if (remaining.length === 0) {
       if (spec) {
         markRetired(spec);
+        nextIndex = rewriteIndexEntry(nextIndex, model, [], true);
         retiredModels.push(model);
       } else {
         nextIndex = rewriteIndexEntry(nextIndex, model, []);

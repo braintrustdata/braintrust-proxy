@@ -519,7 +519,7 @@ describe("applyDeprecations", () => {
     });
   });
 
-  it("keeps a model as retired and excludes it when it loses all providers", () => {
+  it("clears the route but keeps provider history when retiring a model without provider metadata", () => {
     const catalog: Record<string, Record<string, unknown>> = {
       "model-b": { available_providers: ["xAI"] },
     };
@@ -530,7 +530,7 @@ describe("applyDeprecations", () => {
       available_providers: ["xAI"],
       retired: true,
     });
-    expect(out.indexContent).toContain('"model-b": ["xAI"],');
+    expect(out.indexContent).toContain('"model-b": [],');
     expect(out.result.retiredModels).toEqual(["model-b"]);
     expect(out.result.removedRoutes).toEqual([]);
     expect(out.deprecatedIds).toContain("model-b");
@@ -605,7 +605,7 @@ describe("applyDeprecations", () => {
       { model: "model-b", provider: "xAI", reason: "probe not-found" },
     ]);
     expect(out.catalog["model-b"]).toMatchObject({ retired: true });
-    expect(out.indexContent).toContain('"model-b": ["xAI"],');
+    expect(out.indexContent).toContain('"model-b": [],');
     expect(out.result.retiredModels).toEqual(["model-b"]);
     expect(out.deprecatedIds).toContain("model-b");
   });

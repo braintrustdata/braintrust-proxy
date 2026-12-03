@@ -385,7 +385,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "google/gemini-omni-1.1-flash": ["openrouter"],
   "deepseek-ai/DeepSeek-V4-Flash-0423": ["relace"],
   "inclusionai/lingsante-3.1-air-vl": ["openrouter"],
-  "inclusionai/ling-3.2-flash": ["openrouter"],
+  "inclusionai/ling-3.2-flash": [],
   "tngtech/deepseek-r1t2-chimera": [],
   "upstage/solar-mini-4-5": ["openrouter"],
   "upstage/solar-pro-4-contributor": ["openrouter"],

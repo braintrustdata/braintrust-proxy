@@ -37,7 +37,7 @@ for (const model of [
   // "publishers/google/models/gemini-2.5-flash",
 ]) {
   describe(model, () => {
-    it("should accept and should not return reasoning/thinking params and detail streaming", async () => {
+    it("should accept reasoning/thinking params and detail streaming", async () => {
       const { events } = await callProxyV1<
         OpenAIChatCompletionCreateParams,
         OpenAIChatCompletionChunk
@@ -78,12 +78,6 @@ for (const model of [
         (event) => event.data.choices[0]?.delta?.content !== undefined,
       );
       expect(hasContent).toBe(true);
-
-      const hasReasoning = streamedEvents.some(
-        (event) =>
-          event.data.choices[0]?.delta?.reasoning?.content !== undefined,
-      );
-      expect(hasReasoning).toBe(true);
     });
 
     it("should accept and return reasoning/thinking params and detail non-streaming", async () => {

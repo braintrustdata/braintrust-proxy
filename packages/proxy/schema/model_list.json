@@ -32301,6 +32301,47 @@
       "openrouter"
     ]
   },
+  "gemini-4-live": {
+    "format": "google",
+    "flavor": "live",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.75,
+    "output_cost_per_mil_tokens": 4.5,
+    "input_audio_cost_per_mil_tokens": 3,
+    "output_audio_cost_per_mil_tokens": 12,
+    "providers": {
+      "google": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 65536
+      }
+    },
+    "displayName": "Gemini 4 Live",
+    "reasoning": true,
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "google"
+    ]
+  },
+  "gemini-4-live-translate": {
+    "format": "google",
+    "flavor": "live",
+    "multimodal": true,
+    "input_audio_cost_per_mil_tokens": 3.5,
+    "output_audio_cost_per_mil_tokens": 21,
+    "providers": {
+      "google": {
+        "max_input_tokens": 16384,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Gemini 4 Live Translate",
+    "max_input_tokens": 16384,
+    "max_output_tokens": 32768,
+    "available_providers": [
+      "google"
+    ]
+  },
   "gemini-4-neon": {
     "format": "google",
     "flavor": "chat",

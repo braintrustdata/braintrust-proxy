@@ -1504,13 +1504,21 @@ describe("convertOpenRouterToLocalModel", () => {
     expect(spec.flavor).toBe("chat");
     expect(spec.multimodal).toBe(true);
     expect(spec.reasoning).toBe(true);
-    expect(spec.displayName).toBe("xAI: Grok 4.5");
+    expect(spec.displayName).toBe("Grok 4.5");
     expect(spec.input_cost_per_mil_tokens).toBe(2);
     expect(spec.output_cost_per_mil_tokens).toBe(6);
     expect(spec.input_cache_read_cost_per_mil_tokens).toBe(0.3);
     expect(spec.max_input_tokens).toBe(500000);
     expect(spec.max_output_tokens).toBe(64000);
     expect(spec.available_providers).toEqual(["openrouter"]);
+  });
+
+  it("preserves colons inside the model name when removing the lab prefix", () => {
+    const spec = convertOpenRouterToLocalModel({
+      id: "kt/midm-k-3.0-pro",
+      name: "KT: Mi:dm K 3.0 Pro",
+    });
+    expect(spec.displayName).toBe("Mi:dm K 3.0 Pro");
   });
 
   it("omits fields OpenRouter does not report", () => {

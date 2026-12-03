@@ -2893,7 +2893,7 @@ export function convertOpenRouterToLocalModel(
   }
 
   if (model.name) {
-    baseModel.displayName = model.name;
+    baseModel.displayName = model.name.replace(/^[^:]+: /, "");
   }
 
   const maxInputTokens = getNonZeroNumber(

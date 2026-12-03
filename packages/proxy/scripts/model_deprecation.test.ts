@@ -494,6 +494,7 @@ describe("applyDeprecations", () => {
     const catalog = {
       "model-a": {
         available_providers: ["together", "baseten"],
+        max_input_tokens: 64,
         pricing: {
           together: { standard: [{ input_cost_per_mil_tokens: 1 }] },
           baseten: {
@@ -507,6 +508,10 @@ describe("applyDeprecations", () => {
       { model: "model-a", provider: "baseten", reason: "probe not-found" },
     ]);
     expect(out.catalog["model-a"].available_providers).toEqual(["together"]);
+    expect(out.catalog["model-a"].providers).toEqual({
+      together: { max_input_tokens: 64 },
+      baseten: { retired: true, max_input_tokens: 64 },
+    });
     expect(out.catalog["model-a"].pricing).toEqual({
       together: { standard: [{ input_cost_per_mil_tokens: 1 }] },
     });
@@ -521,7 +526,11 @@ describe("applyDeprecations", () => {
 
   it("clears the route but keeps provider history when retiring a model without provider metadata", () => {
     const catalog: Record<string, Record<string, unknown>> = {
-      "model-b": { available_providers: ["xAI"] },
+      "model-b": {
+        available_providers: ["xAI"],
+        retirement_date: "2026-11-19",
+        max_input_tokens: 64,
+      },
     };
     const out = applyDeprecations(catalog, baseIndex, baseDeprecatedIds, [
       { model: "model-b", provider: "xAI", reason: "probe not-found" },
@@ -529,6 +538,15 @@ describe("applyDeprecations", () => {
     expect(out.catalog["model-b"]).toEqual({
       available_providers: ["xAI"],
       retired: true,
+      retirement_date: "2026-11-19",
+      max_input_tokens: 64,
+      providers: {
+        xAI: {
+          retired: true,
+          retirement_date: "2026-11-19",
+          max_input_tokens: 64,
+        },
+      },
     });
     expect(out.indexContent).toContain('"model-b": [],');
     expect(out.result.retiredModels).toEqual(["model-b"]);
@@ -604,7 +622,10 @@ describe("applyDeprecations", () => {
     const out = applyDeprecations(catalog, baseIndex, baseDeprecatedIds, [
       { model: "model-b", provider: "xAI", reason: "probe not-found" },
     ]);
-    expect(out.catalog["model-b"]).toMatchObject({ retired: true });
+    expect(out.catalog["model-b"]).toMatchObject({
+      retired: true,
+      providers: { xAI: { retired: true } },
+    });
     expect(out.indexContent).toContain('"model-b": [],');
     expect(out.result.retiredModels).toEqual(["model-b"]);
     expect(out.deprecatedIds).toContain("model-b");

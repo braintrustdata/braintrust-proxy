@@ -29299,6 +29299,12 @@
   "baseten/deepseek-flash-latest": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "baseten": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      }
+    },
     "retired": true,
     "retirement_date": "2026-11-19",
     "available_providers": [
@@ -29308,6 +29314,12 @@
   "baseten/deepseek-pro-latest": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "baseten": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      }
+    },
     "retired": true,
     "retirement_date": "2026-11-19",
     "available_providers": [
@@ -29317,6 +29329,12 @@
   "baseten/glm-flash-latest": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "baseten": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      }
+    },
     "retired": true,
     "retirement_date": "2026-11-19",
     "available_providers": [
@@ -29326,6 +29344,12 @@
   "baseten/glm-latest": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "baseten": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      }
+    },
     "retired": true,
     "retirement_date": "2026-11-19",
     "available_providers": [
@@ -29335,6 +29359,12 @@
   "baseten/kimi-latest": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "baseten": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      }
+    },
     "retired": true,
     "retirement_date": "2026-11-19",
     "available_providers": [
@@ -39512,12 +39542,18 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
+      }
+    },
     "displayName": "Crouton Alpha",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
     "available_providers": [
       "openrouter"
     ]
@@ -39773,12 +39809,18 @@
     "input_cost_per_mil_tokens": 0.35,
     "output_cost_per_mil_tokens": 0.5,
     "input_cache_read_cost_per_mil_tokens": 0.04,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8192
+      }
+    },
     "displayName": "LFM2.5-2.6B",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 8192,
     "available_providers": [
       "openrouter"
     ]
@@ -39961,10 +40003,15 @@
     "input_cost_per_mil_tokens": 0.8,
     "output_cost_per_mil_tokens": 3.2,
     "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Pareto 26.10",
     "retired": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -39976,10 +40023,15 @@
     "input_cost_per_mil_tokens": 2.5,
     "output_cost_per_mil_tokens": 7.5,
     "input_cache_read_cost_per_mil_tokens": 0.25,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Pareto 26.9",
     "retired": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -40022,12 +40074,18 @@
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.35,
     "input_cache_read_cost_per_mil_tokens": 0.01,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Mercury 3",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -40038,12 +40096,18 @@
     "input_cost_per_mil_tokens": 0.04,
     "output_cost_per_mil_tokens": 0.15,
     "input_cache_read_cost_per_mil_tokens": 0.004,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 260000,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Mercury 2.5",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 260000,
-    "max_output_tokens": 65536,
     "available_providers": [
       "openrouter"
     ]
@@ -40484,11 +40548,17 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 1,
     "output_cost_per_mil_tokens": 1,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "Hermes 3 405B Instruct",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 16384,
     "available_providers": [
       "openrouter"
     ]
@@ -40498,11 +40568,17 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.7,
     "output_cost_per_mil_tokens": 0.7,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "Hermes 3 70B Instruct",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 16384,
     "available_providers": [
       "openrouter"
     ]
@@ -40831,12 +40907,18 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.5,
     "output_cost_per_mil_tokens": 3,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Seed-2.0-Code",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 262144,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -40867,12 +40949,18 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.25,
     "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Seed 1.6",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
     "available_providers": [
       "openrouter"
     ]
@@ -40883,12 +40971,18 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.075,
     "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Seed 1.6 Flash",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
     "available_providers": [
       "openrouter"
     ]
@@ -41144,11 +41238,16 @@
     "input_cost_per_mil_tokens": 0.4,
     "output_cost_per_mil_tokens": 2,
     "input_cache_read_cost_per_mil_tokens": 0.08,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1050000,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "MiMo-V2.5",
     "reasoning": true,
     "retired": true,
-    "max_input_tokens": 1050000,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -41159,11 +41258,16 @@
     "input_cost_per_mil_tokens": 0.48,
     "output_cost_per_mil_tokens": 1.8,
     "input_cache_read_cost_per_mil_tokens": 0.096,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1050000,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "MiMo-V2.5-Pro",
     "reasoning": true,
     "retired": true,
-    "max_input_tokens": 1050000,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -41782,9 +41886,14 @@
     "input_cost_per_mil_tokens": 0.44,
     "output_cost_per_mil_tokens": 2.2,
     "input_cache_read_cost_per_mil_tokens": 0.044,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072
+      }
+    },
     "displayName": "Mistral Medium 3.1",
     "retired": true,
-    "max_input_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -41964,11 +42073,16 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 0.9,
     "input_cache_read_cost_per_mil_tokens": 0.06,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      }
+    },
     "displayName": "Ling 3.2 Flash",
     "reasoning": true,
     "retired": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 262144,
     "available_providers": [
       "openrouter"
     ]
@@ -42037,12 +42151,18 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Step 3.5 Flash",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 262144,
-    "max_output_tokens": 65536,
     "available_providers": [
       "openrouter"
     ]
@@ -42095,11 +42215,17 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 1.1,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1000192,
+        "max_output_tokens": 1000192
+      }
+    },
     "displayName": "MiniMax-01",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 1000192,
-    "max_output_tokens": 1000192,
     "available_providers": [
       "openrouter"
     ]
@@ -42109,12 +42235,18 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.55,
     "output_cost_per_mil_tokens": 2.2,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 40000
+      }
+    },
     "displayName": "MiniMax M1",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 40000,
     "available_providers": [
       "openrouter"
     ]
@@ -42124,12 +42256,18 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.255,
     "output_cost_per_mil_tokens": 1.02,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 204800,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "MiniMax M2",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 204800,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -42140,12 +42278,18 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 1.2,
     "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 204800,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "MiniMax M2.1",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 204800,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -42156,11 +42300,17 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 1.2,
     "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 65536,
+        "max_output_tokens": 2048
+      }
+    },
     "displayName": "MiniMax M2-her",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 65536,
-    "max_output_tokens": 2048,
     "available_providers": [
       "openrouter"
     ]
@@ -43037,12 +43187,18 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.14,
     "output_cost_per_mil_tokens": 0.57,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Hunyuan A13B Instruct",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -43053,11 +43209,16 @@
     "input_cost_per_mil_tokens": 0.18,
     "output_cost_per_mil_tokens": 0.6,
     "input_cache_read_cost_per_mil_tokens": 0.06,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144
+      }
+    },
     "displayName": "Hy3 Preview",
     "reasoning": true,
     "retired": true,
     "parent": "tencent/hy3",
-    "max_input_tokens": 262144,
     "available_providers": [
       "openrouter"
     ]
@@ -45594,10 +45755,15 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.57,
     "output_cost_per_mil_tokens": 2.3,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 100352
+      }
+    },
     "displayName": "Kimi K2 0711",
     "retired": true,
-    "max_input_tokens": 131072,
-    "max_output_tokens": 100352,
     "available_providers": [
       "openrouter"
     ]
@@ -45624,11 +45790,16 @@
     "input_cost_per_mil_tokens": 0.6,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.15,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 100352
+      }
+    },
     "displayName": "Kimi K2 Thinking",
     "reasoning": true,
     "retired": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 100352,
     "available_providers": [
       "openrouter"
     ]
@@ -45900,11 +46071,16 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 1.2,
     "input_cache_read_cost_per_mil_tokens": 0.006,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048756,
+        "max_output_tokens": 262144
+      }
+    },
     "displayName": "LongCat 2.0",
     "reasoning": true,
     "retired": true,
-    "max_input_tokens": 1048756,
-    "max_output_tokens": 262144,
     "available_providers": [
       "openrouter"
     ]
@@ -46558,11 +46734,17 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Qwen2.5 7B Instruct",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 32768,
-    "max_output_tokens": 32768,
     "available_providers": [
       "openrouter"
     ]
@@ -46845,12 +47027,18 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.29,
     "output_cost_per_mil_tokens": 1,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Qwen3 VL 30B A3B Thinking",
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
     "available_providers": [
       "openrouter"
     ]

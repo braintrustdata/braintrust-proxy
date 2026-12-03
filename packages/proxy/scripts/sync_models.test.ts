@@ -30,6 +30,7 @@ import {
   isSupportedOpenRouterModel,
   findDuplicateJsonKeys,
   formatProviderMappingProviders,
+  getExplicitProviderMapping,
   getMissingProviderMappings,
   getProviderMappingWidenings,
   getUpdatedAvailableProviders,
@@ -274,6 +275,33 @@ describe("sync_models", () => {
     });
     expect(model).not.toHaveProperty("max_input_tokens");
     expect(model).not.toHaveProperty("max_output_tokens");
+  });
+
+  it("keeps historical providers in the catalog without restoring retired routes", () => {
+    const { models } = canonicalizeLocalModelsContent(
+      JSON.stringify({
+        example: {
+          format: "openai",
+          flavor: "chat",
+          retired: true,
+          available_providers: ["openrouter"],
+          providers: {
+            openrouter: { retired: true, retirement_date: "2026-11-19" },
+          },
+        },
+      }),
+    );
+    expect(models.example).toMatchObject({
+      retired: true,
+      available_providers: ["openrouter"],
+      retirement_date: "2026-11-19",
+    });
+    expect(
+      getExplicitProviderMapping("example", models.example, []),
+    ).toBeUndefined();
+    expect(
+      getExplicitProviderMapping("example", models.example, ["openrouter"]),
+    ).toEqual({ name: "example", providers: [], replace: true });
   });
 
   it("keeps the canonical Fireworks payload when collapsing legacy aliases", () => {

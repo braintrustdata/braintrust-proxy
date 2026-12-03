@@ -35,7 +35,8 @@ type ModelSpec = {
   retirement_date?: string | null;
   providers?: StoredModelSpec["providers"];
   pricing?: StoredModelSpec["pricing"];
-} & Record<string, unknown>;
+} & Pick<StoredModelSpec, "max_input_tokens" | "max_output_tokens"> &
+  Record<string, unknown>;
 type Catalog = Record<string, ModelSpec>;
 
 function escapeRegex(value: string): string {
@@ -297,6 +298,24 @@ export function applyDeprecations(
         );
       }
       narrowedModels.push({ model, dropped, remaining });
+    }
+    if (spec) {
+      spec.providers = Object.fromEntries(
+        effective.map((provider) => [
+          provider,
+          {
+            ...(dropped.includes(provider) ? { retired: true } : {}),
+            ...(effective.length === 1
+              ? {
+                  deprecation_date: spec.deprecation_date,
+                  retirement_date: spec.retirement_date,
+                }
+              : {}),
+            max_input_tokens: spec.max_input_tokens,
+            max_output_tokens: spec.max_output_tokens,
+          },
+        ]),
+      );
     }
   }
 

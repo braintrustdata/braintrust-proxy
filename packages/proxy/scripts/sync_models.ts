@@ -2251,6 +2251,27 @@ async function removeProviderMappingEntries(names: string[]): Promise<void> {
   );
 }
 
+export function getExplicitProviderMapping(
+  name: string,
+  model: ModelSpec | undefined,
+  direct: NonNullable<ModelSpec["available_providers"]>,
+): ProviderMappingUpdate | undefined {
+  if (!model?.providers) return;
+  const summary = summarizeModelProviders(
+    model.providers,
+    model.available_providers ?? [],
+  );
+  const providers = summary.retired
+    ? []
+    : providersForExactModelName(name, summary.available_providers);
+  if (
+    providers.length !== direct.length ||
+    providers.some((provider, i) => provider !== direct[i])
+  ) {
+    return { name, providers, replace: true };
+  }
+}
+
 async function syncProviderMappingsForLocalModels(
   localModels: LocalModelList,
   modelNames: string[] = Object.keys(localModels),
@@ -2262,18 +2283,12 @@ async function syncProviderMappingsForLocalModels(
     modelNames,
   );
   const explicitMappings = modelNames.flatMap((name) => {
-    const model = localModels[name];
-    if (!model?.providers) return [];
-    const providers = providersForExactModelName(
+    const mapping = getExplicitProviderMapping(
       name,
-      summarizeModelProviders(model.providers, model.available_providers ?? [])
-        .available_providers,
+      localModels[name],
+      getDirectModelEndpointTypes(name),
     );
-    const direct = getDirectModelEndpointTypes(name);
-    return providers.length === direct.length &&
-      providers.every((provider, i) => provider === direct[i])
-      ? []
-      : [{ name, providers, replace: true }];
+    return mapping ? [mapping] : [];
   });
   if (missingProviderMappings.length > 0 || explicitMappings.length > 0) {
     await updateProviderMapping(

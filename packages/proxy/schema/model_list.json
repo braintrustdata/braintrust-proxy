@@ -40290,7 +40290,7 @@
         "max_output_tokens": 8192
       }
     },
-    "displayName": "Meta: Llama 3.1 8B Instruct",
+    "displayName": "Llama 3.1 8B Instruct",
     "max_input_tokens": 131072,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -40308,7 +40308,7 @@
         "max_output_tokens": 8192
       }
     },
-    "displayName": "Meta: Llama 3.1 70B Instruct",
+    "displayName": "Llama 3.1 70B Instruct",
     "max_input_tokens": 131072,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -40320,7 +40320,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.05,
     "output_cost_per_mil_tokens": 0.33,
-    "displayName": "Meta: Llama 3.2 3B Instruct",
+    "displayName": "Llama 3.2 3B Instruct",
     "retirement_date": "2026-11-20",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -40333,7 +40333,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.027,
     "output_cost_per_mil_tokens": 0.201,
-    "displayName": "Meta: Llama 3.2 1B Instruct",
+    "displayName": "Llama 3.2 1B Instruct",
     "retirement_date": "2026-11-20",
     "max_input_tokens": 60000,
     "max_output_tokens": 60000,
@@ -40353,7 +40353,7 @@
         "max_output_tokens": 8192
       }
     },
-    "displayName": "Meta: Llama 3.3 70B Instruct",
+    "displayName": "Llama 3.3 70B Instruct",
     "max_input_tokens": 24000,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -40398,7 +40398,7 @@
         "max_output_tokens": 16384
       }
     },
-    "displayName": "Meta: Llama 4 Scout",
+    "displayName": "Llama 4 Scout",
     "max_input_tokens": 327680,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -40412,7 +40412,7 @@
     "input_cost_per_mil_tokens": 0.35,
     "output_cost_per_mil_tokens": 1,
     "input_cache_read_cost_per_mil_tokens": 0.17,
-    "displayName": "Meta: Llama 4 Maverick",
+    "displayName": "Llama 4 Maverick",
     "max_input_tokens": 1048576,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -40456,7 +40456,7 @@
         "max_output_tokens": 16384
       }
     },
-    "displayName": "Meta: Llama Guard 4 12B",
+    "displayName": "Llama Guard 4 12B",
     "max_input_tokens": 163840,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -45278,7 +45278,7 @@
     "input_cost_per_mil_tokens": 4,
     "output_cost_per_mil_tokens": 20,
     "input_cache_read_cost_per_mil_tokens": 0.2,
-    "displayName": "Meta: Muse Wonder 1.0",
+    "displayName": "Muse Wonder 1.0",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "available_providers": [
@@ -45292,7 +45292,7 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 4.25,
     "input_cache_read_cost_per_mil_tokens": 0.15,
-    "displayName": "Meta: Muse Spark 1.3",
+    "displayName": "Muse Spark 1.3",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "available_providers": [
@@ -45306,7 +45306,7 @@
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.2,
     "input_cache_read_cost_per_mil_tokens": 0.002,
-    "displayName": "Meta: Muse Spark 1.3 Contributor",
+    "displayName": "Muse Spark 1.3 Contributor",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "available_providers": [
@@ -45320,7 +45320,7 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 4.25,
     "input_cache_read_cost_per_mil_tokens": 0.15,
-    "displayName": "Meta: Muse Spark 1.2",
+    "displayName": "Muse Spark 1.2",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "available_providers": [
@@ -45334,7 +45334,7 @@
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.2,
     "input_cache_read_cost_per_mil_tokens": 0.002,
-    "displayName": "Meta: Muse Spark 1.2 Contributor",
+    "displayName": "Muse Spark 1.2 Contributor",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "available_providers": [
@@ -45348,7 +45348,7 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 4.25,
     "input_cache_read_cost_per_mil_tokens": 0.15,
-    "displayName": "Meta: Muse Spark 1.1",
+    "displayName": "Muse Spark 1.1",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "available_providers": [
@@ -45401,7 +45401,7 @@
         "max_output_tokens": 943718
       }
     },
-    "displayName": "Meta: Muse Wonder",
+    "displayName": "Muse Wonder",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 943718,
@@ -45422,7 +45422,7 @@
         "max_output_tokens": 943718
       }
     },
-    "displayName": "Meta: Muse Spark 1.3",
+    "displayName": "Muse Spark 1.3",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 943718,
@@ -45443,7 +45443,7 @@
         "max_output_tokens": 943718
       }
     },
-    "displayName": "Meta: Muse Spark 1.3 Contributor",
+    "displayName": "Muse Spark 1.3 Contributor",
     "reasoning": true,
     "parent": "meta/muse-spark-1.3",
     "max_input_tokens": 1048576,
@@ -45465,7 +45465,7 @@
         "max_output_tokens": 262144
       }
     },
-    "displayName": "Meta: Muse Spark Open",
+    "displayName": "Muse Spark Open",
     "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 262144,
@@ -45486,7 +45486,7 @@
         "max_output_tokens": 943718
       }
     },
-    "displayName": "Meta: Muse Spark 1.2 Contributor",
+    "displayName": "Muse Spark 1.2 Contributor",
     "reasoning": true,
     "parent": "meta/muse-spark-1.2",
     "max_input_tokens": 1048576,
@@ -45522,7 +45522,7 @@
         "max_output_tokens": 16384
       }
     },
-    "displayName": "Meta: Muse Glimmer 30B",
+    "displayName": "Muse Glimmer 30B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 16384,
@@ -45543,7 +45543,7 @@
         "max_output_tokens": 943718
       }
     },
-    "displayName": "Meta: Muse Spark 1.2",
+    "displayName": "Muse Spark 1.2",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 943718,
@@ -45564,7 +45564,7 @@
         "max_output_tokens": 943718
       }
     },
-    "displayName": "Meta: Muse Spark 1.1",
+    "displayName": "Muse Spark 1.1",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 943718,
@@ -45585,7 +45585,7 @@
         "max_output_tokens": 524288
       }
     },
-    "displayName": "Meta: Muse Ember",
+    "displayName": "Muse Ember",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 524288,

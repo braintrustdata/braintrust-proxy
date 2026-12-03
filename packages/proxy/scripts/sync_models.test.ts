@@ -977,6 +977,20 @@ describe("isFieldManuallyPreserved", () => {
     ).toBe(true);
   });
 
+  it.each([
+    "gpt-5.6-sol",
+    "gpt-5.6",
+    "daybreak-blue-latest",
+    "gpt-daybreak-blue-latest",
+  ])("preserves only the default cache-write price for %s", (name) => {
+    expect(SYNC_PRESERVED_FIELDS[name]).toEqual([
+      "input_cache_write_cost_per_mil_tokens",
+    ]);
+    expect(
+      isFieldManuallyPreserved(name, "input_cache_write_cost_per_mil_tokens"),
+    ).toBe(true);
+  });
+
   it("does not preserve fields outside the override list", () => {
     // LiteLLM already reports the documented input cap for both models.
     expect(isFieldManuallyPreserved("gpt-5", "max_input_tokens")).toBe(false);

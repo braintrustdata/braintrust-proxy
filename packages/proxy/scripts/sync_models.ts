@@ -77,6 +77,9 @@ const GPT5_PRO_FIELDS = [
 const CACHE_READ_FIELD = [
   "input_cache_read_cost_per_mil_tokens",
 ] as const satisfies ReadonlyArray<keyof ModelSpec>;
+const CACHE_WRITE_FIELD = [
+  "input_cache_write_cost_per_mil_tokens",
+] as const satisfies ReadonlyArray<keyof ModelSpec>;
 
 export const SYNC_PRESERVED_FIELDS: Record<
   string,
@@ -142,6 +145,12 @@ export const SYNC_PRESERVED_FIELDS: Record<
   "gpt-5.4-2026-03-05": GPT5_INPUT_FIELDS,
   "gpt-5.5": GPT5_INPUT_FIELDS,
   "gpt-5.5-2026-04-23": GPT5_INPUT_FIELDS,
+  // Keep the catalog's $5/M default cache-write price for GPT-5.6 Sol and
+  // its aliases in line with the $5/M 30-minute rate. LiteLLM lists $6.25/M.
+  "gpt-5.6-sol": CACHE_WRITE_FIELD,
+  "gpt-5.6": CACHE_WRITE_FIELD,
+  "daybreak-blue-latest": CACHE_WRITE_FIELD,
+  "gpt-daybreak-blue-latest": CACHE_WRITE_FIELD,
   // GPT-5 Pro tier has no cached-input pricing per OpenAI, but LiteLLM keeps
   // re-adding a $3/M cache-read. Preserve that field as well as the input cap.
   "gpt-5.4-pro": GPT5_PRO_FIELDS,

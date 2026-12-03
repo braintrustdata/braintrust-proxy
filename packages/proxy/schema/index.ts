@@ -549,6 +549,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "tencent/hy4-preview": ["openrouter"],
   "qwen/qwen3.8-flash": ["openrouter"],
   "z-ai/glm-5.3-flash": ["relace", "openrouter"],
+  "z-ai/glm-5.4": ["openrouter"],
   "meta/muse-spark-1.2-contributor": ["openrouter"],
   "deepseek/deepseek-v4-flash-vision-exp": ["openrouter"],
   "tencent/hy-mt2-7b": ["openrouter"],

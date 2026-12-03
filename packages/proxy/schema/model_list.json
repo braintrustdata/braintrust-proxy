@@ -42387,6 +42387,27 @@
       "openrouter"
     ]
   },
+  "minimax/minimax-m4": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.8,
+    "output_cost_per_mil_tokens": 3.1,
+    "input_cache_read_cost_per_mil_tokens": 0.05,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 524288
+      }
+    },
+    "displayName": "MiniMax M4",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 524288,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
   "z-ai/glm-5.3-prime": {
     "format": "openai",
     "flavor": "chat",

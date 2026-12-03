@@ -175,6 +175,7 @@ describe("dynamic model pricing", () => {
   });
 
   it("keeps the static catalog when a remote alias has no target", async () => {
+    const staticCatalog = getAvailableModels();
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.stubGlobal(
       "fetch",
@@ -193,9 +194,7 @@ describe("dynamic model pricing", () => {
     await refreshModels("https://control-plane.example");
 
     expect(getAvailableModels()["remote-model"]).toBeUndefined();
-    expect(
-      getAvailableModels()["gpt-6.1-sol"].pricing?.openai?.priority,
-    ).toEqual(getAvailableModels()["gpt-6.1-sol"].pricing?.openai?.fast);
+    expect(getAvailableModels()).toEqual(staticCatalog);
     expect(globalThis._proxy_cachedModels).toBeNull();
     expect(globalThis._proxy_cacheTimestamp).toBeNull();
   });

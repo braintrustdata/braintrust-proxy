@@ -4,7 +4,6 @@ import {
   getSupportedMediaTypes,
   isImageMediaType,
   isTextBasedMediaType,
-  getAvailableModels,
   type ModelFormat,
 } from "./index";
 
@@ -61,16 +60,17 @@ describe("media-types helpers for playground file upload validation", () => {
   });
 
   describe("frontend playground file upload scenario", () => {
-    function getModelFormat(modelName: string): ModelFormat | undefined {
-      const models = getAvailableModels();
-      return models[modelName]?.format;
-    }
+    const formatsByModel = new Map<string, ModelFormat>([
+      ["openai-model", "openai"],
+      ["google-model", "google"],
+      ["anthropic-model", "anthropic"],
+    ]);
 
     function canUploadFile(
       file: { name: string; type: string },
       modelName: string,
     ): { allowed: boolean; reason?: string; allowedTypes?: Set<string> } {
-      const format = getModelFormat(modelName);
+      const format = formatsByModel.get(modelName);
       if (!format) {
         return { allowed: false, reason: `Unknown model: ${modelName}` };
       }
@@ -92,39 +92,39 @@ describe("media-types helpers for playground file upload validation", () => {
       return { allowed: true, allowedTypes };
     }
 
-    it("should allow PDF upload when using gpt-5-mini (openai format)", () => {
+    it("should allow PDF upload for OpenAI format", () => {
       const pdfFile = { name: "document.pdf", type: "application/pdf" };
-      const result = canUploadFile(pdfFile, "gpt-5-mini");
+      const result = canUploadFile(pdfFile, "openai-model");
       expect(result.allowed).toBe(true);
       expect(result.allowedTypes?.has("application/pdf")).toBe(true);
     });
 
-    it("should reject video upload when using gpt-5-mini (openai format)", () => {
+    it("should reject video upload for OpenAI format", () => {
       const videoFile = { name: "video.mp4", type: "video/mp4" };
-      const result = canUploadFile(videoFile, "gpt-5-mini");
+      const result = canUploadFile(videoFile, "openai-model");
       expect(result.allowed).toBe(false);
       expect(result.reason).toContain("not supported by openai");
       expect(result.allowedTypes?.has("video/mp4")).toBe(false);
     });
 
-    it("should allow video upload when using gemini-2.5-flash (google format)", () => {
+    it("should allow video upload for Google format", () => {
       const videoFile = { name: "video.mp4", type: "video/mp4" };
-      const result = canUploadFile(videoFile, "gemini-2.5-flash");
+      const result = canUploadFile(videoFile, "google-model");
       expect(result.allowed).toBe(true);
       expect(result.allowedTypes?.has("video/mp4")).toBe(true);
       expect(result.allowedTypes?.has("audio/mp3")).toBe(true);
     });
 
-    it("should allow text/markdown upload for claude-sonnet-4-5 (anthropic format)", () => {
+    it("should allow text/markdown upload for Anthropic format", () => {
       const markdownFile = { name: "readme.md", type: "text/markdown" };
-      const result = canUploadFile(markdownFile, "claude-sonnet-4-5");
+      const result = canUploadFile(markdownFile, "anthropic-model");
       expect(result.allowed).toBe(true);
       expect(result.allowedTypes?.has("text/markdown")).toBe(true);
     });
 
     it("should reject text/markdown upload for gpt-5-mini (openai format)", () => {
       const markdownFile = { name: "readme.md", type: "text/markdown" };
-      const result = canUploadFile(markdownFile, "gpt-5-mini");
+      const result = canUploadFile(markdownFile, "openai-model");
       expect(result.allowed).toBe(false);
       expect(result.reason).toContain("text/markdown is not supported");
       expect(result.allowedTypes?.has("text/markdown")).toBe(false);
@@ -141,7 +141,7 @@ describe("media-types helpers for playground file upload validation", () => {
     it("should provide allowedTypes for building file input accept attribute", () => {
       const result = canUploadFile(
         { name: "any.txt", type: "text/plain" },
-        "gemini-2.5-flash",
+        "google-model",
       );
       expect(result.allowedTypes).toBeDefined();
       const acceptAttribute = [...result.allowedTypes!].join(",");

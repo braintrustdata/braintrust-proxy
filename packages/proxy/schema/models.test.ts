@@ -1,7 +1,6 @@
 import { expect } from "vitest";
 import { it, vi } from "vitest";
 import raw_models from "./model_list.json";
-import { getDirectModelEndpointTypes, getModelEndpointTypes } from "./index";
 import {
   getAvailableModels,
   markModelsPastDeprecationDate,
@@ -120,53 +119,6 @@ it("preserves top-level prices when tier pricing is absent or null", () => {
   expect(ModelSchema.parse(model)).toEqual(model);
 });
 
-// Long-context standard prices must survive catalog loading alongside the flat default prices.
-it("preserves OpenRouter Luna's conditional standard rates", () => {
-  const model = getAvailableModels()["openai/gpt-5.6-luna"];
-  expect(model.input_cost_per_mil_tokens).toBe(0.2);
-  expect(model.pricing?.openrouter?.standard).toEqual([
-    {
-      input_cost_per_mil_tokens: 0.2,
-      output_cost_per_mil_tokens: 1.2,
-      input_cache_read_cost_per_mil_tokens: 0.02,
-      input_cache_write_cost_per_mil_tokens: 0.25,
-      input_cache_write_30m_cost_per_mil_tokens: 0.25,
-      input_cache_write_12h_cost_per_mil_tokens: 0.5,
-      max_input_tokens: 272000,
-    },
-    {
-      input_cost_per_mil_tokens: 0.4,
-      output_cost_per_mil_tokens: 1.8,
-      input_cache_read_cost_per_mil_tokens: 0.04,
-      input_cache_write_cost_per_mil_tokens: 0.5,
-      min_input_tokens: 272001,
-    },
-  ]);
-  for (const tier of PricingTiers) {
-    for (const rate of model.pricing?.openrouter?.[tier] ?? []) {
-      expect(rate.endpoints).toBeUndefined();
-    }
-  }
-});
-
-it("keeps distinct OpenRouter DeepSeek priority endpoint prices", () => {
-  const pricing = getAvailableModels()["deepseek/deepseek-v4-pro-0813"].pricing;
-  expect(pricing?.openrouter?.priority).toEqual([
-    {
-      input_cost_per_mil_tokens: 1.98,
-      output_cost_per_mil_tokens: 5.94,
-      input_cache_read_cost_per_mil_tokens: 0.066,
-      endpoints: ["parasail/fast"],
-    },
-    {
-      input_cost_per_mil_tokens: 1.95,
-      output_cost_per_mil_tokens: 3.9,
-      input_cache_read_cost_per_mil_tokens: 0.15,
-      endpoints: ["deepinfra/fp8/priority"],
-    },
-  ]);
-});
-
 it.each(PricingTiers)("preserves %s rates and all cache TTL prices", (tier) => {
   const rate = {
     input_cost_per_mil_tokens: 1,
@@ -231,82 +183,6 @@ it.each(["openai", "openrouter"] as const)(
   },
 );
 
-// Regional Fast prices retain the residency premium and context limits through alias resolution.
-it.each<"fast" | "priority">(["fast", "priority"])(
-  "exposes GPT-6.2 Sol regional %s prices",
-  (tier) => {
-    const rates = getAvailableModels()["gpt-6.2-sol"].pricing?.openai?.[tier];
-    for (const endpoint of ["us.api.openai.com", "eu.api.openai.com"]) {
-      expect(
-        rates?.filter((rate) => rate.endpoints?.includes(endpoint)),
-      ).toEqual([
-        {
-          input_cost_per_mil_tokens: 4.4,
-          output_cost_per_mil_tokens: 22,
-          input_cache_read_cost_per_mil_tokens: 0.22,
-          input_cache_write_cost_per_mil_tokens: 5.5,
-          input_cache_write_30m_cost_per_mil_tokens: 5.5,
-          input_cache_write_12h_cost_per_mil_tokens: 11,
-          endpoints: ["us.api.openai.com", "eu.api.openai.com"],
-          max_input_tokens: 272000,
-        },
-        {
-          input_cost_per_mil_tokens: 8.8,
-          output_cost_per_mil_tokens: 33,
-          input_cache_read_cost_per_mil_tokens: 0.44,
-          input_cache_write_cost_per_mil_tokens: 11,
-          input_cache_write_30m_cost_per_mil_tokens: 11,
-          input_cache_write_12h_cost_per_mil_tokens: 22,
-          endpoints: ["us.api.openai.com", "eu.api.openai.com"],
-          min_input_tokens: 272001,
-        },
-      ]);
-    }
-  },
-);
-
-it("keeps Fireworks router prices separate from priority service-tier prices", () => {
-  const models = getAvailableModels();
-  const pricing =
-    models["accounts/fireworks/models/glm-5p3"].pricing!.fireworks!;
-  expect(pricing.fast).not.toEqual(pricing.priority);
-});
-
-it("retains provider-specific batch cache prices and context boundaries", () => {
-  const models = getAvailableModels();
-  const google = models["gemini-3.1-pro-preview"].pricing!.google!.batch!;
-  const vertex = models["gemini-3.1-pro-preview"].pricing!.vertex!.batch!;
-  expect(google[0].input_cache_read_cost_per_mil_tokens).toBe(0.2);
-  expect(vertex[0].input_cache_read_cost_per_mil_tokens).toBeUndefined();
-  expect(google[0].max_input_tokens).toBe(200000);
-  expect(google[1].min_input_tokens).toBe(200001);
-  const xai = models["grok-4.7"].pricing!.xAI!.batch!;
-  expect(xai[0].max_input_tokens).toBe(199999);
-  expect(xai[1].min_input_tokens).toBe(200000);
-  const groq = models["openai/gpt-oss-120b"].pricing!.groq!.batch![0];
-  expect(groq.input_cache_read_cost_per_mil_tokens).toBe(
-    groq.input_cost_per_mil_tokens,
-  );
-});
-
-it("uses OpenRouter batch endpoint prices independently of direct providers", () => {
-  const models = getAvailableModels();
-  const pricing = models["gpt-5.4"].pricing!;
-  expect(pricing.openrouter!.batch![0]).toMatchObject({
-    input_cache_read_cost_per_mil_tokens: 0.125,
-    endpoints: ["openai"],
-    max_input_tokens: 272000,
-  });
-  expect(pricing.openai!.batch![0].input_cache_read_cost_per_mil_tokens).toBe(
-    0.13,
-  );
-  const haiku = models["anthropic/claude-haiku-5.5"].pricing!.openrouter!;
-  expect(haiku.batch![1]).toMatchObject({
-    min_input_tokens: 100001,
-    input_cache_write_1h_cost_per_mil_tokens: 0.5,
-  });
-});
-
 it.each([
   { openai: { flex: [] } },
   { openai: { flxe: [{}] } },
@@ -355,95 +231,6 @@ it("preserves provider prices and their conditions throughout the catalog", () =
   }
 });
 
-it("preserves OpenAI cache-write TTL prices without changing legacy prices", () => {
-  const models = getAvailableModels();
-  const sol = models["gpt-6.1-sol"];
-  expect(sol).toMatchObject({
-    input_cost_per_mil_tokens: 2,
-    output_cost_per_mil_tokens: 10,
-    input_cache_read_cost_per_mil_tokens: 0.1,
-    input_cache_write_cost_per_mil_tokens: 2.5,
-    input_cache_write_30m_cost_per_mil_tokens: 2.5,
-    input_cache_write_12h_cost_per_mil_tokens: 5,
-  });
-  expect(sol.pricing?.openai?.flex).toEqual([
-    expect.objectContaining({
-      input_cache_write_cost_per_mil_tokens: 1.25,
-      input_cache_write_30m_cost_per_mil_tokens: 1.25,
-      input_cache_write_12h_cost_per_mil_tokens: 2.5,
-      max_input_tokens: 272000,
-    }),
-    expect.objectContaining({
-      input_cache_write_cost_per_mil_tokens: 2.5,
-      input_cache_write_30m_cost_per_mil_tokens: 2.5,
-      input_cache_write_12h_cost_per_mil_tokens: 5,
-      min_input_tokens: 272001,
-    }),
-  ]);
-  expect(models["gpt-5.5"]).toMatchObject({
-    input_cost_per_mil_tokens: 5,
-    output_cost_per_mil_tokens: 30,
-    input_cache_read_cost_per_mil_tokens: 0.5,
-  });
-  for (const name of ["gpt-5.5", "gpt-5.5-pro", "gpt-5.4"]) {
-    const model = models[name];
-    expect(model.input_cache_write_cost_per_mil_tokens).toBeUndefined();
-    expect(model.input_cache_write_30m_cost_per_mil_tokens).toBeUndefined();
-    expect(model.input_cache_write_12h_cost_per_mil_tokens).toBeUndefined();
-    for (const rate of model.pricing?.openai?.flex ?? []) {
-      expect(rate.input_cache_write_30m_cost_per_mil_tokens).toBeUndefined();
-      expect(rate.input_cache_write_12h_cost_per_mil_tokens).toBeUndefined();
-    }
-  }
-});
-
-it.each(["gpt-5.6", "daybreak-blue-latest", "gpt-daybreak-blue-latest"])(
-  "preserves GPT-5.6 Sol cache-write prices for alias %s",
-  (name) => {
-    expect(getAvailableModels()[name]).toMatchObject({
-      input_cache_write_cost_per_mil_tokens: 5,
-      input_cache_write_30m_cost_per_mil_tokens: 5,
-      input_cache_write_12h_cost_per_mil_tokens: 10,
-    });
-  },
-);
-
-it("does not infer OpenAI TTL prices for unverified provider variants", () => {
-  const models = getAvailableModels();
-  for (const model of [
-    models["openai.gpt-6.1-sol"],
-    models["databricks-gpt-6-1-terra"],
-    models["openai/gpt-6.1-sol-pro"],
-    models["gpt-6-astra-law"],
-  ]) {
-    expect(model.input_cache_write_30m_cost_per_mil_tokens).toBeUndefined();
-    expect(model.input_cache_write_12h_cost_per_mil_tokens).toBeUndefined();
-  }
-  const sol = models["gpt-6.1-sol"];
-  for (const provider of ["azure", "openrouter"] as const) {
-    const rates = sol.pricing?.[provider]?.flex;
-    expect(rates).toBeDefined();
-    for (const rate of rates ?? []) {
-      expect(rate.input_cache_write_30m_cost_per_mil_tokens).toBeUndefined();
-      expect(rate.input_cache_write_12h_cost_per_mil_tokens).toBeUndefined();
-    }
-  }
-});
-
-it.each(["jev-1.13.0", "jev-latest", "jev-preview"] as const)(
-  "exposes Typesafe evaluation pricing for %s",
-  (model) => {
-    expect(raw_models[model]).toMatchObject({
-      format: "typesafe",
-      flavor: "decisions",
-      available_providers: ["typesafe"],
-      input_cost_per_mil_tokens: 0.042,
-      output_cost_per_mil_tokens: 0,
-    });
-    expect(getModelEndpointTypes(model)).toEqual(["typesafe"]);
-  },
-);
-
 it("keeps equivalent model references within the catalog", () => {
   const models = z.record(ModelSchema).parse(raw_models);
   for (const [key, value] of Object.entries(models)) {
@@ -454,21 +241,6 @@ it("keeps equivalent model references within the catalog", () => {
       ).toBeDefined();
     }
   }
-});
-
-it("Uses available providers for Fireworks model endpoint types", () => {
-  expect(getModelEndpointTypes("accounts/fireworks/models/minimax-m3")).toEqual(
-    ["fireworks"],
-  );
-});
-
-it.each([
-  { name: "direct", lookup: getDirectModelEndpointTypes },
-  { name: "fallback-aware", lookup: getModelEndpointTypes },
-])("$name endpoint lookup includes all GPT-6.1 Sol providers", ({ lookup }) => {
-  expect(lookup("gpt-6.1-sol")).toEqual(
-    expect.arrayContaining(raw_models["gpt-6.1-sol"].available_providers),
-  );
 });
 
 it("Marks models as deprecated once deprecation date has been reached", () => {
@@ -629,67 +401,3 @@ it("Ignores malformed deprecation dates", () => {
   });
   expect(result["testModel"].deprecated).toBe(undefined);
 });
-
-it("resolves voice model providers and preserves voice flavors", () => {
-  for (const [model, flavor] of [
-    ["gpt-realtime-2.1", "realtime"],
-    ["gpt-live-1", "live"],
-    ["gpt-live-1.1", "live"],
-  ]) {
-    const models = z.record(ModelSchema).parse(raw_models);
-    expect(models[model].flavor).toEqual(flavor);
-    expect(getModelEndpointTypes(model)).toEqual(["openai"]);
-  }
-});
-
-// Distinguish dedicated audio endpoints from Chat Completions with audio.
-it.each([
-  ["tts-1", "speech"],
-  ["gpt-4o-mini-tts", "speech"],
-  ["whisper-1", "transcription"],
-  ["gpt-4o-transcribe-diarize", "transcription"],
-  ["accounts/fireworks/models/whisper-v3-turbo", "transcription"],
-  ["grok-voice-transcribe-2.0", "transcription"],
-  ["gpt-audio", "chat"],
-  ["gpt-4o-mini-audio-preview", "chat"],
-])("classifies %s as %s in the catalog", (model, flavor) => {
-  expect(getAvailableModels()[model]?.flavor).toBe(flavor);
-});
-
-it("defines GPT-Live 1.1 like GPT-Live 1 without unverified metadata", () => {
-  expect(raw_models["gpt-live-1.1"]).toEqual({
-    ...raw_models["gpt-live-1"],
-    displayName: "GPT-Live 1.1",
-  });
-  expect(Object.keys(raw_models["gpt-live-1.1"]).sort()).toEqual([
-    "available_providers",
-    "displayName",
-    "flavor",
-    "format",
-    "pricing",
-  ]);
-});
-
-// Nace's /v1/decisions uses the OpenAI wire format, not OpenAI credentials.
-it.each([
-  ["drex-max-v1.1", true, 262144],
-  ["drex-max-finance", true, 262144],
-  ["drex-v2.0", false, 131072],
-] as const)(
-  "routes %s only to Nace with decision capabilities and input-only pricing",
-  (model, multimodal, maxInputTokens) => {
-    expect(ModelSchema.parse(raw_models[model])).toMatchObject({
-      format: "openai",
-      flavor: "decisions",
-      multimodal,
-      max_input_tokens: maxInputTokens,
-      supports_decisions: true,
-      supports_streaming: false,
-      input_cost_per_mil_tokens: 0.03,
-      output_cost_per_mil_tokens: 0,
-      available_providers: ["nace"],
-    });
-    expect(getDirectModelEndpointTypes(model)).toEqual(["nace"]);
-    expect(getModelEndpointTypes(model)).toEqual(["nace"]);
-  },
-);

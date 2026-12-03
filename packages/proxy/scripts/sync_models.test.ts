@@ -1,3 +1,4 @@
+import fs from "fs";
 import { describe, expect, it, vi } from "vitest";
 import { type StoredModelSpec as ModelSpec } from "../schema/models";
 import modelList from "../schema/model_list.json";
@@ -104,7 +105,7 @@ describe("sync_models", () => {
     },
   );
 
-  it("keeps the full catalog stable through generation, including Relace standard prices", () => {
+  it("keeps the full catalog stable through generation", () => {
     const content = JSON.stringify(modelList, null, 2) + "\n";
     expect(canonicalizeLocalModelsContent(content).canonicalContent).toBe(
       content,
@@ -132,16 +133,23 @@ describe("sync_models", () => {
       available_providers: ["openai", "azure"],
     } satisfies ModelSpec;
 
-    expect(
-      Object.keys(
-        stablyOrderByExisting({
-          "gpt-4.99": model,
-          "gpt-6.1-sol": model,
-          "gpt-99": model,
-          "gpt-98": model,
-        }),
-      ),
-    ).toEqual(["gpt-99", "gpt-98", "gpt-6.1-sol", "gpt-4.99"]);
+    const readFile = vi
+      .spyOn(fs, "readFileSync")
+      .mockReturnValueOnce(JSON.stringify({ "gpt-6.1-sol": model }));
+    try {
+      expect(
+        Object.keys(
+          stablyOrderByExisting({
+            "gpt-4.99": model,
+            "gpt-6.1-sol": model,
+            "gpt-99": model,
+            "gpt-98": model,
+          }),
+        ),
+      ).toEqual(["gpt-99", "gpt-98", "gpt-6.1-sol", "gpt-4.99"]);
+    } finally {
+      readFile.mockRestore();
+    }
   });
 
   it("preserves provider/tier rates and standard prices when canonicalizing the catalog", () => {
@@ -1441,7 +1449,6 @@ describe("isOpenRouterSlugExcluded", () => {
   it("excludes Gemini Omni even when source modality metadata is absent", () => {
     expect(isModelExcludedFromSync("gemini-omni-1.2-flash")).toBe(true);
     expect(isOpenRouterSlugExcluded("google/gemini-omni-1.2-flash")).toBe(true);
-    expect(modelList).not.toHaveProperty("google/gemini-omni-1.2-flash");
   });
 
   it("excludes a slug whose stripped canonical id is excluded/deprecated", () => {

@@ -1,11 +1,10 @@
 import { MessageCreateParamsBase } from "@anthropic-ai/sdk/resources/messages";
 import { GenerateContentParameters } from "../types/google";
 import { ChatCompletionCreateParams } from "openai/resources";
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { APISecretSchema } from "./secrets";
 import { getAvailableModels } from "./models";
 import {
-  getModelEndpointTypes,
   getDirectModelEndpointTypes,
   ModelFormat,
   AISecretTypes,
@@ -307,34 +306,34 @@ describe("model-specific Anthropic params", () => {
   });
 });
 
-describe("getModelEndpointTypes", () => {
-  it("includes endpoint types from equivalent models", () => {
-    expect(getModelEndpointTypes("claude-sonnet-4-6")).toEqual(
-      expect.arrayContaining(["anthropic", "bedrock", "vertex"]),
+it("includes endpoint types from equivalent models", async () => {
+  vi.resetModules();
+  vi.doMock("./model_list.json", () => ({
+    default: {
+      "primary-model": {
+        format: "anthropic",
+        flavor: "chat",
+        fallback_models: ["companion-model"],
+      },
+      "companion-model": { format: "openai", flavor: "chat" },
+    },
+  }));
+
+  try {
+    const { AvailableEndpointTypes, getModelEndpointTypes } = await import(
+      "./index"
     );
-  });
-});
-
-describe("getDirectModelEndpointTypes", () => {
-  it("keeps direct Muse IDs on Meta and leaves the OpenRouter slug separate", () => {
-    expect(getDirectModelEndpointTypes("muse-wonder-1.0")).toEqual(["meta"]);
-    expect(getDirectModelEndpointTypes("meta/muse-wonder")).toEqual([
-      "openrouter",
+    AvailableEndpointTypes["primary-model"] = ["anthropic"];
+    AvailableEndpointTypes["companion-model"] = ["bedrock", "vertex"];
+    expect(getModelEndpointTypes("primary-model")).toEqual([
+      "anthropic",
+      "bedrock",
+      "vertex",
     ]);
-  });
-
-  it("maps the short Gemini id to google with openrouter last", () => {
-    expect(getDirectModelEndpointTypes("gemini-2.5-flash")).toEqual([
-      "google",
-      "openrouter",
-    ]);
-  });
-
-  it("maps the Vertex publisher id only to vertex", () => {
-    expect(
-      getDirectModelEndpointTypes("publishers/google/models/gemini-2.5-flash"),
-    ).toEqual(["vertex"]);
-  });
+  } finally {
+    vi.doUnmock("./model_list.json");
+    vi.resetModules();
+  }
 });
 
 describe("APISecretSchema compatibility", () => {

@@ -45380,7 +45380,7 @@
         ]
       }
     },
-    "displayName": "Meta: Muse Ember 1.0",
+    "displayName": "Muse Ember 1.0",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 524288,

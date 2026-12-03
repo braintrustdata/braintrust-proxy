@@ -586,6 +586,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "moonshotai/kimi-k2.7-code": ["openrouter"],
   "qwen/qwen3.7-plus": ["openrouter"],
   "minimax/minimax-m3": ["openrouter"],
+  "minimax/minimax-m4": ["openrouter"],
   "stepfun/step-3.7-flash": ["openrouter"],
   "anthropic/claude-opus-4.8": ["openrouter"],
   "qwen/qwen3.7-max": ["openrouter"],

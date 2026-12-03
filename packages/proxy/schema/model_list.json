@@ -42511,6 +42511,21 @@
       "openrouter"
     ]
   },
+  "z-ai/glm-5.4": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.4,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.26,
+    "displayName": "GLM 5.4",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 943718,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
   "z-ai/glm-5.3": {
     "format": "openai",
     "flavor": "chat",

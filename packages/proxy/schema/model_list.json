@@ -32326,7 +32326,6 @@
   "gemini-4-live-translate": {
     "format": "google",
     "flavor": "live",
-    "multimodal": true,
     "input_audio_cost_per_mil_tokens": 3.5,
     "output_audio_cost_per_mil_tokens": 21,
     "providers": {

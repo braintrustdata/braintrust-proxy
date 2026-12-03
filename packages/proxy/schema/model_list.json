@@ -5592,19 +5592,6 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 10,
     "output_cost_per_mil_tokens": 30,
-    "pricing": {
-      "openrouter": {
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 5,
-            "output_cost_per_mil_tokens": 15,
-            "endpoints": [
-              "openai"
-            ]
-          }
-        ]
-      }
-    },
     "providers": {
       "openai": {
         "deprecation_date": "2026-04-22",
@@ -5616,18 +5603,19 @@
         "max_output_tokens": 4096
       },
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 128000,
         "max_output_tokens": 4096
       }
     },
     "displayName": "GPT-4 Turbo",
     "deprecation_date": "2026-04-22",
+    "retired": false,
     "max_input_tokens": 128000,
     "max_output_tokens": 4096,
     "available_providers": [
       "openai",
-      "azure",
-      "openrouter"
+      "azure"
     ]
   },
   "gpt-4o": {
@@ -6473,6 +6461,7 @@
         "max_output_tokens": 4096
       },
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 16385,
         "max_output_tokens": 4096
       }
@@ -6480,12 +6469,12 @@
     "displayName": "GPT 3.5T",
     "deprecated": true,
     "deprecation_date": "2026-04-22",
+    "retired": false,
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
       "openai",
-      "azure",
-      "openrouter"
+      "azure"
     ]
   },
   "gpt-3.5-turbo-instruct": {
@@ -6704,18 +6693,6 @@
             ]
           }
         ]
-      },
-      "openrouter": {
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 0.55,
-            "output_cost_per_mil_tokens": 2.2,
-            "input_cache_read_cost_per_mil_tokens": 0.1375,
-            "endpoints": [
-              "openai"
-            ]
-          }
-        ]
       }
     },
     "providers": {
@@ -6729,6 +6706,7 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
       }
@@ -6736,12 +6714,12 @@
     "displayName": "o4-mini",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
+    "retired": false,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
       "openai",
-      "azure",
-      "openrouter"
+      "azure"
     ]
   },
   "o4-mini-deep-research": {
@@ -6943,20 +6921,6 @@
     "input_cost_per_mil_tokens": 1.1,
     "output_cost_per_mil_tokens": 4.4,
     "input_cache_read_cost_per_mil_tokens": 0.55,
-    "pricing": {
-      "openrouter": {
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 0.55,
-            "output_cost_per_mil_tokens": 2.2,
-            "input_cache_read_cost_per_mil_tokens": 0.275,
-            "endpoints": [
-              "openai"
-            ]
-          }
-        ]
-      }
-    },
     "providers": {
       "openai": {
         "deprecation_date": "2026-04-22",
@@ -6968,6 +6932,7 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
       }
@@ -6975,12 +6940,12 @@
     "displayName": "o3 mini",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
+    "retired": false,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
       "openai",
-      "azure",
-      "openrouter"
+      "azure"
     ]
   },
   "o3-pro": {
@@ -7140,6 +7105,7 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
       }
@@ -7147,12 +7113,12 @@
     "displayName": "o1",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
+    "retired": false,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
       "openai",
-      "azure",
-      "openrouter"
+      "azure"
     ]
   },
   "o1-pro": {
@@ -7172,6 +7138,7 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
       }
@@ -7179,12 +7146,12 @@
     "displayName": "o1 Pro",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
+    "retired": false,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
       "openai",
-      "azure",
-      "openrouter"
+      "azure"
     ]
   },
   "o1-pro-2025-03-19": {
@@ -34187,33 +34154,6 @@
           }
         ]
       },
-      "openrouter": {
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 0.15,
-            "output_cost_per_mil_tokens": 1.25,
-            "input_cache_read_cost_per_mil_tokens": 0.015,
-            "input_cache_write_cost_per_mil_tokens": 0.1916666666666667,
-            "endpoints": [
-              "google-ai-studio/flex"
-            ]
-          }
-        ],
-        "priority": {
-          "alias": "fast"
-        },
-        "fast": [
-          {
-            "input_cost_per_mil_tokens": 0.54,
-            "output_cost_per_mil_tokens": 4.5,
-            "input_cache_read_cost_per_mil_tokens": 0.054,
-            "input_cache_write_cost_per_mil_tokens": 0.69,
-            "endpoints": [
-              "google-ai-studio/priority"
-            ]
-          }
-        ]
-      },
       "vertex": {
         "standard": [
           {
@@ -34288,8 +34228,7 @@
     "max_output_tokens": 65535,
     "available_providers": [
       "google",
-      "vertex",
-      "openrouter"
+      "vertex"
     ]
   },
   "gemini-2.5-flash-image": {
@@ -34623,55 +34562,6 @@
           }
         ]
       },
-      "openrouter": {
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 0.625,
-            "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.0625,
-            "input_cache_write_cost_per_mil_tokens": 0.8125,
-            "endpoints": [
-              "google-ai-studio/flex"
-            ],
-            "max_input_tokens": 200000
-          },
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 7.5,
-            "input_cache_read_cost_per_mil_tokens": 0.125,
-            "input_cache_write_cost_per_mil_tokens": 1.4375,
-            "endpoints": [
-              "google-ai-studio/flex"
-            ],
-            "min_input_tokens": 200001
-          }
-        ],
-        "priority": {
-          "alias": "fast"
-        },
-        "fast": [
-          {
-            "input_cost_per_mil_tokens": 2.25,
-            "output_cost_per_mil_tokens": 18,
-            "input_cache_read_cost_per_mil_tokens": 0.225,
-            "input_cache_write_cost_per_mil_tokens": 2.925,
-            "endpoints": [
-              "google-ai-studio/priority"
-            ],
-            "max_input_tokens": 200000
-          },
-          {
-            "input_cost_per_mil_tokens": 4.5,
-            "output_cost_per_mil_tokens": 27,
-            "input_cache_read_cost_per_mil_tokens": 0.45,
-            "input_cache_write_cost_per_mil_tokens": 5.175,
-            "endpoints": [
-              "google-ai-studio/priority"
-            ],
-            "min_input_tokens": 200001
-          }
-        ]
-      },
       "vertex": {
         "standard": [
           {
@@ -34761,8 +34651,7 @@
     "max_output_tokens": 65535,
     "available_providers": [
       "google",
-      "vertex",
-      "openrouter"
+      "vertex"
     ]
   },
   "gemini-embedding-2": {
@@ -39467,17 +39356,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.02,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 131072,
         "max_output_tokens": 32768
       }
     },
     "displayName": "DeepSeek R1T2 Chimera",
     "reasoning": true,
-    "max_input_tokens": 131072,
-    "max_output_tokens": 32768,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "motif-technologies/motif-3": {
     "format": "openai",
@@ -39528,17 +39415,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.024,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 235929
       }
     },
     "displayName": "Nex-N2.6",
     "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 235929,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "baidu/ernie-light-dt-1.0-intl": {
     "format": "openai",
@@ -39685,17 +39570,15 @@
     "output_cost_per_mil_tokens": 2.5,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 32000,
         "max_output_tokens": 4096
       }
     },
     "displayName": "Moondream 3.1",
     "reasoning": true,
-    "max_input_tokens": 32000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "moondream/moondream3-preview": {
     "format": "openai",
@@ -39705,17 +39588,15 @@
     "output_cost_per_mil_tokens": 2.5,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 32000,
         "max_output_tokens": 4096
       }
     },
     "displayName": "Moondream 3 Preview",
     "reasoning": true,
-    "max_input_tokens": 32000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "reflection/beam-1.0-501b-a23b": {
     "format": "openai",
@@ -40237,16 +40118,14 @@
     "output_cost_per_mil_tokens": 0.85,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 131072,
         "max_output_tokens": 16384
       }
     },
     "displayName": "Llama 3.1 Euryale 70B v2.2",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 16384,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "microsoft/phi-4": {
     "format": "openai",
@@ -40268,11 +40147,14 @@
     },
     "providers": {
       "openrouter": {
+        "retirement_date": "2026-12-31",
         "max_input_tokens": 4096,
         "max_output_tokens": 14745
       }
     },
     "displayName": "Phi 4",
+    "retired": false,
+    "retirement_date": "2026-12-31",
     "max_input_tokens": 4096,
     "max_output_tokens": 14745,
     "available_providers": [
@@ -40873,17 +40755,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.005,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 524288,
         "max_output_tokens": 131072
       }
     },
     "displayName": "Solar Mini 4",
     "reasoning": true,
-    "max_input_tokens": 524288,
-    "max_output_tokens": 131072,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "upstage/solar-pro4": {
     "format": "openai",
@@ -42052,17 +41932,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.003,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 250000
       }
     },
     "displayName": "Ling 3.0 Tiny",
     "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 250000,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "inclusionai/lingsante-3.1-air-vl": {
     "format": "openai",
@@ -42088,6 +41966,7 @@
     "input_cache_read_cost_per_mil_tokens": 0.06,
     "displayName": "Ling 3.2 Flash",
     "reasoning": true,
+    "retired": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -42143,17 +42022,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.1,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 32768
       }
     },
     "displayName": "Step 5 Preview",
     "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "stepfun/step-3.5-flash": {
     "format": "openai",
@@ -45732,16 +45609,14 @@
     "output_cost_per_mil_tokens": 2.5,
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 98304
       }
     },
     "displayName": "Kimi K2 0905",
-    "max_input_tokens": 262144,
-    "max_output_tokens": 98304,
-    "available_providers": [
-      "openrouter"
-    ]
+    "retired": true,
+    "available_providers": []
   },
   "moonshotai/kimi-k2-thinking": {
     "format": "openai",

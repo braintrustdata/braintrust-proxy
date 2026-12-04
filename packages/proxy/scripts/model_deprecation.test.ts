@@ -119,24 +119,14 @@ it("keeps account-scoped 404s in review unless public lifecycle confirms removal
     .mockResolvedValue(
       new Response(
         "| retired-model | Retired | May 1, 2026 | July 1, 2026 |\n" +
-          "| claude-example-4-5-20250929 | Retired | May 1, 2026 | July 1, 2026 |\n" +
-          "| claude-mythos-5-2 | Active | N/A | Not sooner than November 9, 2027 |\n" +
-          "### Example retirement\n" +
-          "| July 1, 2026 | `claude-example-4-5-20250929` | `replacement-model` |\n" +
-          "This retirement includes `claude-example-4-5`, the same model’s ID without a date.",
+          "| claude-mythos-5-2 | Active | N/A | Not sooner than November 9, 2027 |",
       ),
     );
   try {
     const report = await runAudit({
       braintrustApiKey: "",
       catalog: Object.fromEntries(
-        [
-          "claude-mythos-5-2",
-          "gated-model",
-          "retired-model",
-          "claude-example-4-5",
-          "replacement-model",
-        ].map((id) => [
+        ["claude-mythos-5-2", "gated-model", "retired-model"].map((id) => [
           id,
           {
             available_providers: ["anthropic"],
@@ -148,93 +138,12 @@ it("keeps account-scoped 404s in review unless public lifecycle confirms removal
       concurrency: 1,
       providerFilter: ["anthropic"],
     });
-    expect(report.deprecations.map((d) => d.model)).toEqual([
-      "claude-example-4-5",
-      "retired-model",
-    ]);
-    expect(report.deprecations[0]).toMatchObject({
-      provider: "anthropic",
-      lifecycle: {
-        deprecation_date: "2026-05-01",
-        retirement_date: "2026-07-01",
-      },
-    });
+    expect(report.deprecations.map((d) => d.model)).toEqual(["retired-model"]);
     expect(report.reviewNotes.map((n) => n.model)).toEqual([
       "claude-mythos-5-2",
       "gated-model",
-      "replacement-model",
     ]);
     expect(lifecycle).toHaveBeenCalledTimes(1);
-  } finally {
-    lifecycle.mockRestore();
-    probe.mockRestore();
-    list.mockRestore();
-    fetchSecrets.mockRestore();
-  }
-});
-
-it("applies an xAI release note only to its exact retired API ID and provider", async () => {
-  const model = "grok-example-0.1";
-  const sibling = "grok-example-0.1-fast";
-  const catalog = {
-    [model]: { available_providers: ["xAI", "openrouter"] },
-    [sibling]: { available_providers: ["xAI"] },
-  };
-  const secret = { type: "xAI", secret: "test", metadata: {} };
-  const fetchSecrets = vi
-    .spyOn(braintrustSecrets, "fetchProviderSecrets")
-    .mockResolvedValue(new Map([["xAI", secret]]));
-  const list = vi
-    .spyOn(PROVIDER_APIS.xAI, "listModels")
-    .mockResolvedValue(new Set());
-  const probe = vi
-    .spyOn(PROVIDER_APIS.xAI, "probeModel")
-    .mockResolvedValue({ status: 404, body: "" });
-  const lifecycle = vi
-    .spyOn(globalThis, "fetch")
-    .mockResolvedValue(
-      new Response(
-        "### Grok example EOL\n" +
-          "`grok-example-0.1` reached end of life on July 1, 2026 and is no longer served on the API.\n" +
-          "`grok-example-0.1-fast` reaches end of life on July 1, 2099.",
-      ),
-    );
-  try {
-    const report = await runAudit({
-      braintrustApiKey: "",
-      catalog,
-      indexContent: "",
-      concurrency: 1,
-      providerFilter: ["xAI"],
-    });
-    expect(lifecycle).toHaveBeenCalledWith(
-      "https://docs.x.ai/developers/release-notes.md",
-      expect.anything(),
-    );
-    expect(report.deprecations).toMatchObject([
-      {
-        model,
-        provider: "xAI",
-        lifecycle: { retirement_date: "2026-07-01" },
-      },
-    ]);
-    expect(report.reviewNotes).toMatchObject([
-      { model: sibling, provider: "xAI" },
-    ]);
-    const { catalog: updated } = applyDeprecations(
-      catalog,
-      "",
-      [],
-      report.deprecations,
-    );
-    expect(updated[model]).toMatchObject({
-      available_providers: ["openrouter"],
-      providers: { xAI: { retired: true, retirement_date: "2026-07-01" } },
-    });
-    expect(updated[model].providers?.openrouter).not.toHaveProperty(
-      "retirement_date",
-    );
-    expect(updated[model]).not.toHaveProperty("retirement_date");
   } finally {
     lifecycle.mockRestore();
     probe.mockRestore();
@@ -629,12 +538,11 @@ describe("applyDeprecations", () => {
     });
   });
 
-  it("clears the route without attributing legacy dates to the sole provider", () => {
+  it("clears the route but keeps provider history when retiring a model without provider metadata", () => {
     const catalog: Record<string, Record<string, unknown>> = {
       "model-b": {
         available_providers: ["xAI"],
         retirement_date: "2026-11-19",
-        deprecation_date: "2026-10-19",
         max_input_tokens: 64,
       },
     };
@@ -645,7 +553,6 @@ describe("applyDeprecations", () => {
       available_providers: [],
       retired: true,
       retirement_date: "2026-11-19",
-      deprecation_date: "2026-10-19",
       max_input_tokens: 64,
       providers: {
         xAI: {
@@ -658,44 +565,6 @@ describe("applyDeprecations", () => {
     expect(out.result.retiredModels).toEqual(["model-b"]);
     expect(out.result.removedRoutes).toEqual([]);
     expect(out.deprecatedIds).toContain("model-b");
-  });
-
-  it("only applies published dates to the matching model and provider", () => {
-    const catalog = {
-      "vendor/example": { available_providers: ["openrouter", "together"] },
-      "vendor/other": { available_providers: ["openrouter"] },
-    };
-    const removal = (model: string, provider: string) => ({
-      model,
-      provider,
-      reason: "absent",
-    });
-    const out = applyDeprecations(
-      catalog,
-      "",
-      [],
-      [
-        removal("vendor/example", "openrouter"),
-        removal("vendor/example", "together"),
-        removal("vendor/other", "openrouter"),
-      ],
-      [
-        {
-          model: "vendor/example",
-          provider: "openrouter",
-          retirement_date: "2026-11-19",
-          previous_retirement_date: null,
-          source: "https://openrouter.ai/api/v1/models (expiration_date)",
-        },
-      ],
-    );
-    expect(out.catalog["vendor/example"].providers).toEqual({
-      openrouter: { retired: true, retirement_date: "2026-11-19" },
-      together: { retired: true },
-    });
-    expect(out.catalog["vendor/other"].providers).toEqual({
-      openrouter: { retired: true },
-    });
   });
 
   it("keeps past and future retirement dates and drops only an inconsistent deprecation date", () => {

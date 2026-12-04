@@ -33003,6 +33003,22 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-12-01",
+        "retirement_date": "2026-12-15",
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 4 Argon",
     "reasoning": true,
     "reasoning_budget": true,
@@ -34247,6 +34263,23 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.5,
     "output_cost_per_mil_tokens": 3,
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-28",
+        "retirement_date": "2026-06-25",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      },
+      "vertex": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Gemini 3.1 Flash Image Preview",
     "deprecation_date": "2026-05-28",
     "fallback_models": [
@@ -34258,7 +34291,6 @@
     "max_input_tokens": 131072,
     "max_output_tokens": 32768,
     "available_providers": [
-      "google",
       "vertex",
       "openrouter"
     ]
@@ -34415,6 +34447,21 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "retirement_date": "2027-05-07",
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 3.1 Flash-Lite",
     "reasoning": true,
     "reasoning_budget": true,
@@ -34520,6 +34567,23 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-07",
+        "retirement_date": "2026-05-25",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 3.1 Flash-Lite (Preview)",
     "reasoning": true,
     "reasoning_budget": true,
@@ -34534,7 +34598,6 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 65536,
     "available_providers": [
-      "google",
       "vertex",
       "openrouter"
     ]
@@ -35186,6 +35249,23 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-28",
+        "retirement_date": "2026-06-25",
+        "retired": true,
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      },
+      "vertex": {
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Gemini 3 Pro Image Preview",
     "deprecation_date": "2026-05-28",
     "fallback_models": [
@@ -35197,7 +35277,6 @@
     "max_input_tokens": 65536,
     "max_output_tokens": 32768,
     "available_providers": [
-      "google",
       "vertex",
       "openrouter"
     ]
@@ -35314,6 +35393,19 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-11-02",
+        "retirement_date": "2026-12-01",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      }
+    },
     "displayName": "Gemini 2.5 Flash",
     "reasoning": true,
     "reasoning_budget": true,
@@ -35350,7 +35442,6 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 65535,
     "available_providers": [
-      "google",
       "vertex"
     ]
   },
@@ -35403,8 +35494,22 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "retirement_date": "2027-03-15",
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      },
+      "vertex": {
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Gemini 2.5 Flash Image",
-    "deprecation_date": "2027-03-15",
     "fallback_models": [
       "publishers/google/models/gemini-2.5-flash-image"
     ],
@@ -35744,6 +35849,19 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-11-02",
+        "retirement_date": "2026-12-01",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      }
+    },
     "displayName": "Gemini 2.5 Pro",
     "reasoning": true,
     "reasoning_budget": true,
@@ -35773,7 +35891,6 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 65535,
     "available_providers": [
-      "google",
       "vertex"
     ]
   },
@@ -35838,6 +35955,12 @@
           }
         ]
       }
+    },
+    "providers": {
+      "google": {
+        "retirement_date": "2028-05-14"
+      },
+      "vertex": {}
     },
     "displayName": "Gemini embedding 001",
     "fallback_models": [

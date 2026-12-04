@@ -32,7 +32,7 @@ import {
 
 // Integration tests that actually call the Google API
 for (const model of [
-  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
   // TODO: re-enable when we have a working CI/CD solution
   // "publishers/google/models/gemini-2.5-flash",
 ]) {
@@ -251,6 +251,7 @@ for (const model of [
             },
           },
         ],
+        tool_choice: "required",
         stream: false,
       };
 
@@ -286,7 +287,7 @@ for (const model of [
           },
         ],
         created: expect.any(Number),
-        model: "gemini-2.5-flash",
+        model,
         object: "chat.completion",
         usage: {
           prompt_tokens: expect.any(Number),
@@ -349,6 +350,7 @@ for (const model of [
             },
           },
         ],
+        tool_choice: "required",
         stream: false,
       };
 
@@ -384,7 +386,7 @@ for (const model of [
           },
         ],
         created: expect.any(Number),
-        model: "gemini-2.5-flash",
+        model,
         object: "chat.completion",
         usage: {
           prompt_tokens: expect.any(Number),
@@ -1394,7 +1396,7 @@ describe("googleCompletionToOpenAICompletion", () => {
     };
 
     const result = googleCompletionToOpenAICompletion(
-      "gemini-2.5-flash",
+      "gemini-3.5-flash-lite",
       geminiResponse,
     );
 
@@ -1418,7 +1420,7 @@ describe("googleCompletionToOpenAICompletion", () => {
     };
 
     const result = googleCompletionToOpenAICompletion(
-      "gemini-2.5-flash",
+      "gemini-3.5-flash-lite",
       geminiResponse,
     );
 
@@ -1537,7 +1539,7 @@ describe("googleCompletionToOpenAICompletion", () => {
       OpenAIChatCompletion
     >({
       body: {
-        model: "gemini-3-pro-image-preview",
+        model: "gemini-3-pro-image",
         messages: [
           { role: "user", content: "Generate a small solid red square image" },
         ],
@@ -1580,7 +1582,7 @@ describe("googleCompletionToOpenAICompletion", () => {
     };
 
     const result = googleCompletionToOpenAICompletion(
-      "gemini-3-pro-image-preview",
+      "gemini-3-pro-image",
       geminiResponse,
     );
 
@@ -1603,13 +1605,13 @@ describe("googleCompletionToOpenAICompletion", () => {
   });
 
   it("should handle multi-turn with generated image via callProxyV1", async () => {
-    // First turn: generate an image with gemini-3-pro-image-preview
+    // First turn: generate an image with gemini-3-pro-image
     const { json: json1 } = await callProxyV1<
       OpenAIChatCompletionCreateParams,
       OpenAIChatCompletion
     >({
       body: {
-        model: "gemini-3-pro-image-preview",
+        model: "gemini-3-pro-image",
         messages: [
           {
             role: "user",
@@ -1635,8 +1637,8 @@ describe("googleCompletionToOpenAICompletion", () => {
       );
     }
 
-    // Second turn: use gemini-2.5-flash (vision model) to analyze the generated image
-    // Note: gemini-3-pro-image-preview may return thought_signatures in responses that must
+    // Second turn: use gemini-3.5-flash-lite (vision model) to analyze the generated image
+    // Note: gemini-3-pro-image may return thought_signatures in responses that must
     // be preserved for multi-turn. Since the proxy converts to OpenAI format (which doesn't
     // have thought_signatures), we use a different model for the second turn.
     const { json: json2 } = await callProxyV1<
@@ -1644,7 +1646,7 @@ describe("googleCompletionToOpenAICompletion", () => {
       OpenAIChatCompletion
     >({
       body: {
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         messages: [
           {
             role: "user",
@@ -1682,7 +1684,7 @@ describe("googleCompletionToOpenAICompletion", () => {
       OpenAIChatCompletion
     >({
       body: {
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         messages: [{ role: "user", content: "Say hello" }],
         stream: false,
       },
@@ -2308,7 +2310,7 @@ describe("file content part handling", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -2336,7 +2338,7 @@ describe("file content part handling", () => {
 
       expect(requests).toHaveLength(1);
       expect(requests[0].url).toContain(
-        "/models/gemini-2.5-flash:generateContent",
+        "/models/gemini-3.5-flash-lite:generateContent",
       );
       expect(requests[0].body).toMatchObject({
         contents: [

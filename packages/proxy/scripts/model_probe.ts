@@ -135,6 +135,78 @@ export function parseOpenRouterRetirementDates(
   return dates;
 }
 
+export const BASETEN_DEPRECATION_URL =
+  "https://docs.baseten.co/inference/model-apis/deprecation.md";
+
+export function parseBasetenRetirementDates(
+  markdown: string,
+  knownSlugs: ReadonlySet<string>,
+): Map<string, string> | undefined {
+  const lines = markdown.split(/\r?\n/).map((line) => line.trim());
+  const heading = lines.findIndex((line) =>
+    /^#{1,6}\s+Planned deprecations$/i.test(line),
+  );
+  if (heading === -1) return;
+  const section = lines.slice(heading + 1);
+  const end = section.findIndex((line) => /^#{1,6}\s/.test(line));
+  const table = end === -1 ? section : section.slice(0, end);
+  const header = table.findIndex((line) => line.startsWith("|"));
+  if (header === -1) return;
+  const cells = (line: string) =>
+    /^\|.*\|$/.test(line)
+      ? line
+          .slice(1, -1)
+          .split("|")
+          .map((cell) => cell.trim())
+      : [];
+  const columns = cells(table[header]);
+  const slugColumn = columns.indexOf("Slug");
+  const dateColumn = columns.indexOf("Deprecation date");
+  const separator = cells(table[header + 1] ?? "");
+  if (
+    slugColumn === -1 ||
+    dateColumn === -1 ||
+    separator.length !== columns.length ||
+    !separator.every((cell) => /^:?-+:?$/.test(cell))
+  ) {
+    return;
+  }
+
+  const dates = new Map<string, string>();
+  let rowCount = 0;
+  for (const line of table.slice(header + 2)) {
+    if (!line.startsWith("|")) break;
+    const row = cells(line);
+    if (row.length !== columns.length) return;
+    const slug = /^`([^\s`]+)`$/.exec(row[slugColumn])?.[1];
+    const parts =
+      /^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})(?:, at (?:0?[1-9]|1[0-2])(?::[0-5]\d)? [AP]M PT)?$/.exec(
+        row[dateColumn],
+      );
+    if (!slug || !parts) return;
+    const [, month, day, year] = parts;
+    const date = new Date(`${month} ${day}, ${year} UTC`);
+    if (!Number.isFinite(date.valueOf()) || date.getUTCDate() !== Number(day)) {
+      return;
+    }
+    rowCount++;
+    if (knownSlugs.has(slug)) dates.set(slug, date.toISOString().slice(0, 10));
+  }
+  return rowCount ? dates : undefined;
+}
+
+async function fetchBasetenRetirementDates(
+  knownSlugs: ReadonlySet<string>,
+): Promise<Map<string, string>> {
+  const response = await fetch(BASETEN_DEPRECATION_URL, {
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const dates = parseBasetenRetirementDates(await response.text(), knownSlugs);
+  if (!dates) throw new Error("empty or malformed Planned deprecations table");
+  return dates;
+}
+
 // Cohere's /v1/models is paginated: { models: [{ name }], next_page_token }.
 const cohereListSchema = z
   .object({
@@ -201,6 +273,9 @@ export type ProviderApi = {
   // the provider's model id (e.g. OpenRouter's expiration_date).
   listRetirementDates?: (
     secret: ProviderSecret,
+  ) => Promise<Map<string, string>>;
+  listPublicRetirementDates?: (
+    knownSlugs: ReadonlySet<string>,
   ) => Promise<Map<string, string>>;
 };
 
@@ -270,7 +345,10 @@ export const PROVIDER_APIS: Record<string, ProviderApi> = {
   }),
   cerebras: openAiCompatible("https://api.cerebras.ai/v1"),
   relace: openAiCompatible("https://models.relace.ai/v1"),
-  baseten: openAiCompatible("https://inference.baseten.co/v1"),
+  baseten: {
+    ...openAiCompatible("https://inference.baseten.co/v1"),
+    listPublicRetirementDates: fetchBasetenRetirementDates,
+  },
   // Perplexity has no public /models list, but its chat endpoint probes fine.
   perplexity: {
     listModels: null,

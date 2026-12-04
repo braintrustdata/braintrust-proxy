@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import * as braintrustSecrets from "./braintrust_secrets";
 import {
   classifyProbe,
+  parseBasetenRetirementDates,
   parseOpenRouterRetirementDates,
   PROVIDER_APIS,
   REPORT_ONLY_PROVIDERS,
@@ -762,6 +763,56 @@ describe("NEVER_DEPRECATE_MODELS (don't-deprecate list)", () => {
     for (const id of NEVER_DEPRECATE_MODELS) {
       expect(catalog[id]).toBeDefined();
     }
+  });
+});
+
+describe("Baseten's published shutdown schedule", () => {
+  const heading = "## Planned deprecations";
+  const header =
+    "| Model | Slug | Deprecation date | Recommended replacement |";
+  const separator = "| - | - | - | - |";
+  const knownSlugs = new Set(["vendor/Still-Listed", "vendor/other"]);
+
+  it("reads the calendar date for exact catalog slugs, even for still-listed models", () => {
+    const markdown = `
+## Example
+
+${header}
+${separator}
+| Not a notice | \`vendor/Still-Listed\` | January 1, 2027 | — |
+
+${heading}
+
+${header}
+${separator}
+| Still listed | \`vendor/Still-Listed\` | December 23, 2026, at 5 PM PT | \`vendor/replacement\` |
+| Case mismatch | \`vendor/still-listed\` | December 23, 2026 | — |
+| Unknown | \`vendor/unknown\` | December 23, 2026 | — |
+| Other | \`vendor/other\` | January 2, 2027 | — |
+
+## Next steps
+`;
+    expect(parseBasetenRetirementDates(markdown, knownSlugs)).toEqual(
+      new Map([
+        ["vendor/Still-Listed", "2026-12-23"],
+        ["vendor/other", "2027-01-02"],
+      ]),
+    );
+  });
+
+  it.each([
+    "",
+    [heading, header, separator].join("\n"),
+    [heading, header.replace("Slug", "Name"), separator].join("\n"),
+    [
+      heading,
+      header,
+      separator,
+      "| Good | `vendor/other` | January 2, 2027 | — |",
+      "| Bad | `vendor/Still-Listed` | February 30, 2027 | — |",
+    ].join("\n"),
+  ])("rejects an empty or malformed schedule (%#)", (markdown) => {
+    expect(parseBasetenRetirementDates(markdown, knownSlugs)).toBeUndefined();
   });
 });
 

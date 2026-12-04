@@ -208,7 +208,6 @@ export function planRetirements(
     .retiredModels;
 }
 
-// Mark verified removal without turning the audit observation into a date.
 function clearInvalidDeprecationDate(
   spec: Pick<ModelSpec, "deprecation_date" | "retirement_date">,
 ): void {
@@ -221,6 +220,7 @@ function clearInvalidDeprecationDate(
   }
 }
 
+// Mark verified removal without turning the audit observation into a date.
 export function markRetired(spec: ModelSpec): void {
   spec.retired = true;
   clearInvalidDeprecationDate(spec);

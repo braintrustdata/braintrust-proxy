@@ -72,6 +72,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Report AWS Bedrock catalog differences
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          pnpm exec tsx packages/proxy/scripts/reconcile_bedrock_models.ts |
+            tee -a "$GITHUB_STEP_SUMMARY"
+
       # Reconcile against provider model lists and direct probes using
       # provider secrets resolved centrally from Braintrust.
       - name: Reconcile provider model lists

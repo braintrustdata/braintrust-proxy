@@ -31238,6 +31238,212 @@
       "mistral"
     ]
   },
+  "voxtral-mini-2507": {
+    "format": "openai",
+    "flavor": "transcription",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.000033333333333333335
+          }
+        ]
+      }
+    },
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-05-31",
+        "retired": true
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe (25.07)",
+    "deprecation_date": "2026-02-27",
+    "retirement_date": "2026-05-31",
+    "retired": true,
+    "max_input_tokens": 32000,
+    "available_providers": []
+  },
+  "voxtral-mini-2602": {
+    "format": "openai",
+    "flavor": "transcription",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00005
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-latest": {
+    "format": "openai",
+    "flavor": "transcription",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00005
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-2602": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0001
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-realtime-latest": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0001
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-3-0": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00013333333333333334
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-3": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00013333333333333334
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-latest": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00013333333333333334
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-tts-2603": {
+    "format": "openai",
+    "flavor": "speech",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "input_cost_per_mil_chars": 16
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini TTS (26.03)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-tts-3-0": {
+    "format": "openai",
+    "flavor": "speech",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "input_cost_per_mil_chars": 13
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini TTS 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-tts-3": {
+    "format": "openai",
+    "flavor": "speech",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "input_cost_per_mil_chars": 13
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini TTS 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
   "voxtral-mini-transcribe-latest": {
     "format": "openai",
     "flavor": "transcription",

@@ -9855,9 +9855,14 @@
         "retirement_date": "2026-10-23",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "max_input_tokens": 8192,
+        "max_output_tokens": 4096
+      }
     },
     "deprecation_date": "2026-04-22",
+    "max_input_tokens": 8192,
+    "max_output_tokens": 4096,
     "available_providers": [
       "azure"
     ]
@@ -9873,9 +9878,14 @@
         "retirement_date": "2026-10-23",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      }
     },
     "deprecation_date": "2026-04-22",
+    "max_input_tokens": 16385,
+    "max_output_tokens": 4096,
     "available_providers": [
       "azure"
     ]
@@ -9891,10 +9901,15 @@
         "retirement_date": "2026-09-28",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      }
     },
     "displayName": "GPT-3.5 Turbo 1106 (Fine-tune)",
     "deprecation_date": "2025-09-26",
+    "max_input_tokens": 16385,
+    "max_output_tokens": 4096,
     "available_providers": [
       "azure"
     ]
@@ -9924,9 +9939,14 @@
         "retirement_date": "2026-10-23",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      }
     },
     "deprecation_date": "2026-04-22",
+    "max_input_tokens": 16385,
+    "max_output_tokens": 4096,
     "available_providers": [
       "azure"
     ]
@@ -9942,9 +9962,14 @@
         "retirement_date": "2026-09-28",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
+      }
     },
     "deprecation_date": "2025-09-26",
+    "max_input_tokens": 16384,
+    "max_output_tokens": 4096,
     "available_providers": [
       "azure"
     ]
@@ -9960,9 +9985,14 @@
         "retirement_date": "2026-09-28",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
+      }
     },
     "deprecation_date": "2025-09-26",
+    "max_input_tokens": 16384,
+    "max_output_tokens": 4096,
     "available_providers": [
       "azure"
     ]
@@ -37017,12 +37047,17 @@
         "retirement_date": "2026-07-28",
         "retired": true
       },
-      "vertex": {}
+      "vertex": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 64000
+      }
     },
     "displayName": "Gemini 2.5 Computer Use Preview (10-2025)",
     "fallback_models": [
       "publishers/google/models/gemini-2.5-computer-use-preview-10-2025"
     ],
+    "max_input_tokens": 128000,
+    "max_output_tokens": 64000,
     "available_providers": [
       "vertex"
     ]
@@ -37381,8 +37416,14 @@
       }
     },
     "providers": {
-      "google": {},
-      "openrouter": {},
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
       "vertex": {
         "deprecation_date": "2026-04-02",
         "retirement_date": "2026-10-20",
@@ -37409,6 +37450,8 @@
       "us-west1",
       "us-west4"
     ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65535,
     "available_providers": [
       "google",
       "openrouter"

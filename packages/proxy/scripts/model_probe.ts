@@ -190,7 +190,12 @@ export function parseBasetenRetirementDates(
       return;
     }
     rowCount++;
-    if (knownSlugs.has(slug)) dates.set(slug, date.toISOString().slice(0, 10));
+    if (knownSlugs.has(slug)) {
+      // Shutdowns happen during the listed Pacific day (e.g. 5 PM PT), which
+      // ends after that UTC date, so retire on the next UTC date.
+      date.setUTCDate(date.getUTCDate() + 1);
+      dates.set(slug, date.toISOString().slice(0, 10));
+    }
   }
   return rowCount ? dates : undefined;
 }

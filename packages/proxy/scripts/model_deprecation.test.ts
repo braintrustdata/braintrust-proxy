@@ -774,7 +774,7 @@ describe("Baseten's published shutdown schedule", () => {
   const separator = "| - | - | - | - |";
   const knownSlugs = new Set(["vendor/Still-Listed", "vendor/other"]);
 
-  it("reads the calendar date for exact catalog slugs, even for still-listed models", () => {
+  it("retires exact catalog slugs the day after the listed date, even for still-listed models", () => {
     const markdown = `
 ## Example
 
@@ -789,14 +789,14 @@ ${separator}
 | Still listed | \`vendor/Still-Listed\` | December 23, 2026, at 5 PM PT | \`vendor/replacement\` |
 | Case mismatch | \`vendor/still-listed\` | December 23, 2026 | — |
 | Unknown | \`vendor/unknown\` | December 23, 2026 | — |
-| Other | \`vendor/other\` | January 2, 2027 | — |
+| Other | \`vendor/other\` | December 31, 2026 | — |
 
 ## Next steps
 `;
     expect(parseBasetenRetirementDates(markdown, knownSlugs)).toEqual(
       new Map([
-        ["vendor/Still-Listed", "2026-12-23"],
-        ["vendor/other", "2027-01-02"],
+        ["vendor/Still-Listed", "2026-12-24"],
+        ["vendor/other", "2027-01-01"],
       ]),
     );
   });

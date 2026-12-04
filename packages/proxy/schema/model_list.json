@@ -31609,7 +31609,7 @@
     },
     "providers": {
       "baseten": {
-        "retirement_date": "2026-12-23",
+        "retirement_date": "2026-12-24",
         "max_input_tokens": 1048576,
         "max_output_tokens": 262144
       },
@@ -31659,7 +31659,7 @@
     },
     "providers": {
       "baseten": {
-        "retirement_date": "2026-12-23",
+        "retirement_date": "2026-12-24",
         "max_input_tokens": 1048576,
         "max_output_tokens": 384000
       },
@@ -31866,14 +31866,14 @@
     "input_cache_read_cost_per_mil_tokens": 0.21,
     "providers": {
       "baseten": {
-        "retirement_date": "2026-12-23",
+        "retirement_date": "2026-12-24",
         "max_input_tokens": 1048576,
         "max_output_tokens": 262144
       }
     },
     "displayName": "GLM 5.2 Fast",
     "reasoning": true,
-    "retirement_date": "2026-12-23",
+    "retirement_date": "2026-12-24",
     "parent": "zai-org/GLM-5.2",
     "max_input_tokens": 1048576,
     "max_output_tokens": 262144,
@@ -32208,14 +32208,14 @@
     "input_cache_read_cost_per_mil_tokens": 0.12,
     "providers": {
       "baseten": {
-        "retirement_date": "2026-12-23",
+        "retirement_date": "2026-12-24",
         "max_input_tokens": 202800,
         "max_output_tokens": 202800
       }
     },
     "displayName": "NVIDIA Nemotron 3 Ultra 550B",
     "reasoning": true,
-    "retirement_date": "2026-12-23",
+    "retirement_date": "2026-12-24",
     "max_input_tokens": 202800,
     "max_output_tokens": 202800,
     "available_providers": [

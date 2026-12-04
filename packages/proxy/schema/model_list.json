@@ -21108,6 +21108,55 @@
       "openrouter"
     ]
   },
+  "claude-mythos-5": {
+    "format": "anthropic",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 10,
+    "output_cost_per_mil_tokens": 50,
+    "input_cache_read_cost_per_mil_tokens": 1,
+    "input_cache_write_cost_per_mil_tokens": 12.5,
+    "input_cache_write_5m_cost_per_mil_tokens": 12.5,
+    "input_cache_write_1h_cost_per_mil_tokens": 20,
+    "pricing": {
+      "anthropic": {
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 25,
+            "input_cache_read_cost_per_mil_tokens": 0.5,
+            "input_cache_write_cost_per_mil_tokens": 6.25,
+            "input_cache_write_5m_cost_per_mil_tokens": 6.25,
+            "input_cache_write_1h_cost_per_mil_tokens": 10,
+            "inference_geo": "global"
+          },
+          {
+            "input_cost_per_mil_tokens": 5.5,
+            "output_cost_per_mil_tokens": 27.5,
+            "input_cache_read_cost_per_mil_tokens": 0.55,
+            "input_cache_write_cost_per_mil_tokens": 6.875,
+            "input_cache_write_5m_cost_per_mil_tokens": 6.875,
+            "input_cache_write_1h_cost_per_mil_tokens": 11,
+            "inference_geo": "us"
+          }
+        ]
+      }
+    },
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Mythos 5",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
   "claude-opus-5-5": {
     "format": "anthropic",
     "flavor": "chat",

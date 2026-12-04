@@ -29307,9 +29307,7 @@
     },
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "baseten"
-    ]
+    "available_providers": []
   },
   "baseten/deepseek-pro-latest": {
     "format": "openai",
@@ -29322,9 +29320,7 @@
     },
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "baseten"
-    ]
+    "available_providers": []
   },
   "baseten/glm-flash-latest": {
     "format": "openai",
@@ -29337,9 +29333,7 @@
     },
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "baseten"
-    ]
+    "available_providers": []
   },
   "baseten/glm-latest": {
     "format": "openai",
@@ -29352,9 +29346,7 @@
     },
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "baseten"
-    ]
+    "available_providers": []
   },
   "baseten/kimi-latest": {
     "format": "openai",
@@ -29367,9 +29359,7 @@
     },
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "baseten"
-    ]
+    "available_providers": []
   },
   "decision-models/baseten-groundhog-latest": {
     "format": "openai",
@@ -39554,9 +39544,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "ricursiveai/ripple-65b-preview": {
     "format": "openai",
@@ -39821,9 +39809,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "liquid/lfm-2.5-24b-a2b": {
     "format": "openai",
@@ -40012,9 +39998,7 @@
     },
     "displayName": "Pareto 26.10",
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "unbiased/pareto-26.9": {
     "format": "openai",
@@ -40032,9 +40016,7 @@
     },
     "displayName": "Pareto 26.9",
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "inference-net/schematron-v2-small": {
     "format": "openai",
@@ -40086,9 +40068,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "inception/mercury-2.5": {
     "format": "openai",
@@ -40108,9 +40088,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "gryphe/mythomax-l2-13b": {
     "format": "openai",
@@ -40559,9 +40537,7 @@
     "displayName": "Hermes 3 405B Instruct",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "nousresearch/hermes-3-llama-3.1-70b": {
     "format": "openai",
@@ -40579,9 +40555,7 @@
     "displayName": "Hermes 3 70B Instruct",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "nousresearch/hermes-4-405b": {
     "format": "openai",
@@ -40919,9 +40893,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "bytedance-seed/seed-2-1-turbo": {
     "format": "openai",
@@ -40961,9 +40933,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "bytedance-seed/seed-1.6-flash": {
     "format": "openai",
@@ -40983,9 +40953,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "bytedance-seed/seed-2.0-mini": {
     "format": "openai",
@@ -41248,9 +41216,7 @@
     "displayName": "MiMo-V2.5",
     "reasoning": true,
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "xiaomi/mimo-v2.5-pro": {
     "format": "openai",
@@ -41268,9 +41234,7 @@
     "displayName": "MiMo-V2.5-Pro",
     "reasoning": true,
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "xiaomi/mimo-v2.6-flash-mopd": {
     "format": "openai",
@@ -41894,9 +41858,7 @@
     },
     "displayName": "Mistral Medium 3.1",
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "mistralai/voxtral-small-24b-2507": {
     "format": "openai",
@@ -42083,9 +42045,7 @@
     "displayName": "Ling 3.2 Flash",
     "reasoning": true,
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "perceptron/perceptron-mk1.5": {
     "format": "openai",
@@ -42163,9 +42123,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "stepfun/step-3.7-flash": {
     "format": "openai",
@@ -42226,9 +42184,7 @@
     "displayName": "MiniMax-01",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "minimax/minimax-m1": {
     "format": "openai",
@@ -42247,9 +42203,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "minimax/minimax-m2": {
     "format": "openai",
@@ -42268,9 +42222,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "minimax/minimax-m2.1": {
     "format": "openai",
@@ -42290,9 +42242,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "minimax/minimax-m2-her": {
     "format": "openai",
@@ -42311,9 +42261,7 @@
     "displayName": "MiniMax M2-her",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "minimax/minimax-m2.5": {
     "format": "openai",
@@ -43220,9 +43168,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "tencent/hy3-preview": {
     "format": "openai",
@@ -43240,9 +43186,7 @@
     "reasoning": true,
     "retired": true,
     "parent": "tencent/hy3",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "tencent/hy3": {
     "format": "openai",
@@ -45785,9 +45729,7 @@
     },
     "displayName": "Kimi K2 0711",
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "moonshotai/kimi-k2-0905": {
     "format": "openai",
@@ -45821,9 +45763,7 @@
     "displayName": "Kimi K2 Thinking",
     "reasoning": true,
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "moonshotai/kimi-k2.5": {
     "format": "openai",
@@ -46102,9 +46042,7 @@
     "displayName": "LongCat 2.0",
     "reasoning": true,
     "retired": true,
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "anthropic/claude-haiku-5.5": {
     "format": "openai",
@@ -46766,9 +46704,7 @@
     "displayName": "Qwen2.5 7B Instruct",
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "qwen/qwen-2.5-coder-32b-instruct": {
     "format": "openai",
@@ -47060,9 +46996,7 @@
     "reasoning": true,
     "retired": true,
     "retirement_date": "2026-11-19",
-    "available_providers": [
-      "openrouter"
-    ]
+    "available_providers": []
   },
   "qwen/qwen3-vl-8b-instruct": {
     "format": "openai",

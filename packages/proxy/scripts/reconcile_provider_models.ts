@@ -537,7 +537,10 @@ export async function runAudit(args: {
     report.reviewNotes.push(...reviewNotes);
     for (const deprecation of deprecations) {
       const spec = args.catalog[deprecation.model];
-      if (spec?.retired) {
+      if (
+        spec?.retired ||
+        spec?.providers?.[provider as ModelEndpointType]?.retired
+      ) {
         continue;
       }
       if (NEVER_DEPRECATE_MODELS.has(deprecation.model)) {
@@ -556,9 +559,6 @@ export async function runAudit(args: {
           provider,
           note: `not removing before retirement_date ${date}: ${deprecation.reason}${deprecation.status ? ` (HTTP ${deprecation.status})` : ""}`,
         });
-        continue;
-      }
-      if (isRetired(spec, now)) {
         continue;
       }
       report.deprecations.push(deprecation);

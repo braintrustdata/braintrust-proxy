@@ -110,7 +110,7 @@ it("keeps account-scoped 404s in review unless public lifecycle confirms removal
     .mockResolvedValue(new Map([["anthropic", secret]]));
   const list = vi
     .spyOn(PROVIDER_APIS.anthropic, "listModels")
-    .mockResolvedValue(new Set());
+    .mockResolvedValue(new Set(["another-model"]));
   const probe = vi
     .spyOn(PROVIDER_APIS.anthropic, "probeModel")
     .mockResolvedValue({ status: 404, body: "" });
@@ -128,7 +128,10 @@ it("keeps account-scoped 404s in review unless public lifecycle confirms removal
       catalog: Object.fromEntries(
         ["claude-mythos-5-2", "gated-model", "retired-model"].map((id) => [
           id,
-          { available_providers: ["anthropic"] },
+          {
+            available_providers: ["anthropic"],
+            ...(id === "gated-model" && { retirement_date: "2000-01-01" }),
+          },
         ]),
       ),
       indexContent: "",
@@ -187,6 +190,10 @@ it("keeps invalid-model responses in review when the applicable retirement date 
           providers: { mistral: { retirement_date: "2026-10-31" } },
           retirement_date: "2027-04-30",
         },
+        "model-level-past": {
+          available_providers: ["mistral"],
+          retirement_date: "2026-10-31",
+        },
         undated: { available_providers: ["mistral"] },
       },
       indexContent: "",
@@ -195,6 +202,7 @@ it("keeps invalid-model responses in review when the applicable retirement date 
     });
 
     expect(report.deprecations.map((d) => d.model)).toEqual([
+      "model-level-past",
       "provider-level-past",
       "undated",
     ]);
@@ -536,7 +544,7 @@ describe("applyDeprecations", () => {
       { model: "model-b", provider: "xAI", reason: "probe not-found" },
     ]);
     expect(out.catalog["model-b"]).toEqual({
-      available_providers: ["xAI"],
+      available_providers: [],
       retired: true,
       retirement_date: "2026-11-19",
       max_input_tokens: 64,
@@ -624,8 +632,10 @@ describe("applyDeprecations", () => {
     ]);
     expect(out.catalog["model-b"]).toMatchObject({
       retired: true,
+      available_providers: [],
       providers: { xAI: { retired: true } },
     });
+    expect(out.catalog["model-b"]).not.toHaveProperty("retirement_date");
     expect(out.indexContent).toContain('"model-b": [],');
     expect(out.result.retiredModels).toEqual(["model-b"]);
     expect(out.deprecatedIds).toContain("model-b");

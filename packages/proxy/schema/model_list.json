@@ -6025,9 +6025,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {},
+      "azure": {
+        "retirement_date": "2028-02-01",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-Live-Transcribe",
+    "max_input_tokens": 32000,
+    "max_output_tokens": 4096,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-realtime-whisper": {
@@ -6042,11 +6053,23 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
+      },
+      "azure": {
+        "retirement_date": "2027-11-09",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-Realtime-Whisper",
     "max_input_tokens": 16000,
     "max_output_tokens": 2000,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-4o-transcribe": {
@@ -7233,14 +7256,19 @@
         "retired": true,
         "max_input_tokens": 128000,
         "max_output_tokens": 65536
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 65536
       }
     },
     "displayName": "o1-mini",
     "reasoning": true,
-    "deprecation_date": "2025-04-28",
-    "retired": true,
-    "retirement_date": "2025-10-27",
-    "available_providers": []
+    "max_input_tokens": 128000,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "azure"
+    ]
   },
   "o1-preview": {
     "format": "openai",
@@ -7300,14 +7328,19 @@
         "retired": true,
         "max_input_tokens": 8192,
         "max_output_tokens": 1024
+      },
+      "azure": {
+        "max_input_tokens": 8192,
+        "max_output_tokens": 1024
       }
     },
     "displayName": "computer-use-preview",
     "reasoning": true,
-    "deprecation_date": "2026-04-22",
-    "retired": true,
-    "retirement_date": "2026-07-23",
-    "available_providers": []
+    "max_input_tokens": 8192,
+    "max_output_tokens": 1024,
+    "available_providers": [
+      "azure"
+    ]
   },
   "o1-pro": {
     "format": "openai",
@@ -7655,12 +7688,24 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 32000
+      },
+      "azure": {
+        "retirement_date": "2027-07-31",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-Realtime-2.1 mini",
     "reasoning": true,
-    "max_input_tokens": 128000,
-    "max_output_tokens": 32000,
+    "max_input_tokens": 32000,
+    "max_output_tokens": 4096,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-realtime-2": {
@@ -7680,14 +7725,27 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-12-01",
+        "retirement_date": "2027-06-01",
+        "max_input_tokens": 128000,
+        "max_output_tokens": 32000
+      },
+      "azure": {
+        "retirement_date": "2027-01-20",
+        "max_input_tokens": 128000,
+        "max_output_tokens": 32000
+      }
+    },
     "displayName": "GPT-Realtime-2",
     "reasoning": true,
-    "deprecation_date": "2026-12-01",
     "retirement_date": "2027-06-01",
     "max_input_tokens": 128000,
     "max_output_tokens": 32000,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-realtime-1.5": {
@@ -7707,11 +7765,23 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      },
+      "azure": {
+        "retirement_date": "2027-08-24",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-Realtime-1.5",
     "max_input_tokens": 32000,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-realtime": {
@@ -7731,13 +7801,26 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-07-20",
+        "retirement_date": "2027-01-20",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      },
+      "azure": {
+        "retirement_date": "2027-03-02",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-Realtime",
-    "deprecation_date": "2026-07-20",
-    "retirement_date": "2027-01-20",
+    "retirement_date": "2027-03-02",
     "max_input_tokens": 32000,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-realtime-mini": {
@@ -7757,13 +7840,26 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-07-20",
+        "retirement_date": "2027-01-20",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      },
+      "azure": {
+        "retirement_date": "2027-06-15",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-Realtime mini",
-    "deprecation_date": "2026-07-20",
-    "retirement_date": "2027-01-20",
+    "retirement_date": "2027-06-15",
     "max_input_tokens": 32000,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-realtime-translate": {
@@ -7778,11 +7874,23 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
+      },
+      "azure": {
+        "retirement_date": "2027-11-09",
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-Realtime-Translate",
     "max_input_tokens": 16000,
     "max_output_tokens": 2000,
     "available_providers": [
-      "openai"
+      "openai",
+      "azure"
     ]
   },
   "gpt-4o-realtime-preview": {

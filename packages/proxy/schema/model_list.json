@@ -34296,14 +34296,14 @@
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.1,
             "input_cache_write_cost_per_mil_tokens": 2.1875,
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 20,
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_cache_write_cost_per_mil_tokens": 4.375,
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ],
         "flex": [
@@ -34315,7 +34315,7 @@
             "endpoints": [
               "google-ai-studio/flex"
             ],
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 2,
@@ -34325,7 +34325,7 @@
             "endpoints": [
               "google-ai-studio/flex"
             ],
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ],
         "priority": {
@@ -34340,7 +34340,7 @@
             "endpoints": [
               "google-vertex/global/priority"
             ],
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 7.2,
@@ -34350,7 +34350,7 @@
             "endpoints": [
               "google-vertex/global/priority"
             ],
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           },
           {
             "input_cost_per_mil_tokens": 3.6,
@@ -34360,7 +34360,7 @@
             "endpoints": [
               "google-ai-studio/priority"
             ],
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 7.2,
@@ -34370,7 +34370,7 @@
             "endpoints": [
               "google-ai-studio/priority"
             ],
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ],
         "batch": [
@@ -34382,7 +34382,7 @@
             "endpoints": [
               "google-vertex/global"
             ],
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 2,
@@ -34392,7 +34392,7 @@
             "endpoints": [
               "google-vertex/global"
             ],
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ]
       },
@@ -34625,14 +34625,14 @@
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.1,
             "input_cache_write_cost_per_mil_tokens": 2.1875,
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 20,
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_cache_write_cost_per_mil_tokens": 4.375,
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ],
         "flex": [
@@ -34644,7 +34644,7 @@
             "endpoints": [
               "google-ai-studio/flex"
             ],
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 2,
@@ -34654,7 +34654,7 @@
             "endpoints": [
               "google-ai-studio/flex"
             ],
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ],
         "priority": {
@@ -34670,7 +34670,7 @@
               "google-vertex/global/priority",
               "google-ai-studio/priority"
             ],
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 7.2,
@@ -34681,7 +34681,7 @@
               "google-vertex/global/priority",
               "google-ai-studio/priority"
             ],
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ],
         "batch": [
@@ -34693,7 +34693,7 @@
             "endpoints": [
               "google-vertex/global"
             ],
-            "valid_until": "2026-11-30"
+            "valid_until": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 2,
@@ -34703,7 +34703,7 @@
             "endpoints": [
               "google-vertex/global"
             ],
-            "valid_from": "2026-12-01"
+            "valid_from": "2026-12-02"
           }
         ]
       },

@@ -1,4 +1,11 @@
 {
+  "openai/Qwen/Qwen3-ASR-1.7B": {
+    "format": "openai",
+    "flavor": "chat",
+    "available_providers": [
+      "openai"
+    ]
+  },
   "gpt-6.2-astra": {
     "format": "openai",
     "flavor": "chat",
@@ -1806,6 +1813,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-6 Cyber",
     "reasoning": true,
     "max_input_tokens": 922000,
@@ -1818,6 +1831,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-6 Cyber",
     "reasoning": true,
     "max_input_tokens": 922000,
@@ -2459,7 +2478,8 @@
     "max_output_tokens": 128000,
     "available_providers": [
       "openai",
-      "azure"
+      "azure",
+      "openrouter"
     ]
   },
   "gpt-5.6-luna": {
@@ -3953,6 +3973,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "openrouter": {
+        "max_input_tokens": 400000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.4 nano",
     "reasoning": true,
     "deprecation_date": "2026-10-01",
@@ -4147,6 +4181,16 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.4 nano (2026-03-17)",
     "reasoning": true,
     "deprecation_date": "2026-10-01",
@@ -4269,7 +4313,8 @@
       "openai": {
         "deprecation_date": "2026-05-08",
         "retirement_date": "2026-08-10",
-        "retired": true
+        "retired": true,
+        "max_output_tokens": 16384
       },
       "azure": {
         "retirement_date": "2026-06-29",
@@ -4466,7 +4511,8 @@
       "openai": {
         "deprecation_date": "2026-05-08",
         "retirement_date": "2026-08-10",
-        "retired": true
+        "retired": true,
+        "max_output_tokens": 16384
       },
       "azure": {
         "retirement_date": "2026-06-29",
@@ -4719,6 +4765,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "openrouter": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.1",
     "reasoning": true,
     "deprecation_date": "2026-10-01",
@@ -4742,7 +4802,8 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_output_tokens": 16384
       },
       "azure": {
         "retirement_date": "2026-06-29",
@@ -4888,6 +4949,16 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.1 (2025-11-13)",
     "reasoning": true,
     "deprecation_date": "2026-10-01",
@@ -4956,6 +5027,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "openrouter": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
@@ -4979,7 +5064,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
       },
       "azure": {
         "retirement_date": "2026-06-29",
@@ -5092,6 +5179,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "openrouter": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5 mini",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
@@ -5157,6 +5258,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "openrouter": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5 nano",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
@@ -5199,12 +5314,26 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 272000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "openrouter": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5 Pro",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
     "retirement_date": "2027-04-07",
     "max_input_tokens": 272000,
-    "max_output_tokens": 272000,
+    "max_output_tokens": 128000,
     "available_providers": [
       "openai",
       "azure",
@@ -5281,6 +5410,16 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5 (2025-08-07)",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
@@ -5314,6 +5453,16 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5 mini (2025-08-07)",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
@@ -5345,6 +5494,16 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "azure": {
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
       }
     },
     "displayName": "GPT-5 nano (2025-08-07)",
@@ -5404,6 +5563,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      },
+      "azure": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "GPT-4.1",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-04-14",
@@ -5458,6 +5631,20 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      },
+      "azure": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
       }
     },
     "displayName": "GPT-4.1 mini",
@@ -5526,6 +5713,16 @@
     "input_cost_per_mil_tokens": 2,
     "output_cost_per_mil_tokens": 8,
     "input_cache_read_cost_per_mil_tokens": 0.5,
+    "providers": {
+      "openai": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      },
+      "azure": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "GPT-4.1 (2025-04-14)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-04-14",
@@ -5544,6 +5741,16 @@
     "input_cost_per_mil_tokens": 0.4,
     "output_cost_per_mil_tokens": 1.6,
     "input_cache_read_cost_per_mil_tokens": 0.1,
+    "providers": {
+      "openai": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      },
+      "azure": {
+        "max_input_tokens": 1047576,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "GPT-4.1 mini (2025-04-14)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-04-14",
@@ -5617,20 +5824,22 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 8192,
         "max_output_tokens": 4096
       },
       "openrouter": {
-        "max_input_tokens": 8192,
+        "max_input_tokens": 8191,
         "max_output_tokens": 4096
       }
     },
     "displayName": "GPT-4",
     "deprecation_date": "2026-04-22",
-    "max_input_tokens": 8192,
+    "max_input_tokens": 8191,
     "max_output_tokens": 4096,
     "available_providers": [
       "azure",
@@ -5647,7 +5856,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 128000,
@@ -5730,6 +5941,20 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "openrouter": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
       }
     },
     "displayName": "GPT-4o",
@@ -5832,6 +6057,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "openrouter": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "GPT-4o mini",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-04-14",
@@ -5928,6 +6167,16 @@
             "input_audio_cost_per_mil_tokens": 1.25
           }
         ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
+      },
+      "azure": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
       }
     },
     "displayName": "GPT-4o mini Transcribe",
@@ -6111,6 +6360,16 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
+      },
+      "azure": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
+      }
+    },
     "displayName": "GPT-4o Transcribe",
     "deprecation_date": "2026-08-26",
     "retirement_date": "2027-02-26",
@@ -6133,6 +6392,16 @@
             "input_audio_cost_per_mil_tokens": 2.5
           }
         ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
+      },
+      "azure": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 2000
       }
     },
     "displayName": "GPT-4o Transcribe Diarize",
@@ -6423,6 +6692,20 @@
     "input_cost_per_mil_tokens": 2.5,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "openrouter": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "GPT-4o (2024-11-20)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-04-14",
@@ -6442,6 +6725,20 @@
     "input_cost_per_mil_tokens": 2.5,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "openrouter": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "GPT-4o (2024-08-06)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-04-14",
@@ -6461,6 +6758,20 @@
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.6,
     "input_cache_read_cost_per_mil_tokens": 0.075,
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "openrouter": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "GPT-4o mini (2024-07-18)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-04-14",
@@ -6517,7 +6828,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 128000,
@@ -6542,7 +6855,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 4096
       },
       "azure": {
         "retirement_date": "2025-06-06",
@@ -6558,37 +6873,6 @@
     "parent": "gpt-4",
     "available_providers": []
   },
-  "gpt-3.5-turbo-16k": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 3,
-    "output_cost_per_mil_tokens": 4,
-    "providers": {
-      "openai": {
-        "retirement_date": "2026-10-23",
-        "retired": true,
-        "max_input_tokens": 16385,
-        "max_output_tokens": 4096
-      },
-      "azure": {
-        "retirement_date": "2025-04-30",
-        "retired": true,
-        "max_input_tokens": 16385,
-        "max_output_tokens": 4096
-      },
-      "openrouter": {
-        "max_input_tokens": 16385,
-        "max_output_tokens": 4096
-      }
-    },
-    "displayName": "GPT-3.5 Turbo 16K",
-    "deprecated": true,
-    "max_input_tokens": 16385,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
   "gpt-3.5-turbo": {
     "format": "openai",
     "flavor": "chat",
@@ -6598,10 +6882,12 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
       },
       "azure": {
-        "max_input_tokens": 16385,
+        "max_input_tokens": 4097,
         "max_output_tokens": 4096
       },
       "openrouter": {
@@ -6613,7 +6899,7 @@
     "displayName": "GPT 3.5T",
     "deprecated": true,
     "deprecation_date": "2026-04-22",
-    "max_input_tokens": 16385,
+    "max_input_tokens": 4097,
     "max_output_tokens": 4096,
     "available_providers": [
       "azure"
@@ -6655,7 +6941,9 @@
       "openai": {
         "deprecation_date": "2025-09-26",
         "retirement_date": "2026-09-28",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 16385,
@@ -6707,7 +6995,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 16385,
@@ -6839,7 +7129,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -6870,7 +7162,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "max_input_tokens": 200000,
@@ -6897,7 +7191,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "max_input_tokens": 200000,
@@ -6939,7 +7235,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7020,9 +7318,14 @@
       },
       "azure": {
         "retirement_date": "2026-11-19",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
-      "openrouter": {}
+      "openrouter": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
+      }
     },
     "displayName": "o3",
     "reasoning": true,
@@ -7045,7 +7348,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7071,7 +7376,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7119,9 +7426,14 @@
       },
       "azure": {
         "retirement_date": "2026-11-19",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
-      "openrouter": {}
+      "openrouter": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
+      }
     },
     "displayName": "o3 Pro",
     "reasoning": true,
@@ -7144,7 +7456,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7175,7 +7489,9 @@
       },
       "azure": {
         "retirement_date": "2026-11-19",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       }
     },
     "displayName": "o3 Pro (2025-06-10)",
@@ -7219,7 +7535,9 @@
       },
       "azure": {
         "retirement_date": "2026-11-19",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       }
     },
     "displayName": "o3 (2025-04-16)",
@@ -7244,7 +7562,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7272,7 +7592,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7401,7 +7723,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7431,7 +7755,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7459,7 +7785,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7489,6 +7817,16 @@
             "output_audio_cost_per_mil_tokens": 64
           }
         ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
       }
     },
     "displayName": "GPT Audio (2025-08-28)",
@@ -7560,6 +7898,20 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "openrouter": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "GPT Audio",
     "deprecation_date": "2026-07-20",
     "retirement_date": "2027-03-02",
@@ -7594,6 +7946,20 @@
             "model_version": "2025-12-15"
           }
         ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "azure": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "openrouter": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
       }
     },
     "displayName": "GPT Audio mini",
@@ -7662,7 +8028,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
       },
       "azure": {
         "max_input_tokens": 128000,
@@ -7778,15 +8146,15 @@
       },
       "azure": {
         "retirement_date": "2027-01-20",
-        "max_input_tokens": 128000,
-        "max_output_tokens": 32000
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
       }
     },
     "displayName": "GPT-Realtime-2",
     "reasoning": true,
     "retirement_date": "2027-06-01",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 32000,
+    "max_input_tokens": 32000,
+    "max_output_tokens": 4096,
     "available_providers": [
       "openai",
       "azure"
@@ -9687,7 +10055,9 @@
       "openai": {
         "deprecation_date": "2025-09-26",
         "retirement_date": "2026-09-28",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
       },
       "azure": {
         "retirement_date": "2025-01-27",
@@ -9711,7 +10081,9 @@
       "openai": {
         "deprecation_date": "2025-09-26",
         "retirement_date": "2026-09-28",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
       },
       "azure": {
         "retirement_date": "2025-01-27",
@@ -9781,7 +10153,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2027-11-19",
@@ -9853,7 +10227,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 8192,
@@ -9876,7 +10252,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 16385,
@@ -9899,7 +10277,9 @@
       "openai": {
         "deprecation_date": "2025-09-26",
         "retirement_date": "2026-09-28",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 16385,
@@ -9937,7 +10317,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-10-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 16385,
@@ -9960,7 +10342,9 @@
       "openai": {
         "deprecation_date": "2025-09-26",
         "retirement_date": "2026-09-28",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 16384,
@@ -9983,7 +10367,9 @@
       "openai": {
         "deprecation_date": "2025-09-26",
         "retirement_date": "2026-09-28",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
       },
       "azure": {
         "max_input_tokens": 16384,
@@ -10041,7 +10427,9 @@
       "openai": {
         "deprecation_date": "2026-04-22",
         "retirement_date": "2026-07-23",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 8192,
+        "max_output_tokens": 1024
       },
       "azure": {
         "max_input_tokens": 8192,
@@ -15660,11 +16048,17 @@
         ]
       }
     },
+    "providers": {
+      "fireworks": {
+        "max_input_tokens": 1048576
+      }
+    },
     "displayName": "Inkling 2 Mini",
     "fallback_models": [
       "databricks-inkling-2-mini",
       "thinkingmachines/inkling-2-mini"
     ],
+    "max_input_tokens": 1048576,
     "available_providers": [
       "fireworks"
     ]
@@ -19970,6 +20364,12 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GLM 5.3",
     "reasoning": true,
     "parent": "zai.glm-5.3",
@@ -20033,6 +20433,12 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
       }
     },
     "displayName": "GLM 5.3",
@@ -21084,10 +21490,17 @@
     "output_cost_per_mil_tokens": 20,
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "input_cache_write_cost_per_mil_tokens": 5,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 868928,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Kimi K3.1 Highspeed",
     "reasoning": true,
     "parent": "moonshotai.kimi-k3.1",
-    "max_input_tokens": 1000000,
+    "max_input_tokens": 868928,
+    "max_output_tokens": 131072,
     "available_providers": [
       "bedrock"
     ]
@@ -21100,10 +21513,17 @@
     "output_cost_per_mil_tokens": 22,
     "input_cache_read_cost_per_mil_tokens": 0.22,
     "input_cache_write_cost_per_mil_tokens": 5.5,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 868928,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Kimi K3.1 Highspeed",
     "reasoning": true,
     "parent": "moonshotai.kimi-k3.1",
-    "max_input_tokens": 1000000,
+    "max_input_tokens": 868928,
+    "max_output_tokens": 131072,
     "available_providers": [
       "bedrock"
     ]
@@ -21116,10 +21536,17 @@
     "output_cost_per_mil_tokens": 22,
     "input_cache_read_cost_per_mil_tokens": 0.22,
     "input_cache_write_cost_per_mil_tokens": 5.5,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 868928,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Kimi K3.1 Highspeed",
     "reasoning": true,
     "parent": "moonshotai.kimi-k3.1",
-    "max_input_tokens": 1000000,
+    "max_input_tokens": 868928,
+    "max_output_tokens": 131072,
     "available_providers": [
       "bedrock"
     ]
@@ -21128,9 +21555,16 @@
     "format": "converse",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 868928,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "Kimi K3.1 Highspeed",
     "reasoning": true,
-    "max_input_tokens": 1000000,
+    "max_input_tokens": 868928,
+    "max_output_tokens": 131072,
     "available_providers": [
       "bedrock"
     ]
@@ -21800,6 +22234,12 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8000
+      }
+    },
     "displayName": "NVIDIA Nemotron Nano 12B v2 VL",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -22157,6 +22597,12 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8000
+      }
+    },
     "displayName": "Gemma 3 27B IT",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -22186,6 +22632,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.6 Sol (Daybreak Blue)",
     "reasoning": true,
     "parent": "openai.gpt-daybreak-blue-5.6-sol",
@@ -22199,6 +22651,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.6 Sol (Daybreak Blue)",
     "reasoning": true,
     "parent": "openai.gpt-daybreak-blue-5.6-sol",
@@ -22212,6 +22670,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-6 Luna (Daybreak Blue)",
     "reasoning": true,
     "max_input_tokens": 922000,
@@ -22224,6 +22688,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-6 Luna (Daybreak Blue)",
     "reasoning": true,
     "max_input_tokens": 922000,
@@ -22236,6 +22706,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-6 Sol (Daybreak Blue)",
     "reasoning": true,
     "max_input_tokens": 922000,
@@ -22248,6 +22724,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-6 Sol (Daybreak Blue)",
     "reasoning": true,
     "max_input_tokens": 922000,
@@ -22276,6 +22758,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.6 Cyber",
     "reasoning": true,
     "parent": "openai.gpt-5.6-cyber",
@@ -22289,6 +22777,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.6 Cyber",
     "reasoning": true,
     "parent": "openai.gpt-5.6-cyber",
@@ -24170,6 +24664,12 @@
     "output_cost_per_mil_tokens": 75,
     "input_cache_read_cost_per_mil_tokens": 1.5,
     "input_cache_write_cost_per_mil_tokens": 18.75,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 32000
+      }
+    },
     "displayName": "Claude Opus 4.1",
     "reasoning": true,
     "reasoning_budget": true,
@@ -24235,6 +24735,12 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 64000
+      }
+    },
     "displayName": "Claude Sonnet 4.5",
     "reasoning": true,
     "reasoning_budget": true,
@@ -24542,6 +25048,12 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 256000,
+        "max_output_tokens": 32000
       }
     },
     "displayName": "Devstral 2 123B",
@@ -25107,6 +25619,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.5 (Bedrock)",
     "reasoning": true,
     "parent": "openai.gpt-5.5",
@@ -25120,6 +25638,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.5 (Bedrock)",
     "reasoning": true,
     "parent": "openai.gpt-5.5",
@@ -25148,6 +25672,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.4 (Bedrock)",
     "reasoning": true,
     "parent": "openai.gpt-5.4",
@@ -25161,6 +25691,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "GPT-5.4 (Bedrock)",
     "reasoning": true,
     "parent": "openai.gpt-5.4",
@@ -25934,12 +26470,18 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 256000,
+        "max_output_tokens": 16000
+      }
+    },
     "displayName": "Kimi K2 Thinking",
     "reasoning": true,
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
     "max_input_tokens": 256000,
-    "max_output_tokens": 16384,
+    "max_output_tokens": 16000,
     "available_providers": [
       "bedrock"
     ]
@@ -25949,6 +26491,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2.65,
     "output_cost_per_mil_tokens": 3.5,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 8192,
+        "max_output_tokens": 8192
+      }
+    },
     "displayName": "Llama 3 70B Instruct",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -25963,6 +26511,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 0.6,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 8192,
+        "max_output_tokens": 8192
+      }
+    },
     "displayName": "Llama 3 8B Instruct",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -25977,6 +26531,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.72,
     "output_cost_per_mil_tokens": 0.72,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "Llama 3.3 70B Instruct",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -26822,11 +27382,17 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "Mistral 7B",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
     "max_input_tokens": 32000,
-    "max_output_tokens": 8191,
+    "max_output_tokens": 4096,
     "available_providers": [
       "bedrock"
     ]
@@ -27076,11 +27642,17 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "Mixtral 8x7B",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
     "max_input_tokens": 32000,
-    "max_output_tokens": 8191,
+    "max_output_tokens": 4096,
     "available_providers": [
       "bedrock"
     ]
@@ -28355,6 +28927,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.6,
     "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8192
+      }
+    },
     "displayName": "Palmyra X5",
     "deprecation_date": "2026-09-21",
     "retirement_date": "2027-03-21",
@@ -28369,6 +28947,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2.5,
     "output_cost_per_mil_tokens": 10,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8192
+      }
+    },
     "displayName": "Palmyra X4",
     "deprecation_date": "2026-09-09",
     "retirement_date": "2027-03-09",
@@ -28938,6 +29522,12 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 262144,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "Qwen3 Coder 30B A3B",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -29229,6 +29819,12 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8000
+      }
+    },
     "displayName": "DeepSeek V3.1",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -29438,6 +30034,12 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 64000
+      }
+    },
     "displayName": "Global Claude 4.5 Sonnet",
     "reasoning": true,
     "reasoning_budget": true,
@@ -29607,6 +30209,12 @@
     "output_cost_per_mil_tokens": 75,
     "input_cache_read_cost_per_mil_tokens": 1.5,
     "input_cache_write_cost_per_mil_tokens": 18.75,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 32000
+      }
+    },
     "displayName": "US Claude 4.1 Opus",
     "reasoning": true,
     "reasoning_budget": true,
@@ -29675,6 +30283,12 @@
     "output_cost_per_mil_tokens": 16.5,
     "input_cache_read_cost_per_mil_tokens": 0.33,
     "input_cache_write_cost_per_mil_tokens": 4.125,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 64000
+      }
+    },
     "displayName": "US Claude 4.5 Sonnet",
     "reasoning": true,
     "reasoning_budget": true,
@@ -29813,6 +30427,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.72,
     "output_cost_per_mil_tokens": 0.72,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "US Llama 3.3 70B Instruct",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -30027,6 +30647,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.6,
     "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8192
+      }
+    },
     "displayName": "US Palmyra X5",
     "deprecation_date": "2026-09-21",
     "retirement_date": "2027-03-21",
@@ -30042,6 +30668,12 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2.5,
     "output_cost_per_mil_tokens": 10,
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8192
+      }
+    },
     "displayName": "US Palmyra X4",
     "deprecation_date": "2026-09-09",
     "retirement_date": "2027-03-09",
@@ -31490,11 +32122,11 @@
     "output_cost_per_mil_tokens": 0,
     "providers": {
       "baseten": {
-        "max_input_tokens": 32768
+        "max_input_tokens": 135168
       }
     },
     "displayName": "bison-1",
-    "max_input_tokens": 32768,
+    "max_input_tokens": 135168,
     "available_providers": [
       "baseten"
     ]
@@ -31905,7 +32537,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 1.4,
     "output_cost_per_mil_tokens": 4.4,
-    "input_cache_read_cost_per_mil_tokens": 0.14,
+    "input_cache_read_cost_per_mil_tokens": 0.18,
     "providers": {
       "baseten": {
         "max_input_tokens": 1048576,
@@ -32611,12 +33243,12 @@
         "max_output_tokens": 1048576
       },
       "openrouter": {
-        "max_input_tokens": 524288,
+        "max_input_tokens": 1048576,
         "max_output_tokens": 262144
       }
     },
     "displayName": "Mistral Large 4",
-    "max_input_tokens": 524288,
+    "max_input_tokens": 1000000,
     "max_output_tokens": 262144,
     "available_providers": [
       "mistral",
@@ -34682,7 +35314,7 @@
       },
       "openrouter": {
         "max_input_tokens": 1048576,
-        "max_output_tokens": 65536
+        "max_output_tokens": 943718
       }
     },
     "displayName": "Gemini 4 Argon",
@@ -39394,7 +40026,9 @@
       "xAI": {
         "deprecation_date": "2026-05-06",
         "retirement_date": "2026-05-15",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 256000,
+        "max_output_tokens": 256000
       }
     },
     "displayName": "Grok Code Fast 1",
@@ -41051,6 +41685,12 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8000
+      }
+    },
     "displayName": "Gemma 3 12B IT",
     "deprecation_date": "2026-09-30",
     "retirement_date": "2027-03-30",
@@ -41188,6 +41828,12 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8000
       }
     },
     "displayName": "Gemma 3 4B IT",
@@ -41391,6 +42037,12 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8000
       }
     },
     "displayName": "NVIDIA Nemotron Nano 9B v2",
@@ -42495,6 +43147,1407 @@
       "databricks"
     ]
   },
+  "tngtech/deepseek-r1t2-chimera": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 2.625,
+    "input_cache_read_cost_per_mil_tokens": 0.02,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "DeepSeek R1T2 Chimera",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "nex-agi/nex-n2.6": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.12,
+    "output_cost_per_mil_tokens": 0.4,
+    "input_cache_read_cost_per_mil_tokens": 0.024,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 235929
+      }
+    },
+    "displayName": "Nex-N2.6",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "stealth/crouton-alpha": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
+      }
+    },
+    "displayName": "Crouton Alpha",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "moondream/moondream3.1-9b-a2b": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 2.5,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
+    "displayName": "Moondream 3.1",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "moondream/moondream3-preview": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 2.5,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 32000,
+        "max_output_tokens": 4096
+      }
+    },
+    "displayName": "Moondream 3 Preview",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "liquid/lfm-2.5-2.6b": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.35,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.04,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 8192
+      }
+    },
+    "displayName": "LFM2.5-2.6B",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "unbiased/pareto-26.10": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.8,
+    "output_cost_per_mil_tokens": 3.2,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Pareto 26.10",
+    "retired": true,
+    "available_providers": []
+  },
+  "unbiased/pareto-26.9": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.25,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Pareto 26.9",
+    "retired": true,
+    "available_providers": []
+  },
+  "inception/mercury-3": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.35,
+    "input_cache_read_cost_per_mil_tokens": 0.01,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Mercury 3",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "inception/mercury-2.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.04,
+    "output_cost_per_mil_tokens": 0.15,
+    "input_cache_read_cost_per_mil_tokens": 0.004,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 260000,
+        "max_output_tokens": 65536
+      }
+    },
+    "displayName": "Mercury 2.5",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "sao10k/l3.1-euryale-70b": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.85,
+    "output_cost_per_mil_tokens": 0.85,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 16384
+      }
+    },
+    "displayName": "Llama 3.1 Euryale 70B v2.2",
+    "retired": true,
+    "available_providers": []
+  },
+  "meta-llama/llama-3.2-1b-instruct": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.027,
+    "output_cost_per_mil_tokens": 0.201,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 60000,
+        "max_output_tokens": 60000
+      }
+    },
+    "displayName": "Llama 3.2 1B Instruct",
+    "retired": true,
+    "available_providers": []
+  },
+  "nousresearch/hermes-3-llama-3.1-405b": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 1,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 16384
+      }
+    },
+    "displayName": "Hermes 3 405B Instruct",
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "nousresearch/hermes-3-llama-3.1-70b": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.7,
+    "output_cost_per_mil_tokens": 0.7,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 16384
+      }
+    },
+    "displayName": "Hermes 3 70B Instruct",
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "upstage/solar-mini4": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.05,
+    "output_cost_per_mil_tokens": 0.2,
+    "input_cache_read_cost_per_mil_tokens": 0.005,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 524288,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Solar Mini 4",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "bytedance-seed/seed-2.0-code": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.5,
+    "output_cost_per_mil_tokens": 3,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Seed-2.0-Code",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "bytedance-seed/seed-1.6": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.25,
+    "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Seed 1.6",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "bytedance-seed/seed-1.6-flash": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.075,
+    "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Seed 1.6 Flash",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "nvidia/nemotron-3.5-content-safety": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.2,
+    "output_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-30",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 117964
+      }
+    },
+    "displayName": "Nemotron 3.5 Content Safety",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-30",
+    "available_providers": []
+  },
+  "xiaomi/mimo-v2.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.4,
+    "output_cost_per_mil_tokens": 2,
+    "input_cache_read_cost_per_mil_tokens": 0.08,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1050000,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "MiMo-V2.5",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "xiaomi/mimo-v2.5-pro": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.48,
+    "output_cost_per_mil_tokens": 1.8,
+    "input_cache_read_cost_per_mil_tokens": 0.096,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1050000,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "MiMo-V2.5-Pro",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "mistralai/mistral-medium-3.1": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.44,
+    "output_cost_per_mil_tokens": 2.2,
+    "input_cache_read_cost_per_mil_tokens": 0.044,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072
+      }
+    },
+    "displayName": "Mistral Medium 3.1",
+    "retired": true,
+    "available_providers": []
+  },
+  "inclusionai/ling-3.0-tiny": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.015,
+    "output_cost_per_mil_tokens": 0.045,
+    "input_cache_read_cost_per_mil_tokens": 0.003,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 250000
+      }
+    },
+    "displayName": "Ling 3.0 Tiny",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "inclusionai/ling-3.2-flash": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 0.9,
+    "input_cache_read_cost_per_mil_tokens": 0.06,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      }
+    },
+    "displayName": "Ling 3.2 Flash",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "stepfun/step-5-preview": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 2.7,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Step 5 Preview",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "stepfun/step-3.5-flash": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 65536
+      }
+    },
+    "displayName": "Step 3.5 Flash",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "minimax/minimax-01": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.2,
+    "output_cost_per_mil_tokens": 1.1,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1000192,
+        "max_output_tokens": 1000192
+      }
+    },
+    "displayName": "MiniMax-01",
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "minimax/minimax-m1": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.55,
+    "output_cost_per_mil_tokens": 2.2,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 40000
+      }
+    },
+    "displayName": "MiniMax M1",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "minimax/minimax-m2": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.255,
+    "output_cost_per_mil_tokens": 1.02,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 204800,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "MiniMax M2",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "minimax/minimax-m2.1": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 1.2,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 204800,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "MiniMax M2.1",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "minimax/minimax-m2-her": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 1.2,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 65536,
+        "max_output_tokens": 2048
+      }
+    },
+    "displayName": "MiniMax M2-her",
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "z-ai/glm-5.3-flash": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.15,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "pricing": {
+      "openrouter": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.065,
+            "output_cost_per_mil_tokens": 0.325,
+            "input_cache_read_cost_per_mil_tokens": 0.02,
+            "endpoints": [
+              "particle-ai/nvfp4/flex"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        },
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.1875,
+            "output_cost_per_mil_tokens": 0.625,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "endpoints": [
+              "parasail/fast"
+            ]
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.05,
+            "output_cost_per_mil_tokens": 0.18,
+            "input_cache_read_cost_per_mil_tokens": 0.01,
+            "endpoints": [
+              "sail-research/fp4"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.12,
+            "output_cost_per_mil_tokens": 0.4,
+            "input_cache_read_cost_per_mil_tokens": 0.024,
+            "endpoints": [
+              "deepinfra/fp4"
+            ]
+          }
+        ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.075,
+            "output_cost_per_mil_tokens": 0.5,
+            "input_cache_read_cost_per_mil_tokens": 0.0075,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
+      "openrouter": {
+        "max_input_tokens": 32768,
+        "max_output_tokens": 29491
+      }
+    },
+    "displayName": "GLM 5.3 Flash",
+    "reasoning": true,
+    "max_input_tokens": 32768,
+    "max_output_tokens": 29491,
+    "supports_streaming": true,
+    "available_providers": [
+      "relace",
+      "openrouter"
+    ]
+  },
+  "z-ai/glm-5.3": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.0699,
+    "output_cost_per_mil_tokens": 1.4,
+    "input_cache_read_cost_per_mil_tokens": 0.0689,
+    "pricing": {
+      "openrouter": {
+        "priority": {
+          "alias": "fast"
+        },
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.26,
+            "endpoints": [
+              "parasail/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.39,
+            "endpoints": [
+              "fireworks/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "endpoints": [
+              "baseten/us/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "endpoints": [
+              "baseten/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.8,
+            "output_cost_per_mil_tokens": 8.8,
+            "input_cache_read_cost_per_mil_tokens": 0.56,
+            "endpoints": [
+              "alibaba/prime"
+            ]
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.322,
+            "output_cost_per_mil_tokens": 0.989,
+            "input_cache_read_cost_per_mil_tokens": 0.109,
+            "endpoints": [
+              "morph/fp8"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.45,
+            "output_cost_per_mil_tokens": 2,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "endpoints": [
+              "deepinfra/fp4"
+            ]
+          }
+        ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 2.4,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
+      "openrouter": {
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "GLM 5.3",
+    "reasoning": true,
+    "max_input_tokens": 262144,
+    "max_output_tokens": 32768,
+    "supports_streaming": true,
+    "available_providers": [
+      "relace",
+      "openrouter"
+    ]
+  },
+  "z-ai/glm-5.2": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.62,
+    "output_cost_per_mil_tokens": 2.42,
+    "input_cache_read_cost_per_mil_tokens": 0.14,
+    "pricing": {
+      "openrouter": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.45,
+            "output_cost_per_mil_tokens": 1.44,
+            "input_cache_read_cost_per_mil_tokens": 0.084,
+            "endpoints": [
+              "deepinfra/fp4/flex"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        },
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "endpoints": [
+              "baseten/us/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "endpoints": [
+              "baseten/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.25,
+            "output_cost_per_mil_tokens": 7.88,
+            "input_cache_read_cost_per_mil_tokens": 0.56,
+            "endpoints": [
+              "baidu/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.31,
+            "output_cost_per_mil_tokens": 7.26,
+            "input_cache_read_cost_per_mil_tokens": 0.462,
+            "endpoints": [
+              "alibaba/fast"
+            ]
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.322,
+            "output_cost_per_mil_tokens": 0.989,
+            "input_cache_read_cost_per_mil_tokens": 0.109,
+            "endpoints": [
+              "morph/fp8"
+            ]
+          }
+        ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.4,
+            "output_cost_per_mil_tokens": 4,
+            "input_cache_read_cost_per_mil_tokens": 0.08,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
+      "openrouter": {
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "GLM 5.2",
+    "reasoning": true,
+    "max_input_tokens": 262144,
+    "max_output_tokens": 32768,
+    "supports_streaming": true,
+    "available_providers": [
+      "relace",
+      "openrouter"
+    ]
+  },
+  "tencent/hunyuan-a13b-instruct": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.14,
+    "output_cost_per_mil_tokens": 0.57,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Hunyuan A13B Instruct",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "tencent/hy3-preview": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.18,
+    "output_cost_per_mil_tokens": 0.6,
+    "input_cache_read_cost_per_mil_tokens": 0.06,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144
+      }
+    },
+    "displayName": "Hy3 Preview",
+    "reasoning": true,
+    "retired": true,
+    "parent": "tencent/hy3",
+    "available_providers": []
+  },
+  "openai/o3-mini-high": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.1,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.55,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
+      }
+    },
+    "displayName": "o3 Mini High",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "openai/o4-mini-high": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.1,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.275,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
+      }
+    },
+    "displayName": "o4 Mini High",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "openai/gpt-5-image-mini": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2.5,
+    "output_cost_per_mil_tokens": 2,
+    "input_cache_read_cost_per_mil_tokens": 0.25,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "GPT-5 Image Mini",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "gpt-chat-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "providers": {
+      "azure": {
+        "retirement_date": "2027-02-02",
+        "max_input_tokens": 128000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "GPT Chat Latest",
+    "reasoning": true,
+    "experimental": true,
+    "retirement_date": "2027-02-02",
+    "max_input_tokens": 128000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "azure"
+    ]
+  },
+  "model-router": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "providers": {
+      "azure": {
+        "retirement_date": "2027-05-20",
+        "max_input_tokens": 200000,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Model Router",
+    "retirement_date": "2027-05-20",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 32768,
+    "available_providers": [
+      "azure"
+    ]
+  },
+  "muse-wonder-1.0": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "displayName": "Muse Wonder 1.0",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "available_providers": [
+      "meta"
+    ]
+  },
+  "muse-spark-1.3": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.25,
+    "output_cost_per_mil_tokens": 4.25,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "displayName": "Muse Spark 1.3",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "available_providers": [
+      "meta",
+      "openrouter"
+    ]
+  },
+  "muse-spark-1.3-contributor": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.2,
+    "input_cache_read_cost_per_mil_tokens": 0.002,
+    "displayName": "Muse Spark 1.3 Contributor",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "available_providers": [
+      "meta",
+      "openrouter"
+    ]
+  },
+  "muse-spark-1.2": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.25,
+    "output_cost_per_mil_tokens": 4.25,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "displayName": "Muse Spark 1.2",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "available_providers": [
+      "meta",
+      "openrouter"
+    ]
+  },
+  "muse-spark-1.2-contributor": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.2,
+    "input_cache_read_cost_per_mil_tokens": 0.002,
+    "displayName": "Muse Spark 1.2 Contributor",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "available_providers": [
+      "meta",
+      "openrouter"
+    ]
+  },
+  "muse-spark-1.1": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.25,
+    "output_cost_per_mil_tokens": 4.25,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "displayName": "Muse Spark 1.1",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "available_providers": [
+      "meta",
+      "openrouter"
+    ]
+  },
+  "muse-ember-1.0": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.004,
+    "pricing": {
+      "meta": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.1,
+            "output_cost_per_mil_tokens": 0.5,
+            "input_cache_read_cost_per_mil_tokens": 0.004,
+            "max_input_tokens": 200000
+          },
+          {
+            "input_cost_per_mil_tokens": 0.3,
+            "output_cost_per_mil_tokens": 1.5,
+            "input_cache_read_cost_per_mil_tokens": 0.012,
+            "min_input_tokens": 200001
+          }
+        ]
+      }
+    },
+    "displayName": "Muse Ember 1.0",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 524288,
+    "available_providers": [
+      "meta"
+    ]
+  },
+  "moonshotai/kimi-k2": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.57,
+    "output_cost_per_mil_tokens": 2.3,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 100352
+      }
+    },
+    "displayName": "Kimi K2 0711",
+    "retired": true,
+    "available_providers": []
+  },
+  "moonshotai/kimi-k2-0905": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.6,
+    "output_cost_per_mil_tokens": 2.5,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 98304
+      }
+    },
+    "displayName": "Kimi K2 0905",
+    "retired": true,
+    "available_providers": []
+  },
+  "moonshotai/kimi-k2-thinking": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.6,
+    "output_cost_per_mil_tokens": 2.5,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 100352
+      }
+    },
+    "displayName": "Kimi K2 Thinking",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "moonshotai/kimi-k3": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.192,
+    "output_cost_per_mil_tokens": 16,
+    "input_cache_read_cost_per_mil_tokens": 0.182,
+    "pricing": {
+      "openrouter": {
+        "priority": {
+          "alias": "fast"
+        },
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.153,
+            "output_cost_per_mil_tokens": 16,
+            "input_cache_read_cost_per_mil_tokens": 0.152,
+            "endpoints": [
+              "wafer/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.45,
+            "output_cost_per_mil_tokens": 18,
+            "input_cache_read_cost_per_mil_tokens": 0.315,
+            "endpoints": [
+              "inference-net/us/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.45,
+            "output_cost_per_mil_tokens": 18,
+            "input_cache_read_cost_per_mil_tokens": 0.315,
+            "endpoints": [
+              "inference-net/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 4.5,
+            "output_cost_per_mil_tokens": 22.5,
+            "input_cache_read_cost_per_mil_tokens": 0.45,
+            "endpoints": [
+              "parasail/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 4.5,
+            "output_cost_per_mil_tokens": 22.5,
+            "input_cache_read_cost_per_mil_tokens": 0.45,
+            "endpoints": [
+              "fireworks/fast"
+            ]
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 2.28,
+            "output_cost_per_mil_tokens": 11.4,
+            "input_cache_read_cost_per_mil_tokens": 0.228,
+            "endpoints": [
+              "deepinfra/bf16"
+            ]
+          }
+        ]
+      },
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 14,
+            "input_cache_read_cost_per_mil_tokens": 0.3,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      },
+      "openrouter": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 65535
+      }
+    },
+    "displayName": "Kimi K3",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 65535,
+    "supports_streaming": true,
+    "available_providers": [
+      "relace",
+      "openrouter"
+    ]
+  },
+  "meituan/longcat-2.0": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 1.2,
+    "input_cache_read_cost_per_mil_tokens": 0.006,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048756,
+        "max_output_tokens": 262144
+      }
+    },
+    "displayName": "LongCat 2.0",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "qwen/qwen-2.5-7b-instruct": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Qwen2.5 7B Instruct",
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "qwen/qwen3-235b-a22b-thinking-2507": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.45,
+    "output_cost_per_mil_tokens": 3.5,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 16384
+      }
+    },
+    "displayName": "Qwen3 235B A22B Thinking (2507)",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "qwen/qwen3-vl-30b-a3b-thinking": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.29,
+    "output_cost_per_mil_tokens": 1,
+    "providers": {
+      "openrouter": {
+        "retirement_date": "2026-11-19",
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Qwen3 VL 30B A3B Thinking",
+    "reasoning": true,
+    "retired": true,
+    "retirement_date": "2026-11-19",
+    "available_providers": []
+  },
+  "deepseek-ai/DeepSeek-V4-Flash-0423": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.0277,
+    "output_cost_per_mil_tokens": 1.28,
+    "input_cache_read_cost_per_mil_tokens": 0.0277,
+    "pricing": {
+      "relace": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.0277,
+            "output_cost_per_mil_tokens": 1.28,
+            "input_cache_read_cost_per_mil_tokens": 0.0277,
+            "endpoints": [
+              "models.relace.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "relace": {
+        "max_input_tokens": 1000000
+      }
+    },
+    "displayName": "DeepSeek V4 Flash (0423)",
+    "max_input_tokens": 1000000,
+    "supports_streaming": true,
+    "available_providers": [
+      "relace"
+    ]
+  },
+  "gpt-3.5-turbo-16k": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 3,
+    "output_cost_per_mil_tokens": 4,
+    "providers": {
+      "openai": {
+        "retirement_date": "2026-10-23",
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      },
+      "azure": {
+        "retirement_date": "2025-04-30",
+        "retired": true,
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      },
+      "openrouter": {
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      }
+    },
+    "displayName": "GPT-3.5 Turbo 16K",
+    "deprecated": true,
+    "max_input_tokens": 16385,
+    "max_output_tokens": 4096,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
   "devstral-2512": {
     "format": "openai",
     "flavor": "chat",
@@ -42518,24 +44571,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "tngtech/deepseek-r1t2-chimera": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 1,
-    "output_cost_per_mil_tokens": 2.625,
-    "input_cache_read_cost_per_mil_tokens": 0.02,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "DeepSeek R1T2 Chimera",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
   },
   "motif-technologies/motif-3": {
     "format": "openai",
@@ -42576,25 +44611,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "nex-agi/nex-n2.6": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.12,
-    "output_cost_per_mil_tokens": 0.4,
-    "input_cache_read_cost_per_mil_tokens": 0.024,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 235929
-      }
-    },
-    "displayName": "Nex-N2.6",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
   },
   "baidu/ernie-light-dt-1.0-intl": {
     "format": "openai",
@@ -42679,30 +44695,12 @@
       "openrouter"
     ]
   },
-  "stealth/crouton-alpha": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      }
-    },
-    "displayName": "Crouton Alpha",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
   "ricursiveai/ripple-65b-preview": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.3,
-    "input_cache_read_cost_per_mil_tokens": 0.025,
+    "input_cost_per_mil_tokens": 0.2,
+    "output_cost_per_mil_tokens": 0.6,
+    "input_cache_read_cost_per_mil_tokens": 0.02,
     "providers": {
       "openrouter": {
         "max_input_tokens": 131072,
@@ -42736,42 +44734,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "moondream/moondream3.1-9b-a2b": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 2.5,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 32000,
-        "max_output_tokens": 4096
-      }
-    },
-    "displayName": "Moondream 3.1",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
-  "moondream/moondream3-preview": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 2.5,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 32000,
-        "max_output_tokens": 4096
-      }
-    },
-    "displayName": "Moondream 3 Preview",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
   },
   "reflection/beam-1.0-501b-a23b": {
     "format": "openai",
@@ -42942,26 +44904,6 @@
       "openrouter"
     ]
   },
-  "liquid/lfm-2.5-2.6b": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.35,
-    "output_cost_per_mil_tokens": 0.5,
-    "input_cache_read_cost_per_mil_tokens": 0.04,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 128000,
-        "max_output_tokens": 8192
-      }
-    },
-    "displayName": "LFM2.5-2.6B",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
   "liquid/lfm-2.5-24b-a2b": {
     "format": "openai",
     "flavor": "chat",
@@ -43122,9 +45064,34 @@
   "qwen/qwen3.6-27b": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.32,
-    "output_cost_per_mil_tokens": 3.2,
-    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "input_cost_per_mil_tokens": 0.25,
+    "output_cost_per_mil_tokens": 2,
+    "input_cache_read_cost_per_mil_tokens": 0.025,
+    "pricing": {
+      "openrouter": {
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.48,
+            "output_cost_per_mil_tokens": 4.8,
+            "endpoints": [
+              "deepinfra/fp8/priority"
+            ]
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.256,
+            "output_cost_per_mil_tokens": 2.56,
+            "endpoints": [
+              "deepinfra/fp8/flex"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        }
+      }
+    },
     "displayName": "Qwen3.6 27B",
     "experimental": true,
     "max_input_tokens": 131072,
@@ -43132,42 +45099,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "unbiased/pareto-26.10": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.8,
-    "output_cost_per_mil_tokens": 3.2,
-    "input_cache_read_cost_per_mil_tokens": 0.03,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "Pareto 26.10",
-    "retired": true,
-    "available_providers": []
-  },
-  "unbiased/pareto-26.9": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 2.5,
-    "output_cost_per_mil_tokens": 7.5,
-    "input_cache_read_cost_per_mil_tokens": 0.25,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "Pareto 26.9",
-    "retired": true,
-    "available_providers": []
   },
   "inference-net/schematron-v2-small": {
     "format": "openai",
@@ -43200,46 +45131,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "inception/mercury-3": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.35,
-    "input_cache_read_cost_per_mil_tokens": 0.01,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 1000000,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "Mercury 3",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "inception/mercury-2.5": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.04,
-    "output_cost_per_mil_tokens": 0.15,
-    "input_cache_read_cost_per_mil_tokens": 0.004,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 260000,
-        "max_output_tokens": 65536
-      }
-    },
-    "displayName": "Mercury 2.5",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
   },
   "gryphe/mythomax-l2-13b": {
     "format": "openai",
@@ -43303,22 +45194,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "sao10k/l3.1-euryale-70b": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.85,
-    "output_cost_per_mil_tokens": 0.85,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 16384
-      }
-    },
-    "displayName": "Llama 3.1 Euryale 70B v2.2",
-    "retired": true,
-    "available_providers": []
   },
   "microsoft/phi-4": {
     "format": "openai",
@@ -43442,22 +45317,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "meta-llama/llama-3.2-1b-instruct": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.027,
-    "output_cost_per_mil_tokens": 0.201,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 60000,
-        "max_output_tokens": 60000
-      }
-    },
-    "displayName": "Llama 3.2 1B Instruct",
-    "retired": true,
-    "available_providers": []
   },
   "meta-llama/llama-3.3-70b-instruct": {
     "format": "openai",
@@ -43675,42 +45534,6 @@
       "openrouter"
     ]
   },
-  "nousresearch/hermes-3-llama-3.1-405b": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 1,
-    "output_cost_per_mil_tokens": 1,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 16384
-      }
-    },
-    "displayName": "Hermes 3 405B Instruct",
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "nousresearch/hermes-3-llama-3.1-70b": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.7,
-    "output_cost_per_mil_tokens": 0.7,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 16384
-      }
-    },
-    "displayName": "Hermes 3 70B Instruct",
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
   "nousresearch/hermes-4-405b": {
     "format": "openai",
     "flavor": "chat",
@@ -43881,8 +45704,8 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 2.5,
+    "input_cost_per_mil_tokens": 0.33,
+    "output_cost_per_mil_tokens": 2.75,
     "providers": {
       "openrouter": {
         "max_input_tokens": 1000000,
@@ -43893,6 +45716,20 @@
     "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 65535,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
+  "amazon/ergo-1.0": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 3,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "displayName": "Amazon Ergo",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
     ]
@@ -43950,24 +45787,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "upstage/solar-mini4": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.05,
-    "output_cost_per_mil_tokens": 0.2,
-    "input_cache_read_cost_per_mil_tokens": 0.005,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 524288,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "Solar Mini 4",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
   },
   "upstage/solar-pro4": {
     "format": "openai",
@@ -44029,26 +45848,6 @@
       "openrouter"
     ]
   },
-  "bytedance-seed/seed-2.0-code": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.5,
-    "output_cost_per_mil_tokens": 3,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "Seed-2.0-Code",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
   "bytedance-seed/seed-2-1-turbo": {
     "format": "openai",
     "flavor": "chat",
@@ -44068,46 +45867,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "bytedance-seed/seed-1.6": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.25,
-    "output_cost_per_mil_tokens": 2,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "Seed 1.6",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "bytedance-seed/seed-1.6-flash": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.075,
-    "output_cost_per_mil_tokens": 0.3,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "Seed 1.6 Flash",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
   },
   "bytedance-seed/seed-2.0-mini": {
     "format": "openai",
@@ -44180,26 +45939,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "nvidia/nemotron-3.5-content-safety": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.2,
-    "output_cost_per_mil_tokens": 0.2,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-30",
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 117964
-      }
-    },
-    "displayName": "Nemotron 3.5 Content Safety",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-30",
-    "available_providers": []
   },
   "nvidia/nemotron-3.5-lightning": {
     "format": "openai",
@@ -44358,50 +46097,13 @@
       "openrouter"
     ]
   },
-  "xiaomi/mimo-v2.5": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.4,
-    "output_cost_per_mil_tokens": 2,
-    "input_cache_read_cost_per_mil_tokens": 0.08,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 1050000,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "MiMo-V2.5",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
-  "xiaomi/mimo-v2.5-pro": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.48,
-    "output_cost_per_mil_tokens": 1.8,
-    "input_cache_read_cost_per_mil_tokens": 0.096,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 1050000,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "MiMo-V2.5-Pro",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
   "xiaomi/mimo-v2.6-flash-mopd": {
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.5,
-    "output_cost_per_mil_tokens": 1,
-    "input_cache_read_cost_per_mil_tokens": 0.05,
+    "input_cost_per_mil_tokens": 0.25,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.025,
     "providers": {
       "openrouter": {
         "max_input_tokens": 1048576,
@@ -44420,9 +46122,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.0507,
-    "output_cost_per_mil_tokens": 0.2028,
-    "input_cache_read_cost_per_mil_tokens": 0.001014,
+    "input_cost_per_mil_tokens": 0.0503,
+    "output_cost_per_mil_tokens": 0.48,
+    "input_cache_read_cost_per_mil_tokens": 0.018,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -44550,9 +46252,9 @@
   "deepseek/deepseek-v4-pro-0813": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.111,
-    "output_cost_per_mil_tokens": 4.44,
-    "input_cache_read_cost_per_mil_tokens": 0.097,
+    "input_cost_per_mil_tokens": 0.1307,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.13,
     "pricing": {
       "openrouter": {
         "priority": {
@@ -44596,7 +46298,7 @@
   "deepseek/deepseek-v4-flash-0731": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.0456,
+    "input_cost_per_mil_tokens": 0.0458,
     "output_cost_per_mil_tokens": 0.27,
     "input_cache_read_cost_per_mil_tokens": 0.035,
     "pricing": {
@@ -44690,14 +46392,14 @@
     "input_cache_read_cost_per_mil_tokens": 0.11,
     "providers": {
       "openrouter": {
-        "max_input_tokens": 131072,
-        "max_output_tokens": 32768
+        "max_input_tokens": 163840,
+        "max_output_tokens": 147456
       }
     },
     "displayName": "DeepSeek V3 (0324)",
     "parent": "deepseek/deepseek-chat",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 32768,
+    "max_input_tokens": 163840,
+    "max_output_tokens": 147456,
     "available_providers": [
       "openrouter"
     ]
@@ -44705,9 +46407,23 @@
   "deepseek/deepseek-r1-0528": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.571,
-    "output_cost_per_mil_tokens": 2.286,
+    "input_cost_per_mil_tokens": 0.5,
+    "output_cost_per_mil_tokens": 2.15,
     "input_cache_read_cost_per_mil_tokens": 0.35,
+    "pricing": {
+      "openrouter": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.4,
+            "output_cost_per_mil_tokens": 1.72,
+            "input_cache_read_cost_per_mil_tokens": 0.28,
+            "endpoints": [
+              "deepinfra/fp4/flex"
+            ]
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
         "max_input_tokens": 128000,
@@ -44807,9 +46523,9 @@
   "deepseek/deepseek-v4-pro": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.821372,
-    "output_cost_per_mil_tokens": 1.5546,
-    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "input_cost_per_mil_tokens": 0.63558,
+    "output_cost_per_mil_tokens": 1.578,
+    "input_cache_read_cost_per_mil_tokens": 0.22,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -45002,23 +46718,6 @@
       "openrouter"
     ]
   },
-  "mistralai/mistral-medium-3.1": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.44,
-    "output_cost_per_mil_tokens": 2.2,
-    "input_cache_read_cost_per_mil_tokens": 0.044,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 131072
-      }
-    },
-    "displayName": "Mistral Medium 3.1",
-    "retired": true,
-    "available_providers": []
-  },
   "mistralai/voxtral-small-24b-2507": {
     "format": "openai",
     "flavor": "chat",
@@ -45027,13 +46726,13 @@
     "input_cache_read_cost_per_mil_tokens": 0.01,
     "providers": {
       "openrouter": {
-        "max_input_tokens": 32000,
-        "max_output_tokens": 25600
+        "max_input_tokens": 32768,
+        "max_output_tokens": 26214
       }
     },
     "displayName": "Voxtral Small 24B 2507",
-    "max_input_tokens": 32000,
-    "max_output_tokens": 25600,
+    "max_input_tokens": 32768,
+    "max_output_tokens": 26214,
     "available_providers": [
       "openrouter"
     ]
@@ -45057,11 +46756,18 @@
         ]
       }
     },
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 262144,
+        "max_output_tokens": 209715
+      }
+    },
     "displayName": "Mistral Medium 3.5",
     "reasoning": true,
     "retirement_date": "2027-01-31",
     "parent": "mistral-medium-3-5",
     "max_input_tokens": 262144,
+    "max_output_tokens": 209715,
     "available_providers": [
       "openrouter"
     ]
@@ -45108,9 +46814,9 @@
   "inclusionai/ling-3.1-flash": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.075,
-    "output_cost_per_mil_tokens": 0.225,
-    "input_cache_read_cost_per_mil_tokens": 0.015,
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 0.9,
+    "input_cache_read_cost_per_mil_tokens": 0.06,
     "displayName": "Ling 3.1 Flash",
     "reasoning": true,
     "max_input_tokens": 262144,
@@ -45154,24 +46860,6 @@
       "openrouter"
     ]
   },
-  "inclusionai/ling-3.0-tiny": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.015,
-    "output_cost_per_mil_tokens": 0.045,
-    "input_cache_read_cost_per_mil_tokens": 0.003,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 250000
-      }
-    },
-    "displayName": "Ling 3.0 Tiny",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
   "inclusionai/lingsante-3.1-air-vl": {
     "format": "openai",
     "flavor": "chat",
@@ -45179,6 +46867,12 @@
     "input_cost_per_mil_tokens": 0.06,
     "output_cost_per_mil_tokens": 0.18,
     "input_cache_read_cost_per_mil_tokens": 0.012,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "LingSante 3.1 Air VL",
     "reasoning": true,
     "max_input_tokens": 131072,
@@ -45187,24 +46881,20 @@
       "openrouter"
     ]
   },
-  "inclusionai/ling-3.2-flash": {
+  "inclusionai/ling-3.2-air": {
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 0.9,
-    "input_cache_read_cost_per_mil_tokens": 0.06,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 262144
-      }
-    },
-    "displayName": "Ling 3.2 Flash",
+    "input_cost_per_mil_tokens": 0.5,
+    "output_cost_per_mil_tokens": 1,
+    "input_cache_read_cost_per_mil_tokens": 0.05,
+    "displayName": "Ling 3.2 Air",
     "reasoning": true,
-    "retired": true,
-    "available_providers": []
+    "max_input_tokens": 262144,
+    "max_output_tokens": 32768,
+    "available_providers": [
+      "openrouter"
+    ]
   },
   "perceptron/perceptron-mk1.5": {
     "format": "openai",
@@ -45246,44 +46936,6 @@
       "openrouter"
     ]
   },
-  "stepfun/step-5-preview": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1,
-    "output_cost_per_mil_tokens": 2.7,
-    "input_cache_read_cost_per_mil_tokens": 0.1,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "Step 5 Preview",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
-  "stepfun/step-3.5-flash": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.3,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 65536
-      }
-    },
-    "displayName": "Step 3.5 Flash",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
   "stepfun/step-3.7-flash": {
     "format": "openai",
     "flavor": "chat",
@@ -45305,6 +46957,21 @@
       "openrouter"
     ]
   },
+  "stepfun/step-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 2.7,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "displayName": "Step 5",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 943718,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
   "minimax/minimax-m3.1-flash": {
     "format": "openai",
     "flavor": "chat",
@@ -45315,112 +46982,16 @@
     "providers": {
       "openrouter": {
         "max_input_tokens": 1000000,
-        "max_output_tokens": 131072
+        "max_output_tokens": 524288
       }
     },
     "displayName": "MiniMax M3.1 Flash",
     "reasoning": true,
     "max_input_tokens": 1000000,
-    "max_output_tokens": 131072,
+    "max_output_tokens": 524288,
     "available_providers": [
       "openrouter"
     ]
-  },
-  "minimax/minimax-01": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.2,
-    "output_cost_per_mil_tokens": 1.1,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 1000192,
-        "max_output_tokens": 1000192
-      }
-    },
-    "displayName": "MiniMax-01",
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "minimax/minimax-m1": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.55,
-    "output_cost_per_mil_tokens": 2.2,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 1000000,
-        "max_output_tokens": 40000
-      }
-    },
-    "displayName": "MiniMax M1",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "minimax/minimax-m2": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.255,
-    "output_cost_per_mil_tokens": 1.02,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 204800,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "MiniMax M2",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "minimax/minimax-m2.1": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 1.2,
-    "input_cache_read_cost_per_mil_tokens": 0.03,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 204800,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "MiniMax M2.1",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "minimax/minimax-m2-her": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 1.2,
-    "input_cache_read_cost_per_mil_tokens": 0.03,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 65536,
-        "max_output_tokens": 2048
-      }
-    },
-    "displayName": "MiniMax M2-her",
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
   },
   "minimax/minimax-m2.5": {
     "format": "openai",
@@ -45583,89 +47154,6 @@
       "openrouter"
     ]
   },
-  "z-ai/glm-5.3-flash": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.15,
-    "output_cost_per_mil_tokens": 0.5,
-    "input_cache_read_cost_per_mil_tokens": 0.03,
-    "pricing": {
-      "openrouter": {
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 0.065,
-            "output_cost_per_mil_tokens": 0.325,
-            "input_cache_read_cost_per_mil_tokens": 0.02,
-            "endpoints": [
-              "particle-ai/nvfp4/flex"
-            ]
-          }
-        ],
-        "priority": {
-          "alias": "fast"
-        },
-        "fast": [
-          {
-            "input_cost_per_mil_tokens": 0.1875,
-            "output_cost_per_mil_tokens": 0.625,
-            "input_cache_read_cost_per_mil_tokens": 0.0375,
-            "endpoints": [
-              "parasail/fast"
-            ]
-          }
-        ],
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 0.05,
-            "output_cost_per_mil_tokens": 0.18,
-            "input_cache_read_cost_per_mil_tokens": 0.01,
-            "endpoints": [
-              "sail-research/fp4"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.12,
-            "output_cost_per_mil_tokens": 0.4,
-            "input_cache_read_cost_per_mil_tokens": 0.024,
-            "endpoints": [
-              "deepinfra/fp4"
-            ]
-          }
-        ]
-      },
-      "relace": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.075,
-            "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.0075,
-            "endpoints": [
-              "models.relace.ai"
-            ]
-          }
-        ]
-      }
-    },
-    "providers": {
-      "relace": {
-        "max_input_tokens": 1000000
-      },
-      "openrouter": {
-        "max_input_tokens": 32768,
-        "max_output_tokens": 29491
-      }
-    },
-    "displayName": "GLM 5.3 Flash",
-    "reasoning": true,
-    "max_input_tokens": 32768,
-    "max_output_tokens": 29491,
-    "supports_streaming": true,
-    "available_providers": [
-      "relace",
-      "openrouter"
-    ]
-  },
   "z-ai/glm-5.4": {
     "format": "openai",
     "flavor": "chat",
@@ -45673,115 +47161,17 @@
     "input_cost_per_mil_tokens": 1.4,
     "output_cost_per_mil_tokens": 4.4,
     "input_cache_read_cost_per_mil_tokens": 0.26,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 131072
+      }
+    },
     "displayName": "GLM 5.4",
     "reasoning": true,
     "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
+    "max_output_tokens": 131072,
     "available_providers": [
-      "openrouter"
-    ]
-  },
-  "z-ai/glm-5.3": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.0699,
-    "output_cost_per_mil_tokens": 1.4,
-    "input_cache_read_cost_per_mil_tokens": 0.0689,
-    "pricing": {
-      "openrouter": {
-        "priority": {
-          "alias": "fast"
-        },
-        "fast": [
-          {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.26,
-            "endpoints": [
-              "parasail/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.39,
-            "endpoints": [
-              "fireworks/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
-            "endpoints": [
-              "baseten/us/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
-            "endpoints": [
-              "baseten/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 2.8,
-            "output_cost_per_mil_tokens": 8.8,
-            "input_cache_read_cost_per_mil_tokens": 0.56,
-            "endpoints": [
-              "alibaba/prime"
-            ]
-          }
-        ],
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 0.322,
-            "output_cost_per_mil_tokens": 0.989,
-            "input_cache_read_cost_per_mil_tokens": 0.109,
-            "endpoints": [
-              "morph/fp8"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.45,
-            "output_cost_per_mil_tokens": 2,
-            "input_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "deepinfra/fp4"
-            ]
-          }
-        ]
-      },
-      "relace": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.75,
-            "output_cost_per_mil_tokens": 2.4,
-            "input_cache_read_cost_per_mil_tokens": 0.075,
-            "endpoints": [
-              "models.relace.ai"
-            ]
-          }
-        ]
-      }
-    },
-    "providers": {
-      "relace": {
-        "max_input_tokens": 1000000
-      },
-      "openrouter": {
-        "max_input_tokens": 262144,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "GLM 5.3",
-    "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
-    "supports_streaming": true,
-    "available_providers": [
-      "relace",
       "openrouter"
     ]
   },
@@ -45811,6 +47201,12 @@
     "input_cost_per_mil_tokens": 0.6,
     "output_cost_per_mil_tokens": 2.2,
     "input_cache_read_cost_per_mil_tokens": 0.11,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 98304
+      }
+    },
     "displayName": "GLM 4.5",
     "reasoning": true,
     "retirement_date": "2026-12-31",
@@ -45827,6 +47223,12 @@
     "input_cost_per_mil_tokens": 0.6,
     "output_cost_per_mil_tokens": 1.8,
     "input_cache_read_cost_per_mil_tokens": 0.11,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 65536,
+        "max_output_tokens": 16384
+      }
+    },
     "displayName": "GLM 4.5V",
     "reasoning": true,
     "retirement_date": "2026-12-31",
@@ -46032,104 +47434,6 @@
       "openrouter"
     ]
   },
-  "z-ai/glm-5.2": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.62,
-    "output_cost_per_mil_tokens": 2.42,
-    "input_cache_read_cost_per_mil_tokens": 0.14,
-    "pricing": {
-      "openrouter": {
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 0.45,
-            "output_cost_per_mil_tokens": 1.44,
-            "input_cache_read_cost_per_mil_tokens": 0.084,
-            "endpoints": [
-              "deepinfra/fp4/flex"
-            ]
-          }
-        ],
-        "priority": {
-          "alias": "fast"
-        },
-        "fast": [
-          {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
-            "endpoints": [
-              "baseten/us/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
-            "endpoints": [
-              "baseten/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 2.25,
-            "output_cost_per_mil_tokens": 7.88,
-            "input_cache_read_cost_per_mil_tokens": 0.56,
-            "endpoints": [
-              "baidu/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 2.31,
-            "output_cost_per_mil_tokens": 7.26,
-            "input_cache_read_cost_per_mil_tokens": 0.462,
-            "endpoints": [
-              "alibaba/fast"
-            ]
-          }
-        ],
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 0.322,
-            "output_cost_per_mil_tokens": 0.989,
-            "input_cache_read_cost_per_mil_tokens": 0.109,
-            "endpoints": [
-              "morph/fp8"
-            ]
-          }
-        ]
-      },
-      "relace": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.4,
-            "output_cost_per_mil_tokens": 4,
-            "input_cache_read_cost_per_mil_tokens": 0.08,
-            "endpoints": [
-              "models.relace.ai"
-            ]
-          }
-        ]
-      }
-    },
-    "providers": {
-      "relace": {
-        "max_input_tokens": 1000000
-      },
-      "openrouter": {
-        "max_input_tokens": 262144,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "GLM 5.2",
-    "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
-    "supports_streaming": true,
-    "available_providers": [
-      "relace",
-      "openrouter"
-    ]
-  },
   "z-ai/glm-5.3-flashx-legal": {
     "format": "openai",
     "flavor": "chat",
@@ -46198,9 +47502,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.95,
-    "output_cost_per_mil_tokens": 4,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "input_cost_per_mil_tokens": 1.9,
+    "output_cost_per_mil_tokens": 6,
+    "input_cache_read_cost_per_mil_tokens": 0.3,
     "providers": {
       "openrouter": {
         "max_input_tokens": 262144,
@@ -46310,49 +47614,12 @@
       "openrouter"
     ]
   },
-  "tencent/hunyuan-a13b-instruct": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.14,
-    "output_cost_per_mil_tokens": 0.57,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "Hunyuan A13B Instruct",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
-  },
-  "tencent/hy3-preview": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.18,
-    "output_cost_per_mil_tokens": 0.6,
-    "input_cache_read_cost_per_mil_tokens": 0.06,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 262144
-      }
-    },
-    "displayName": "Hy3 Preview",
-    "reasoning": true,
-    "retired": true,
-    "parent": "tencent/hy3",
-    "available_providers": []
-  },
   "tencent/hy3": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.132,
-    "output_cost_per_mil_tokens": 0.528,
-    "input_cache_read_cost_per_mil_tokens": 0.033,
+    "input_cost_per_mil_tokens": 0.0825,
+    "output_cost_per_mil_tokens": 0.33,
+    "input_cache_read_cost_per_mil_tokens": 0.020625,
     "providers": {
       "openrouter": {
         "max_input_tokens": 262144,
@@ -46392,9 +47659,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.035,
-    "output_cost_per_mil_tokens": 0.1405,
-    "input_cache_read_cost_per_mil_tokens": 0.0015,
+    "input_cost_per_mil_tokens": 0.07,
+    "output_cost_per_mil_tokens": 0.281,
+    "input_cache_read_cost_per_mil_tokens": 0.003,
     "providers": {
       "openrouter": {
         "max_input_tokens": 524288,
@@ -47275,43 +48542,6 @@
       "openrouter"
     ]
   },
-  "openai/o3-mini-high": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 1.1,
-    "output_cost_per_mil_tokens": 4.4,
-    "input_cache_read_cost_per_mil_tokens": 0.55,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 200000,
-        "max_output_tokens": 100000
-      }
-    },
-    "displayName": "o3 Mini High",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
-  "openai/o4-mini-high": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.1,
-    "output_cost_per_mil_tokens": 4.4,
-    "input_cache_read_cost_per_mil_tokens": 0.275,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 200000,
-        "max_output_tokens": 100000
-      }
-    },
-    "displayName": "o4 Mini High",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
   "openai/gpt-5-image": {
     "format": "openai",
     "flavor": "chat",
@@ -47328,25 +48558,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "openai/gpt-5-image-mini": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 2.5,
-    "output_cost_per_mil_tokens": 2,
-    "input_cache_read_cost_per_mil_tokens": 0.25,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 272000,
-        "max_output_tokens": 128000
-      }
-    },
-    "displayName": "GPT-5 Image Mini",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
   },
   "openai/gpt-5.2-chat": {
     "format": "openai",
@@ -47377,112 +48588,54 @@
       "openrouter"
     ]
   },
-  "gpt-chat-latest": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "providers": {
-      "azure": {
-        "retirement_date": "2027-02-02",
-        "max_input_tokens": 111616,
-        "max_output_tokens": 16384
-      }
-    },
-    "displayName": "GPT Chat Latest",
-    "reasoning": true,
-    "experimental": true,
-    "retirement_date": "2027-02-02",
-    "max_input_tokens": 111616,
-    "max_output_tokens": 16384,
-    "available_providers": [
-      "azure"
-    ]
-  },
-  "model-router": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "providers": {
-      "azure": {
-        "retirement_date": "2027-05-20"
-      }
-    },
-    "displayName": "Model Router",
-    "retirement_date": "2027-05-20",
-    "available_providers": [
-      "azure"
-    ]
-  },
-  "openai/gpt-chat-latest": {
+  "openai/gpt-5.6-sol-pro": {
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
     "input_cost_per_mil_tokens": 5,
     "output_cost_per_mil_tokens": 30,
     "input_cache_read_cost_per_mil_tokens": 0.5,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 272000,
-        "max_output_tokens": 128000
-      }
-    },
-    "displayName": "GPT Chat Latest",
-    "max_input_tokens": 272000,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "openai/gpt-5.6-sol-pro": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 4,
-    "output_cost_per_mil_tokens": 20,
-    "input_cache_read_cost_per_mil_tokens": 0.4,
     "input_cache_write_cost_per_mil_tokens": 5,
     "pricing": {
       "openrouter": {
         "standard": [
           {
-            "input_cost_per_mil_tokens": 4,
-            "output_cost_per_mil_tokens": 20,
-            "input_cache_read_cost_per_mil_tokens": 0.4,
-            "input_cache_write_cost_per_mil_tokens": 5,
-            "input_cache_write_30m_cost_per_mil_tokens": 5,
-            "input_cache_write_12h_cost_per_mil_tokens": 10,
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.5,
+            "input_cache_write_cost_per_mil_tokens": 6.25,
+            "input_cache_write_30m_cost_per_mil_tokens": 6.25,
             "endpoints": [
               "openai"
             ],
             "max_input_tokens": 272000
           },
           {
-            "input_cost_per_mil_tokens": 8,
-            "output_cost_per_mil_tokens": 30,
-            "input_cache_read_cost_per_mil_tokens": 0.8,
-            "input_cache_write_cost_per_mil_tokens": 10,
-            "input_cache_write_30m_cost_per_mil_tokens": 10,
-            "input_cache_write_12h_cost_per_mil_tokens": 20,
+            "input_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 45,
+            "input_cache_read_cost_per_mil_tokens": 1,
+            "input_cache_write_cost_per_mil_tokens": 12.5,
+            "input_cache_write_30m_cost_per_mil_tokens": 12.5,
             "endpoints": [
               "openai"
             ],
             "min_input_tokens": 272001
           },
           {
-            "input_cost_per_mil_tokens": 4,
-            "output_cost_per_mil_tokens": 20,
-            "input_cache_read_cost_per_mil_tokens": 0.4,
-            "input_cache_write_cost_per_mil_tokens": 5,
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.5,
+            "input_cache_write_cost_per_mil_tokens": 6.25,
             "endpoints": [
               "azure"
             ],
             "max_input_tokens": 272000
           },
           {
-            "input_cost_per_mil_tokens": 8,
-            "output_cost_per_mil_tokens": 30,
-            "input_cache_read_cost_per_mil_tokens": 0.8,
-            "input_cache_write_cost_per_mil_tokens": 10,
+            "input_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 45,
+            "input_cache_read_cost_per_mil_tokens": 1,
+            "input_cache_write_cost_per_mil_tokens": 12.5,
             "endpoints": [
               "azure"
             ],
@@ -47511,20 +48664,20 @@
         ],
         "flex": [
           {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 0.2,
-            "input_cache_write_cost_per_mil_tokens": 2.5,
+            "input_cost_per_mil_tokens": 2.5,
+            "output_cost_per_mil_tokens": 15,
+            "input_cache_read_cost_per_mil_tokens": 0.25,
+            "input_cache_write_cost_per_mil_tokens": 3.125,
             "endpoints": [
               "openai/flex"
             ],
             "max_input_tokens": 272000
           },
           {
-            "input_cost_per_mil_tokens": 4,
-            "output_cost_per_mil_tokens": 15,
-            "input_cache_read_cost_per_mil_tokens": 0.4,
-            "input_cache_write_cost_per_mil_tokens": 5,
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 22.5,
+            "input_cache_read_cost_per_mil_tokens": 0.5,
+            "input_cache_write_cost_per_mil_tokens": 6.25,
             "endpoints": [
               "openai/flex"
             ],
@@ -47536,20 +48689,20 @@
         },
         "fast": [
           {
-            "input_cost_per_mil_tokens": 8,
-            "output_cost_per_mil_tokens": 40,
-            "input_cache_read_cost_per_mil_tokens": 0.8,
-            "input_cache_write_cost_per_mil_tokens": 10,
+            "input_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 60,
+            "input_cache_read_cost_per_mil_tokens": 1,
+            "input_cache_write_cost_per_mil_tokens": 12.5,
             "endpoints": [
               "openai/fast"
             ],
             "max_input_tokens": 272000
           },
           {
-            "input_cost_per_mil_tokens": 16,
-            "output_cost_per_mil_tokens": 60,
-            "input_cache_read_cost_per_mil_tokens": 1.6,
-            "input_cache_write_cost_per_mil_tokens": 20,
+            "input_cost_per_mil_tokens": 20,
+            "output_cost_per_mil_tokens": 90,
+            "input_cache_read_cost_per_mil_tokens": 2,
+            "input_cache_write_cost_per_mil_tokens": 25,
             "endpoints": [
               "openai/fast"
             ],
@@ -47558,20 +48711,20 @@
         ],
         "batch": [
           {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 0.2,
-            "input_cache_write_cost_per_mil_tokens": 2.5,
+            "input_cost_per_mil_tokens": 2.5,
+            "output_cost_per_mil_tokens": 15,
+            "input_cache_read_cost_per_mil_tokens": 0.25,
+            "input_cache_write_cost_per_mil_tokens": 3.125,
             "endpoints": [
               "openai"
             ],
             "max_input_tokens": 272000
           },
           {
-            "input_cost_per_mil_tokens": 4,
-            "output_cost_per_mil_tokens": 15,
-            "input_cache_read_cost_per_mil_tokens": 0.4,
-            "input_cache_write_cost_per_mil_tokens": 5,
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 22.5,
+            "input_cache_read_cost_per_mil_tokens": 0.5,
+            "input_cache_write_cost_per_mil_tokens": 6.25,
             "endpoints": [
               "openai"
             ],
@@ -48530,123 +49683,6 @@
       "openrouter"
     ]
   },
-  "muse-wonder-1.0": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 4,
-    "output_cost_per_mil_tokens": 20,
-    "input_cache_read_cost_per_mil_tokens": 0.2,
-    "displayName": "Muse Wonder 1.0",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "available_providers": [
-      "meta"
-    ]
-  },
-  "muse-spark-1.3": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.25,
-    "output_cost_per_mil_tokens": 4.25,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
-    "displayName": "Muse Spark 1.3",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "available_providers": [
-      "meta"
-    ]
-  },
-  "muse-spark-1.3-contributor": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.2,
-    "input_cache_read_cost_per_mil_tokens": 0.002,
-    "displayName": "Muse Spark 1.3 Contributor",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "available_providers": [
-      "meta"
-    ]
-  },
-  "muse-spark-1.2": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.25,
-    "output_cost_per_mil_tokens": 4.25,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
-    "displayName": "Muse Spark 1.2",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "available_providers": [
-      "meta"
-    ]
-  },
-  "muse-spark-1.2-contributor": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.2,
-    "input_cache_read_cost_per_mil_tokens": 0.002,
-    "displayName": "Muse Spark 1.2 Contributor",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "available_providers": [
-      "meta"
-    ]
-  },
-  "muse-spark-1.1": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.25,
-    "output_cost_per_mil_tokens": 4.25,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
-    "displayName": "Muse Spark 1.1",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "available_providers": [
-      "meta"
-    ]
-  },
-  "muse-ember-1.0": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.5,
-    "input_cache_read_cost_per_mil_tokens": 0.004,
-    "pricing": {
-      "meta": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.1,
-            "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.004,
-            "max_input_tokens": 200000
-          },
-          {
-            "input_cost_per_mil_tokens": 0.3,
-            "output_cost_per_mil_tokens": 1.5,
-            "input_cache_read_cost_per_mil_tokens": 0.012,
-            "min_input_tokens": 200001
-          }
-        ]
-      }
-    },
-    "displayName": "Muse Ember 1.0",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 524288,
-    "available_providers": [
-      "meta"
-    ]
-  },
   "meta/muse-wonder": {
     "format": "openai",
     "flavor": "chat",
@@ -48662,49 +49698,6 @@
     },
     "displayName": "Muse Wonder",
     "reasoning": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "meta/muse-spark-1.3": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.25,
-    "output_cost_per_mil_tokens": 4.25,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      }
-    },
-    "displayName": "Muse Spark 1.3",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "meta/muse-spark-1.3-contributor": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.2,
-    "input_cache_read_cost_per_mil_tokens": 0.002,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      }
-    },
-    "displayName": "Muse Spark 1.3 Contributor",
-    "reasoning": true,
-    "parent": "meta/muse-spark-1.3",
     "max_input_tokens": 1048576,
     "max_output_tokens": 943718,
     "available_providers": [
@@ -48728,28 +49721,6 @@
     "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 262144,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "meta/muse-spark-1.2-contributor": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.2,
-    "input_cache_read_cost_per_mil_tokens": 0.002,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      }
-    },
-    "displayName": "Muse Spark 1.2 Contributor",
-    "reasoning": true,
-    "parent": "meta/muse-spark-1.2",
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
     "available_providers": [
       "openrouter"
     ]
@@ -48785,48 +49756,6 @@
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 16384,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "meta/muse-spark-1.2": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.25,
-    "output_cost_per_mil_tokens": 4.25,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      }
-    },
-    "displayName": "Muse Spark 1.2",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "meta/muse-spark-1.1": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.25,
-    "output_cost_per_mil_tokens": 4.25,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      }
-    },
-    "displayName": "Muse Spark 1.1",
-    "reasoning": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
     "available_providers": [
       "openrouter"
     ]
@@ -48904,67 +49833,17 @@
     },
     "providers": {
       "openrouter": {
-        "max_input_tokens": 600000,
+        "max_input_tokens": 1048576,
         "max_output_tokens": 128000
       }
     },
     "displayName": "Kimi K3.1 Pro",
     "reasoning": true,
-    "max_input_tokens": 600000,
+    "max_input_tokens": 1048576,
     "max_output_tokens": 128000,
     "available_providers": [
       "openrouter"
     ]
-  },
-  "moonshotai/kimi-k2": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.57,
-    "output_cost_per_mil_tokens": 2.3,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 100352
-      }
-    },
-    "displayName": "Kimi K2 0711",
-    "retired": true,
-    "available_providers": []
-  },
-  "moonshotai/kimi-k2-0905": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.6,
-    "output_cost_per_mil_tokens": 2.5,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 98304
-      }
-    },
-    "displayName": "Kimi K2 0905",
-    "retired": true,
-    "available_providers": []
-  },
-  "moonshotai/kimi-k2-thinking": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.6,
-    "output_cost_per_mil_tokens": 2.5,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 100352
-      }
-    },
-    "displayName": "Kimi K2 Thinking",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
   },
   "moonshotai/kimi-k2.5": {
     "format": "openai",
@@ -49043,103 +49922,6 @@
     "max_input_tokens": 229376,
     "max_output_tokens": 16384,
     "available_providers": [
-      "openrouter"
-    ]
-  },
-  "moonshotai/kimi-k3": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.192,
-    "output_cost_per_mil_tokens": 16,
-    "input_cache_read_cost_per_mil_tokens": 0.182,
-    "pricing": {
-      "openrouter": {
-        "priority": {
-          "alias": "fast"
-        },
-        "fast": [
-          {
-            "input_cost_per_mil_tokens": 0.153,
-            "output_cost_per_mil_tokens": 16,
-            "input_cache_read_cost_per_mil_tokens": 0.152,
-            "endpoints": [
-              "wafer/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.45,
-            "output_cost_per_mil_tokens": 18,
-            "input_cache_read_cost_per_mil_tokens": 0.315,
-            "endpoints": [
-              "inference-net/us/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.45,
-            "output_cost_per_mil_tokens": 18,
-            "input_cache_read_cost_per_mil_tokens": 0.315,
-            "endpoints": [
-              "inference-net/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 4.5,
-            "output_cost_per_mil_tokens": 22.5,
-            "input_cache_read_cost_per_mil_tokens": 0.45,
-            "endpoints": [
-              "parasail/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 4.5,
-            "output_cost_per_mil_tokens": 22.5,
-            "input_cache_read_cost_per_mil_tokens": 0.45,
-            "endpoints": [
-              "fireworks/fast"
-            ]
-          }
-        ],
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 2.28,
-            "output_cost_per_mil_tokens": 11.4,
-            "input_cache_read_cost_per_mil_tokens": 0.228,
-            "endpoints": [
-              "deepinfra/bf16"
-            ]
-          }
-        ]
-      },
-      "relace": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 14,
-            "input_cache_read_cost_per_mil_tokens": 0.3,
-            "endpoints": [
-              "models.relace.ai"
-            ]
-          }
-        ]
-      }
-    },
-    "providers": {
-      "relace": {
-        "max_input_tokens": 1000000
-      },
-      "openrouter": {
-        "max_input_tokens": 1000000,
-        "max_output_tokens": 65535
-      }
-    },
-    "displayName": "Kimi K3",
-    "reasoning": true,
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 65535,
-    "supports_streaming": true,
-    "available_providers": [
-      "relace",
       "openrouter"
     ]
   },
@@ -49226,24 +50008,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "meituan/longcat-2.0": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 1.2,
-    "input_cache_read_cost_per_mil_tokens": 0.006,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 1048756,
-        "max_output_tokens": 262144
-      }
-    },
-    "displayName": "LongCat 2.0",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
   },
   "anthropic/claude-haiku-5.5": {
     "format": "openai",
@@ -49552,13 +50316,13 @@
     },
     "providers": {
       "openrouter": {
-        "max_input_tokens": 200000,
+        "max_input_tokens": 1000000,
         "max_output_tokens": 64000
       }
     },
     "displayName": "Claude Sonnet 4.5",
     "reasoning": true,
-    "max_input_tokens": 200000,
+    "max_input_tokens": 1000000,
     "max_output_tokens": 64000,
     "available_providers": [
       "openrouter"
@@ -49801,6 +50565,36 @@
       "openrouter"
     ]
   },
+  "anthropic/claude-mythos-5.2": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 8,
+    "output_cost_per_mil_tokens": 40,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "displayName": "Claude Mythos 5.2",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
+  "anthropic/claude-mythos-5.1": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 10,
+    "output_cost_per_mil_tokens": 50,
+    "input_cache_read_cost_per_mil_tokens": 0.25,
+    "displayName": "Claude Mythos 5.1",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
   "qwen/qwen3.8-max-0902": {
     "format": "openai",
     "flavor": "chat",
@@ -49888,24 +50682,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "qwen/qwen-2.5-7b-instruct": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.2,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 32768,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "Qwen2.5 7B Instruct",
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
   },
   "qwen/qwen-2.5-coder-32b-instruct": {
     "format": "openai",
@@ -50035,23 +50811,6 @@
       "openrouter"
     ]
   },
-  "qwen/qwen3-235b-a22b-thinking-2507": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.45,
-    "output_cost_per_mil_tokens": 3.5,
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 128000,
-        "max_output_tokens": 16384
-      }
-    },
-    "displayName": "Qwen3 235B A22B Thinking (2507)",
-    "reasoning": true,
-    "retired": true,
-    "available_providers": []
-  },
   "qwen/qwen3-30b-a3b-instruct-2507": {
     "format": "openai",
     "flavor": "chat",
@@ -50178,26 +50937,6 @@
     "available_providers": [
       "openrouter"
     ]
-  },
-  "qwen/qwen3-vl-30b-a3b-thinking": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.29,
-    "output_cost_per_mil_tokens": 1,
-    "providers": {
-      "openrouter": {
-        "retirement_date": "2026-11-19",
-        "retired": true,
-        "max_input_tokens": 262144,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "Qwen3 VL 30B A3B Thinking",
-    "reasoning": true,
-    "retired": true,
-    "retirement_date": "2026-11-19",
-    "available_providers": []
   },
   "qwen/qwen3-vl-8b-instruct": {
     "format": "openai",
@@ -50540,6 +51279,48 @@
       "openrouter"
     ]
   },
+  "qwen/qwen4-35b-a3b": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.06,
+    "output_cost_per_mil_tokens": 0.36,
+    "input_cache_read_cost_per_mil_tokens": 0.003,
+    "pricing": {
+      "openrouter": {
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.12,
+            "output_cost_per_mil_tokens": 0.72,
+            "input_cache_read_cost_per_mil_tokens": 0.006,
+            "endpoints": [
+              "primeintellect/fast"
+            ]
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.03,
+            "output_cost_per_mil_tokens": 0.18,
+            "input_cache_read_cost_per_mil_tokens": 0.0015,
+            "endpoints": [
+              "primeintellect/flex"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        }
+      }
+    },
+    "displayName": "Qwen4 35B A3B",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
   "google/gemma-3-27b-it": {
     "format": "openai",
     "flavor": "chat",
@@ -50772,13 +51553,13 @@
     },
     "providers": {
       "openrouter": {
-        "max_input_tokens": 131072,
+        "max_input_tokens": 65023,
         "max_output_tokens": 8192
       }
     },
     "displayName": "Gemma 4 31B IT",
     "reasoning": true,
-    "max_input_tokens": 131072,
+    "max_input_tokens": 65023,
     "max_output_tokens": 8192,
     "available_providers": [
       "openrouter"
@@ -50788,13 +51569,34 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.09,
-    "output_cost_per_mil_tokens": 0.3,
-    "input_cache_read_cost_per_mil_tokens": 0.05,
-    "providers": {
+    "input_cost_per_mil_tokens": 0.0675,
+    "output_cost_per_mil_tokens": 0.225,
+    "input_cache_read_cost_per_mil_tokens": 0.0375,
+    "pricing": {
       "openrouter": {
-        "max_input_tokens": 131072,
-        "max_output_tokens": 16384
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.2,
+            "output_cost_per_mil_tokens": 0.72,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "endpoints": [
+              "primeintellect/fast"
+            ]
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.05,
+            "output_cost_per_mil_tokens": 0.18,
+            "input_cache_read_cost_per_mil_tokens": 0.025,
+            "endpoints": [
+              "primeintellect/flex"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        }
       }
     },
     "displayName": "Gemma 4 26B A4B IT",
@@ -50828,38 +51630,6 @@
     "max_output_tokens": 65536,
     "available_providers": [
       "openrouter"
-    ]
-  },
-  "deepseek-ai/DeepSeek-V4-Flash-0423": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.0277,
-    "output_cost_per_mil_tokens": 1.28,
-    "input_cache_read_cost_per_mil_tokens": 0.0277,
-    "pricing": {
-      "relace": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.0277,
-            "output_cost_per_mil_tokens": 1.28,
-            "input_cache_read_cost_per_mil_tokens": 0.0277,
-            "endpoints": [
-              "models.relace.ai"
-            ]
-          }
-        ]
-      }
-    },
-    "providers": {
-      "relace": {
-        "max_input_tokens": 1000000
-      }
-    },
-    "displayName": "DeepSeek V4 Flash (0423)",
-    "max_input_tokens": 1000000,
-    "supports_streaming": true,
-    "available_providers": [
-      "relace"
     ]
   }
 }

@@ -22704,6 +22704,7 @@
     },
     "providers": {
       "anthropic": {
+        "retirement_date": "2027-01-22",
         "max_input_tokens": 200000,
         "max_output_tokens": 64000
       }
@@ -22712,6 +22713,7 @@
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-11-24",
+    "retirement_date": "2027-01-22",
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,
     "available_providers": [
@@ -22745,6 +22747,7 @@
     },
     "providers": {
       "anthropic": {
+        "retirement_date": "2027-01-22",
         "max_input_tokens": 200000,
         "max_output_tokens": 64000
       }
@@ -22753,6 +22756,7 @@
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-11-24",
+    "retirement_date": "2027-01-22",
     "parent": "claude-opus-4-5",
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,

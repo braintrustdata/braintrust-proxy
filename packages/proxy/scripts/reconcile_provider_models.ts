@@ -100,6 +100,10 @@ const ANTHROPIC_LIFECYCLE_URL =
 const XAI_LIFECYCLE_URL = "https://docs.x.ai/developers/release-notes.md";
 
 type PublicNotice = Omit<NonNullable<Deprecation["lifecycle"]>, "source">;
+type PublicLifecycle = {
+  retired: Map<string, PublicNotice>;
+  scheduled?: Map<string, string>;
+};
 
 function noticeDate(value: string): string | undefined {
   const date = Date.parse(`${value.trim()} UTC`);
@@ -108,16 +112,29 @@ function noticeDate(value: string): string | undefined {
     : undefined;
 }
 
-function parseAnthropicRetirements(
-  markdown: string,
-): Map<string, PublicNotice> {
-  const retired = new Map<string, PublicNotice>();
+function scheduledAnthropicDate(value: string): string | undefined {
+  const day =
+    /^(?:January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), \d{4}$/.exec(
+      value.trim(),
+    )?.[1];
+  if (!day) return;
+  const date = noticeDate(value);
+  if (date && Number(date.slice(-2)) === Number(day)) return date;
+}
+
+export function parseAnthropicRetirements(markdown: string): PublicLifecycle {
+  const notices = new Map<string, { retired: boolean; notice: PublicNotice }>();
   for (const row of markdown.matchAll(
-    /^\|\s*`?([\w.-]+)`?\s*\|\s*Retired\s*\|([^|\n]*)\|([^|\n]*)\|/gm,
+    /^\|\s*`?([\w.-]+)`?\s*\|\s*(Retired|Deprecated)\s*\|([^|\n]*)\|([^|\n]*)\|/gm,
   )) {
-    retired.set(row[1], {
-      deprecation_date: noticeDate(row[2]),
-      retirement_date: noticeDate(row[3]),
+    const retired = row[2] === "Retired";
+    const retirement_date = retired
+      ? noticeDate(row[4])
+      : scheduledAnthropicDate(row[4]);
+    if (!retired && !retirement_date) continue;
+    notices.set(row[1], {
+      retired,
+      notice: { deprecation_date: noticeDate(row[3]), retirement_date },
     });
   }
   for (const section of markdown.split(/^#{1,6} /m)) {
@@ -127,12 +144,21 @@ function parseAnthropicRetirements(
       for (const [, dated] of section.matchAll(
         /^\|[^|\n]+\|\s*`([\w.-]+-\d{8})`\s*\|/gm,
       )) {
-        const notice = retired.get(dated);
-        if (notice && dated.slice(0, -9) === alias) retired.set(alias, notice);
+        const notice = notices.get(dated);
+        if (notice && dated.slice(0, -9) === alias) notices.set(alias, notice);
       }
     }
   }
-  return retired;
+  const retired = new Map<string, PublicNotice>();
+  const scheduled = new Map<string, string>();
+  for (const [model, entry] of notices) {
+    if (entry.retired) {
+      retired.set(model, entry.notice);
+    } else if (entry.notice.retirement_date) {
+      scheduled.set(model, entry.notice.retirement_date);
+    }
+  }
+  return { retired, scheduled };
 }
 
 function parseXaiRetirements(markdown: string): Map<string, PublicNotice> {
@@ -146,35 +172,49 @@ function parseXaiRetirements(markdown: string): Map<string, PublicNotice> {
   return retired;
 }
 
-const PUBLIC_LIFECYCLE_SOURCES = new Map([
+const PUBLIC_LIFECYCLE_SOURCES = new Map<
+  string,
+  { url: string; parse: (markdown: string) => PublicLifecycle }
+>([
   [
     "anthropic",
     { url: ANTHROPIC_LIFECYCLE_URL, parse: parseAnthropicRetirements },
   ],
-  ["xAI", { url: XAI_LIFECYCLE_URL, parse: parseXaiRetirements }],
+  [
+    "xAI",
+    {
+      url: XAI_LIFECYCLE_URL,
+      parse: (markdown) => ({ retired: parseXaiRetirements(markdown) }),
+    },
+  ],
 ]);
 
-async function publicRetiredModels(
-  provider: string,
-): Promise<Map<string, NonNullable<Deprecation["lifecycle"]>>> {
+async function fetchPublicLifecycle(provider: string): Promise<{
+  retired: Map<string, NonNullable<Deprecation["lifecycle"]>>;
+  scheduled?: Map<string, string>;
+}> {
   const source = PUBLIC_LIFECYCLE_SOURCES.get(provider);
-  if (!source) return new Map();
+  if (!source) return { retired: new Map() };
   try {
     const response = await fetch(source.url, {
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return new Map(
-      [...source.parse(await response.text())].map(([model, notice]) => [
-        model,
-        { ...notice, source: source.url },
-      ]),
-    );
+    const { retired, scheduled } = source.parse(await response.text());
+    return {
+      retired: new Map(
+        [...retired].map(([model, notice]) => [
+          model,
+          { ...notice, source: source.url },
+        ]),
+      ),
+      scheduled,
+    };
   } catch (error) {
     console.warn(
       `  ${provider}: public lifecycle evidence unavailable: ${error}`,
     );
-    return new Map();
+    return { retired: new Map() };
   }
 }
 
@@ -273,6 +313,7 @@ async function mapWithConcurrency<T, R>(
 }
 
 const RETIREMENT_SOURCES: Record<string, string> = {
+  anthropic: ANTHROPIC_LIFECYCLE_URL,
   baseten: BASETEN_DEPRECATION_URL,
   openrouter: "https://openrouter.ai/api/v1/models (expiration_date)",
 };
@@ -362,11 +403,22 @@ async function auditProvider(
   reviewNotes: ReviewNote[];
   skipped?: { provider: string; reason: string };
 }> {
+  const publicLifecycle =
+    provider === "anthropic" ? await fetchPublicLifecycle(provider) : null;
+  let publishedDates = publicLifecycle?.scheduled ?? new Map<string, string>();
   const lifecycle: {
     retirements: RetirementUpdate[];
     reviewNotes: ReviewNote[];
   } = {
-    retirements: [],
+    retirements: publishedDates.size
+      ? retirementUpdatesFromDates({
+          provider,
+          models,
+          catalog,
+          indexMap,
+          dates: publishedDates,
+        })
+      : [],
     reviewNotes: [],
   };
   const api = PROVIDER_APIS[provider];
@@ -378,7 +430,6 @@ async function auditProvider(
       skipped: { provider, reason: "no adapter" },
     };
   }
-  let publishedDates = new Map<string, string>();
   async function collectRetirementDates(
     listDates: () => Promise<Map<string, string>>,
   ) {
@@ -522,8 +573,8 @@ async function auditProvider(
   }
   const probe = api.probeModel;
   console.log(`  ${provider}: probing ${suspects.length} suspect(s)`);
-  const [publicRetired, outcomes] = await Promise.all([
-    publicRetiredModels(provider),
+  const [publicEvidence, outcomes] = await Promise.all([
+    publicLifecycle ?? fetchPublicLifecycle(provider),
     mapWithConcurrency(suspects, concurrency, async (model) => {
       try {
         const { status, body } = await probe(effectiveSecret, model);
@@ -542,7 +593,7 @@ async function auditProvider(
 
   const deprecations: Deprecation[] = [];
   for (const o of outcomes) {
-    const notice = publicRetired.get(o.model);
+    const notice = publicEvidence.retired.get(o.model);
     if (
       notice &&
       o.outcome !== "active" &&

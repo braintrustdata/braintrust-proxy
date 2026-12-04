@@ -10,6 +10,7 @@ import {
   type ProviderSecret,
 } from "./braintrust_secrets";
 import {
+  BASETEN_DEPRECATION_URL,
   classifyProbe,
   PROVIDER_APIS,
   REPORT_ONLY_PROVIDERS,
@@ -239,10 +240,11 @@ function catalogModelsByProvider(
 ): Map<string, string[]> {
   const byProvider = new Map<string, string[]>();
   for (const [model, spec] of Object.entries(catalog)) {
-    if (!isChatProbeableModel(model)) {
-      continue;
-    }
+    const probeable = isChatProbeableModel(model);
     for (const provider of effectiveProviders(model, spec, indexMap)) {
+      if (!probeable && !PROVIDER_APIS[provider]?.listPublicRetirementDates) {
+        continue;
+      }
       const list = byProvider.get(provider) ?? [];
       list.push(model);
       byProvider.set(provider, list);
@@ -271,6 +273,7 @@ async function mapWithConcurrency<T, R>(
 }
 
 const RETIREMENT_SOURCES: Record<string, string> = {
+  baseten: BASETEN_DEPRECATION_URL,
   openrouter: "https://openrouter.ai/api/v1/models (expiration_date)",
 };
 
@@ -359,15 +362,46 @@ async function auditProvider(
   reviewNotes: ReviewNote[];
   skipped?: { provider: string; reason: string };
 }> {
-  const empty = { retirements: [], reviewNotes: [] };
+  const lifecycle: {
+    retirements: RetirementUpdate[];
+    reviewNotes: ReviewNote[];
+  } = {
+    retirements: [],
+    reviewNotes: [],
+  };
   const api = PROVIDER_APIS[provider];
   const secret = secrets.get(provider);
   if (!api) {
     return {
       deprecations: [],
-      ...empty,
+      ...lifecycle,
       skipped: { provider, reason: "no adapter" },
     };
+  }
+  let publishedDates = new Map<string, string>();
+  async function collectRetirementDates(
+    listDates: () => Promise<Map<string, string>>,
+  ) {
+    try {
+      publishedDates = await listDates();
+      lifecycle.retirements = retirementUpdatesFromDates({
+        provider,
+        models,
+        catalog,
+        indexMap,
+        dates: publishedDates,
+      });
+    } catch (error) {
+      console.warn(
+        `  ${provider}: retirement dates unavailable (${(error as Error).message.slice(0, 100)})`,
+      );
+    }
+  }
+  const { listPublicRetirementDates, listRetirementDates } = api;
+  if (listPublicRetirementDates) {
+    await collectRetirementDates(() =>
+      listPublicRetirementDates(new Set(models)),
+    );
   }
   // A provider whose list endpoint is public (listRequiresSecret === false, e.g.
   // OpenRouter) can be audited even when the Braintrust org has no secret for it;
@@ -375,7 +409,7 @@ async function auditProvider(
   if (!secret && api.listRequiresSecret !== false) {
     return {
       deprecations: [],
-      ...empty,
+      ...lifecycle,
       skipped: { provider, reason: "no secret in Braintrust org" },
     };
   }
@@ -407,7 +441,7 @@ async function auditProvider(
       ) {
         return {
           deprecations: [],
-          ...empty,
+          ...lifecycle,
           skipped: {
             provider,
             reason: `cannot audit — ${provider} secret rejected (${message.slice(0, 80)})`,
@@ -420,42 +454,26 @@ async function auditProvider(
     }
   }
 
-  const lifecycle: {
-    retirements: RetirementUpdate[];
-    reviewNotes: ReviewNote[];
-  } = {
-    retirements: [],
-    reviewNotes: [],
-  };
+  const probeableModels = listPublicRetirementDates
+    ? models.filter(isChatProbeableModel)
+    : models;
   if (liveList !== null) {
     lifecycle.reviewNotes = stillServedAfterRetirement({
       provider,
-      models,
+      models: probeableModels,
       catalog,
       liveList,
       now: new Date(),
     });
   }
-  let publishedDates = new Map<string, string>();
-  if (api.listRetirementDates) {
-    try {
-      publishedDates = await api.listRetirementDates(effectiveSecret);
-      lifecycle.retirements = retirementUpdatesFromDates({
-        provider,
-        models,
-        catalog,
-        indexMap,
-        dates: publishedDates,
-      });
-    } catch (error) {
-      console.warn(
-        `  ${provider}: retirement dates unavailable (${(error as Error).message.slice(0, 100)})`,
-      );
-    }
+  if (!listPublicRetirementDates && listRetirementDates) {
+    await collectRetirementDates(() => listRetirementDates(effectiveSecret));
   }
 
   const suspects =
-    liveList !== null ? models.filter((m) => !liveList!.has(m)) : models;
+    liveList !== null
+      ? probeableModels.filter((m) => !liveList!.has(m))
+      : probeableModels;
   if (suspects.length === 0) {
     return { deprecations: [], ...lifecycle };
   }

@@ -7,7 +7,7 @@ import {
 import modelList from "../schema/model_list.json";
 import {
   addProviderToProviderMappingContent,
-  removeProviderMappingEntriesFromContent,
+  canAutoAddLiteLLMModel,
   resolveRemoteModels,
   resolveRemoteProviderMetadata,
   applyProviderMetadata,
@@ -30,6 +30,7 @@ import {
   openRouterPriceDecision,
   convertOpenRouterToLocalModel,
   openRouterCanonicalId,
+  openRouterCatalogTarget,
   isOpenRouterSlugExcluded,
   isSupportedOpenRouterModel,
   findDuplicateJsonKeys,
@@ -1467,31 +1468,6 @@ describe("applyBasetenPricing", () => {
   });
 });
 
-describe("removeProviderMappingEntriesFromContent", () => {
-  const schema = `export const AvailableEndpointTypes = {
-  "x-ai/grok-4.5": ["openrouter"],
-  "openai/gpt-5": ["openrouter"],
-  "gryphe/mythomax-l2-13b": ["openrouter"],
-};
-`;
-
-  it("removes named entries and leaves the rest intact", () => {
-    const out = removeProviderMappingEntriesFromContent(schema, [
-      "openai/gpt-5",
-    ]);
-    expect(out).not.toContain('"openai/gpt-5"');
-    expect(out).toContain('"x-ai/grok-4.5": ["openrouter"],');
-    expect(out).toContain('"gryphe/mythomax-l2-13b": ["openrouter"],');
-  });
-
-  it("is a no-op for ids with no entry", () => {
-    expect(removeProviderMappingEntriesFromContent(schema, ["not/here"])).toBe(
-      schema,
-    );
-    expect(removeProviderMappingEntriesFromContent(schema, [])).toBe(schema);
-  });
-});
-
 describe("addProviderToProviderMappingContent", () => {
   const schema = `export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "deepseek-ai/DeepSeek-V4-Pro": ["together"],
@@ -1577,18 +1553,85 @@ describe("isOpenRouterSlugExcluded", () => {
   });
 });
 
+describe("OpenRouter catalog target", () => {
+  it.each([
+    ["openai/gpt-chat-latest", "gpt-chat-latest"],
+    ["meta/muse-spark-1.3", "muse-spark-1.3"],
+  ])("refreshes the explicit slug %s alongside %s", (slug, canonical) => {
+    expect(
+      openRouterCatalogTarget(
+        modelList as Record<string, ModelSpec>,
+        slug,
+        canonical,
+      ),
+    ).toBe(slug);
+  });
+});
+
+describe("LiteLLM catalog additions", () => {
+  it("does not import transcription or a custom OpenAI-compatible chat ID", () => {
+    const qwen = "openai/Qwen/Qwen3-ASR-1.7B";
+    expect(
+      canAutoAddLiteLLMModel(qwen, {
+        litellm_provider: "openai",
+        mode: "audio_transcription",
+      }),
+    ).toBe(false);
+    expect(
+      canAutoAddLiteLLMModel(qwen, {
+        litellm_provider: "openai",
+        mode: "chat",
+      }),
+    ).toBe(false);
+    expect(
+      canAutoAddLiteLLMModel("gpt-transcribe", {
+        litellm_provider: "openai",
+        mode: "audio_transcription",
+      }),
+    ).toBe(false);
+    expect(
+      canAutoAddLiteLLMModel("gpt-5.4-nano", {
+        litellm_provider: "openai",
+        mode: "chat",
+      }),
+    ).toBe(true);
+  });
+});
+
+describe("verified Azure token limits", () => {
+  it.each([
+    ["gpt-3.5-turbo", 4097, 4096],
+    ["gpt-realtime-2", 32000, 4096],
+    ["gpt-chat-latest", 128000, 128000],
+  ])("preserves %s limits when LiteLLM disagrees", (name, input, output) => {
+    const model = (modelList as Record<string, ModelSpec>)[name];
+    expect(
+      applyProviderMetadataBatch(
+        name,
+        model,
+        { azure: { max_input_tokens: input, max_output_tokens: output } },
+        "2026-12-04",
+      ),
+    ).toBe(model);
+  });
+});
+
 describe("isSupportedOpenRouterModel", () => {
-  it.each([["image"], ["video"], ["text", "image"], ["text", "video"]])(
-    "excludes generated media outputs %j",
-    (...outputs) => {
-      expect(
-        isSupportedOpenRouterModel({
-          id: "vendor/media-model",
-          architecture: { output_modalities: outputs },
-        }),
-      ).toBe(false);
-    },
-  );
+  it.each([
+    ["image"],
+    ["video"],
+    ["text", "image"],
+    ["text", "video"],
+    ["audio"],
+    ["transcription"],
+  ])("excludes generated media outputs %j", (...outputs) => {
+    expect(
+      isSupportedOpenRouterModel({
+        id: "vendor/media-model",
+        architecture: { output_modalities: outputs },
+      }),
+    ).toBe(false);
+  });
 
   it("keeps text models that understand images and video", () => {
     expect(

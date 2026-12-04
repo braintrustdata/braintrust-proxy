@@ -438,6 +438,14 @@ const SYNC_PRESERVED_PROVIDER_TOKEN_FIELDS: Record<
   string,
   Partial<Record<CatalogProvider, readonly ProviderTokenField[]>>
 > = {
+  // Azure GPT-35 Turbo 1106/0125 support a 16K context. The LiteLLM
+  // unversioned alias reports the older 4K limit.
+  "gpt-3.5-turbo": { azure: ["max_input_tokens"] },
+  // Azure documents 128K input / 32K output for Realtime 2.
+  "gpt-realtime-2": { azure: PROVIDER_TOKEN_FIELDS },
+  // Azure preview versions have different limits. Keep the catalog's
+  // conservative limits rather than applying a single unversioned feed row.
+  "gpt-chat-latest": { azure: PROVIDER_TOKEN_FIELDS },
   // OpenAI lists a 4,096-token context for GPT-3.5 Turbo Instruct. Keep the
   // catalog's OpenAI limits instead of LiteLLM's larger values; Azure differs.
   "gpt-3.5-turbo-instruct": { openai: ["max_input_tokens"] },
@@ -458,6 +466,23 @@ export function isSupportedRemoteModel(
     "image_edit",
     "video_generation",
   ].includes(remoteModel.mode ?? "");
+}
+
+// The LiteLLM importer creates chat entries. Existing non-chat entries can
+// still receive metadata updates, but new ones need an explicit catalog entry.
+export function canAutoAddLiteLLMModel(
+  name: string,
+  model: LiteLLMModelDetail,
+): boolean {
+  // LiteLLM uses openai/<namespace>/<id> for OpenAI-compatible deployments.
+  // A compatible protocol does not establish availability on OpenAI itself.
+  if (model.litellm_provider === "openai" && /^openai\/[^/]+\//.test(name)) {
+    return false;
+  }
+  return (
+    model.mode === undefined ||
+    ["chat", "completion", "responses"].includes(model.mode)
+  );
 }
 
 const LOCAL_MODEL_LIST_PATH = path.resolve(
@@ -2286,32 +2311,6 @@ async function widenProviderMappings(
   }
 }
 
-// Delete the AvailableEndpointTypes entries for the given model ids from
-// schema/index.ts (used when a model_list.json key is removed, so its mapping
-// does not dangle). No-op for ids that have no entry.
-export function removeProviderMappingEntriesFromContent(
-  content: string,
-  names: string[],
-): string {
-  let out = content;
-  for (const name of names) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    out = out.replace(new RegExp(`^  "${escaped}":[^\\n]*\\n`, "m"), "");
-  }
-  return out;
-}
-
-async function removeProviderMappingEntries(names: string[]): Promise<void> {
-  if (names.length === 0) {
-    return;
-  }
-  const content = await fs.promises.readFile(SCHEMA_INDEX_PATH, "utf-8");
-  await fs.promises.writeFile(
-    SCHEMA_INDEX_PATH,
-    removeProviderMappingEntriesFromContent(content, names),
-  );
-}
-
 export function getExplicitProviderMapping(
   name: string,
   model: ModelSpec | undefined,
@@ -2925,12 +2924,11 @@ export function isOpenRouterSlugExcluded(slug: string): boolean {
   return canonical !== null && isModelExcludedFromSync(canonical);
 }
 
-// Generated media is outside the text/chat catalog, even when the provider
-// also advertises text output (for example Gemini Omni's text+video output).
-// Image/video INPUT remains supported for multimodal chat models.
+// Media generation and transcription need explicit catalog entries. Media
+// input remains supported for multimodal chat models.
 export function isSupportedOpenRouterModel(model: OpenRouterModel): boolean {
-  return !model.architecture?.output_modalities?.some(
-    (modality) => modality === "image" || modality === "video",
+  return !model.architecture?.output_modalities?.some((modality) =>
+    ["audio", "image", "video", "transcription"].includes(modality),
   );
 }
 
@@ -3872,6 +3870,12 @@ async function addModelsCommand(
       const equivalentLocalNames =
         getEquivalentLocalModelNames(translatedModelName);
       if (!equivalentLocalNames.some((name) => localModelNames.has(name))) {
+        if (!canAutoAddLiteLLMModel(remoteModelName, modelDetail)) {
+          console.log(
+            `  [REVIEW] Skipping automatic chat entry for ${remoteModelName} (${modelDetail.mode ?? "unknown mode"})`,
+          );
+          continue;
+        }
         missingInLocal.push({
           remoteModelName,
           translatedName: translatedModelName,
@@ -4381,11 +4385,22 @@ async function syncCerebrasModelCommand(argv: any) {
   }
 }
 
+export function openRouterCatalogTarget(
+  models: LocalModelList,
+  slug: string,
+  canonical: string,
+): string | null {
+  // A full slug is a public model ID with its own provider metadata. Keep
+  // refreshing it even when a first-party entry uses the same short name.
+  if (hasCatalogProvider(slug, models[slug], "openrouter")) return slug;
+  if (Object.prototype.hasOwnProperty.call(models, canonical)) return canonical;
+  return Object.prototype.hasOwnProperty.call(models, slug) ? slug : null;
+}
+
 // Sync the catalog against OpenRouter's model directory. For each OpenRouter
-// model we strip the `<vendor>/` prefix to a canonical id; if we already carry
-// that model (by canonical id, or failing that by the full slug), we UNION
-// `openrouter` into its existing `available_providers` — the model keeps its
-// primary provider(s) and gains openrouter, so fallback ordering stays obvious.
+// model we update an existing explicit OpenRouter slug first. Otherwise we
+// look for an existing canonical id and add OpenRouter as a fallback when
+// possible.
 // Only when no first-class provider serves the model do we add a NEW entry keyed
 // by the full slug (`format:"openai"`, `available_providers:["openrouter"]`,
 // pricing/context from OpenRouter); those openrouter-only entries are sunk to the
@@ -4412,16 +4427,13 @@ async function syncOpenRouterModelsCommand(argv: any) {
     const endpointTargets = new Map<string, OpenRouterModel>();
     const priceRefreshSlugs = new Map<string, string>();
     const priceAudit: ReturnType<typeof openRouterPriceAuditEntry>[] = [];
-    // Full-slug openrouter-only entries removed because a canonical key (served
-    // by a first-class provider) now exists for the same model.
-    const migratedSlugs: string[] = [];
     let variantSkipped = 0;
 
     for (const openRouterModel of openRouterModels) {
       const slug = openRouterModel.id;
       if (!isSupportedOpenRouterModel(openRouterModel)) {
         console.log(
-          `  [UNSUPPORTED] Skipping image/video generation model ${slug}`,
+          `  [UNSUPPORTED] Skipping non-chat OpenRouter model ${slug}`,
         );
         continue;
       }
@@ -4435,35 +4447,12 @@ async function syncOpenRouterModelsCommand(argv: any) {
         console.warn(`  [INVALID] Skipping unsupported model id: ${slug}`);
         continue;
       }
-      // Prefer to attach openrouter to a model we already carry: first the
-      // stripped canonical id (openrouter `x-ai/grok-4.5` -> our `grok-4.5`),
-      // otherwise the full slug if that is itself an existing key (e.g. an id we
-      // carry that already looks like `vendor/model`).
-      const target = Object.prototype.hasOwnProperty.call(
-        localModels,
-        canonical,
-      )
-        ? canonical
-        : Object.prototype.hasOwnProperty.call(localModels, slug)
-          ? slug
-          : null;
-
-      const metadataTarget = hasCatalogProvider(
-        slug,
-        localModels[slug],
-        "openrouter",
-      )
-        ? slug
-        : target;
+      const target = openRouterCatalogTarget(localModels, slug, canonical);
       if (
-        metadataTarget &&
-        hasCatalogProvider(
-          metadataTarget,
-          localModels[metadataTarget],
-          "openrouter",
-        )
+        target &&
+        hasCatalogProvider(target, localModels[target], "openrouter")
       ) {
-        endpointTargets.set(metadataTarget, openRouterModel);
+        endpointTargets.set(target, openRouterModel);
       }
 
       // Skip adding or merging excluded slugs, but still record metadata on an
@@ -4495,47 +4484,6 @@ async function syncOpenRouterModelsCommand(argv: any) {
           priceRefreshSlugs.set(target, slug);
           if (!endpointTargets.has(target)) {
             endpointTargets.set(target, openRouterModel);
-          }
-        }
-
-        // Preserve explicit provider IDs linked to their canonical model.
-        // Older OpenRouter-only entries without that link can be merged.
-        if (
-          target === canonical &&
-          slug !== canonical &&
-          Object.prototype.hasOwnProperty.call(localModels, slug)
-        ) {
-          const slugModel = localModels[slug];
-          const staleProviders = slugModel.available_providers ?? [];
-          if (
-            slugModel.parent !== canonical &&
-            staleProviders.length === 1 &&
-            staleProviders[0] === "openrouter"
-          ) {
-            const openRouterPricing = slugModel.pricing?.openrouter;
-            if (openRouterPricing) {
-              const canonicalModel = localModels[target];
-              // Keep verified tiers when moving to the canonical ID, with
-              // existing canonical rates taking precedence for each tier.
-              localModels[target] = {
-                ...canonicalModel,
-                pricing: {
-                  ...canonicalModel.pricing,
-                  openrouter: {
-                    ...openRouterPricing,
-                    ...canonicalModel.pricing?.openrouter,
-                  },
-                },
-              };
-            }
-            delete localModels[slug];
-            if (hasCatalogProvider(target, localModels[target], "openrouter")) {
-              endpointTargets.set(target, openRouterModel);
-            }
-            migratedSlugs.push(slug);
-            console.log(
-              `  [MIGRATE] remove openrouter-only ${slug} (canonical ${canonical} now exists)`,
-            );
           }
         }
         continue;
@@ -4689,15 +4637,14 @@ async function syncOpenRouterModelsCommand(argv: any) {
       modelsToAdd.length === 0 &&
       providerUnions.length === 0 &&
       pricingUpdates.length === 0 &&
-      metadataUpdates.length === 0 &&
-      migratedSlugs.length === 0
+      metadataUpdates.length === 0
     ) {
       console.log("OpenRouter catalog already in sync. No changes needed.");
       return;
     }
 
     console.log(
-      `${modelsToAdd.length} new openrouter-only model(s), ${providerUnions.length} provider union(s), ${pricingUpdates.length} pricing refresh(es), ${metadataUpdates.length} provider metadata refresh(es), ${migratedSlugs.length} slug(s) migrated to canonical.`,
+      `${modelsToAdd.length} new openrouter-only model(s), ${providerUnions.length} provider union(s), ${pricingUpdates.length} pricing refresh(es), ${metadataUpdates.length} provider metadata refresh(es).`,
     );
 
     if (!argv.write) {
@@ -4715,9 +4662,6 @@ async function syncOpenRouterModelsCommand(argv: any) {
         console.log(
           `  would refresh provider metadata on ${name}: ${JSON.stringify(localModels[name].providers)}`,
         );
-      }
-      for (const name of migratedSlugs) {
-        console.log(`  would remove stale openrouter-only slug: ${name}`);
       }
       return;
     }
@@ -4742,12 +4686,6 @@ async function syncOpenRouterModelsCommand(argv: any) {
     await writeLocalModels(updatedModels);
     console.log(`\n✅ Wrote ${LOCAL_MODEL_LIST_PATH}`);
 
-    if (migratedSlugs.length > 0) {
-      await removeProviderMappingEntries(migratedSlugs);
-      console.log(
-        `✅ Removed ${migratedSlugs.length} stale openrouter-only slug mapping(s) from index.ts`,
-      );
-    }
     if (modelsToAdd.length > 0) {
       await updateProviderMapping(
         modelsToAdd.map(({ name, model }) => ({

@@ -30206,7 +30206,9 @@
       "mistral": {
         "deprecation_date": "2026-09-29",
         "retirement_date": "2026-10-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
       }
     },
     "displayName": "GLM 5.2",
@@ -30214,8 +30216,6 @@
     "deprecation_date": "2026-09-29",
     "retired": true,
     "retirement_date": "2026-10-31",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 128000,
     "available_providers": []
   },
   "zai-glm-5-2": {
@@ -30228,7 +30228,9 @@
       "mistral": {
         "deprecation_date": "2026-09-29",
         "retirement_date": "2026-10-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
       }
     },
     "displayName": "Z.ai GLM 5.2",
@@ -30236,8 +30238,6 @@
     "deprecation_date": "2026-09-29",
     "retired": true,
     "retirement_date": "2026-10-31",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 128000,
     "available_providers": []
   },
   "moonshotai/Kimi-K3.1-Pro": {
@@ -30487,14 +30487,14 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-05-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Mistral Large 2.1",
     "deprecation_date": "2026-02-27",
     "retired": true,
     "retirement_date": "2026-05-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "mistral-large-2512": {
@@ -30701,7 +30701,8 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-08-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Mistral Medium (2508)",
@@ -30709,7 +30710,6 @@
     "retired": true,
     "retirement_date": "2026-08-31",
     "parent": "mistral-medium-latest",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "mistral-medium-2505": {
@@ -30722,15 +30722,15 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-08-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 8191
       }
     },
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-08-31",
     "parent": "mistral-medium-latest",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 8191,
     "available_providers": []
   },
   "magistral-medium-2509": {
@@ -30743,7 +30743,8 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-07-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Magistral Medium 1.2",
@@ -30751,7 +30752,6 @@
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "magistral-medium-latest": {
@@ -30763,7 +30763,9 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-07-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 40000
       }
     },
     "displayName": "Magistral Medium Latest",
@@ -30771,8 +30773,6 @@
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 40000,
     "available_providers": []
   },
   "codestral-2508": {
@@ -30818,9 +30818,6 @@
     "retired": true,
     "retirement_date": "2025-11-30",
     "parent": "codestral-latest",
-    "fallback_models": [
-      "publishers/mistralai/models/codestral-2501"
-    ],
     "available_providers": []
   },
   "codestral-latest": {
@@ -30855,14 +30852,14 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-05-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Devstral Medium 1.0",
     "deprecation_date": "2026-02-27",
     "retired": true,
     "retirement_date": "2026-05-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "devstral-medium-latest": {
@@ -30883,8 +30880,6 @@
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
     "available_providers": []
   },
   "devstral-latest": {
@@ -30905,8 +30900,6 @@
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
     "available_providers": []
   },
   "devstral-small-2507": {
@@ -30918,14 +30911,14 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-05-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Devstral Small 1.1",
     "deprecation_date": "2026-02-27",
     "retired": true,
     "retirement_date": "2026-05-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "labs-devstral-small-2512": {
@@ -30938,14 +30931,14 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-03-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 256000
       }
     },
     "displayName": "Devstral Small 2",
     "deprecation_date": "2026-02-27",
     "retired": true,
     "retirement_date": "2026-03-31",
-    "max_input_tokens": 256000,
     "available_providers": []
   },
   "devstral-small-latest": {
@@ -30966,8 +30959,6 @@
     "deprecation_date": "2026-02-27",
     "retired": true,
     "retirement_date": "2026-03-31",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
     "available_providers": []
   },
   "mistral-small": {
@@ -31015,14 +31006,14 @@
       "mistral": {
         "deprecation_date": "2026-04-30",
         "retirement_date": "2026-07-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Mistral Small 3.2",
     "deprecation_date": "2026-04-30",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "labs-mistral-small-creative": {
@@ -31034,14 +31025,14 @@
       "mistral": {
         "deprecation_date": "2026-03-31",
         "retirement_date": "2026-04-30",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 32000
       }
     },
     "displayName": "Mistral Small Creative",
     "deprecation_date": "2026-03-31",
     "retired": true,
     "retirement_date": "2026-04-30",
-    "max_input_tokens": 32000,
     "available_providers": []
   },
   "mistral-small-2603": {
@@ -31104,7 +31095,8 @@
       "mistral": {
         "deprecation_date": "2026-04-30",
         "retirement_date": "2026-07-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Magistral Small 1.2",
@@ -31112,7 +31104,6 @@
     "deprecation_date": "2026-04-30",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "magistral-small-latest": {
@@ -31124,7 +31115,9 @@
       "mistral": {
         "deprecation_date": "2026-04-30",
         "retirement_date": "2026-07-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 40000
       }
     },
     "displayName": "Magistral Small Latest",
@@ -31132,8 +31125,6 @@
     "deprecation_date": "2026-04-30",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 40000,
     "available_providers": []
   },
   "pixtral-large-2411": {
@@ -31146,14 +31137,14 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-05-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Pixtral Large",
     "deprecation_date": "2026-02-27",
     "retired": true,
     "retirement_date": "2026-05-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "pixtral-large-latest": {
@@ -31166,14 +31157,14 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-05-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000
       }
     },
     "displayName": "Pixtral Large",
     "deprecation_date": "2026-02-27",
     "retired": true,
     "retirement_date": "2026-05-31",
-    "max_input_tokens": 128000,
     "available_providers": []
   },
   "pixtral-12b-2409": {
@@ -31186,15 +31177,15 @@
       "mistral": {
         "deprecation_date": "2025-12-02",
         "retirement_date": "2025-12-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 128000
       }
     },
     "displayName": "Pixtral 12B",
     "deprecation_date": "2025-12-02",
     "retired": true,
     "retirement_date": "2025-12-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 128000,
     "available_providers": []
   },
   "voxtral-small-latest": {
@@ -31245,7 +31236,7 @@
       "mistral": {
         "standard": [
           {
-            "audio_duration_cost_per_second": 0.000033333333333333335
+            "audio_duration_cost_per_second": 3.3333333333333335e-05
           }
         ]
       }
@@ -31254,14 +31245,14 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-05-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 32000
       }
     },
     "displayName": "Voxtral Mini Transcribe (25.07)",
     "deprecation_date": "2026-02-27",
-    "retirement_date": "2026-05-31",
     "retired": true,
-    "max_input_tokens": 32000,
+    "retirement_date": "2026-05-31",
     "available_providers": []
   },
   "voxtral-mini-2602": {
@@ -31778,8 +31769,6 @@
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 128000,
     "available_providers": []
   },
   "open-mistral-nemo-2407": {
@@ -31791,14 +31780,14 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-07-31",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 128000
       }
     },
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 128000,
     "available_providers": []
   },
   "open-mixtral-8x22b": {
@@ -31810,7 +31799,9 @@
       "mistral": {
         "deprecation_date": "2024-11-30",
         "retirement_date": "2025-03-30",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 65336,
+        "max_output_tokens": 8191
       }
     },
     "displayName": "Mixtral 8x22B",
@@ -31818,8 +31809,6 @@
     "deprecation_date": "2024-11-30",
     "retired": true,
     "retirement_date": "2025-03-30",
-    "max_input_tokens": 65336,
-    "max_output_tokens": 8191,
     "available_providers": []
   },
   "labs-leanstral-1-5": {
@@ -31829,14 +31818,14 @@
       "mistral": {
         "deprecation_date": "2026-09-29",
         "retirement_date": "2026-09-30",
-        "retired": true
+        "retired": true,
+        "max_input_tokens": 256000
       }
     },
     "displayName": "Leanstral 1.5",
     "deprecation_date": "2026-09-29",
     "retired": true,
     "retirement_date": "2026-09-30",
-    "max_input_tokens": 256000,
     "available_providers": []
   },
   "gemini-decision-1": {

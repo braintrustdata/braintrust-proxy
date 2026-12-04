@@ -2325,9 +2325,8 @@ export function getExplicitProviderMapping(
     AvailableEndpointTypes[name] ?? [],
   );
   if (!normalized.retired && !normalized.providers) return;
-  const providers = normalized.retired
-    ? []
-    : providersForExactModelName(name, normalized.available_providers ?? []);
+  // The catalog defines route membership and order for explicit metadata.
+  const providers = normalized.available_providers ?? [];
   if (
     providers.length !== direct.length ||
     providers.some((provider, i) => provider !== direct[i])

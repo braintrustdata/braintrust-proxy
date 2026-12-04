@@ -352,7 +352,7 @@ describe("getDirectModelEndpointTypes", () => {
 
   it("maps the Vertex publisher id only to vertex", () => {
     expect(
-      getDirectModelEndpointTypes("publishers/google/models/gemini-3.6-flash"),
+      getDirectModelEndpointTypes("publishers/google/models/gemini-3.8-flash"),
     ).toEqual(["vertex"]);
   });
 });

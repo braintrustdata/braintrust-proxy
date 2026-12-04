@@ -310,6 +310,27 @@ describe("sync_models", () => {
     ).toEqual({ name: "example", providers: [], replace: true });
   });
 
+  it("preserves declared provider routes and order when rebuilding an explicit mapping", () => {
+    const { models } = canonicalizeLocalModelsContent(
+      JSON.stringify({
+        example: {
+          format: "google",
+          flavor: "chat",
+          available_providers: ["google", "openrouter", "vertex"],
+          providers: { google: {}, openrouter: {}, vertex: {} },
+        },
+      }),
+    );
+
+    expect(
+      getExplicitProviderMapping("example", models.example, ["google"]),
+    ).toEqual({
+      name: "example",
+      providers: ["google", "openrouter", "vertex"],
+      replace: true,
+    });
+  });
+
   it("keeps the canonical Fireworks payload when collapsing legacy aliases", () => {
     const normalizedVariants = [
       normalizeLocalModels({

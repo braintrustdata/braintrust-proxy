@@ -16359,6 +16359,91 @@
       "vertex"
     ]
   },
+  "publishers/google/models/gemini-3.8-flash-cyber": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.15,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 1.65,
+            "output_cost_per_mil_tokens": 8.25,
+            "input_cache_read_cost_per_mil_tokens": 0.165,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 3.8 Flash Cyber",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "locations": [
+      "global"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
+  "publishers/google/models/gemini-robotics-er-2-preview": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 5,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_until": "2026-12-31"
+          },
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_from": "2027-01-01"
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Robotics ER 2 Preview",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "locations": [
+      "global"
+    ],
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
   "publishers/google/models/gemini-4-argon": {
     "format": "google",
     "flavor": "chat",
@@ -16370,6 +16455,9 @@
       "vertex": {
         "standard": [
           {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
             "input_audio_cost_per_mil_tokens": 2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.1,
             "supported_regions": [
@@ -16378,6 +16466,9 @@
             "valid_until": "2026-11-30"
           },
           {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_audio_cost_per_mil_tokens": 4,
             "input_audio_cache_read_cost_per_mil_tokens": 0.2,
             "supported_regions": [
@@ -16415,6 +16506,48 @@
       }
     },
     "displayName": "Gemini 4 Argon",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "locations": [
+      "global"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
+  "publishers/google/models/gemini-4-argon-cyber-permissive": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 4.4,
+            "output_cost_per_mil_tokens": 22,
+            "input_cache_read_cost_per_mil_tokens": 0.22,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 4 Argon Cyber Permissive",
     "reasoning": true,
     "reasoning_budget": true,
     "locations": [
@@ -16485,6 +16618,48 @@
       }
     },
     "displayName": "Gemini 4 Carbon",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "locations": [
+      "global"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
+  "publishers/google/models/gemini-4-carbon-cyber-permissive": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 4.4,
+            "output_cost_per_mil_tokens": 22,
+            "input_cache_read_cost_per_mil_tokens": 0.22,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 4 Carbon Cyber Permissive",
     "reasoning": true,
     "reasoning_budget": true,
     "locations": [
@@ -16657,6 +16832,48 @@
       }
     },
     "displayName": "Gemini 4 Neon",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "locations": [
+      "global"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
+  "publishers/google/models/gemini-4-neon-cyber-permissive": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 3,
+    "output_cost_per_mil_tokens": 15,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 3,
+            "output_cost_per_mil_tokens": 15,
+            "input_cache_read_cost_per_mil_tokens": 0.15,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 3.3,
+            "output_cost_per_mil_tokens": 16.5,
+            "input_cache_read_cost_per_mil_tokens": 0.165,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 4 Neon Cyber Permissive",
     "reasoning": true,
     "reasoning_budget": true,
     "locations": [
@@ -17120,6 +17337,23 @@
       "vertex"
     ]
   },
+  "publishers/google/models/gemini-nano-banana-2.1": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "displayName": "Gemini Nano Banana 2.1",
+    "locations": [
+      "global"
+    ],
+    "max_input_tokens": 131072,
+    "max_output_tokens": 32768,
+    "available_providers": [
+      "vertex"
+    ]
+  },
   "publishers/google/models/gemini-3.1-flash-lite-preview": {
     "format": "google",
     "flavor": "chat",
@@ -17411,21 +17645,22 @@
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.4,
     "input_cache_read_cost_per_mil_tokens": 0.01,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-flash-lite",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-flash-lite-preview-09-2025"
-    ],
     "supported_regions": [
       "global"
     ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-flash-preview-09-2025": {
     "format": "google",
@@ -17434,21 +17669,22 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.075,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-flash",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-flash-preview-09-2025"
-    ],
     "supported_regions": [
       "global"
     ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-flash-lite-preview-09-2025": {
     "format": "google",
@@ -17456,26 +17692,36 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.4,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "publishers/google/models/gemini-2.5-flash-lite",
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-flash-preview-09-2025": {
     "format": "google",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "publishers/google/models/gemini-2.5-flash",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-flash-lite-preview-06-17": {
     "format": "google",
@@ -17484,20 +17730,22 @@
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.4,
     "input_cache_read_cost_per_mil_tokens": 0.025,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-11-18",
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
     "deprecated": true,
     "deprecation_date": "2025-11-18",
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-flash-lite",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-flash-lite-preview-06-17"
-    ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-flash-lite-preview-06-17": {
     "format": "google",
@@ -17505,16 +17753,20 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.4,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
     "deprecated": true,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "publishers/google/models/gemini-2.5-flash-lite",
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-pro-preview-06-05": {
     "format": "google",
@@ -17523,18 +17775,22 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.125,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-06-17",
+        "retirement_date": "2025-07-15",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
     "deprecated": true,
     "deprecation_date": "2025-06-17",
+    "retired": true,
     "retirement_date": "2025-07-15",
     "parent": "gemini-2.5-pro",
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-flash-preview-05-20": {
     "format": "google",
@@ -17543,34 +17799,42 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.075,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-11-18",
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
     "deprecated": true,
     "deprecation_date": "2025-11-18",
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-flash",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-flash-preview-05-20"
-    ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-flash-preview-05-20": {
     "format": "google",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-06-17",
+        "retirement_date": "2025-07-15",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "deprecated": true,
     "deprecation_date": "2025-06-17",
+    "retired": true,
     "retirement_date": "2025-07-15",
     "parent": "publishers/google/models/gemini-2.5-flash",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-pro-preview-05-06": {
     "format": "google",
@@ -17579,32 +17843,40 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.125,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-12-02",
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
     "deprecated": true,
     "deprecation_date": "2025-12-02",
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-pro",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-pro-preview-05-06"
-    ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-pro-preview-05-06": {
     "format": "google",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-06-17",
+        "retirement_date": "2025-07-15",
+        "retired": true
+      }
+    },
     "deprecated": true,
     "deprecation_date": "2025-06-17",
+    "retired": true,
     "retirement_date": "2025-07-15",
     "parent": "publishers/google/models/gemini-2.5-pro",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-flash-preview-04-17": {
     "format": "google",
@@ -17613,21 +17885,22 @@
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.6,
     "input_cache_read_cost_per_mil_tokens": 0.0375,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-06-17",
+        "retirement_date": "2025-07-15",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
     "deprecated": true,
     "deprecation_date": "2025-06-17",
+    "retired": true,
     "retirement_date": "2025-07-15",
     "parent": "gemini-2.5-flash",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-flash-preview-04-17"
-    ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-flash-preview-04-17": {
     "format": "google",
@@ -17635,15 +17908,21 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.6,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-06-17",
+        "retirement_date": "2025-07-15",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "deprecated": true,
     "deprecation_date": "2025-06-17",
+    "retired": true,
     "retirement_date": "2025-07-15",
     "parent": "publishers/google/models/gemini-2.5-flash",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-pro-exp-03-25": {
     "format": "google",
@@ -17652,17 +17931,18 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.125,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "experimental": true,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-pro",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-pro-exp-03-25"
-    ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-pro-preview-03-25": {
     "format": "google",
@@ -17671,43 +17951,57 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.125,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-12-02",
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
     "deprecated": true,
     "deprecation_date": "2025-12-02",
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-pro",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-pro-preview-03-25"
-    ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65535,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-pro-exp-03-25": {
     "format": "google",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "displayName": "Gemini 2.5 Pro Experimental",
     "experimental": true,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "publishers/google/models/gemini-2.5-pro",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-pro-preview-03-25": {
     "format": "google",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2025-06-17",
+        "retirement_date": "2025-07-15",
+        "retired": true
+      }
+    },
     "deprecated": true,
     "deprecation_date": "2025-06-17",
+    "retired": true,
     "retirement_date": "2025-07-15",
     "parent": "publishers/google/models/gemini-2.5-pro",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-2.5-flash": {
     "format": "google",
@@ -17939,14 +18233,18 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.3125,
+    "providers": {
+      "vertex": {
+        "retirement_date": "2026-10-20",
+        "retired": true
+      }
+    },
     "experimental": true,
     "deprecated": true,
+    "retired": true,
+    "retirement_date": "2026-10-20",
     "parent": "gemini-2.5-pro",
-    "max_input_tokens": 2097152,
-    "max_output_tokens": 8192,
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "gemini-1.5-flash-002": {
     "format": "google",
@@ -18397,6 +18695,27 @@
       "vertex"
     ]
   },
+  "publishers/anthropic/models/claude-opus-4-5": {
+    "format": "anthropic",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 5,
+    "output_cost_per_mil_tokens": 25,
+    "input_cache_read_cost_per_mil_tokens": 0.5,
+    "input_cache_write_cost_per_mil_tokens": 6.25,
+    "input_cache_write_5m_cost_per_mil_tokens": 6.25,
+    "input_cache_write_1h_cost_per_mil_tokens": 10,
+    "displayName": "Claude Opus 4.5",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "deprecation_date": "2026-11-23",
+    "retirement_date": "2027-01-22",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 64000,
+    "available_providers": [
+      "vertex"
+    ]
+  },
   "publishers/anthropic/models/claude-opus-4-5@20251101": {
     "format": "anthropic",
     "flavor": "chat",
@@ -18579,6 +18898,7 @@
     "displayName": "Claude Haiku 4.5",
     "reasoning": true,
     "reasoning_budget": true,
+    "retirement_date": "2027-02-28",
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,
     "available_providers": [
@@ -18606,24 +18926,36 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2,
     "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2026-01-22",
+        "retirement_date": "2026-01-23",
+        "retired": true
+      }
+    },
     "displayName": "Mistral Large (24.11)",
     "deprecation_date": "2026-01-22",
+    "retired": true,
     "retirement_date": "2026-01-23",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/mistralai/models/codestral-2501": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 0.9,
+    "providers": {
+      "vertex": {
+        "deprecation_date": "2026-01-22",
+        "retirement_date": "2026-01-23",
+        "retired": true
+      }
+    },
     "displayName": "Codestral (25.01)",
     "deprecation_date": "2026-01-22",
+    "retired": true,
     "retirement_date": "2026-01-23",
-    "available_providers": [
-      "vertex"
-    ]
+    "available_providers": []
   },
   "publishers/google/models/gemini-embedding-2": {
     "format": "google",
@@ -23446,6 +23778,9 @@
     "reasoning_budget": true,
     "deprecation_date": "2026-11-23",
     "retirement_date": "2027-01-22",
+    "fallback_models": [
+      "publishers/anthropic/models/claude-opus-4-5"
+    ],
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,
     "available_providers": [
@@ -32931,7 +33266,7 @@
       "mistral": {
         "standard": [
           {
-            "audio_duration_cost_per_second": 3.3333333333333335e-05
+            "audio_duration_cost_per_second": 0.000033333333333333335
           }
         ]
       }
@@ -33704,18 +34039,22 @@
         ]
       }
     },
+    "providers": {
+      "vertex": {
+        "retirement_date": "2027-01-28"
+      }
+    },
     "displayName": "Gemini 3.7 Flash",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-10-08",
+    "retirement_date": "2027-01-28",
     "fallback_models": [
       "publishers/google/models/gemini-3.7-flash"
     ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65536,
     "available_providers": [
-      "google",
       "vertex",
+      "google",
       "openrouter"
     ]
   },
@@ -33970,6 +34309,91 @@
       "openrouter"
     ]
   },
+  "gemini-3.8-flash-cyber": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.15,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 1.65,
+            "output_cost_per_mil_tokens": 8.25,
+            "input_cache_read_cost_per_mil_tokens": 0.165,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 3.8 Flash Cyber",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "fallback_models": [
+      "publishers/google/models/gemini-3.8-flash-cyber"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
+  "gemini-robotics-er-2-preview": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 5,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_until": "2026-12-31"
+          },
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_from": "2027-01-01"
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Robotics ER 2 Preview",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "fallback_models": [
+      "publishers/google/models/gemini-robotics-er-2-preview"
+    ],
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
   "gemini-4-argon": {
     "format": "google",
     "flavor": "chat",
@@ -33981,11 +34405,17 @@
       "google": {
         "standard": [
           {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
             "input_audio_cost_per_mil_tokens": 2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.1,
             "valid_until": "2026-11-30"
           },
           {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_audio_cost_per_mil_tokens": 4,
             "input_audio_cache_read_cost_per_mil_tokens": 0.2,
             "valid_from": "2026-12-01"
@@ -34116,6 +34546,9 @@
       "vertex": {
         "standard": [
           {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
             "input_audio_cost_per_mil_tokens": 2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.1,
             "supported_regions": [
@@ -34124,6 +34557,9 @@
             "valid_until": "2026-11-30"
           },
           {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_audio_cost_per_mil_tokens": 4,
             "input_audio_cache_read_cost_per_mil_tokens": 0.2,
             "supported_regions": [
@@ -34188,6 +34624,54 @@
       "google",
       "vertex",
       "openrouter"
+    ]
+  },
+  "gemini-4-argon-cyber-permissive": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 4.4,
+            "output_cost_per_mil_tokens": 22,
+            "input_cache_read_cost_per_mil_tokens": 0.22,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
+    "displayName": "Gemini 4 Argon Cyber Permissive",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "fallback_models": [
+      "publishers/google/models/gemini-4-argon-cyber-permissive"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
     ]
   },
   "gemini-4-carbon": {
@@ -34391,6 +34875,48 @@
       "google",
       "vertex",
       "openrouter"
+    ]
+  },
+  "gemini-4-carbon-cyber-permissive": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 4.4,
+            "output_cost_per_mil_tokens": 22,
+            "input_cache_read_cost_per_mil_tokens": 0.22,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 4 Carbon Cyber Permissive",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "fallback_models": [
+      "publishers/google/models/gemini-4-carbon-cyber-permissive"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
     ]
   },
   "gemini-4-hydrogen": {
@@ -34775,6 +35301,48 @@
       "openrouter"
     ]
   },
+  "gemini-4-neon-cyber-permissive": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 3,
+    "output_cost_per_mil_tokens": 15,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 3,
+            "output_cost_per_mil_tokens": 15,
+            "input_cache_read_cost_per_mil_tokens": 0.15,
+            "supported_regions": [
+              "global"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 3.3,
+            "output_cost_per_mil_tokens": 16.5,
+            "input_cache_read_cost_per_mil_tokens": 0.165,
+            "supported_regions": [
+              "us",
+              "eu"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 4 Neon Cyber Permissive",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "fallback_models": [
+      "publishers/google/models/gemini-4-neon-cyber-permissive"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
   "gemini-3.6-flash": {
     "format": "google",
     "flavor": "chat",
@@ -35012,17 +35580,21 @@
         ]
       }
     },
+    "providers": {
+      "vertex": {
+        "retirement_date": "2027-01-28"
+      }
+    },
     "displayName": "Gemini 3.6 Flash",
     "reasoning": true,
     "reasoning_budget": true,
+    "retirement_date": "2027-01-28",
     "fallback_models": [
       "publishers/google/models/gemini-3.6-flash"
     ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65536,
     "available_providers": [
-      "google",
       "vertex",
+      "google",
       "openrouter"
     ]
   },
@@ -35404,6 +35976,9 @@
       }
     },
     "displayName": "Gemini Nano Banana 2.1",
+    "fallback_models": [
+      "publishers/google/models/gemini-nano-banana-2.1"
+    ],
     "supported_regions": [
       "global"
     ],
@@ -35411,7 +35986,8 @@
     "max_output_tokens": 32768,
     "available_providers": [
       "google",
-      "openrouter"
+      "openrouter",
+      "vertex"
     ]
   },
   "gemini-3.1-flash-image-preview": {
@@ -36660,6 +37236,7 @@
         "max_output_tokens": 32768
       },
       "vertex": {
+        "retirement_date": "2027-03-15",
         "max_input_tokens": 32768,
         "max_output_tokens": 32768
       },
@@ -36813,12 +37390,12 @@
     },
     "providers": {
       "google": {},
+      "openrouter": {},
       "vertex": {
         "deprecation_date": "2026-04-02",
         "retirement_date": "2026-10-20",
         "retired": true
-      },
-      "openrouter": {}
+      }
     },
     "displayName": "Gemini 2.5 Flash-Lite",
     "reasoning": true,

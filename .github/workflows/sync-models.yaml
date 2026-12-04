@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: write
   issues: write
   pull-requests: write
@@ -462,3 +463,40 @@ jobs:
           body-path: ${{ runner.temp }}/pr-body.md
           labels: auto-sync
           signoff: false
+
+      - name: Report sync failure in GitHub Issues
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+
+          label="sync-models-failure"
+          title="Sync new models workflow failed"
+          if ! gh api "repos/$GH_REPO/labels/$label" --silent 2>/dev/null; then
+            gh label create "$label" --color B60205 --description "Failure in the Sync new models workflow" --force
+          fi
+
+          issue=$(gh issue list --state open --label "$label" --limit 100 --json number,title |
+            jq --arg title "$title" -r 'map(select(.title == $title)) | .[0].number // empty')
+          body=$(printf 'Sync failed at %s.\n\n[View the failed workflow run](%s).\n' "$(date -u +%FT%TZ)" "$RUN_URL")
+
+          if failed_steps=$(gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[].steps[]? | select(.conclusion == "failure") | .name'); then
+            if [ -n "$failed_steps" ]; then
+              body+=$'\n\nFailed steps:\n'
+              while IFS= read -r step; do
+                body+=$'\n'"- $step"
+              done <<< "$failed_steps"
+            fi
+          else
+            echo "::warning::Could not list failed steps; see the linked workflow run."
+          fi
+
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$title" --label "$label" --body "$body"
+          fi

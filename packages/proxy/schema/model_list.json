@@ -1791,11 +1791,39 @@
     "input_cache_write_12h_cost_per_mil_tokens": 50,
     "displayName": "GPT-6 Cyber",
     "reasoning": true,
+    "fallback_models": [
+      "global.openai.gpt-6-cyber",
+      "us.openai.gpt-6-cyber"
+    ],
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "available_providers": [
       "openai",
       "azure"
+    ]
+  },
+  "global.openai.gpt-6-cyber": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-6 Cyber",
+    "reasoning": true,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.openai.gpt-6-cyber": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-6 Cyber",
+    "reasoning": true,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
     ]
   },
   "gpt-6-luna": {
@@ -2423,7 +2451,9 @@
     "displayName": "GPT-5.6 Cyber",
     "reasoning": true,
     "fallback_models": [
-      "openai.gpt-5.6-cyber"
+      "global.openai.gpt-5.6-cyber",
+      "openai.gpt-5.6-cyber",
+      "us.openai.gpt-5.6-cyber"
     ],
     "max_input_tokens": 272000,
     "max_output_tokens": 128000,
@@ -3372,7 +3402,9 @@
     "displayName": "GPT-5.5",
     "reasoning": true,
     "fallback_models": [
-      "openai.gpt-5.5"
+      "global.openai.gpt-5.5",
+      "openai.gpt-5.5",
+      "us.openai.gpt-5.5"
     ],
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
@@ -3753,7 +3785,9 @@
     "displayName": "GPT-5.4",
     "reasoning": true,
     "fallback_models": [
-      "openai.gpt-5.4"
+      "global.openai.gpt-5.4",
+      "openai.gpt-5.4",
+      "us.openai.gpt-5.4"
     ],
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
@@ -14838,10 +14872,11 @@
     "displayName": "Kimi K3.1 Pro",
     "fallback_models": [
       "databricks-kimi-k3.1-pro",
-      "global.moonshotai.kimi-k3.1-pro",
-      "moonshotai.kimi-k3.1-pro",
+      "global.moonshotai.kimi-k3.1",
+      "in.moonshotai.kimi-k3.1",
+      "moonshotai.kimi-k3.1",
       "moonshotai/kimi-k3.1-pro",
-      "us.moonshotai.kimi-k3.1-pro"
+      "us.moonshotai.kimi-k3.1"
     ],
     "max_input_tokens": 1048576,
     "max_output_tokens": 131072,
@@ -19956,44 +19991,59 @@
       "bedrock"
     ]
   },
-  "global.moonshotai.kimi-k3.1-pro": {
+  "global.moonshotai.kimi-k3.1": {
     "format": "converse",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 2,
-    "output_cost_per_mil_tokens": 10,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
     "input_cache_read_cost_per_mil_tokens": 0.2,
-    "displayName": "Kimi K3.1 Pro",
+    "input_cache_write_cost_per_mil_tokens": 5,
+    "displayName": "Kimi K3.1 Highspeed",
     "reasoning": true,
-    "parent": "moonshotai.kimi-k3.1-pro",
+    "parent": "moonshotai.kimi-k3.1",
     "max_input_tokens": 1000000,
     "available_providers": [
       "bedrock"
     ]
   },
-  "us.moonshotai.kimi-k3.1-pro": {
+  "us.moonshotai.kimi-k3.1": {
     "format": "converse",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 2,
-    "output_cost_per_mil_tokens": 10,
-    "input_cache_read_cost_per_mil_tokens": 0.2,
-    "displayName": "Kimi K3.1 Pro",
+    "input_cost_per_mil_tokens": 4.4,
+    "output_cost_per_mil_tokens": 22,
+    "input_cache_read_cost_per_mil_tokens": 0.22,
+    "input_cache_write_cost_per_mil_tokens": 5.5,
+    "displayName": "Kimi K3.1 Highspeed",
     "reasoning": true,
-    "parent": "moonshotai.kimi-k3.1-pro",
+    "parent": "moonshotai.kimi-k3.1",
     "max_input_tokens": 1000000,
     "available_providers": [
       "bedrock"
     ]
   },
-  "moonshotai.kimi-k3.1-pro": {
+  "in.moonshotai.kimi-k3.1": {
     "format": "converse",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 2,
-    "output_cost_per_mil_tokens": 10,
-    "input_cache_read_cost_per_mil_tokens": 0.2,
-    "displayName": "Kimi K3.1 Pro",
+    "input_cost_per_mil_tokens": 4.4,
+    "output_cost_per_mil_tokens": 22,
+    "input_cache_read_cost_per_mil_tokens": 0.22,
+    "input_cache_write_cost_per_mil_tokens": 5.5,
+    "displayName": "Kimi K3.1 Highspeed",
+    "reasoning": true,
+    "parent": "moonshotai.kimi-k3.1",
+    "max_input_tokens": 1000000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "moonshotai.kimi-k3.1": {
+    "format": "converse",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "Kimi K3.1 Highspeed",
     "reasoning": true,
     "max_input_tokens": 1000000,
     "available_providers": [
@@ -21047,6 +21097,80 @@
       "bedrock"
     ]
   },
+  "global.openai.gpt-daybreak-blue-5.6-sol": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.6 Sol (Daybreak Blue)",
+    "reasoning": true,
+    "parent": "openai.gpt-daybreak-blue-5.6-sol",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.openai.gpt-daybreak-blue-5.6-sol": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.6 Sol (Daybreak Blue)",
+    "reasoning": true,
+    "parent": "openai.gpt-daybreak-blue-5.6-sol",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "global.openai.gpt-daybreak-blue-6-luna": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-6 Luna (Daybreak Blue)",
+    "reasoning": true,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.openai.gpt-daybreak-blue-6-luna": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-6 Luna (Daybreak Blue)",
+    "reasoning": true,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "global.openai.gpt-daybreak-blue-6-sol": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-6 Sol (Daybreak Blue)",
+    "reasoning": true,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.openai.gpt-daybreak-blue-6-sol": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-6 Sol (Daybreak Blue)",
+    "reasoning": true,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
   "openai.gpt-5.6-cyber": {
     "format": "openai",
     "flavor": "chat",
@@ -21058,6 +21182,32 @@
     "displayName": "GPT-5.6 Cyber",
     "reasoning": true,
     "max_input_tokens": 272000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "global.openai.gpt-5.6-cyber": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.6 Cyber",
+    "reasoning": true,
+    "parent": "openai.gpt-5.6-cyber",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.openai.gpt-5.6-cyber": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.6 Cyber",
+    "reasoning": true,
+    "parent": "openai.gpt-5.6-cyber",
+    "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "available_providers": [
       "bedrock"
@@ -21504,10 +21654,40 @@
     "displayName": "Claude Mythos 5.2",
     "reasoning": true,
     "reasoning_budget": true,
+    "fallback_models": [
+      "global.anthropic.claude-mythos-5-2",
+      "us.anthropic.claude-mythos-5-2"
+    ],
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "available_providers": [
       "anthropic"
+    ]
+  },
+  "global.anthropic.claude-mythos-5-2": {
+    "format": "anthropic",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "Claude Mythos 5.2",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "max_input_tokens": 872000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.anthropic.claude-mythos-5-2": {
+    "format": "anthropic",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "Claude Mythos 5.2",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "max_input_tokens": 872000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
     ]
   },
   "claude-fable-5-1": {
@@ -22871,12 +23051,17 @@
     "input_cache_write_cost_per_mil_tokens": 6.25,
     "providers": {
       "bedrock": {
+        "deprecation_date": "2026-11-23",
+        "retirement_date": "2027-05-23",
         "max_input_tokens": 200000,
         "max_output_tokens": 64000
       }
     },
     "reasoning": true,
     "reasoning_budget": true,
+    "deprecated": true,
+    "deprecation_date": "2026-11-23",
+    "retirement_date": "2027-05-23",
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,
     "available_providers": [
@@ -23069,14 +23254,20 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "retirement_date": "2026-11-27",
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "Claude Sonnet 3",
     "deprecated": true,
     "deprecation_date": "2025-07-21",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "retired": true,
+    "retirement_date": "2026-11-27",
+    "available_providers": []
   },
   "cohere.command-r-plus-v1:0": {
     "format": "converse",
@@ -23786,9 +23977,36 @@
     "input_cost_per_mil_tokens": 5.5,
     "output_cost_per_mil_tokens": 33,
     "input_cache_read_cost_per_mil_tokens": 0.55,
-    "displayName": "OpenAI GPT-5.5 (Bedrock)",
+    "displayName": "GPT-5.5 (Bedrock)",
     "reasoning": true,
-    "max_input_tokens": 272000,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "global.openai.gpt-5.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.5 (Bedrock)",
+    "reasoning": true,
+    "parent": "openai.gpt-5.5",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.openai.gpt-5.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.5 (Bedrock)",
+    "reasoning": true,
+    "parent": "openai.gpt-5.5",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
     "available_providers": [
       "bedrock"
     ]
@@ -23800,9 +24018,36 @@
     "input_cost_per_mil_tokens": 2.75,
     "output_cost_per_mil_tokens": 16.5,
     "input_cache_read_cost_per_mil_tokens": 0.275,
-    "displayName": "OpenAI GPT-5.4 (Bedrock)",
+    "displayName": "GPT-5.4 (Bedrock)",
     "reasoning": true,
-    "max_input_tokens": 272000,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "global.openai.gpt-5.4": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.4 (Bedrock)",
+    "reasoning": true,
+    "parent": "openai.gpt-5.4",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "bedrock"
+    ]
+  },
+  "us.openai.gpt-5.4": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "GPT-5.4 (Bedrock)",
+    "reasoning": true,
+    "parent": "openai.gpt-5.4",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
     "available_providers": [
       "bedrock"
     ]
@@ -28201,6 +28446,8 @@
     "input_cache_write_cost_per_mil_tokens": 6.875,
     "providers": {
       "bedrock": {
+        "deprecation_date": "2026-11-23",
+        "retirement_date": "2027-05-23",
         "max_input_tokens": 200000,
         "max_output_tokens": 64000
       }
@@ -28208,6 +28455,9 @@
     "displayName": "US Claude 4.5 Opus",
     "reasoning": true,
     "reasoning_budget": true,
+    "deprecated": true,
+    "deprecation_date": "2026-11-23",
+    "retirement_date": "2027-05-23",
     "parent": "anthropic.claude-opus-4-5-20251101-v1:0",
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,
@@ -28374,15 +28624,19 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "US Claude 3 Sonnet",
     "deprecated": true,
     "deprecation_date": "2025-07-21",
+    "retired": true,
     "parent": "anthropic.claude-3-sonnet-20240229-v1:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.meta.llama4-maverick-17b-instruct-v1:0": {
     "format": "converse",
@@ -28733,15 +28987,21 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "retirement_date": "2026-11-13",
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "EU Claude 3 Sonnet",
     "deprecated": true,
     "deprecation_date": "2025-07-21",
+    "retired": true,
+    "retirement_date": "2026-11-13",
     "parent": "anthropic.claude-3-sonnet-20240229-v1:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "eu.meta.llama3-2-3b-instruct-v1:0": {
     "format": "converse",
@@ -28889,16 +29149,21 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "retirement_date": "2026-11-13",
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "APAC Claude 3 Sonnet",
     "deprecated": true,
     "deprecation_date": "2025-07-21",
+    "retired": true,
     "retirement_date": "2026-11-13",
     "parent": "anthropic.claude-3-sonnet-20240229-v1:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "tiny-aya-water": {
     "format": "openai",
@@ -30804,10 +31069,11 @@
     "reasoning": true,
     "fallback_models": [
       "databricks-kimi-k3.1-pro",
-      "global.moonshotai.kimi-k3.1-pro",
-      "moonshotai.kimi-k3.1-pro",
+      "global.moonshotai.kimi-k3.1",
+      "in.moonshotai.kimi-k3.1",
+      "moonshotai.kimi-k3.1",
       "moonshotai/kimi-k3.1-pro",
-      "us.moonshotai.kimi-k3.1-pro"
+      "us.moonshotai.kimi-k3.1"
     ],
     "max_input_tokens": 1048576,
     "max_output_tokens": 1048576,
@@ -40176,12 +40442,17 @@
     "input_cache_write_cost_per_mil_tokens": 6.25,
     "providers": {
       "bedrock": {
+        "deprecation_date": "2026-11-23",
+        "retirement_date": "2027-05-23",
         "max_input_tokens": 200000,
         "max_output_tokens": 64000
       }
     },
     "reasoning": true,
     "reasoning_budget": true,
+    "deprecated": true,
+    "deprecation_date": "2026-11-23",
+    "retirement_date": "2027-05-23",
     "parent": "anthropic.claude-opus-4-5-20251101-v1:0",
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,

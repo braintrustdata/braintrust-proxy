@@ -75,6 +75,10 @@ const GROK_420_FIELDS = [
 const GPT5_INPUT_FIELDS = ["max_input_tokens"] as const satisfies ReadonlyArray<
   keyof ModelSpec
 >;
+const BEDROCK_GPT5_TOKEN_FIELDS = [
+  "max_input_tokens",
+  "max_output_tokens",
+] as const satisfies ReadonlyArray<keyof ModelSpec>;
 const GPT5_PRO_FIELDS = [
   "max_input_tokens",
   "input_cache_read_cost_per_mil_tokens",
@@ -147,6 +151,12 @@ export const SYNC_PRESERVED_FIELDS: Record<
   "gpt-5.4-2026-03-05": GPT5_INPUT_FIELDS,
   "gpt-5.5": GPT5_INPUT_FIELDS,
   "gpt-5.5-2026-04-23": GPT5_INPUT_FIELDS,
+  "openai.gpt-5.4": BEDROCK_GPT5_TOKEN_FIELDS,
+  "us.openai.gpt-5.4": BEDROCK_GPT5_TOKEN_FIELDS,
+  "global.openai.gpt-5.4": BEDROCK_GPT5_TOKEN_FIELDS,
+  "openai.gpt-5.5": BEDROCK_GPT5_TOKEN_FIELDS,
+  "us.openai.gpt-5.5": BEDROCK_GPT5_TOKEN_FIELDS,
+  "global.openai.gpt-5.5": BEDROCK_GPT5_TOKEN_FIELDS,
   // GPT-5 Pro tier has no cached-input pricing per OpenAI, but LiteLLM keeps
   // re-adding a $3/M cache-read. Preserve that field as well as the input cap.
   "gpt-5.4-pro": GPT5_PRO_FIELDS,
@@ -204,6 +214,16 @@ const BEDROCK_MANTLE_ONLY_ANTHROPIC_MODEL = "claude-mythos-5";
 // "model not found" deprecations): a phantom dated snapshot LiteLLM keeps
 // listing, and a non-chat model that cannot be invoked via chat/completions.
 const MANUAL_SYNC_EXCLUDED_MODELS: ReadonlyArray<string> = [
+  ...["", "us.", "global.", "in."].flatMap((scope) =>
+    [
+      "",
+      "bedrock/",
+      "bedrock/converse/",
+      "bedrock/mantle/",
+      "bedrock_converse/",
+      "bedrock_mantle/",
+    ].map((prefix) => `${prefix}${scope}moonshotai.kimi-k3.1-pro`),
+  ),
   // Video generation model; exclude across sources even if they omit modality metadata.
   "gemini-omni-1.2-flash",
   "accounts/fireworks/models/rune",

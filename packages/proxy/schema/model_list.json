@@ -18622,60 +18622,90 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2025-11-06",
+        "retirement_date": "2025-11-30",
+        "retired": true
+      }
+    },
     "deprecation_date": "2025-11-06",
+    "retired": true,
     "retirement_date": "2025-11-30",
     "parent": "mistral-small-latest",
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "ministral-8b-2410": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.1,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2025-12-02",
+        "retirement_date": "2025-12-31",
+        "retired": true
+      }
+    },
     "deprecation_date": "2025-12-02",
+    "retired": true,
     "retirement_date": "2025-12-31",
     "parent": "ministral-8b-latest",
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "ministral-3b-2410": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.04,
     "output_cost_per_mil_tokens": 0.04,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2025-12-02",
+        "retirement_date": "2025-12-31",
+        "retired": true
+      }
+    },
     "deprecation_date": "2025-12-02",
+    "retired": true,
     "retirement_date": "2025-12-31",
     "parent": "ministral-3b-latest",
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "mistral-saba-latest": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.6,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2025-06-10",
+        "retirement_date": "2025-09-30",
+        "retired": true
+      }
+    },
     "displayName": "Mistral Saba",
     "deprecation_date": "2025-06-10",
+    "retired": true,
     "retirement_date": "2025-09-30",
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "mistral-saba-2502": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.6,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2025-06-10",
+        "retirement_date": "2025-09-30",
+        "retired": true
+      }
+    },
     "deprecation_date": "2025-06-10",
+    "retired": true,
     "retirement_date": "2025-09-30",
     "parent": "mistral-saba-latest",
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "llama3-3-70b": {
     "format": "openai",
@@ -30623,21 +30653,130 @@
       "mistral"
     ]
   },
+  "zai-glm-5-3": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.4,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.14,
+    "providers": {
+      "mistral": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "GLM 5.3",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "zai-glm-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.4,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.14,
+    "providers": {
+      "mistral": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "GLM 5.3",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "zai-glm-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.4,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.14,
+    "providers": {
+      "mistral": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "GLM 5.3",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "zai-glm-5-3-flash": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.15,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "mistral": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "GLM 5.3 Flash",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "glm-5-2": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.4,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.14,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-09-29",
+        "retirement_date": "2026-10-31",
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "GLM 5.2",
+    "reasoning": true,
+    "deprecation_date": "2026-09-29",
+    "retired": true,
+    "retirement_date": "2026-10-31",
+    "available_providers": []
+  },
   "zai-glm-5-2": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 1.4,
     "output_cost_per_mil_tokens": 4.4,
     "input_cache_read_cost_per_mil_tokens": 0.14,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-09-29",
+        "retirement_date": "2026-10-31",
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "Z.ai GLM 5.2",
     "reasoning": true,
     "deprecation_date": "2026-09-29",
+    "retired": true,
     "retirement_date": "2026-10-31",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "moonshotai/Kimi-K3.1-Pro": {
     "format": "openai",
@@ -30877,6 +31016,25 @@
       "mistral"
     ]
   },
+  "mistral-large-2411": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-05-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Mistral Large 2.1",
+    "deprecation_date": "2026-02-27",
+    "retired": true,
+    "retirement_date": "2026-05-31",
+    "available_providers": []
+  },
   "mistral-large-2512": {
     "format": "openai",
     "flavor": "chat",
@@ -31077,14 +31235,20 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.4,
     "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-05-22",
+        "retirement_date": "2026-08-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
     "displayName": "Mistral Medium (2508)",
     "deprecation_date": "2026-05-22",
+    "retired": true,
     "retirement_date": "2026-08-31",
     "parent": "mistral-medium-latest",
-    "max_input_tokens": 128000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "mistral-medium-2505": {
     "format": "openai",
@@ -31092,29 +31256,62 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.4,
     "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-05-22",
+        "retirement_date": "2026-08-31",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 8191
+      }
+    },
     "deprecation_date": "2026-05-22",
+    "retired": true,
     "retirement_date": "2026-08-31",
     "parent": "mistral-medium-latest",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 8191,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
+  },
+  "magistral-medium-2509": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 5,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-05-22",
+        "retirement_date": "2026-07-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Magistral Medium 1.2",
+    "reasoning": true,
+    "deprecation_date": "2026-05-22",
+    "retired": true,
+    "retirement_date": "2026-07-31",
+    "available_providers": []
   },
   "magistral-medium-latest": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2,
     "output_cost_per_mil_tokens": 5,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-05-22",
+        "retirement_date": "2026-07-31",
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 40000
+      }
+    },
     "displayName": "Magistral Medium Latest",
     "deprecated": true,
     "deprecation_date": "2026-05-22",
+    "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 40000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "codestral-2508": {
     "format": "openai",
@@ -31124,6 +31321,8 @@
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "providers": {
       "mistral": {
+        "deprecation_date": "2026-11-30",
+        "retirement_date": "2026-12-31",
         "max_input_tokens": 128000,
         "max_output_tokens": 128000
       },
@@ -31146,15 +31345,18 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 0.9,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2025-11-06",
+        "retirement_date": "2025-11-30",
+        "retired": true
+      }
+    },
     "deprecation_date": "2025-11-06",
+    "retired": true,
     "retirement_date": "2025-11-30",
     "parent": "codestral-latest",
-    "fallback_models": [
-      "publishers/mistralai/models/codestral-2501"
-    ],
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "codestral-latest": {
     "format": "openai",
@@ -31164,16 +31366,39 @@
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "providers": {
       "mistral": {
+        "deprecation_date": "2026-11-30",
+        "retirement_date": "2026-12-31",
         "max_input_tokens": 128000,
         "max_output_tokens": 128000
       }
     },
     "displayName": "Codestral",
+    "deprecation_date": "2026-11-30",
+    "retirement_date": "2026-12-31",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
       "mistral"
     ]
+  },
+  "devstral-medium-2507": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.4,
+    "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-05-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Devstral Medium 1.0",
+    "deprecation_date": "2026-02-27",
+    "retired": true,
+    "retirement_date": "2026-05-31",
+    "available_providers": []
   },
   "devstral-medium-latest": {
     "format": "openai",
@@ -31184,18 +31409,16 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-07-31",
+        "retired": true,
         "max_input_tokens": 256000,
         "max_output_tokens": 256000
       }
     },
     "displayName": "Devstral Medium Latest",
     "deprecation_date": "2026-05-22",
+    "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "devstral-latest": {
     "format": "openai",
@@ -31206,18 +31429,55 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-07-31",
+        "retired": true,
         "max_input_tokens": 256000,
         "max_output_tokens": 256000
       }
     },
     "displayName": "Devstral Latest",
     "deprecation_date": "2026-05-22",
+    "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
+  },
+  "devstral-small-2507": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-05-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Devstral Small 1.1",
+    "deprecation_date": "2026-02-27",
+    "retired": true,
+    "retirement_date": "2026-05-31",
+    "available_providers": []
+  },
+  "labs-devstral-small-2512": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-03-31",
+        "retired": true,
+        "max_input_tokens": 256000
+      }
+    },
+    "displayName": "Devstral Small 2",
+    "deprecation_date": "2026-02-27",
+    "retired": true,
+    "retirement_date": "2026-03-31",
+    "available_providers": []
   },
   "devstral-small-latest": {
     "format": "openai",
@@ -31228,18 +31488,16 @@
       "mistral": {
         "deprecation_date": "2026-02-27",
         "retirement_date": "2026-03-31",
+        "retired": true,
         "max_input_tokens": 256000,
         "max_output_tokens": 256000
       }
     },
     "displayName": "Devstral Small Latest",
     "deprecation_date": "2026-02-27",
+    "retired": true,
     "retirement_date": "2026-03-31",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "mistral-small": {
     "format": "openai",
@@ -31275,6 +31533,45 @@
     "available_providers": [
       "mistral"
     ]
+  },
+  "mistral-small-2506": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-04-30",
+        "retirement_date": "2026-07-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Mistral Small 3.2",
+    "deprecation_date": "2026-04-30",
+    "retired": true,
+    "retirement_date": "2026-07-31",
+    "available_providers": []
+  },
+  "labs-mistral-small-creative": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.3,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-03-31",
+        "retirement_date": "2026-04-30",
+        "retired": true,
+        "max_input_tokens": 32000
+      }
+    },
+    "displayName": "Mistral Small Creative",
+    "deprecation_date": "2026-03-31",
+    "retired": true,
+    "retirement_date": "2026-04-30",
+    "available_providers": []
   },
   "mistral-small-2603": {
     "format": "openai",
@@ -31326,20 +31623,87 @@
       "openrouter"
     ]
   },
+  "magistral-small-2509": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.5,
+    "output_cost_per_mil_tokens": 1.5,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-04-30",
+        "retirement_date": "2026-07-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Magistral Small 1.2",
+    "reasoning": true,
+    "deprecation_date": "2026-04-30",
+    "retired": true,
+    "retirement_date": "2026-07-31",
+    "available_providers": []
+  },
   "magistral-small-latest": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.5,
     "output_cost_per_mil_tokens": 1.5,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-04-30",
+        "retirement_date": "2026-07-31",
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 40000
+      }
+    },
     "displayName": "Magistral Small Latest",
     "deprecated": true,
     "deprecation_date": "2026-04-30",
+    "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 40000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
+  },
+  "pixtral-large-2411": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-05-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Pixtral Large",
+    "deprecation_date": "2026-02-27",
+    "retired": true,
+    "retirement_date": "2026-05-31",
+    "available_providers": []
+  },
+  "pixtral-large-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-05-31",
+        "retired": true,
+        "max_input_tokens": 128000
+      }
+    },
+    "displayName": "Pixtral Large",
+    "deprecation_date": "2026-02-27",
+    "retired": true,
+    "retirement_date": "2026-05-31",
+    "available_providers": []
   },
   "pixtral-12b-2409": {
     "format": "openai",
@@ -31347,14 +31711,20 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.15,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2025-12-02",
+        "retirement_date": "2025-12-31",
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 128000
+      }
+    },
     "displayName": "Pixtral 12B",
     "deprecation_date": "2025-12-02",
+    "retired": true,
     "retirement_date": "2025-12-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "voxtral-small-latest": {
     "format": "openai",
@@ -31393,6 +31763,185 @@
       }
     },
     "max_input_tokens": 32000,
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-2507": {
+    "format": "openai",
+    "flavor": "transcription",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 3.3333333333333335e-05
+          }
+        ]
+      }
+    },
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-02-27",
+        "retirement_date": "2026-05-31",
+        "retired": true,
+        "max_input_tokens": 32000
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe (25.07)",
+    "deprecation_date": "2026-02-27",
+    "retired": true,
+    "retirement_date": "2026-05-31",
+    "available_providers": []
+  },
+  "voxtral-mini-2602": {
+    "format": "openai",
+    "flavor": "transcription",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00005
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-latest": {
+    "format": "openai",
+    "flavor": "transcription",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00005
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-2602": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0001
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-realtime-latest": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0001
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime (26.02)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-3-0": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00013333333333333334
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-3": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00013333333333333334
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-transcribe-realtime-latest": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "mistral": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00013333333333333334
+          }
+        ]
+      }
+    },
+    "displayName": "Voxtral Mini Transcribe Realtime 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-tts-2603": {
+    "format": "openai",
+    "flavor": "speech",
+    "displayName": "Voxtral Mini TTS (26.03)",
+    "deprecation_date": "2026-10-31",
+    "retirement_date": "2027-04-30",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-tts-3-0": {
+    "format": "openai",
+    "flavor": "speech",
+    "displayName": "Voxtral Mini TTS 3",
+    "available_providers": [
+      "mistral"
+    ]
+  },
+  "voxtral-mini-tts-3": {
+    "format": "openai",
+    "flavor": "speech",
+    "displayName": "Voxtral Mini TTS 3",
     "available_providers": [
       "mistral"
     ]
@@ -31722,57 +32271,73 @@
       "mistral": {
         "deprecation_date": "2026-05-22",
         "retirement_date": "2026-07-31",
+        "retired": true,
         "max_input_tokens": 128000,
         "max_output_tokens": 128000
       }
     },
     "displayName": "Mistral NeMo",
     "deprecation_date": "2026-05-22",
+    "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "open-mistral-nemo-2407": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.15,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-05-22",
+        "retirement_date": "2026-07-31",
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 128000
+      }
+    },
     "deprecation_date": "2026-05-22",
+    "retired": true,
     "retirement_date": "2026-07-31",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "open-mixtral-8x22b": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2,
     "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2024-11-30",
+        "retirement_date": "2025-03-30",
+        "retired": true,
+        "max_input_tokens": 65336,
+        "max_output_tokens": 8191
+      }
+    },
     "displayName": "Mixtral 8x22B",
     "deprecated": true,
     "deprecation_date": "2024-11-30",
+    "retired": true,
     "retirement_date": "2025-03-30",
-    "max_input_tokens": 65336,
-    "max_output_tokens": 8191,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "labs-leanstral-1-5": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "mistral": {
+        "deprecation_date": "2026-09-29",
+        "retirement_date": "2026-09-30",
+        "retired": true,
+        "max_input_tokens": 256000
+      }
+    },
     "displayName": "Leanstral 1.5",
     "deprecation_date": "2026-09-29",
+    "retired": true,
     "retirement_date": "2026-09-30",
-    "max_input_tokens": 256000,
-    "available_providers": [
-      "mistral"
-    ]
+    "available_providers": []
   },
   "gemini-decision-1": {
     "format": "google",

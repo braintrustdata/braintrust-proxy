@@ -107,6 +107,11 @@ jobs:
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_API_VERSION: ${{ secrets.AZURE_OPENAI_API_VERSION }}
+      - name: Validate normalized catalog
+        run: |
+          set -euo pipefail
+          pnpm exec tsx packages/proxy/scripts/sync_models.ts normalize-local-models --write
+          pnpm exec vitest run packages/proxy/schema/models.test.ts packages/proxy/schema/index.test.ts
 
   cloudflare-worker-media:
     runs-on: ubuntu-latest

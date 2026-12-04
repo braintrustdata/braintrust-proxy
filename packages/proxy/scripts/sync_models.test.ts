@@ -1,6 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { AvailableEndpointTypes } from "../schema";
-import { type StoredModelSpec as ModelSpec } from "../schema/models";
+import {
+  type ModelEndpointType,
+  type StoredModelSpec as ModelSpec,
+} from "../schema/models";
 import modelList from "../schema/model_list.json";
 import {
   addProviderToProviderMappingContent,
@@ -233,24 +236,42 @@ describe("sync_models", () => {
     });
   });
 
-  it("drops stale shutdown dates when an active provider has no date", () => {
-    const { canonicalContent } = canonicalizeLocalModelsContent(
-      JSON.stringify({
-        example: {
-          format: "openai",
-          flavor: "chat",
-          retirement_date: "2027-04-14",
-          providers: {
-            azure: { retirement_date: "2027-04-14" },
-            openrouter: {},
+  it.each<{
+    providers?: ModelSpec["providers"];
+    available_providers?: ModelSpec["available_providers"];
+    indexedProviders?: ModelEndpointType[];
+  }>([
+    { providers: { openrouter: {} } },
+    { available_providers: ["azure", "openrouter"] },
+    { indexedProviders: ["azure", "openrouter"] },
+  ])(
+    "drops stale shutdown dates when an active provider has no date: %j",
+    ({ providers, available_providers, indexedProviders }) => {
+      const name = "test-model-with-dated-azure";
+      if (indexedProviders) {
+        AvailableEndpointTypes[name] = indexedProviders;
+        onTestFinished(() => {
+          delete AvailableEndpointTypes[name];
+        });
+      }
+      const { models } = canonicalizeLocalModelsContent(
+        JSON.stringify({
+          [name]: {
+            format: "openai",
+            flavor: "chat",
+            retirement_date: "2027-04-14",
+            providers: {
+              azure: { retirement_date: "2027-04-14" },
+              ...providers,
+            },
+            available_providers,
           },
-        },
-      }),
-    );
-    expect(JSON.parse(canonicalContent).example).not.toHaveProperty(
-      "retirement_date",
-    );
-  });
+        }),
+      );
+      expect(models[name].retirement_date).toBeUndefined();
+      expect(models[name].available_providers).toEqual(["azure", "openrouter"]);
+    },
+  );
 
   it("retires the model only when all providers have retired", () => {
     const { canonicalContent } = canonicalizeLocalModelsContent(

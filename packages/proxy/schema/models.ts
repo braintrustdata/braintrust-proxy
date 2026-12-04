@@ -324,6 +324,16 @@ export function summarizeModelProviders(
     ModelEndpointType,
     z.infer<typeof ProviderMetadataSchema>,
   ][];
+  const withoutMetadata = z
+    .array(z.enum(ModelEndpointType))
+    .parse([
+      ...new Set(
+        listedProviders.filter(
+          (provider) =>
+            !Object.prototype.hasOwnProperty.call(providers, provider),
+        ),
+      ),
+    ]);
   const active = entries.filter(([, provider]) => provider.retired !== true);
   const unmappedRetirementDate =
     existingRetirementDate &&
@@ -343,19 +353,24 @@ export function summarizeModelProviders(
   };
 
   return {
-    available_providers: entries.flatMap(([provider, metadata]) =>
-      metadata.retired !== true || listedProviders.includes(provider)
-        ? [provider]
-        : [],
-    ),
+    available_providers: [
+      ...entries.flatMap(([provider, metadata]) =>
+        metadata.retired !== true || listedProviders.includes(provider)
+          ? [provider]
+          : [],
+      ),
+      ...withoutMetadata,
+    ],
     retirement_date:
       unmappedRetirementDate ??
-      ((active.length ? active : entries).some(
+      (withoutMetadata.length > 0 ||
+      (active.length ? active : entries).some(
         ([, provider]) => !provider.retirement_date,
       )
         ? undefined
         : latestRetirement),
-    retired: entries.length > 0 && active.length === 0,
+    retired:
+      entries.length > 0 && active.length === 0 && !withoutMetadata.length,
     max_input_tokens: minLimit("max_input_tokens"),
     max_output_tokens: minLimit("max_output_tokens"),
   };

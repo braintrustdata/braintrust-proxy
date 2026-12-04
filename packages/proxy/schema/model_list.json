@@ -5603,7 +5603,6 @@
         "max_output_tokens": 4096
       },
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 128000,
         "max_output_tokens": 4096
@@ -6462,7 +6461,6 @@
         "max_output_tokens": 4096
       },
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 16385,
         "max_output_tokens": 4096
@@ -6708,7 +6706,6 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
@@ -6935,7 +6932,6 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
@@ -7109,7 +7105,6 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
@@ -7143,7 +7138,6 @@
         "max_output_tokens": 100000
       },
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 200000,
         "max_output_tokens": 100000
@@ -39382,7 +39376,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.02,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 131072,
         "max_output_tokens": 32768
@@ -39391,7 +39384,6 @@
     "displayName": "DeepSeek R1T2 Chimera",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "motif-technologies/motif-3": {
@@ -39443,7 +39435,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.024,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 235929
@@ -39452,7 +39443,6 @@
     "displayName": "Nex-N2.6",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "baidu/ernie-light-dt-1.0-intl": {
@@ -39604,7 +39594,6 @@
     "output_cost_per_mil_tokens": 2.5,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 32000,
         "max_output_tokens": 4096
@@ -39613,7 +39602,6 @@
     "displayName": "Moondream 3.1",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "moondream/moondream3-preview": {
@@ -39624,7 +39612,6 @@
     "output_cost_per_mil_tokens": 2.5,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 32000,
         "max_output_tokens": 4096
@@ -39633,7 +39620,6 @@
     "displayName": "Moondream 3 Preview",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "reflection/beam-1.0-501b-a23b": {
@@ -40005,7 +39991,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-27",
         "retired": true,
         "max_input_tokens": 1048576,
         "max_output_tokens": 131072
@@ -40013,7 +39998,6 @@
     },
     "displayName": "Pareto 26.10",
     "retired": true,
-    "retirement_date": "2026-11-27",
     "available_providers": []
   },
   "unbiased/pareto-26.9": {
@@ -40025,7 +40009,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.25,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-27",
         "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 131072
@@ -40033,7 +40016,6 @@
     },
     "displayName": "Pareto 26.9",
     "retired": true,
-    "retirement_date": "2026-11-27",
     "available_providers": []
   },
   "inference-net/schematron-v2-small": {
@@ -40178,7 +40160,6 @@
     "output_cost_per_mil_tokens": 0.85,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 131072,
         "max_output_tokens": 16384
@@ -40186,7 +40167,6 @@
     },
     "displayName": "Llama 3.1 Euryale 70B v2.2",
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "microsoft/phi-4": {
@@ -40825,7 +40805,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.005,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 524288,
         "max_output_tokens": 131072
@@ -40834,7 +40813,6 @@
     "displayName": "Solar Mini 4",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "upstage/solar-pro4": {
@@ -41230,7 +41208,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.08,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-27",
         "retired": true,
         "max_input_tokens": 1050000,
         "max_output_tokens": 131072
@@ -41239,7 +41216,6 @@
     "displayName": "MiMo-V2.5",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-11-27",
     "available_providers": []
   },
   "xiaomi/mimo-v2.5-pro": {
@@ -41250,7 +41226,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.096,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-24",
         "retired": true,
         "max_input_tokens": 1050000,
         "max_output_tokens": 131072
@@ -41259,7 +41234,6 @@
     "displayName": "MiMo-V2.5-Pro",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-11-24",
     "available_providers": []
   },
   "xiaomi/mimo-v2.6-flash-mopd": {
@@ -41878,14 +41852,12 @@
     "input_cache_read_cost_per_mil_tokens": 0.044,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-27",
         "retired": true,
         "max_input_tokens": 131072
       }
     },
     "displayName": "Mistral Medium 3.1",
     "retired": true,
-    "retirement_date": "2026-11-27",
     "available_providers": []
   },
   "mistralai/voxtral-small-24b-2507": {
@@ -42031,7 +42003,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.003,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 250000
@@ -42040,7 +42011,6 @@
     "displayName": "Ling 3.0 Tiny",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "inclusionai/lingsante-3.1-air-vl": {
@@ -42067,7 +42037,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.06,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 1048576,
         "max_output_tokens": 262144
@@ -42076,7 +42045,6 @@
     "displayName": "Ling 3.2 Flash",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "perceptron/perceptron-mk1.5": {
@@ -42128,7 +42096,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.1,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 32768
@@ -42137,7 +42104,6 @@
     "displayName": "Step 5 Preview",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "stepfun/step-3.5-flash": {
@@ -43212,7 +43178,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.06,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-24",
         "retired": true,
         "max_input_tokens": 262144
       }
@@ -43220,7 +43185,6 @@
     "displayName": "Hy3 Preview",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-11-24",
     "parent": "tencent/hy3",
     "available_providers": []
   },
@@ -45758,7 +45722,6 @@
     "output_cost_per_mil_tokens": 2.3,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-24",
         "retired": true,
         "max_input_tokens": 131072,
         "max_output_tokens": 100352
@@ -45766,7 +45729,6 @@
     },
     "displayName": "Kimi K2 0711",
     "retired": true,
-    "retirement_date": "2026-11-24",
     "available_providers": []
   },
   "moonshotai/kimi-k2-0905": {
@@ -45776,7 +45738,6 @@
     "output_cost_per_mil_tokens": 2.5,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-12-03",
         "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 98304
@@ -45784,7 +45745,6 @@
     },
     "displayName": "Kimi K2 0905",
     "retired": true,
-    "retirement_date": "2026-12-03",
     "available_providers": []
   },
   "moonshotai/kimi-k2-thinking": {
@@ -45795,7 +45755,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.15,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-24",
         "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 100352
@@ -45804,7 +45763,6 @@
     "displayName": "Kimi K2 Thinking",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-11-24",
     "available_providers": []
   },
   "moonshotai/kimi-k2.5": {
@@ -46076,7 +46034,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.006,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-24",
         "retired": true,
         "max_input_tokens": 1048756,
         "max_output_tokens": 262144
@@ -46085,7 +46042,6 @@
     "displayName": "LongCat 2.0",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-11-24",
     "available_providers": []
   },
   "anthropic/claude-haiku-5.5": {
@@ -46885,7 +46841,6 @@
     "output_cost_per_mil_tokens": 3.5,
     "providers": {
       "openrouter": {
-        "retirement_date": "2026-11-30",
         "retired": true,
         "max_input_tokens": 128000,
         "max_output_tokens": 16384
@@ -46894,7 +46849,6 @@
     "displayName": "Qwen3 235B A22B Thinking (2507)",
     "reasoning": true,
     "retired": true,
-    "retirement_date": "2026-11-30",
     "available_providers": []
   },
   "qwen/qwen3-30b-a3b-instruct-2507": {

@@ -206,19 +206,17 @@ export function applyDeprecations(
   indexContent: string,
   deprecatedIds: string[],
   deprecations: Deprecation[],
-  now = new Date(),
 ): {
   catalog: Catalog;
   indexContent: string;
   deprecatedIds: string[];
   result: ApplyResult;
 } {
-  const today = now.toISOString().slice(0, 10);
-  const deadByModel = new Map<string, Map<string, string>>();
+  const deadByModel = new Map<string, Set<string>>();
   for (const d of deprecations) {
-    const providers = deadByModel.get(d.model) ?? new Map<string, string>();
-    providers.set(d.provider, d.retirement_date ?? today);
-    deadByModel.set(d.model, providers);
+    const set = deadByModel.get(d.model) ?? new Set<string>();
+    set.add(d.provider);
+    deadByModel.set(d.model, set);
   }
 
   const retiredModels: string[] = [];
@@ -259,13 +257,8 @@ export function applyDeprecations(
     }
     if (spec?.providers) {
       for (const name of dropped) {
-        const key = name as keyof typeof spec.providers;
-        const provider = spec.providers[key];
-        spec.providers[key] = {
-          ...provider,
-          retired: true,
-          retirement_date: provider?.retirement_date ?? dead.get(name),
-        };
+        const provider = spec.providers[name as keyof typeof spec.providers];
+        if (provider) provider.retired = true;
       }
       const summary = summarizeModelProviders(
         spec.providers,
@@ -319,17 +312,11 @@ export function applyDeprecations(
         effective.map((provider) => [
           provider,
           {
+            ...(dropped.includes(provider) ? { retired: true } : {}),
             ...(effective.length === 1
               ? {
                   deprecation_date: spec.deprecation_date,
-                }
-              : {}),
-            ...(dropped.includes(provider)
-              ? {
-                  retired: true,
-                  retirement_date:
-                    (effective.length === 1 ? spec.retirement_date : null) ??
-                    dead.get(provider),
+                  retirement_date: spec.retirement_date,
                 }
               : {}),
             max_input_tokens: spec.max_input_tokens,
@@ -337,12 +324,6 @@ export function applyDeprecations(
           },
         ]),
       );
-      if (spec.retired) {
-        spec.retirement_date = summarizeModelProviders(
-          spec.providers,
-        ).retirement_date;
-        markRetired(spec);
-      }
     }
   }
 
@@ -423,7 +404,6 @@ async function main(): Promise<void> {
     indexContent,
     deprecatedIds,
     report.deprecations,
-    now,
   );
   const reviewNotes = [...(report.reviewNotes ?? []), ...retirementNotes];
   console.log(`Set retirement_date on ${retired.length} model(s).`);

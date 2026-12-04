@@ -32,7 +32,7 @@ import {
 
 // Integration tests that actually call the Google API
 for (const model of [
-  "gemini-3.5-flash-lite",
+  "gemini-2.5-flash-lite",
   // TODO: re-enable when we have a working CI/CD solution
   // "publishers/google/models/gemini-2.5-flash",
 ]) {

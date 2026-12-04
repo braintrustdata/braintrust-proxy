@@ -34292,10 +34292,18 @@
       "openrouter": {
         "standard": [
           {
-            "input_cost_per_mil_tokens": 1,
-            "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.05,
-            "input_cache_write_cost_per_mil_tokens": 1.09375
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 2.1875,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "input_cache_write_cost_per_mil_tokens": 4.375,
+            "valid_from": "2026-12-01"
           }
         ],
         "flex": [
@@ -34306,7 +34314,18 @@
             "input_cache_write_cost_per_mil_tokens": 1.09375,
             "endpoints": [
               "google-ai-studio/flex"
-            ]
+            ],
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 2.1875,
+            "endpoints": [
+              "google-ai-studio/flex"
+            ],
+            "valid_from": "2026-12-01"
           }
         ],
         "priority": {
@@ -34320,7 +34339,18 @@
             "input_cache_write_cost_per_mil_tokens": 3.9375,
             "endpoints": [
               "google-vertex/global/priority"
-            ]
+            ],
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 7.2,
+            "output_cost_per_mil_tokens": 36,
+            "input_cache_read_cost_per_mil_tokens": 0.36,
+            "input_cache_write_cost_per_mil_tokens": 7.875,
+            "endpoints": [
+              "google-vertex/global/priority"
+            ],
+            "valid_from": "2026-12-01"
           },
           {
             "input_cost_per_mil_tokens": 3.6,
@@ -34329,7 +34359,18 @@
             "input_cache_write_cost_per_mil_tokens": 3.9375,
             "endpoints": [
               "google-ai-studio/priority"
-            ]
+            ],
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 7.2,
+            "output_cost_per_mil_tokens": 36,
+            "input_cache_read_cost_per_mil_tokens": 0.36,
+            "input_cache_write_cost_per_mil_tokens": 7.875,
+            "endpoints": [
+              "google-ai-studio/priority"
+            ],
+            "valid_from": "2026-12-01"
           }
         ],
         "batch": [
@@ -34340,7 +34381,18 @@
             "input_cache_write_cost_per_mil_tokens": 1.1875,
             "endpoints": [
               "google-vertex/global"
-            ]
+            ],
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 2.375,
+            "endpoints": [
+              "google-vertex/global"
+            ],
+            "valid_from": "2026-12-01"
           }
         ]
       },
@@ -34572,7 +34624,15 @@
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.1,
-            "input_cache_write_cost_per_mil_tokens": 2.1875
+            "input_cache_write_cost_per_mil_tokens": 2.1875,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "input_cache_write_cost_per_mil_tokens": 4.375,
+            "valid_from": "2026-12-01"
           }
         ],
         "flex": [
@@ -34583,7 +34643,18 @@
             "input_cache_write_cost_per_mil_tokens": 1.09375,
             "endpoints": [
               "google-ai-studio/flex"
-            ]
+            ],
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 2.1875,
+            "endpoints": [
+              "google-ai-studio/flex"
+            ],
+            "valid_from": "2026-12-01"
           }
         ],
         "priority": {
@@ -34598,7 +34669,19 @@
             "endpoints": [
               "google-vertex/global/priority",
               "google-ai-studio/priority"
-            ]
+            ],
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 7.2,
+            "output_cost_per_mil_tokens": 36,
+            "input_cache_read_cost_per_mil_tokens": 0.36,
+            "input_cache_write_cost_per_mil_tokens": 7.875,
+            "endpoints": [
+              "google-vertex/global/priority",
+              "google-ai-studio/priority"
+            ],
+            "valid_from": "2026-12-01"
           }
         ],
         "batch": [
@@ -34609,7 +34692,18 @@
             "input_cache_write_cost_per_mil_tokens": 1.1875,
             "endpoints": [
               "google-vertex/global"
-            ]
+            ],
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 2.375,
+            "endpoints": [
+              "google-vertex/global"
+            ],
+            "valid_from": "2026-12-01"
           }
         ]
       },

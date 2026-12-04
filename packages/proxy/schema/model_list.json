@@ -6980,7 +6980,9 @@
     "providers": {
       "openai": {
         "deprecation_date": "2026-06-11",
-        "retirement_date": "2026-12-11"
+        "retirement_date": "2026-12-11",
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -6991,6 +6993,8 @@
     "displayName": "o3",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 100000,
     "available_providers": [
       "openai",
       "openrouter"
@@ -7075,7 +7079,9 @@
     "providers": {
       "openai": {
         "deprecation_date": "2026-06-11",
-        "retirement_date": "2026-12-11"
+        "retirement_date": "2026-12-11",
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7086,6 +7092,8 @@
     "displayName": "o3 Pro",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 100000,
     "available_providers": [
       "openai",
       "openrouter"
@@ -7127,7 +7135,9 @@
     "providers": {
       "openai": {
         "deprecation_date": "2026-06-11",
-        "retirement_date": "2026-12-11"
+        "retirement_date": "2026-12-11",
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7139,6 +7149,8 @@
     "deprecation_date": "2026-06-11",
     "retirement_date": "2026-12-11",
     "parent": "o3-pro",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 100000,
     "available_providers": [
       "openai"
     ]
@@ -7167,7 +7179,9 @@
     "providers": {
       "openai": {
         "deprecation_date": "2026-06-11",
-        "retirement_date": "2026-12-11"
+        "retirement_date": "2026-12-11",
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       },
       "azure": {
         "retirement_date": "2026-11-19",
@@ -7179,6 +7193,8 @@
     "deprecation_date": "2026-06-11",
     "retirement_date": "2026-12-11",
     "parent": "o3",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 100000,
     "available_providers": [
       "openai"
     ]
@@ -9722,12 +9738,16 @@
         "retired": true
       },
       "azure": {
-        "retirement_date": "2027-11-19"
+        "retirement_date": "2027-11-19",
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
       }
     },
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "retirement_date": "2027-11-19",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 100000,
     "available_providers": [
       "azure"
     ]

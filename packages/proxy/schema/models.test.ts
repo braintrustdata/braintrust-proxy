@@ -327,8 +327,14 @@ it("preserves provider prices and their conditions throughout the catalog", () =
     expect(models[name].pricing, name).toEqual(
       ModelPricingSchema.parse(model.pricing),
     );
+    const retiredWithoutRoutes =
+      "retired" in model &&
+      model.retired === true &&
+      models[name].available_providers?.length === 0;
     for (const [provider, tiers] of Object.entries(models[name].pricing!)) {
-      expect(models[name].available_providers, name).toContain(provider);
+      if (!retiredWithoutRoutes) {
+        expect(models[name].available_providers, name).toContain(provider);
+      }
       for (const [tier, prices] of Object.entries(tiers)) {
         expect(prices.length, `${name}.${provider}.${tier}`).toBeGreaterThan(0);
         for (const price of prices) {

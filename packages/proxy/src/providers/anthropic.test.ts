@@ -7,7 +7,7 @@ import {
   OpenAIChatCompletionChunk,
   OpenAIChatCompletionCreateParams,
 } from "@types";
-import { APISecretSchema } from "@schema";
+import { type APISecret, APISecretSchema } from "@schema";
 import { omitUnsupportedAnthropicParams } from "./anthropic";
 import {
   IMAGE_DATA_URL,
@@ -20,6 +20,24 @@ import {
 } from "../../tests/fixtures/base64";
 
 const ANTHROPIC_LIVE_TEST_MODEL = "claude-sonnet-5-5";
+const ANTHROPIC_FIXTURE_MODEL = "anthropic-test-model";
+const getAnthropicFixtureSecrets = async (): Promise<APISecret[]> => [
+  {
+    type: "anthropic",
+    secret: "test-token",
+    name: "anthropic",
+    metadata: {
+      customModels: {
+        [ANTHROPIC_FIXTURE_MODEL]: {
+          format: "anthropic",
+          flavor: "chat",
+          multimodal: true,
+          max_output_tokens: 64000,
+        },
+      },
+    },
+  },
+];
 const REASONING_PROMPT =
   "Find the smallest positive integer that leaves remainders 2, 3, 4, and 5 when divided by 3, 5, 7, and 11, respectively. Verify each remainder.";
 
@@ -603,12 +621,12 @@ it("should handle file content parts with image data", async () => {
 it("should use model's max_output_tokens as default when max_tokens not specified", async () => {
   // This test verifies BRA-3646: when max_tokens is not set, the proxy should
   // use the model's max_output_tokens from the model spec instead of the
-  // hardcoded 4096 default. claude-sonnet-4-5 has max_output_tokens: 64000.
+  // hardcoded 4096 default.
   const { fetch, requests } = createCapturingFetch({ captureOnly: true });
 
   await callProxyV1<OpenAIChatCompletionCreateParams, OpenAIChatCompletion>({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_FIXTURE_MODEL,
       messages: [{ role: "user", content: "Hello" }],
       stream: false,
       // Intentionally NOT setting max_tokens - this is the key part of the test.
@@ -616,6 +634,7 @@ it("should use model's max_output_tokens as default when max_tokens not specifie
       // Now it should use the model's max_output_tokens (64000).
     },
     fetch,
+    getApiSecrets: getAnthropicFixtureSecrets,
   });
 
   expect(requests).toHaveLength(1);
@@ -732,16 +751,17 @@ it("should reject max_tokens above the Sonnet 5.5 limit", async () => {
   expect(responseText).toContain("max_tokens");
 });
 
-it("should use 64000 max_tokens and avoid 128k beta header for claude-sonnet-4-5 when unset", async () => {
+it("should use 64000 max_tokens and avoid the 128k beta header when max_tokens is unset", async () => {
   const { fetch, requests } = createCapturingFetch({ captureOnly: true });
 
   await callProxyV1<OpenAIChatCompletionCreateParams, OpenAIChatCompletion>({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_FIXTURE_MODEL,
       messages: [{ role: "user", content: "Say hi" }],
       stream: false,
     },
     fetch,
+    getApiSecrets: getAnthropicFixtureSecrets,
   });
 
   expect(requests).toHaveLength(1);
@@ -756,7 +776,7 @@ it("should convert plain text file to Anthropic PlainTextSource document", async
 
   await callProxyV1<OpenAIChatCompletionCreateParams, OpenAIChatCompletion>({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_FIXTURE_MODEL,
       messages: [
         {
           role: "user",
@@ -778,6 +798,7 @@ it("should convert plain text file to Anthropic PlainTextSource document", async
       stream: false,
     },
     fetch,
+    getApiSecrets: getAnthropicFixtureSecrets,
   });
 
   expect(requests).toHaveLength(1);
@@ -801,7 +822,7 @@ it("should convert markdown file to Anthropic PlainTextSource document", async (
 
   await callProxyV1<OpenAIChatCompletionCreateParams, OpenAIChatCompletion>({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_FIXTURE_MODEL,
       messages: [
         {
           role: "user",
@@ -823,6 +844,7 @@ it("should convert markdown file to Anthropic PlainTextSource document", async (
       stream: false,
     },
     fetch,
+    getApiSecrets: getAnthropicFixtureSecrets,
   });
 
   expect(requests).toHaveLength(1);
@@ -845,7 +867,7 @@ it("should convert CSV file to Anthropic PlainTextSource document", async () => 
 
   await callProxyV1<OpenAIChatCompletionCreateParams, OpenAIChatCompletion>({
     body: {
-      model: "claude-sonnet-4-5",
+      model: ANTHROPIC_FIXTURE_MODEL,
       messages: [
         {
           role: "user",
@@ -867,6 +889,7 @@ it("should convert CSV file to Anthropic PlainTextSource document", async () => 
       stream: false,
     },
     fetch,
+    getApiSecrets: getAnthropicFixtureSecrets,
   });
 
   expect(requests).toHaveLength(1);
@@ -967,7 +990,7 @@ describe("unsupported media types", () => {
       OpenAIChatCompletion
     >({
       body: {
-        model: "claude-sonnet-4-5",
+        model: ANTHROPIC_LIVE_TEST_MODEL,
         messages: [
           {
             role: "user",
@@ -1009,7 +1032,7 @@ describe("unsupported media types", () => {
       OpenAIChatCompletion
     >({
       body: {
-        model: "claude-sonnet-4-5",
+        model: ANTHROPIC_LIVE_TEST_MODEL,
         messages: [
           {
             role: "user",

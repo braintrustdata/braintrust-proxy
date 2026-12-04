@@ -14,6 +14,7 @@ import {
 import {
   effectiveProviders,
   NEVER_DEPRECATE_MODELS,
+  parseAnthropicRetirements,
   parseIndexEndpointTypes,
   isRetired,
   retirementUpdatesFromDates,
@@ -813,6 +814,115 @@ ${separator}
     ].join("\n"),
   ])("rejects an empty or malformed schedule (%#)", (markdown) => {
     expect(parseBasetenRetirementDates(markdown, knownSlugs)).toBeUndefined();
+  });
+});
+
+describe("Anthropic's published shutdown schedule", () => {
+  it.each([true, false])(
+    "reports scheduled dates independently of live model probes (credential present: %s)",
+    async (hasCredential) => {
+      const model = "claude-example-20251101";
+      const source =
+        "https://docs.claude.com/en/docs/about-claude/model-deprecations.md";
+      const server = setupServer(
+        http.post("*/api/secret", () =>
+          HttpResponse.json(
+            hasCredential ? [{ type: "anthropic", secret: "test" }] : [],
+          ),
+        ),
+        http.get("https://api.anthropic.com/v1/models", () =>
+          HttpResponse.json({ data: [{ id: model }] }),
+        ),
+        http.get(source, () =>
+          HttpResponse.text(
+            `| ${model} | Deprecated | November 23, 2026 | January 22, 2027 |`,
+          ),
+        ),
+      );
+      server.listen({ onUnhandledRequest: "error" });
+      try {
+        const report = await runAudit({
+          braintrustApiKey: "test",
+          catalog: {
+            [model]: {
+              available_providers: ["anthropic"],
+              providers: { anthropic: { retirement_date: "2027-01-22" } },
+              retirement_date: "2027-01-22",
+            },
+          },
+          indexContent: "",
+          concurrency: 1,
+          providerFilter: ["anthropic"],
+        });
+        expect(report.retirements).toMatchObject([
+          {
+            model,
+            provider: "anthropic",
+            deprecation_date: "2026-11-23",
+            retirement_date: "2027-01-22",
+            source,
+          },
+        ]);
+        expect(report.deprecations).toEqual([]);
+      } finally {
+        server.close();
+      }
+    },
+  );
+
+  it("parses fixed dates and aliases without treating upcoming shutdowns as retired", () => {
+    const markdown = `
+| API model name | Current state | Deprecated | Tentative retirement date |
+| --- | --- | --- | --- |
+| claude-example-20251101 | Deprecated | November 23, 2026 | January 22, 2027 |
+| claude-past-20241001 | Retired | May 1, 2026 | July 1, 2026 |
+| claude-tentative | Deprecated | November 23, 2026 | Not sooner than January 22, 2027 |
+| claude-pending | Deprecated | November 23, 2026 | To be announced |
+| claude-missing | Deprecated | November 23, 2026 | N/A |
+| claude-invalid | Deprecated | November 23, 2026 | February 30, 2027 |
+| claude-active | Active | N/A | January 22, 2027 |
+
+### A scheduled shutdown
+
+| Retirement date | Deprecated model | Recommended replacement |
+| --- | --- | --- |
+| January 22, 2027 | \`claude-example-20251101\` | \`claude-active\` |
+
+This retirement includes \`claude-example\`.
+
+### A past shutdown
+
+| Retirement date | Deprecated model | Recommended replacement |
+| --- | --- | --- |
+| July 1, 2026 | \`claude-past-20241001\` | \`claude-active\` |
+
+This retirement includes \`claude-past\`.
+`;
+    expect(parseAnthropicRetirements(markdown)).toEqual({
+      scheduled: new Map([
+        [
+          "claude-example-20251101",
+          { deprecation_date: "2026-11-23", retirement_date: "2027-01-22" },
+        ],
+        [
+          "claude-example",
+          { deprecation_date: "2026-11-23", retirement_date: "2027-01-22" },
+        ],
+      ]),
+      retired: new Map(
+        ["claude-past-20241001", "claude-past"].map((model) => [
+          model,
+          { deprecation_date: "2026-05-01", retirement_date: "2026-07-01" },
+        ]),
+      ),
+    });
+  });
+
+  it("returns no notices without a model lifecycle table", () => {
+    expect(parseAnthropicRetirements("## Deprecation history")).toEqual({
+      scheduled: new Map(),
+      retired: new Map(),
+    });
   });
 });
 

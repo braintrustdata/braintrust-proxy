@@ -40,6 +40,11 @@ export type Deprecation = {
   reason: string;
   status?: number;
   detail?: string;
+  lifecycle?: {
+    source: string;
+    deprecation_date?: string;
+    retirement_date?: string;
+  };
 };
 
 // A provider-published retirement date.
@@ -91,25 +96,84 @@ export const NEVER_DEPRECATE_MODELS: ReadonlySet<string> = new Set<string>([
 
 const ANTHROPIC_LIFECYCLE_URL =
   "https://docs.claude.com/en/docs/about-claude/model-deprecations.md";
+const XAI_LIFECYCLE_URL = "https://docs.x.ai/developers/release-notes.md";
 
-async function publicRetiredModels(provider: string): Promise<Set<string>> {
-  if (provider !== "anthropic") return new Set();
+type PublicNotice = Omit<NonNullable<Deprecation["lifecycle"]>, "source">;
+
+function noticeDate(value: string): string | undefined {
+  const date = Date.parse(`${value.trim()} UTC`);
+  return Number.isFinite(date)
+    ? new Date(date).toISOString().slice(0, 10)
+    : undefined;
+}
+
+function parseAnthropicRetirements(
+  markdown: string,
+): Map<string, PublicNotice> {
+  const retired = new Map<string, PublicNotice>();
+  for (const row of markdown.matchAll(
+    /^\|\s*`?([\w.-]+)`?\s*\|\s*Retired\s*\|([^|\n]*)\|([^|\n]*)\|/gm,
+  )) {
+    retired.set(row[1], {
+      deprecation_date: noticeDate(row[2]),
+      retirement_date: noticeDate(row[3]),
+    });
+  }
+  for (const section of markdown.split(/^#{1,6} /m)) {
+    for (const [, alias] of section.matchAll(
+      /This retirement includes `([\w.-]+)`/g,
+    )) {
+      for (const [, dated] of section.matchAll(
+        /^\|[^|\n]+\|\s*`([\w.-]+-\d{8})`\s*\|/gm,
+      )) {
+        const notice = retired.get(dated);
+        if (notice && dated.slice(0, -9) === alias) retired.set(alias, notice);
+      }
+    }
+  }
+  return retired;
+}
+
+function parseXaiRetirements(markdown: string): Map<string, PublicNotice> {
+  const retired = new Map<string, PublicNotice>();
+  for (const [, model, date] of markdown.matchAll(
+    /^`([\w.-]+)` reached end of life on ([A-Za-z]+ \d{1,2}, \d{4}) and is no longer served on the API\./gm,
+  )) {
+    const retirement_date = noticeDate(date);
+    if (retirement_date) retired.set(model, { retirement_date });
+  }
+  return retired;
+}
+
+const PUBLIC_LIFECYCLE_SOURCES = new Map([
+  [
+    "anthropic",
+    { url: ANTHROPIC_LIFECYCLE_URL, parse: parseAnthropicRetirements },
+  ],
+  ["xAI", { url: XAI_LIFECYCLE_URL, parse: parseXaiRetirements }],
+]);
+
+async function publicRetiredModels(
+  provider: string,
+): Promise<Map<string, NonNullable<Deprecation["lifecycle"]>>> {
+  const source = PUBLIC_LIFECYCLE_SOURCES.get(provider);
+  if (!source) return new Map();
   try {
-    const response = await fetch(ANTHROPIC_LIFECYCLE_URL, {
+    const response = await fetch(source.url, {
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const retired = new Set<string>();
-    for (const line of (await response.text()).split("\n")) {
-      const row = /^\|\s*`?([\w.-]+)`?\s*\|\s*Retired\s*\|/.exec(line);
-      if (row) retired.add(row[1]);
-    }
-    return retired;
+    return new Map(
+      [...source.parse(await response.text())].map(([model, notice]) => [
+        model,
+        { ...notice, source: source.url },
+      ]),
+    );
   } catch (error) {
     console.warn(
       `  ${provider}: public lifecycle evidence unavailable: ${error}`,
     );
-    return new Set();
+    return new Map();
   }
 }
 
@@ -372,14 +436,16 @@ async function auditProvider(
       now: new Date(),
     });
   }
+  let publishedDates = new Map<string, string>();
   if (api.listRetirementDates) {
     try {
+      publishedDates = await api.listRetirementDates(effectiveSecret);
       lifecycle.retirements = retirementUpdatesFromDates({
         provider,
         models,
         catalog,
         indexMap,
-        dates: await api.listRetirementDates(effectiveSecret),
+        dates: publishedDates,
       });
     } catch (error) {
       console.warn(
@@ -407,11 +473,20 @@ async function auditProvider(
       };
     }
     return {
-      deprecations: suspects.map((model) => ({
-        model,
-        provider,
-        reason: "absent from provider model list",
-      })),
+      deprecations: suspects.map((model) => {
+        const date = publishedDates.get(model);
+        return {
+          model,
+          provider,
+          reason: "absent from provider model list",
+          ...(date && {
+            lifecycle: {
+              source: RETIREMENT_SOURCES[provider] ?? provider,
+              retirement_date: date,
+            },
+          }),
+        };
+      }),
       ...lifecycle,
     };
   }
@@ -429,10 +504,9 @@ async function auditProvider(
   }
   const probe = api.probeModel;
   console.log(`  ${provider}: probing ${suspects.length} suspect(s)`);
-  const outcomes = await mapWithConcurrency(
-    suspects,
-    concurrency,
-    async (model) => {
+  const [publicRetired, outcomes] = await Promise.all([
+    publicRetiredModels(provider),
+    mapWithConcurrency(suspects, concurrency, async (model) => {
       try {
         const { status, body } = await probe(effectiveSecret, model);
         const outcome: ProbeOutcome = classifyProbe(status, body);
@@ -445,18 +519,29 @@ async function auditProvider(
           detail: (error as Error).message.slice(0, 160),
         };
       }
-    },
-  );
+    }),
+  ]);
 
   const deprecations: Deprecation[] = [];
-  const publicRetired = outcomes.some(
-    (o) => o.outcome === "deprecated" && o.status === 404,
-  )
-    ? await publicRetiredModels(provider)
-    : new Set<string>();
   for (const o of outcomes) {
+    const notice = publicRetired.get(o.model);
+    if (
+      notice &&
+      o.outcome !== "active" &&
+      (liveList !== null || o.outcome === "deprecated")
+    ) {
+      deprecations.push({
+        model: o.model,
+        provider,
+        reason: `public retirement confirmation (${notice.source})`,
+        status: o.status,
+        detail: o.detail,
+        lifecycle: notice,
+      });
+      continue;
+    }
     if (o.outcome === "deprecated") {
-      if (o.status === 404 && !publicRetired.has(o.model)) {
+      if (o.status === 404) {
         lifecycle.reviewNotes.push({
           model: o.model,
           provider,
@@ -468,13 +553,17 @@ async function auditProvider(
         model: o.model,
         provider,
         reason:
-          o.status === 404
-            ? `probe not-found + public retirement confirmation (${ANTHROPIC_LIFECYCLE_URL})`
-            : liveList !== null
-              ? "absent from list + probe not-found"
-              : "probe not-found",
+          liveList !== null
+            ? "absent from list + probe not-found"
+            : "probe not-found",
         status: o.status,
         detail: o.detail,
+        ...(publishedDates.has(o.model) && {
+          lifecycle: {
+            source: RETIREMENT_SOURCES[provider] ?? provider,
+            retirement_date: publishedDates.get(o.model),
+          },
+        }),
       });
     }
   }
@@ -550,6 +639,7 @@ export async function runAudit(args: {
         continue;
       }
       const date =
+        deprecation.lifecycle?.retirement_date ??
         updatedRetirementDates.get(deprecation.model) ??
         spec?.providers?.[provider as ModelEndpointType]?.retirement_date ??
         spec?.retirement_date;

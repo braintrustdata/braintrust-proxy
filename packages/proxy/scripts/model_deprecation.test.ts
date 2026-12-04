@@ -557,7 +557,6 @@ describe("applyDeprecations", () => {
       providers: {
         xAI: {
           retired: true,
-          retirement_date: "2026-11-19",
           max_input_tokens: 64,
         },
       },

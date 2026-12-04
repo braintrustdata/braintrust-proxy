@@ -1876,6 +1876,7 @@ function normalizeModelProviders(
   const summary = summarizeModelProviders(
     model.providers,
     model.available_providers ?? [],
+    model.retirement_date,
   );
   return {
     ...model,

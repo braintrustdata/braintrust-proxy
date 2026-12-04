@@ -318,12 +318,20 @@ export function retiredModelFields(
 export function summarizeModelProviders(
   providers: NonNullable<ModelSpec["providers"]>,
   listedProviders: readonly string[] = [],
+  existingRetirementDate?: ModelSpec["retirement_date"],
 ) {
   const entries = Object.entries(providers) as [
     ModelEndpointType,
     z.infer<typeof ProviderMetadataSchema>,
   ][];
   const active = entries.filter(([, provider]) => provider.retired !== true);
+  const unmappedRetirementDate =
+    existingRetirementDate &&
+    !entries.some(
+      ([, provider]) => provider.retirement_date === existingRetirementDate,
+    )
+      ? existingRetirementDate
+      : undefined;
   const latestRetirement = entries
     .map(([, provider]) => provider.retirement_date)
     .reduce<
@@ -340,11 +348,13 @@ export function summarizeModelProviders(
         ? [provider]
         : [],
     ),
-    retirement_date: (active.length ? active : entries).some(
-      ([, provider]) => !provider.retirement_date,
-    )
-      ? undefined
-      : latestRetirement,
+    retirement_date:
+      unmappedRetirementDate ??
+      ((active.length ? active : entries).some(
+        ([, provider]) => !provider.retirement_date,
+      )
+        ? undefined
+        : latestRetirement),
     retired: entries.length > 0 && active.length === 0,
     max_input_tokens: minLimit("max_input_tokens"),
     max_output_tokens: minLimit("max_output_tokens"),

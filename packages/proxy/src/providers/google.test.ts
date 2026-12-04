@@ -251,6 +251,7 @@ for (const model of [
             },
           },
         ],
+        tool_choice: "required",
         stream: false,
       };
 
@@ -286,7 +287,7 @@ for (const model of [
           },
         ],
         created: expect.any(Number),
-        model: "gemini-3.5-flash-lite",
+        model,
         object: "chat.completion",
         usage: {
           prompt_tokens: expect.any(Number),
@@ -349,6 +350,7 @@ for (const model of [
             },
           },
         ],
+        tool_choice: "required",
         stream: false,
       };
 
@@ -384,7 +386,7 @@ for (const model of [
           },
         ],
         created: expect.any(Number),
-        model: "gemini-3.5-flash-lite",
+        model,
         object: "chat.completion",
         usage: {
           prompt_tokens: expect.any(Number),

@@ -1094,7 +1094,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "databricks-claude-opus-4-8": ["databricks"],
   "databricks-gpt-oss-120b": ["databricks"],
   "databricks-llama-4-maverick": ["databricks"],
-  "gemini-2.5-computer-use-preview-10-2025": [],
+  "gemini-2.5-computer-use-preview-10-2025": ["google"],
   "publishers/google/models/gemini-2.5-computer-use-preview-10-2025": [
     "vertex",
   ],

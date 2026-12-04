@@ -522,7 +522,13 @@ describe("applyDeprecations", () => {
       together: { max_input_tokens: 64 },
       baseten: { retired: true, max_input_tokens: 64 },
     });
-    expect(out.catalog["model-a"].pricing).toEqual(catalog["model-a"].pricing);
+    expect(out.catalog["model-a"].pricing).toEqual({
+      together: { standard: [{ input_cost_per_mil_tokens: 1 }] },
+      baseten: {
+        standard: [{ input_cost_per_mil_tokens: 2 }],
+        flex: { alias: "standard" },
+      },
+    });
     expect(out.indexContent).toContain('"model-a": ["together"],');
     expect(out.result.retiredModels).toEqual([]);
     expect(out.result.narrowedModels[0]).toMatchObject({

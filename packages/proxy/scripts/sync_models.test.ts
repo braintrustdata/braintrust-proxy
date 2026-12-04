@@ -705,6 +705,24 @@ export const AvailableEndpointTypes = {
     ).toEqual(["vertex"]);
   });
 
+  it("keeps bedrock-mantle-only variants out of the Claude Mythos 5 fallbacks", () => {
+    const bedrockModel: ModelSpec = {
+      format: "anthropic",
+      flavor: "chat",
+      available_providers: ["bedrock"],
+    };
+    const models = applyEquivalentModels({
+      "claude-mythos-5": {
+        format: "anthropic",
+        flavor: "chat",
+        available_providers: ["anthropic"],
+      },
+      "anthropic.claude-mythos-5": bedrockModel,
+      "global.anthropic.claude-mythos-5": bedrockModel,
+    });
+    expect(models["claude-mythos-5"].fallback_models).toBeUndefined();
+  });
+
   it.each([
     "claude-sonnet-4-6",
     "anthropic.claude-sonnet-4-6",
@@ -1079,6 +1097,7 @@ describe("isModelExcludedFromSync", () => {
   });
 
   it("does not exclude real model ids", () => {
+    expect(isModelExcludedFromSync("claude-mythos-5")).toBe(false);
     expect(isModelExcludedFromSync("claude-opus-4-7")).toBe(false);
     expect(isModelExcludedFromSync("gpt-5")).toBe(false);
     expect(isModelExcludedFromSync("")).toBe(false);

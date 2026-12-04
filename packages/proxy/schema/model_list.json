@@ -9161,7 +9161,6 @@
     "displayName": "ChatGPT Image",
     "deprecation_date": "2026-06-02",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9419,7 +9418,6 @@
     "displayName": "Sora 2 Pro",
     "deprecation_date": "2026-03-24",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9861,7 +9859,6 @@
     },
     "deprecation_date": "2026-04-22",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9880,7 +9877,6 @@
     },
     "deprecation_date": "2026-04-22",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9900,7 +9896,6 @@
     "displayName": "GPT-3.5 Turbo 1106 (Fine-tune)",
     "deprecation_date": "2025-09-26",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9933,7 +9928,6 @@
     },
     "deprecation_date": "2026-04-22",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9952,7 +9946,6 @@
     },
     "deprecation_date": "2025-09-26",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9971,7 +9964,6 @@
     },
     "deprecation_date": "2025-09-26",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },

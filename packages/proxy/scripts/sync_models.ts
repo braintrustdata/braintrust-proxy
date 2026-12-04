@@ -1844,10 +1844,7 @@ export function normalizeLocalModels(localModels: LocalModelList): {
 }
 
 function normalizeModelProviders(model: ModelSpec): ModelSpec {
-  const retiredFields = fullyRetiredProviderFields(
-    model,
-    new Date().toISOString().slice(0, 10),
-  );
+  const retiredFields = fullyRetiredProviderFields(model);
   const providers = retiredFields?.providers ?? model.providers;
   if (!providers) return { ...model, ...retiredFields };
   const summary = summarizeModelProviders(

@@ -554,33 +554,26 @@ describe("applyDeprecations", () => {
     expect(out.deprecatedIds).toContain("model-b");
   });
 
-  it("clears expired provider routes even without new audit findings", () => {
+  it("keeps routes when only the provider retirement dates have passed", () => {
     const catalog = {
       "model-c": {
         available_providers: ["openai", "azure"],
         providers: {
-          openai: { retirement_date: "2026-11-16" },
-          azure: { retirement_date: "2026-11-17" },
+          openai: { retirement_date: "2000-01-01" },
+          azure: { retirement_date: "2000-01-02" },
         },
       },
     };
-    const out = applyDeprecations(
-      catalog,
-      baseIndex,
-      baseDeprecatedIds,
-      [],
-      new Date("2026-11-17"),
-    );
-    expect(out.catalog["model-c"]).toMatchObject({
-      available_providers: [],
-      retired: true,
+    const out = applyDeprecations(catalog, baseIndex, baseDeprecatedIds, []);
+    expect(out.catalog["model-c"]).toEqual({
+      available_providers: ["openai", "azure"],
       providers: {
-        openai: { retired: true, retirement_date: "2026-11-16" },
-        azure: { retired: true, retirement_date: "2026-11-17" },
+        openai: { retirement_date: "2000-01-01" },
+        azure: { retirement_date: "2000-01-02" },
       },
     });
-    expect(out.indexContent).toContain('"model-c": [],');
-    expect(out.result.retiredModels).toEqual(["model-c"]);
+    expect(out.indexContent).toBe(baseIndex);
+    expect(out.result.retiredModels).toEqual([]);
   });
 
   it("keeps past and future retirement dates and drops only an inconsistent deprecation date", () => {
@@ -878,6 +871,37 @@ describe("lifecycle dates from the audit", () => {
     expect(
       buildSummaryMarkdown({ retirements: [], reviewNotes: notes }),
     ).toContain("### Needs review");
+  });
+
+  it("updates the date for retired models without restoring routes", () => {
+    const catalog = {
+      "model-a": {
+        retired: true,
+        available_providers: [],
+        retirement_date: "2026-11-17",
+        providers: {
+          openai: { retired: true, retirement_date: "2026-11-17" },
+          azure: { retired: true, retirement_date: "2026-11-16" },
+        },
+      },
+    };
+    expect(
+      applyRetirements(catalog, [
+        {
+          model: "model-a",
+          provider: "azure",
+          retirement_date: "2026-11-18",
+          previous_retirement_date: "2026-11-16",
+          source: "azure",
+        },
+      ]),
+    ).toEqual(["model-a"]);
+    expect(catalog["model-a"]).toMatchObject({
+      retired: true,
+      available_providers: [],
+      retirement_date: "2026-11-18",
+      providers: { azure: { retired: true, retirement_date: "2026-11-18" } },
+    });
   });
 });
 

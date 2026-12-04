@@ -91,11 +91,14 @@ export function applyRetirements(
         spec.providers[r.provider as keyof typeof spec.providers];
       if (!provider || provider.retirement_date === r.retirement_date) continue;
       provider.retirement_date = r.retirement_date;
-      if (!spec.retired) {
-        Object.assign(
-          spec,
-          summarizeModelProviders(spec.providers, spec.available_providers),
-        );
+      const summary = summarizeModelProviders(
+        spec.providers,
+        spec.available_providers,
+      );
+      if (spec.retired) {
+        spec.retirement_date = summary.retirement_date;
+      } else {
+        Object.assign(spec, summary);
       }
     } else {
       if (spec.retirement_date === r.retirement_date) continue;
@@ -203,7 +206,6 @@ export function applyDeprecations(
   indexContent: string,
   deprecatedIds: string[],
   deprecations: Deprecation[],
-  now = new Date(),
 ): {
   catalog: Catalog;
   indexContent: string;
@@ -222,7 +224,6 @@ export function applyDeprecations(
   const narrowedModels: ApplyResult["narrowedModels"] = [];
   let nextIndex = indexContent;
   const indexMap = parseIndexEndpointTypes(indexContent);
-  const today = now.toISOString().slice(0, 10);
 
   for (const [model, dead] of deadByModel) {
     const spec = catalog[model];
@@ -272,7 +273,7 @@ export function applyDeprecations(
       );
       if (summary.retired) {
         markRetired(spec);
-        Object.assign(spec, fullyRetiredProviderFields(spec, today, effective));
+        Object.assign(spec, fullyRetiredProviderFields(spec, effective));
         retiredModels.push(model);
       } else {
         narrowedModels.push({
@@ -328,7 +329,7 @@ export function applyDeprecations(
 
   for (const [model, spec] of Object.entries(catalog)) {
     const idx = indexMap.get(model) ?? [];
-    const fields = fullyRetiredProviderFields(spec, today, idx);
+    const fields = fullyRetiredProviderFields(spec, idx);
     if (!fields) continue;
     if (!spec.retired) retiredModels.push(model);
     Object.assign(spec, fields);
@@ -403,7 +404,6 @@ async function main(): Promise<void> {
     indexContent,
     deprecatedIds,
     report.deprecations,
-    now,
   );
   const reviewNotes = [...(report.reviewNotes ?? []), ...retirementNotes];
   console.log(`Set retirement_date on ${retired.length} model(s).`);

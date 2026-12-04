@@ -280,18 +280,13 @@ export function fullyRetiredProviderFields(
   model: Pick<ModelSpec, "providers" | "retired"> & {
     available_providers?: readonly string[] | null;
   },
-  today: string,
   indexedProviders: readonly string[] = [],
 ) {
   const entries = Object.values(model.providers ?? {});
   if (
     !model.retired &&
     (entries.length === 0 ||
-      !entries.every(
-        (provider) =>
-          provider.retired === true ||
-          (!!provider.retirement_date && provider.retirement_date <= today),
-      ))
+      !entries.every((provider) => provider.retired === true))
   ) {
     return;
   }

@@ -11,14 +11,15 @@ import type {
 } from "./reconcile_provider_models";
 import { parseIndexEndpointTypes } from "./reconcile_provider_models";
 import {
+  retiredModelFields,
   summarizeModelProviders,
   type StoredModelSpec,
 } from "../schema/models";
 
 // Apply confirmed deprecations from the audit report to the catalog:
 //   - drop the dead provider from a model's available_providers (+ index.ts)
-//   - when a model loses ALL providers, keep the entry as retired (retired: true
-//     plus a retirement_date), keep its provider mappings as a record of where
+//   - when a model loses ALL providers, keep the entry as retired and keep
+//     its provider metadata as a record of where
 //     it was served, and add it to SYNC_EXCLUDED_MODELS so the LiteLLM sync
 //     leaves it alone. Index-only routes with no catalog entry are removed.
 
@@ -90,10 +91,15 @@ export function applyRetirements(
         spec.providers[r.provider as keyof typeof spec.providers];
       if (!provider || provider.retirement_date === r.retirement_date) continue;
       provider.retirement_date = r.retirement_date;
-      Object.assign(
-        spec,
-        summarizeModelProviders(spec.providers, spec.available_providers),
+      const summary = summarizeModelProviders(
+        spec.providers,
+        spec.available_providers,
       );
+      if (spec.retired) {
+        spec.retirement_date = summary.retirement_date ?? spec.retirement_date;
+      } else if (!summary.retired) {
+        Object.assign(spec, { ...summary, retired: spec.retired });
+      }
     } else {
       if (spec.retirement_date === r.retirement_date) continue;
       spec.retirement_date = r.retirement_date;
@@ -221,6 +227,7 @@ export function applyDeprecations(
 
   for (const [model, dead] of deadByModel) {
     const spec = catalog[model];
+    if (spec?.retired) continue;
     const avail = spec?.available_providers ?? [];
     const idx = indexMap.get(model) ?? [];
     // Effective providers come from BOTH model_list.json and index.ts; a model
@@ -249,6 +256,10 @@ export function applyDeprecations(
       }
     }
     if (spec?.providers) {
+      spec.providers = {
+        ...Object.fromEntries(effective.map((provider) => [provider, {}])),
+        ...spec.providers,
+      };
       for (const name of dropped) {
         const provider = spec.providers[name as keyof typeof spec.providers];
         if (provider) provider.retired = true;
@@ -257,6 +268,9 @@ export function applyDeprecations(
         spec.providers,
         avail.filter((p) => !dropped.includes(p)),
       );
+      if (summary.retired && spec.retirement_date) {
+        summary.retirement_date = spec.retirement_date;
+      }
       Object.assign(spec, summary);
       nextIndex = rewriteIndexEntry(
         nextIndex,
@@ -316,6 +330,17 @@ export function applyDeprecations(
           },
         ]),
       );
+    }
+  }
+
+  for (const [model, spec] of Object.entries(catalog)) {
+    const indexedProviders = indexMap.get(model) ?? [];
+    const fields = retiredModelFields(spec, indexedProviders);
+    if (!fields) continue;
+    if (!spec.retired) retiredModels.push(model);
+    Object.assign(spec, fields);
+    if (indexedProviders.length) {
+      nextIndex = rewriteIndexEntry(nextIndex, model, [], true);
     }
   }
 

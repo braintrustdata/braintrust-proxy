@@ -276,6 +276,45 @@ export const StoredModelSchema = ModelSchema.extend({
 });
 export type StoredModelSpec = z.infer<typeof StoredModelSchema>;
 
+export function retiredModelFields(
+  model: Pick<ModelSpec, "providers" | "retired"> & {
+    available_providers?: readonly string[] | null;
+  },
+  indexedProviders: readonly string[],
+):
+  | Pick<ModelSpec, "available_providers" | "providers" | "retired">
+  | undefined {
+  const names = new Set([
+    ...Object.keys(model.providers ?? {}),
+    ...(model.available_providers ?? []),
+    ...indexedProviders,
+  ]);
+  const providerType = z.enum(ModelEndpointType);
+  const providers = Array.from(names, (name) => providerType.parse(name));
+  if (
+    model.retired !== true &&
+    (!providers.length ||
+      providers.some(
+        (provider) => model.providers?.[provider]?.retired !== true,
+      ))
+  ) {
+    return;
+  }
+
+  return {
+    retired: true,
+    available_providers: [],
+    providers: providers.length
+      ? Object.fromEntries(
+          providers.map((provider) => [
+            provider,
+            { ...model.providers?.[provider], retired: true },
+          ]),
+        )
+      : model.providers,
+  };
+}
+
 export function summarizeModelProviders(
   providers: NonNullable<ModelSpec["providers"]>,
   listedProviders: readonly string[] = [],
@@ -301,7 +340,9 @@ export function summarizeModelProviders(
         ? [provider]
         : [],
     ),
-    retirement_date: active.some(([, provider]) => !provider.retirement_date)
+    retirement_date: (active.length ? active : entries).some(
+      ([, provider]) => !provider.retirement_date,
+    )
       ? undefined
       : latestRetirement,
     retired: entries.length > 0 && active.length === 0,

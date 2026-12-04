@@ -20,8 +20,9 @@ it("keeps catalog provider metadata and direct endpoint mappings in sync", () =>
     const metadata = Object.values(model.providers);
     const allRetired =
       metadata.length > 0 && metadata.every((provider) => provider.retired);
+    if (allRetired) expect(model.available_providers, name).toEqual([]);
     expect(getDirectModelEndpointTypes(name), name).toEqual(
-      allRetired ? [] : model.available_providers,
+      model.available_providers,
     );
   }
 });

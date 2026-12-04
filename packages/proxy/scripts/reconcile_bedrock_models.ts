@@ -1,5 +1,6 @@
+import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { getAvailableModels, getDirectModelEndpointTypes } from "../schema";
+import { getDirectModelEndpointTypes } from "../schema";
 import type { ModelSpec } from "../schema/models";
 
 const AWS_GUIDE = "https://docs.aws.amazon.com/bedrock/latest/userguide/";
@@ -146,7 +147,7 @@ export function parseBedrockLifecycle(html: string) {
 
 type Catalog = Pick<
   ModelSpec,
-  "retired" | "retirement_date" | "deprecation_date" | "providers"
+  "available_providers" | "retired" | "deprecation_date" | "providers"
 >;
 type Card = ReturnType<typeof parseBedrockCard>;
 
@@ -162,13 +163,18 @@ export function reconcileBedrock(
   const documented = new Map<string, Set<string>>();
   const retired = (model: Catalog) => {
     const bedrock = model.providers?.bedrock;
-    return (
-      model.retired === true ||
-      (bedrock?.retired ??
-        Boolean(
-          (bedrock?.retirement_date ?? model.retirement_date ?? "9999") < today,
-        ))
-    );
+    const date = bedrock?.retirement_date;
+    const providerRetired =
+      bedrock?.retired ??
+      Boolean(
+        date &&
+          date <= today &&
+          !Number.isNaN(Date.parse(date)) &&
+          new Date(date).toISOString().slice(0, 10) === date,
+      );
+    return model.available_providers?.length
+      ? providerRetired || !model.available_providers.includes("bedrock")
+      : providerRetired || model.retired === true;
   };
   for (const card of cards) {
     for (const id of card.ids) {
@@ -264,8 +270,14 @@ async function main() {
       )),
     );
   }
+  const models: Record<string, Catalog> = JSON.parse(
+    await readFile(
+      new URL("../schema/model_list.json", import.meta.url),
+      "utf8",
+    ),
+  );
   const catalog = new Map(
-    Object.entries(getAvailableModels()).filter(
+    Object.entries(models).filter(
       ([id, model]) =>
         model.available_providers?.includes("bedrock") ||
         model.providers?.bedrock ||

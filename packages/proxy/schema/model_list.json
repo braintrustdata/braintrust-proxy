@@ -9150,11 +9150,17 @@
     "input_cost_per_mil_tokens": 5,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {}
+    },
     "displayName": "ChatGPT Image",
     "deprecation_date": "2026-06-02",
-    "retirement_date": "2026-12-01",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9401,11 +9407,17 @@
   "openai/sora-2-pro": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-03-24",
+        "retirement_date": "2026-09-24",
+        "retired": true
+      },
+      "azure": {}
+    },
     "displayName": "Sora 2 Pro",
     "deprecation_date": "2026-03-24",
-    "retirement_date": "2026-09-24",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9837,12 +9849,21 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 30,
     "output_cost_per_mil_tokens": 60,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "max_input_tokens": 8192,
+        "max_output_tokens": 4096
+      }
+    },
     "deprecation_date": "2026-04-22",
-    "retirement_date": "2026-10-23",
     "max_input_tokens": 8192,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9851,12 +9872,21 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 3,
     "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      }
+    },
     "deprecation_date": "2026-04-22",
-    "retirement_date": "2026-10-23",
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9865,13 +9895,22 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 3,
     "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-09-26",
+        "retirement_date": "2026-09-28",
+        "retired": true
+      },
+      "azure": {
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      }
+    },
     "displayName": "GPT-3.5 Turbo 1106 (Fine-tune)",
     "deprecation_date": "2025-09-26",
-    "retirement_date": "2026-09-28",
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9894,12 +9933,21 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 3,
     "output_cost_per_mil_tokens": 6,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "max_input_tokens": 16385,
+        "max_output_tokens": 4096
+      }
+    },
     "deprecation_date": "2026-04-22",
-    "retirement_date": "2026-10-23",
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9908,12 +9956,21 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 1.6,
     "output_cost_per_mil_tokens": 1.6,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-09-26",
+        "retirement_date": "2026-09-28",
+        "retired": true
+      },
+      "azure": {
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
+      }
+    },
     "deprecation_date": "2025-09-26",
-    "retirement_date": "2026-09-28",
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9922,12 +9979,21 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 12,
     "output_cost_per_mil_tokens": 12,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-09-26",
+        "retirement_date": "2026-09-28",
+        "retired": true
+      },
+      "azure": {
+        "max_input_tokens": 16384,
+        "max_output_tokens": 4096
+      }
+    },
     "deprecation_date": "2025-09-26",
-    "retirement_date": "2026-09-28",
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -19492,12 +19558,17 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2,
     "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "together": {
+        "retirement_date": "2025-12-23",
+        "retired": true
+      }
+    },
     "displayName": "DeepSeek R1 Distill Llama 70B",
     "reasoning": true,
+    "retired": true,
     "retirement_date": "2025-12-23",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "deepseek-ai/DeepSeek-R1-Distill-Llama-70B-Free": {
     "format": "openai",
@@ -19510,25 +19581,36 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 1.6,
     "output_cost_per_mil_tokens": 1.6,
+    "providers": {
+      "together": {
+        "retirement_date": "2025-11-13",
+        "retired": true
+      }
+    },
     "displayName": "DeepSeek R1 Distill Qwen 14B",
     "reasoning": true,
+    "retired": true,
     "retirement_date": "2025-11-13",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.18,
     "output_cost_per_mil_tokens": 0.18,
+    "providers": {
+      "together": {
+        "deprecation_date": "2025-07-15",
+        "retirement_date": "2025-08-28",
+        "retired": true
+      }
+    },
     "displayName": "DeepSeek R1 Distill Qwen 1.5B",
     "reasoning": true,
     "deprecation_date": "2025-07-15",
+    "retired": true,
     "retirement_date": "2025-08-28",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "Qwen/Qwen2.5-Coder-32B-Instruct": {
     "format": "openai",
@@ -24172,16 +24254,20 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-04-14",
+        "retirement_date": "2026-10-14",
+        "retired": true
+      }
+    },
     "displayName": "Claude Sonnet 4",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-04-14",
+    "retired": true,
     "retirement_date": "2026-10-14",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 64000,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "anthropic.claude-haiku-4-5-20251001-v1:0": {
     "format": "anthropic",
@@ -24214,14 +24300,18 @@
     "output_cost_per_mil_tokens": 30,
     "input_cache_read_cost_per_mil_tokens": 0.6,
     "input_cache_write_cost_per_mil_tokens": 7.5,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2025-08-25",
+        "retirement_date": "2026-11-13",
+        "retired": true
+      }
+    },
     "displayName": "Claude Sonnet 3.5 v2",
     "deprecation_date": "2025-08-25",
-    "retirement_date": "2026-03-01",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 8192,
-    "available_providers": [
-      "bedrock"
-    ]
+    "retired": true,
+    "retirement_date": "2026-11-13",
+    "available_providers": []
   },
   "anthropic.claude-3-5-sonnet-20240620-v1:0": {
     "format": "anthropic",
@@ -24231,14 +24321,18 @@
     "output_cost_per_mil_tokens": 30,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2025-08-25",
+        "retirement_date": "2026-11-13",
+        "retired": true
+      }
+    },
     "displayName": "Claude Sonnet 3.5",
     "deprecation_date": "2025-08-25",
-    "retirement_date": "2026-03-01",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "retired": true,
+    "retirement_date": "2026-11-13",
+    "available_providers": []
   },
   "anthropic.claude-3-haiku-20240307-v1:0": {
     "format": "anthropic",
@@ -24248,15 +24342,19 @@
     "output_cost_per_mil_tokens": 1.25,
     "input_cache_read_cost_per_mil_tokens": 0.025,
     "input_cache_write_cost_per_mil_tokens": 0.3125,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-03-10",
+        "retirement_date": "2026-11-27",
+        "retired": true
+      }
+    },
     "displayName": "Claude Haiku 3",
     "deprecated": true,
     "deprecation_date": "2026-03-10",
-    "retirement_date": "2026-09-10",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "retired": true,
+    "retirement_date": "2026-11-27",
+    "available_providers": []
   },
   "anthropic.claude-3-sonnet-20240229-v1:0": {
     "format": "anthropic",
@@ -24286,28 +24384,36 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 3,
     "output_cost_per_mil_tokens": 15,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-02-19",
+        "retirement_date": "2026-08-19",
+        "retired": true
+      }
+    },
     "displayName": "Command R+",
     "deprecation_date": "2026-02-19",
+    "retired": true,
     "retirement_date": "2026-08-19",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "cohere.command-r-v1:0": {
     "format": "converse",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.5,
     "output_cost_per_mil_tokens": 1.5,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-02-19",
+        "retirement_date": "2026-08-19",
+        "retired": true
+      }
+    },
     "displayName": "Command R",
     "deprecation_date": "2026-02-19",
+    "retired": true,
     "retirement_date": "2026-08-19",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "mistral.devstral-2-123b": {
     "format": "converse",
@@ -25886,14 +25992,18 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 2,
     "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.2 90B Vision Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "meta.llama3-2-11b-instruct-v1:0": {
     "format": "converse",
@@ -25901,42 +26011,54 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.35,
     "output_cost_per_mil_tokens": 0.35,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.2 11B Vision Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "meta.llama3-2-3b-instruct-v1:0": {
     "format": "converse",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.15,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.2 3B Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "meta.llama3-2-1b-instruct-v1:0": {
     "format": "converse",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.1,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.2 1B Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "meta.llama3-1-70b-instruct-v1:0": {
     "format": "converse",
@@ -29573,17 +29695,21 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-04-14",
+        "retirement_date": "2026-10-14",
+        "retired": true
+      }
+    },
     "displayName": "US Claude 4 Sonnet",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-04-14",
+    "retired": true,
     "retirement_date": "2026-10-14",
     "parent": "anthropic.claude-sonnet-4-20250514-v1:0",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 64000,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
     "format": "anthropic",
@@ -29617,16 +29743,20 @@
     "output_cost_per_mil_tokens": 1.25,
     "input_cache_read_cost_per_mil_tokens": 0.025,
     "input_cache_write_cost_per_mil_tokens": 0.3125,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-03-10",
+        "retirement_date": "2026-09-10",
+        "retired": true
+      }
+    },
     "displayName": "US Claude 3 Haiku",
     "deprecated": true,
     "deprecation_date": "2026-03-10",
+    "retired": true,
     "retirement_date": "2026-09-10",
     "parent": "anthropic.claude-3-haiku-20240307-v1:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.anthropic.claude-3-sonnet-20240229-v1:0": {
     "format": "anthropic",
@@ -29699,15 +29829,19 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 2,
     "output_cost_per_mil_tokens": 2,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "US Llama 3.2 90B Vision Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
     "parent": "meta.llama3-2-90b-instruct-v1:0",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.meta.llama3-2-11b-instruct-v1:0": {
     "format": "converse",
@@ -29715,45 +29849,57 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.35,
     "output_cost_per_mil_tokens": 0.35,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "US Llama 3.2 11B Vision Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
     "parent": "meta.llama3-2-11b-instruct-v1:0",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.meta.llama3-2-3b-instruct-v1:0": {
     "format": "converse",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.15,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "US Llama 3.2 3B Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
     "parent": "meta.llama3-2-3b-instruct-v1:0",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.meta.llama3-2-1b-instruct-v1:0": {
     "format": "converse",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.1,
     "output_cost_per_mil_tokens": 0.1,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "US Llama 3.2 1B Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
     "parent": "meta.llama3-2-1b-instruct-v1:0",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.meta.llama3-1-70b-instruct-v1:0": {
     "format": "converse",
@@ -29980,16 +30126,20 @@
     "output_cost_per_mil_tokens": 1.25,
     "input_cache_read_cost_per_mil_tokens": 0.025,
     "input_cache_write_cost_per_mil_tokens": 0.3125,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-03-10",
+        "retirement_date": "2026-09-10",
+        "retired": true
+      }
+    },
     "displayName": "EU Claude 3 Haiku",
     "deprecated": true,
     "deprecation_date": "2026-03-10",
+    "retired": true,
     "retirement_date": "2026-09-10",
     "parent": "anthropic.claude-3-haiku-20240307-v1:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "eu.anthropic.claude-3-sonnet-20240229-v1:0": {
     "format": "anthropic",
@@ -30020,30 +30170,38 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.19,
     "output_cost_per_mil_tokens": 0.19,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "EU Llama 3.2 3B Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
     "parent": "meta.llama3-2-3b-instruct-v1:0",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "eu.meta.llama3-2-1b-instruct-v1:0": {
     "format": "converse",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.13,
     "output_cost_per_mil_tokens": 0.13,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-07",
+        "retirement_date": "2026-07-07",
+        "retired": true
+      }
+    },
     "displayName": "EU Llama 3.2 1B Instruct",
     "deprecation_date": "2026-01-07",
+    "retired": true,
     "retirement_date": "2026-07-07",
     "parent": "meta.llama3-2-1b-instruct-v1:0",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "eu.mistral.pixtral-large-2502-v1:0": {
     "format": "converse",
@@ -30106,15 +30264,19 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-30",
+        "retirement_date": "2026-11-13",
+        "retired": true
+      }
+    },
     "displayName": "APAC Claude 3.5 Sonnet v2",
     "deprecation_date": "2026-01-30",
+    "retired": true,
     "retirement_date": "2026-11-13",
     "parent": "anthropic.claude-3-5-sonnet-20241022-v2:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 8192,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "apac.anthropic.claude-3-5-sonnet-20240620-v1:0": {
     "format": "anthropic",
@@ -30124,15 +30286,19 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-01-30",
+        "retirement_date": "2026-11-13",
+        "retired": true
+      }
+    },
     "displayName": "APAC Claude 3.5 Sonnet",
     "deprecation_date": "2026-01-30",
+    "retired": true,
     "retirement_date": "2026-11-13",
     "parent": "anthropic.claude-3-5-sonnet-20240620-v1:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "apac.anthropic.claude-3-haiku-20240307-v1:0": {
     "format": "anthropic",
@@ -30142,16 +30308,20 @@
     "output_cost_per_mil_tokens": 1.25,
     "input_cache_read_cost_per_mil_tokens": 0.025,
     "input_cache_write_cost_per_mil_tokens": 0.3125,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-03-10",
+        "retirement_date": "2026-11-13",
+        "retired": true
+      }
+    },
     "displayName": "APAC Claude 3 Haiku",
     "deprecated": true,
     "deprecation_date": "2026-03-10",
+    "retired": true,
     "retirement_date": "2026-11-13",
     "parent": "anthropic.claude-3-haiku-20240307-v1:0",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "apac.anthropic.claude-3-sonnet-20240229-v1:0": {
     "format": "anthropic",
@@ -30464,14 +30634,17 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 3,
     "output_cost_per_mil_tokens": 7,
+    "providers": {
+      "together": {
+        "retirement_date": "2026-05-14",
+        "retired": true
+      }
+    },
     "displayName": "DeepSeek R1",
     "reasoning": true,
+    "retired": true,
     "retirement_date": "2026-05-14",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 20480,
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "Qwen/Qwen3.8-Flash": {
     "format": "openai",
@@ -30658,13 +30831,18 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.6,
+    "providers": {
+      "together": {
+        "deprecation_date": "2026-06-26",
+        "retirement_date": "2026-07-10",
+        "retired": true
+      }
+    },
     "displayName": "Qwen3 235B A22B Instruct 2507 (Throughput)",
     "deprecation_date": "2026-06-26",
+    "retired": true,
     "retirement_date": "2026-07-10",
-    "max_input_tokens": 262144,
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "Qwen/Qwen3-Coder-Next-FP8": {
     "format": "openai",
@@ -30753,11 +30931,16 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.27,
     "output_cost_per_mil_tokens": 0.85,
+    "providers": {
+      "together": {
+        "retirement_date": "2026-03-31",
+        "retired": true
+      }
+    },
     "displayName": "Llama 4 Maverick Instruct (17Bx128E)",
+    "retired": true,
     "retirement_date": "2026-03-31",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "meta-llama/Llama-4-Scout-17B-16E-Instruct": {
     "format": "openai",
@@ -30794,33 +30977,48 @@
   "meta-llama/Llama-3.3-70B-Instruct-Turbo-Free": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "together": {
+        "retirement_date": "2025-11-13",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.3 70B Instruct Turbo Free",
+    "retired": true,
     "retirement_date": "2025-11-13",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "meta-llama/Llama-3.2-3B-Instruct-Turbo": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.06,
     "output_cost_per_mil_tokens": 0.06,
+    "providers": {
+      "together": {
+        "retirement_date": "2026-03-06",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.2 3B Instruct Turbo",
+    "retired": true,
     "retirement_date": "2026-03-06",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "meta-llama/Meta-Llama-3.1-405B-Instruct-Turbo": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 3.5,
     "output_cost_per_mil_tokens": 3.5,
+    "providers": {
+      "together": {
+        "retirement_date": "2026-02-06",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.1 405B Instruct Turbo",
+    "retired": true,
     "retirement_date": "2026-02-06",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo": {
     "format": "openai",
@@ -30892,11 +31090,16 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "together": {
+        "retirement_date": "2025-11-13",
+        "retired": true
+      }
+    },
     "displayName": "Mistral (7B) Instruct",
+    "retired": true,
     "retirement_date": "2025-11-13",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "google/gemma-4-31B-it": {
     "format": "openai",
@@ -30923,25 +31126,34 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.28,
     "output_cost_per_mil_tokens": 0.86,
+    "providers": {
+      "together": {
+        "retirement_date": "2026-08-27",
+        "retired": true
+      }
+    },
     "displayName": "Gemma 4 31B IT (Pearl)",
+    "retired": true,
     "retirement_date": "2026-08-27",
-    "max_input_tokens": 32000,
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "google/gemma-3n-E4B-it": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.06,
     "output_cost_per_mil_tokens": 0.12,
+    "providers": {
+      "together": {
+        "deprecation_date": "2026-06-26",
+        "retirement_date": "2026-08-25",
+        "retired": true
+      }
+    },
     "displayName": "Gemma 3n E4B IT",
     "deprecation_date": "2026-06-26",
+    "retired": true,
     "retirement_date": "2026-08-25",
-    "max_input_tokens": 32768,
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "LiquidAI/LFM2-24B-A2B": {
     "format": "openai",
@@ -30960,12 +31172,16 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "together": {
+        "retirement_date": "2026-08-21",
+        "retired": true
+      }
+    },
     "displayName": "Cogito v2.1 671B",
+    "retired": true,
     "retirement_date": "2026-08-21",
-    "max_input_tokens": 163840,
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "mistralai/Mistral-Small-24B-Instruct-2501": {
     "format": "openai",
@@ -32173,11 +32389,16 @@
     "input_cost_per_mil_tokens": 0.6,
     "output_cost_per_mil_tokens": 3,
     "input_cache_read_cost_per_mil_tokens": 0.12,
+    "providers": {
+      "together": {
+        "retirement_date": "2026-05-21",
+        "retired": true
+      }
+    },
     "displayName": "Kimi K2.5",
+    "retired": true,
     "retirement_date": "2026-05-21",
-    "available_providers": [
-      "together"
-    ]
+    "available_providers": []
   },
   "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B": {
     "format": "openai",
@@ -36913,15 +37134,24 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 10,
+    "providers": {
+      "google": {
+        "retirement_date": "2026-07-28",
+        "retired": true
+      },
+      "vertex": {
+        "max_input_tokens": 128000,
+        "max_output_tokens": 64000
+      }
+    },
     "displayName": "Gemini 2.5 Computer Use Preview (10-2025)",
-    "retirement_date": "2026-07-28",
     "fallback_models": [
       "publishers/google/models/gemini-2.5-computer-use-preview-10-2025"
     ],
     "max_input_tokens": 128000,
     "max_output_tokens": 64000,
     "available_providers": [
-      "google"
+      "vertex"
     ]
   },
   "gemini-2.5-flash": {
@@ -37278,8 +37508,14 @@
       }
     },
     "providers": {
-      "google": {},
-      "openrouter": {},
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
       "vertex": {
         "deprecation_date": "2026-04-02",
         "retirement_date": "2026-10-20",
@@ -37306,6 +37542,8 @@
       "us-west1",
       "us-west4"
     ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65535,
     "available_providers": [
       "google",
       "openrouter"
@@ -38064,12 +38302,18 @@
   "grok-imagine-image-quality": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-09-02",
+        "retirement_date": "2026-11-02",
+        "retired": true
+      }
+    },
     "displayName": "Grok Imagine Image Quality",
     "deprecation_date": "2026-09-02",
+    "retired": true,
     "retirement_date": "2026-11-02",
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-imagine-image": {
     "format": "openai",
@@ -38353,16 +38597,20 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-05-06",
+        "retirement_date": "2026-05-15",
+        "retired": true
+      }
+    },
     "displayName": "Grok 4 (0709)",
     "deprecated": true,
     "deprecation_date": "2026-05-06",
+    "retired": true,
     "retirement_date": "2026-05-15",
     "parent": "grok-4",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-4-1-fast": {
     "format": "openai",
@@ -38387,16 +38635,20 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-05-06",
+        "retirement_date": "2026-05-15",
+        "retired": true
+      }
+    },
     "displayName": "Grok 4.1 Fast (Non-Reasoning)",
     "deprecated": true,
     "deprecation_date": "2026-05-06",
+    "retired": true,
     "retirement_date": "2026-05-15",
     "parent": "grok-4-1-fast-non-reasoning-latest",
-    "max_input_tokens": 2000000,
-    "max_output_tokens": 2000000,
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-4-1-fast-non-reasoning-latest": {
     "format": "openai",
@@ -38421,16 +38673,20 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-05-06",
+        "retirement_date": "2026-05-15",
+        "retired": true
+      }
+    },
     "displayName": "Grok 4.1 Fast (Reasoning)",
     "deprecated": true,
     "deprecation_date": "2026-05-06",
+    "retired": true,
     "retirement_date": "2026-05-15",
     "parent": "grok-4-1-fast-reasoning-latest",
-    "max_input_tokens": 2000000,
-    "max_output_tokens": 2000000,
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-4-1-fast-reasoning-latest": {
     "format": "openai",
@@ -38903,16 +39159,20 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-05-06",
+        "retirement_date": "2026-05-15",
+        "retired": true
+      }
+    },
     "displayName": "Grok 4 Fast (Non-Reasoning)",
     "deprecated": true,
     "deprecation_date": "2026-05-06",
+    "retired": true,
     "retirement_date": "2026-05-15",
     "parent": "grok-4-fast-non-reasoning-latest",
-    "max_input_tokens": 2000000,
-    "max_output_tokens": 2000000,
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-4-fast-reasoning": {
     "format": "openai",
@@ -38921,16 +39181,20 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-05-06",
+        "retirement_date": "2026-05-15",
+        "retired": true
+      }
+    },
     "displayName": "Grok 4 Fast (Reasoning)",
     "deprecated": true,
     "deprecation_date": "2026-05-06",
+    "retired": true,
     "retirement_date": "2026-05-15",
     "parent": "grok-4-fast-reasoning-latest",
-    "max_input_tokens": 2000000,
-    "max_output_tokens": 2000000,
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-4-latest": {
     "format": "openai",
@@ -38954,15 +39218,19 @@
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-05-06",
+        "retirement_date": "2026-05-15",
+        "retired": true
+      }
+    },
     "displayName": "Grok 3",
     "deprecated": true,
     "deprecation_date": "2026-05-06",
+    "retired": true,
     "retirement_date": "2026-05-15",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 131072,
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-3-beta": {
     "format": "openai",
@@ -39122,16 +39390,20 @@
     "input_cost_per_mil_tokens": 1,
     "output_cost_per_mil_tokens": 2,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "xAI": {
+        "deprecation_date": "2026-05-06",
+        "retirement_date": "2026-05-15",
+        "retired": true
+      }
+    },
     "displayName": "Grok Code Fast 1",
     "reasoning": true,
     "deprecated": true,
     "deprecation_date": "2026-05-06",
+    "retired": true,
     "retirement_date": "2026-05-15",
-    "max_input_tokens": 256000,
-    "max_output_tokens": 256000,
-    "available_providers": [
-      "xAI"
-    ]
+    "available_providers": []
   },
   "grok-code-fast-1-0825": {
     "format": "openai",
@@ -40149,15 +40421,18 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 2.99999,
     "output_cost_per_mil_tokens": 15.00002,
+    "providers": {
+      "databricks": {
+        "retirement_date": "2026-04-12",
+        "retired": true
+      }
+    },
     "displayName": "Claude Sonnet 3.7",
     "reasoning": true,
     "reasoning_budget": true,
+    "retired": true,
     "retirement_date": "2026-04-12",
-    "max_input_tokens": 200000,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "databricks"
-    ]
+    "available_providers": []
   },
   "databricks-gpt-oss-120b": {
     "format": "openai",
@@ -40501,13 +40776,16 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 5.00003,
     "output_cost_per_mil_tokens": 15.00002,
+    "providers": {
+      "databricks": {
+        "retirement_date": "2026-02-15",
+        "retired": true
+      }
+    },
     "displayName": "Llama 3.1 405B Instruct",
+    "retired": true,
     "retirement_date": "2026-02-15",
-    "max_input_tokens": 128000,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "databricks"
-    ]
+    "available_providers": []
   },
   "databricks-meta-llama-3-1-8b-instruct": {
     "format": "openai",
@@ -41819,17 +42097,21 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2026-04-14",
+        "retirement_date": "2026-10-14",
+        "retired": true
+      }
+    },
     "displayName": "Claude Sonnet 4",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-04-14",
+    "retired": true,
     "retirement_date": "2026-10-14",
     "parent": "anthropic.claude-sonnet-4-20250514-v1:0",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 64000,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "global.openai.gpt-5.6-luna": {
     "format": "openai",
@@ -42019,15 +42301,17 @@
     "output_cost_per_mil_tokens": 30,
     "input_cache_read_cost_per_mil_tokens": 0.3,
     "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2025-08-25",
+        "retired": true
+      }
+    },
     "displayName": "Claude Sonnet 3.5",
     "deprecation_date": "2025-08-25",
-    "retirement_date": "2026-03-01",
+    "retired": true,
     "parent": "anthropic.claude-3-5-sonnet-20240620-v1:0",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 4096,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.anthropic.claude-3-5-sonnet-20241022-v2:0": {
     "format": "anthropic",
@@ -42037,15 +42321,17 @@
     "output_cost_per_mil_tokens": 30,
     "input_cache_read_cost_per_mil_tokens": 0.6,
     "input_cache_write_cost_per_mil_tokens": 7.5,
+    "providers": {
+      "bedrock": {
+        "deprecation_date": "2025-08-25",
+        "retired": true
+      }
+    },
     "displayName": "Claude Sonnet 3.5 v2",
     "deprecation_date": "2025-08-25",
-    "retirement_date": "2026-03-01",
+    "retired": true,
     "parent": "anthropic.claude-3-5-sonnet-20241022-v2:0",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 8192,
-    "available_providers": [
-      "bedrock"
-    ]
+    "available_providers": []
   },
   "us.anthropic.claude-fable-5": {
     "format": "anthropic",

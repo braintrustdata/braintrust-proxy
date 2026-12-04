@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import type { ModelSpec } from "../schema/models";
 import {
   parseBedrockCard,
   parseBedrockLifecycle,
@@ -48,4 +49,43 @@ test("reports exact callable profiles, unknown bare routes, and regional EOL evi
   expect(report.stale).toContain(
     "us.example.old — regional EOL 2026-11-01 (us-east-1); verify route scope",
   );
+});
+
+test("uses gateway provider retirement rules for catalog routes", () => {
+  const lifecycle = parseBedrockLifecycle(`
+    <table>
+      <tr><th>Model provider</th><th>Model name</th><th>Model ID</th>
+          <th>Regions</th><th>Legacy date</th><th>EOL date</th></tr>
+      <tr><td>Example</td><td>Old</td><td>example.old</td>
+          <td>us-east-1</td><td>June 2, 2026</td><td>November 1, 2026</td></tr>
+    </table>
+  `);
+  const report = reconcileBedrock(
+    [],
+    lifecycle,
+    new Map<string, Partial<ModelSpec>>([
+      ["us.example.old", { available_providers: ["bedrock"], retired: true }],
+      [
+        "eu.example.old",
+        {
+          available_providers: ["bedrock"],
+          providers: {
+            bedrock: { retirement_date: "2026-11-01", retired: false },
+          },
+        },
+      ],
+      [
+        "apac.example.old",
+        {
+          available_providers: ["bedrock"],
+          providers: { bedrock: { retirement_date: "2026-12-01" } },
+        },
+      ],
+    ]),
+    "2026-12-01",
+  );
+  expect(report.stale.filter((line) => line.includes("regional EOL"))).toEqual([
+    "eu.example.old — regional EOL 2026-11-01 (us-east-1); verify route scope",
+    "us.example.old — regional EOL 2026-11-01 (us-east-1); verify route scope",
+  ]);
 });

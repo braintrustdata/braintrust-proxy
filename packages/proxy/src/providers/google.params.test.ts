@@ -14,7 +14,7 @@ async function captureGoogleRequest(body: GoogleChatRequest) {
     OpenAIChatCompletionCreateParams,
     OpenAIChatCompletionChunk
   >({
-    body: { model: "gemini-2.5-flash", ...body },
+    body: { model: "gemini-3.5-flash-lite", ...body },
     fetch,
   });
 
@@ -32,7 +32,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           stream: false,
         },
@@ -51,7 +51,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           temperature: 0.7,
           max_tokens: 100,
@@ -78,7 +78,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           top_p: 0.9,
           max_tokens: 100,
@@ -105,7 +105,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           max_tokens: 500,
           stream: false,
@@ -130,7 +130,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           maxOutputTokens: 750,
           stream: false,
@@ -155,7 +155,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           topP: 0.85,
           stream: false,
@@ -180,7 +180,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           topK: 40,
           stream: false,
@@ -205,7 +205,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           temperature: 0.7,
           top_p: 0.9,
@@ -236,7 +236,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Write a story" }],
           stop: ["END", "\n\n"],
           max_tokens: 500,
@@ -263,7 +263,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Write a story" }],
           stop: "DONE",
           max_tokens: 500,
@@ -290,7 +290,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           temperature: 0.5,
           top_p: 0.8,
@@ -323,7 +323,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             { role: "user", content: "What is the capital of France?" },
           ],
@@ -355,7 +355,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "system",
@@ -396,7 +396,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             { role: "user", content: "Hi, my name is Alice." },
             { role: "assistant", content: "Hello Alice! Nice to meet you." },
@@ -503,7 +503,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -587,7 +587,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             { role: "user", content: "What is 127 multiplied by 49?" },
             {
@@ -712,7 +712,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             { role: "user", content: "Return a JSON object with name and age" },
           ],
@@ -746,7 +746,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "system",
@@ -821,7 +821,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -1053,7 +1053,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           max_completion_tokens: 500,
           stream: false,
@@ -1078,7 +1078,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           max_completion_tokens: 300,
           max_tokens: 500,
@@ -1106,7 +1106,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Solve this math problem" }],
           reasoning_effort: "medium",
           max_tokens: 1000,
@@ -1134,7 +1134,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Think about this" }],
           reasoning_budget: 2048,
           max_tokens: 1000,
@@ -1164,7 +1164,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           reasoning_enabled: false,
           max_tokens: 100,
@@ -1193,7 +1193,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           reasoning_budget: 0,
           max_tokens: 100,
@@ -1224,7 +1224,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [{ role: "user", content: "Say hello" }],
           n: 3,
           max_tokens: 100,
@@ -1255,7 +1255,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -1311,7 +1311,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -1371,7 +1371,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -1435,7 +1435,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -1513,7 +1513,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             {
               role: "user",
@@ -1577,7 +1577,7 @@ describe("Google parameter translation (captureOnly)", () => {
         OpenAIChatCompletionChunk
       >({
         body: {
-          model: "gemini-2.5-flash",
+          model: "gemini-3.5-flash-lite",
           messages: [
             { role: "user", content: "Calculate 127 * 49 for me" },
             {

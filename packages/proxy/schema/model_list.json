@@ -33003,6 +33003,22 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-12-01",
+        "retirement_date": "2026-12-15",
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 4 Argon",
     "reasoning": true,
     "reasoning_budget": true,
@@ -34247,8 +34263,26 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.5,
     "output_cost_per_mil_tokens": 3,
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-28",
+        "retirement_date": "2026-06-25",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      },
+      "vertex": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Gemini 3.1 Flash Image Preview",
     "deprecation_date": "2026-05-28",
+    "retired": false,
     "fallback_models": [
       "publishers/google/models/gemini-3.1-flash-image-preview"
     ],
@@ -34258,7 +34292,6 @@
     "max_input_tokens": 131072,
     "max_output_tokens": 32768,
     "available_providers": [
-      "google",
       "vertex",
       "openrouter"
     ]
@@ -34415,6 +34448,21 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "retirement_date": "2027-05-07",
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 3.1 Flash-Lite",
     "reasoning": true,
     "reasoning_budget": true,
@@ -34520,11 +34568,29 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-07",
+        "retirement_date": "2026-05-25",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 3.1 Flash-Lite (Preview)",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecated": true,
     "deprecation_date": "2026-05-07",
+    "retired": false,
     "fallback_models": [
       "publishers/google/models/gemini-3.1-flash-lite-preview"
     ],
@@ -34534,7 +34600,6 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 65536,
     "available_providers": [
-      "google",
       "vertex",
       "openrouter"
     ]
@@ -35186,8 +35251,26 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-28",
+        "retirement_date": "2026-06-25",
+        "retired": true,
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      },
+      "vertex": {
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Gemini 3 Pro Image Preview",
     "deprecation_date": "2026-05-28",
+    "retired": false,
     "fallback_models": [
       "publishers/google/models/gemini-3-pro-image-preview"
     ],
@@ -35197,7 +35280,6 @@
     "max_input_tokens": 65536,
     "max_output_tokens": 32768,
     "available_providers": [
-      "google",
       "vertex",
       "openrouter"
     ]
@@ -35208,16 +35290,18 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 1.25,
     "output_cost_per_mil_tokens": 10,
+    "providers": {
+      "google": {
+        "retirement_date": "2026-07-28",
+        "retired": true,
+        "max_input_tokens": 128000,
+        "max_output_tokens": 64000
+      }
+    },
     "displayName": "Gemini 2.5 Computer Use Preview (10-2025)",
+    "retired": true,
     "retirement_date": "2026-07-28",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-computer-use-preview-10-2025"
-    ],
-    "max_input_tokens": 128000,
-    "max_output_tokens": 64000,
-    "available_providers": [
-      "google"
-    ]
+    "available_providers": []
   },
   "gemini-2.5-flash": {
     "format": "google",
@@ -35227,56 +35311,6 @@
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "pricing": {
-      "google": {
-        "standard": [
-          {
-            "input_audio_cost_per_mil_tokens": 1,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.1,
-            "valid_until": "2026-11-30"
-          },
-          {
-            "input_audio_cost_per_mil_tokens": 0.3,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.03,
-            "valid_from": "2026-12-01"
-          }
-        ],
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 0.15,
-            "output_cost_per_mil_tokens": 1.25,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "input_audio_cost_per_mil_tokens": 0.5,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.1,
-            "valid_until": "2026-11-30"
-          }
-        ],
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 0.15,
-            "output_cost_per_mil_tokens": 1.25,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "input_audio_cost_per_mil_tokens": 0.5,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
-            "valid_until": "2026-11-30"
-          }
-        ],
-        "priority": [
-          {
-            "input_cost_per_mil_tokens": 0.54,
-            "output_cost_per_mil_tokens": 4.5,
-            "input_cache_read_cost_per_mil_tokens": 0.054,
-            "input_audio_cost_per_mil_tokens": 1.8,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.18,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
-            "valid_until": "2026-11-30"
-          }
-        ]
-      },
       "vertex": {
         "standard": [
           {
@@ -35314,10 +35348,24 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-11-02",
+        "retirement_date": "2026-12-01",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      }
+    },
     "displayName": "Gemini 2.5 Flash",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-11-02",
+    "retired": false,
     "fallback_models": [
       "publishers/google/models/gemini-2.5-flash"
     ],
@@ -35350,7 +35398,6 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 65535,
     "available_providers": [
-      "google",
       "vertex"
     ]
   },
@@ -35403,8 +35450,22 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "retirement_date": "2027-03-15",
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      },
+      "vertex": {
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 32768,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Gemini 2.5 Flash Image",
-    "deprecation_date": "2027-03-15",
     "fallback_models": [
       "publishers/google/models/gemini-2.5-flash-image"
     ],
@@ -35586,105 +35647,6 @@
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.125,
     "pricing": {
-      "google": {
-        "standard": [
-          {
-            "input_audio_cost_per_mil_tokens": 1.25,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.125,
-            "max_input_tokens": 200000,
-            "valid_until": "2026-11-30"
-          },
-          {
-            "input_audio_cost_per_mil_tokens": 2.5,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.25,
-            "min_input_tokens": 200001,
-            "valid_until": "2026-11-30"
-          },
-          {
-            "input_audio_cost_per_mil_tokens": 0.75,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.075,
-            "valid_from": "2026-12-01",
-            "valid_until": "2026-12-31"
-          },
-          {
-            "input_audio_cost_per_mil_tokens": 1.5,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.15,
-            "valid_from": "2027-01-01"
-          }
-        ],
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 0.625,
-            "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.125,
-            "input_audio_cost_per_mil_tokens": 0.625,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.125,
-            "max_input_tokens": 200000,
-            "valid_until": "2026-11-30"
-          },
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 7.5,
-            "input_cache_read_cost_per_mil_tokens": 0.25,
-            "input_audio_cost_per_mil_tokens": 1.25,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.25,
-            "min_input_tokens": 200001,
-            "valid_until": "2026-11-30"
-          }
-        ],
-        "batch": [
-          {
-            "input_cost_per_mil_tokens": 0.625,
-            "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.125,
-            "input_audio_cost_per_mil_tokens": 0.625,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.125,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
-            "max_input_tokens": 200000,
-            "valid_until": "2026-11-30"
-          },
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 7.5,
-            "input_cache_read_cost_per_mil_tokens": 0.25,
-            "input_audio_cost_per_mil_tokens": 1.25,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
-            "min_input_tokens": 200001,
-            "valid_until": "2026-11-30"
-          }
-        ],
-        "priority": [
-          {
-            "input_cost_per_mil_tokens": 2.25,
-            "output_cost_per_mil_tokens": 18,
-            "input_cache_read_cost_per_mil_tokens": 0.225,
-            "input_audio_cost_per_mil_tokens": 2.25,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.225,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
-            "max_input_tokens": 200000,
-            "valid_until": "2026-11-30"
-          },
-          {
-            "input_cost_per_mil_tokens": 4.5,
-            "output_cost_per_mil_tokens": 27,
-            "input_cache_read_cost_per_mil_tokens": 0.45,
-            "input_audio_cost_per_mil_tokens": 4.5,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.45,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
-            "min_input_tokens": 200001,
-            "valid_until": "2026-11-30"
-          }
-        ]
-      },
       "vertex": {
         "standard": [
           {
@@ -35744,10 +35706,24 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-11-02",
+        "retirement_date": "2026-12-01",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      },
+      "vertex": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65535
+      }
+    },
     "displayName": "Gemini 2.5 Pro",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-11-02",
+    "retired": false,
     "fallback_models": [
       "publishers/google/models/gemini-2.5-pro"
     ],
@@ -35773,7 +35749,6 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 65535,
     "available_providers": [
-      "google",
       "vertex"
     ]
   },
@@ -35838,6 +35813,12 @@
           }
         ]
       }
+    },
+    "providers": {
+      "google": {
+        "retirement_date": "2028-05-14"
+      },
+      "vertex": {}
     },
     "displayName": "Gemini embedding 001",
     "fallback_models": [

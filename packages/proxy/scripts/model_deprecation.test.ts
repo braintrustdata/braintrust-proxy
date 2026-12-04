@@ -53,6 +53,76 @@ it("reports Azure for manual review without looking up OpenAI credentials", asyn
   }
 });
 
+it("records elapsed provider dates only when the live audit finds no serving route", async () => {
+  const provider = "together";
+  const fetchSecrets = vi
+    .spyOn(braintrustSecrets, "fetchProviderSecrets")
+    .mockResolvedValue(
+      new Map([[provider, { type: provider, secret: "test", metadata: {} }]]),
+    );
+  const adapter = PROVIDER_APIS[provider];
+  PROVIDER_APIS[provider] = {
+    ...adapter,
+    listModels: async () => new Set(["vendor/listed"]),
+    probeModel: async (_secret, model) => ({
+      status: model === "vendor/probed" ? 200 : 404,
+      body: "",
+    }),
+  };
+  const date = "2026-11-17";
+  const now = new Date("2026-11-18T00:00:00Z");
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(now);
+  const catalog = {
+    "vendor/gone": { available_providers: [provider], retirement_date: date },
+    "vendor/listed": {
+      available_providers: [provider],
+      providers: { together: { retirement_date: date } },
+    },
+    "vendor/probed": {
+      available_providers: [provider],
+      providers: { together: { retirement_date: date } },
+    },
+  };
+
+  try {
+    const report = await runAudit({
+      braintrustApiKey: "",
+      catalog,
+      indexContent: "",
+      concurrency: 1,
+      providerFilter: [provider],
+    });
+    expect(report.deprecations).toMatchObject([
+      { model: "vendor/gone", provider, retirement_date: date },
+    ]);
+    expect(report.reviewNotes).toEqual([
+      {
+        model: "vendor/listed",
+        provider,
+        note: "still listed by together after retirement_date 2026-11-17",
+      },
+    ]);
+    const out = applyDeprecations(catalog, "", [], report.deprecations);
+    expect(out.catalog["vendor/gone"]).toMatchObject({
+      retired: true,
+      retirement_date: date,
+      available_providers: [],
+      providers: { together: { retired: true, retirement_date: date } },
+    });
+    expect(out.catalog["vendor/listed"].available_providers).toEqual([
+      provider,
+    ]);
+    expect(out.catalog["vendor/probed"].available_providers).toEqual([
+      provider,
+    ]);
+  } finally {
+    vi.useRealTimers();
+    PROVIDER_APIS[provider] = adapter;
+    fetchSecrets.mockRestore();
+  }
+});
+
 describe("openrouter deprecation adapter", () => {
   it("is registered as an authoritative, list-only, non-report-only provider", () => {
     const api = PROVIDER_APIS.openrouter;
@@ -198,6 +268,9 @@ it("keeps invalid-model responses in review when the applicable retirement date 
       "provider-level-past",
       "undated",
     ]);
+    expect(
+      report.deprecations.find((d) => d.model === "undated"),
+    ).not.toHaveProperty("retirement_date");
     expect(report.reviewNotes).toEqual([
       {
         model: "model-level-future",

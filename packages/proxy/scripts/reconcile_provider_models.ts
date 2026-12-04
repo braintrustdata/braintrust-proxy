@@ -38,6 +38,7 @@ export type Deprecation = {
   model: string;
   provider: string;
   reason: string;
+  retirement_date?: string;
   status?: number;
   detail?: string;
 };
@@ -220,6 +221,22 @@ export function isRetired(spec: ModelSpec | undefined, now: Date): boolean {
   return !!spec.retirement_date && spec.retirement_date <= today;
 }
 
+function providerRetirementDate(
+  model: string,
+  provider: string,
+  catalog: Catalog,
+  indexMap: Map<string, string[]>,
+) {
+  const spec = catalog[model];
+  const providerDate =
+    spec?.providers?.[provider as ModelEndpointType]?.retirement_date;
+  if (providerDate) return providerDate;
+  const routes = effectiveProviders(model, spec, indexMap);
+  return routes.length === 1 && routes[0] === provider
+    ? spec?.retirement_date
+    : undefined;
+}
+
 // Without a providers map, a provider's date is safe to store only if it is
 // the model's sole provider.
 export function retirementUpdatesFromDates(args: {
@@ -264,14 +281,17 @@ export function stillServedAfterRetirement(args: {
   catalog: Catalog;
   liveList: Set<string>;
   now: Date;
+  dates?: Map<string, string>;
 }): ReviewNote[] {
   const today = args.now.toISOString().slice(0, 10);
   return args.models.flatMap((model) => {
     const spec = args.catalog[model];
-    const date = spec?.providers
-      ? spec.providers[args.provider as ModelEndpointType]?.retirement_date
-      : spec?.retirement_date;
-    if (!date || date >= today || !args.liveList.has(model)) return [];
+    const date =
+      args.dates?.get(model) ??
+      (spec?.providers
+        ? spec.providers[args.provider as ModelEndpointType]?.retirement_date
+        : spec?.retirement_date);
+    if (!date || date > today || !args.liveList.has(model)) return [];
     return [
       {
         model,
@@ -289,6 +309,7 @@ async function auditProvider(
   concurrency: number,
   catalog: Catalog,
   indexMap: Map<string, string[]>,
+  now: Date,
 ): Promise<{
   deprecations: Deprecation[];
   retirements: RetirementUpdate[];
@@ -363,15 +384,6 @@ async function auditProvider(
     retirements: [],
     reviewNotes: [],
   };
-  if (liveList !== null) {
-    lifecycle.reviewNotes = stillServedAfterRetirement({
-      provider,
-      models,
-      catalog,
-      liveList,
-      now: new Date(),
-    });
-  }
   if (api.listRetirementDates) {
     try {
       lifecycle.retirements = retirementUpdatesFromDates({
@@ -386,6 +398,19 @@ async function auditProvider(
         `  ${provider}: retirement dates unavailable (${(error as Error).message.slice(0, 100)})`,
       );
     }
+  }
+  const updatedDates = new Map(
+    lifecycle.retirements.map((r) => [r.model, r.retirement_date]),
+  );
+  if (liveList !== null) {
+    lifecycle.reviewNotes = stillServedAfterRetirement({
+      provider,
+      models,
+      catalog,
+      liveList,
+      now,
+      dates: updatedDates,
+    });
   }
 
   const suspects =
@@ -449,13 +474,37 @@ async function auditProvider(
   );
 
   const deprecations: Deprecation[] = [];
+  const datedAbsences = new Map(
+    outcomes.flatMap(({ model, outcome }) => {
+      const date =
+        updatedDates.get(model) ??
+        providerRetirementDate(model, provider, catalog, indexMap);
+      return liveList?.size &&
+        date &&
+        isRetired({ retirement_date: date }, now) &&
+        outcome === "deprecated"
+        ? [[model, date] as const]
+        : [];
+    }),
+  );
   const publicRetired = outcomes.some(
-    (o) => o.outcome === "deprecated" && o.status === 404,
+    (o) =>
+      o.outcome === "deprecated" &&
+      o.status === 404 &&
+      !datedAbsences.has(o.model),
   )
     ? await publicRetiredModels(provider)
     : new Set<string>();
   for (const o of outcomes) {
-    if (o.outcome === "deprecated") {
+    const date = datedAbsences.get(o.model);
+    if (date) {
+      deprecations.push({
+        model: o.model,
+        provider,
+        reason: "absent from provider model list after retirement_date",
+        retirement_date: date,
+      });
+    } else if (o.outcome === "deprecated") {
       if (o.status === 404 && !publicRetired.has(o.model)) {
         lifecycle.reviewNotes.push({
           model: o.model,
@@ -527,6 +576,7 @@ export async function runAudit(args: {
         args.concurrency,
         args.catalog,
         indexMap,
+        now,
       );
     report.retirements.push(
       ...retirements.filter((r) => !NEVER_DEPRECATE_MODELS.has(r.model)),
@@ -537,7 +587,10 @@ export async function runAudit(args: {
     report.reviewNotes.push(...reviewNotes);
     for (const deprecation of deprecations) {
       const spec = args.catalog[deprecation.model];
-      if (spec?.retired) {
+      if (
+        spec?.retired ||
+        spec?.providers?.[provider as ModelEndpointType]?.retired
+      ) {
         continue;
       }
       if (NEVER_DEPRECATE_MODELS.has(deprecation.model)) {
@@ -548,8 +601,12 @@ export async function runAudit(args: {
       }
       const date =
         updatedRetirementDates.get(deprecation.model) ??
-        spec?.providers?.[provider as ModelEndpointType]?.retirement_date ??
-        spec?.retirement_date;
+        providerRetirementDate(
+          deprecation.model,
+          provider,
+          args.catalog,
+          indexMap,
+        );
       if (date && date > today) {
         report.reviewNotes.push({
           model: deprecation.model,
@@ -558,10 +615,9 @@ export async function runAudit(args: {
         });
         continue;
       }
-      if (isRetired(spec, now)) {
-        continue;
-      }
-      report.deprecations.push(deprecation);
+      report.deprecations.push(
+        date ? { ...deprecation, retirement_date: date } : deprecation,
+      );
     }
     if (skipped) {
       report.skipped.push(skipped);

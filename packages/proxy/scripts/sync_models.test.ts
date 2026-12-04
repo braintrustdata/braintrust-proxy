@@ -1068,6 +1068,19 @@ describe("isFieldManuallyPreserved", () => {
 });
 
 describe("isModelExcludedFromSync", () => {
+  it("does not re-add wrong Bedrock Kimi names or block other providers' IDs", () => {
+    for (const id of [
+      "moonshotai.kimi-k3.1-pro",
+      "global.moonshotai.kimi-k3.1-pro",
+      "bedrock_converse/us.moonshotai.kimi-k3.1-pro",
+      "in.moonshotai.kimi-k3.1-pro",
+    ]) {
+      expect(isModelExcludedFromSync(id)).toBe(true);
+    }
+    expect(isModelExcludedFromSync("us.moonshotai.kimi-k3.1")).toBe(false);
+    expect(isModelExcludedFromSync("moonshotai/kimi-k3.1-pro")).toBe(false);
+  });
+
   it("excludes unsupported decision models", () => {
     for (const id of [
       "decision-models/baseten-elephant-9b-latest",
@@ -2094,6 +2107,48 @@ describe("resolveRemoteModels", () => {
 });
 
 describe("provider metadata sync", () => {
+  it.each(["", "us.", "global."])(
+    "preserves AWS Bedrock input and output limits for %s GPT-5 profiles",
+    (scope) => {
+      const limits = { max_input_tokens: 922000, max_output_tokens: 128000 };
+      const conflicting = {
+        max_input_tokens: 272000,
+        max_output_tokens: 64000,
+      };
+      const spec: ModelSpec = {
+        format: "openai",
+        flavor: "chat",
+        available_providers: ["bedrock"],
+        ...limits,
+      };
+      for (const version of ["5.4", "5.5"]) {
+        const id = `${scope}openai.gpt-${version}`;
+        const updated = applyProviderMetadata(
+          id,
+          spec,
+          "bedrock",
+          conflicting,
+          "LiteLLM",
+          "2026-12-04",
+        );
+        expect(updated).toMatchObject({
+          ...limits,
+          providers: { bedrock: limits },
+        });
+        expect(
+          applyProviderMetadata(
+            id,
+            updated,
+            "bedrock",
+            conflicting,
+            "LiteLLM",
+            "2026-12-04",
+          ),
+        ).toBe(updated);
+      }
+    },
+  );
+
   const name = "gpt-3.5-turbo-instruct";
   const today = "2026-08-01";
   const model: ModelSpec = {

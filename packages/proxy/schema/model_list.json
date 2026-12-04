@@ -4239,18 +4239,19 @@
       },
       "azure": {
         "max_input_tokens": 111616,
-        "max_output_tokens": 16384
+        "max_output_tokens": 16384,
+        "retirement_date": "2026-06-29",
+        "retired": true
       }
     },
     "displayName": "GPT-5.3 chat",
     "reasoning": true,
     "deprecation_date": "2026-05-08",
+    "retired": true,
+    "retirement_date": "2026-08-10",
     "max_input_tokens": 111616,
     "max_output_tokens": 16384,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "gpt-5.3-codex": {
     "format": "openai",
@@ -4437,19 +4438,20 @@
       },
       "azure": {
         "max_input_tokens": 111616,
-        "max_output_tokens": 16384
+        "max_output_tokens": 16384,
+        "retirement_date": "2026-06-29",
+        "retired": true
       }
     },
     "displayName": "GPT-5.2 chat",
     "reasoning": true,
     "deprecation_date": "2026-05-08",
     "parent": "gpt-5.2",
+    "retired": true,
+    "retirement_date": "2026-08-10",
     "max_input_tokens": 111616,
     "max_output_tokens": 16384,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "gpt-5.2-codex": {
     "format": "openai",
@@ -4714,19 +4716,20 @@
       },
       "azure": {
         "max_input_tokens": 111616,
-        "max_output_tokens": 16384
+        "max_output_tokens": 16384,
+        "retirement_date": "2026-06-29",
+        "retired": true
       }
     },
     "displayName": "GPT-5.1 chat",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "parent": "gpt-5.1",
+    "retired": true,
+    "retirement_date": "2026-07-23",
     "max_input_tokens": 111616,
     "max_output_tokens": 16384,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "gpt-5.1-codex": {
     "format": "openai",
@@ -4952,18 +4955,19 @@
       },
       "azure": {
         "max_input_tokens": 128000,
-        "max_output_tokens": 16384
+        "max_output_tokens": 16384,
+        "retirement_date": "2026-06-29",
+        "retired": true
       }
     },
     "displayName": "GPT-5 chat",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
+    "retired": true,
+    "retirement_date": "2026-07-23",
     "max_input_tokens": 128000,
     "max_output_tokens": 16384,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "gpt-5-codex": {
     "format": "openai",
@@ -5603,7 +5607,6 @@
     "max_input_tokens": 8192,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure",
       "openrouter"
     ]
@@ -5632,11 +5635,9 @@
     },
     "displayName": "GPT-4 Turbo",
     "deprecation_date": "2026-04-22",
-    "retired": false,
     "max_input_tokens": 128000,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -5757,7 +5758,6 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 16384,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -5858,7 +5858,6 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 16384,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -6505,7 +6504,6 @@
     "max_input_tokens": 128000,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -6522,18 +6520,19 @@
       },
       "azure": {
         "max_input_tokens": 8192,
-        "max_output_tokens": 4096
+        "max_output_tokens": 4096,
+        "retirement_date": "2025-06-06",
+        "retired": true
       }
     },
     "displayName": "GPT-4 (0613)",
     "deprecation_date": "2026-04-22",
     "parent": "gpt-4",
+    "retired": true,
+    "retirement_date": "2026-10-23",
     "max_input_tokens": 8192,
     "max_output_tokens": 4096,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "gpt-3.5-turbo-16k": {
     "format": "openai",
@@ -6549,7 +6548,9 @@
       },
       "azure": {
         "max_input_tokens": 16385,
-        "max_output_tokens": 4096
+        "max_output_tokens": 4096,
+        "retirement_date": "2025-04-30",
+        "retired": true
       },
       "openrouter": {
         "max_input_tokens": 16385,
@@ -6558,12 +6559,9 @@
     },
     "displayName": "GPT-3.5 Turbo 16K",
     "deprecated": true,
-    "deprecation_date": "2026-10-23",
-    "retired": false,
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
-      "azure",
       "openrouter"
     ]
   },
@@ -6591,11 +6589,9 @@
     "displayName": "GPT 3.5T",
     "deprecated": true,
     "deprecation_date": "2026-04-22",
-    "retired": false,
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -6648,7 +6644,6 @@
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -6702,7 +6697,6 @@
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -6825,7 +6819,9 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       },
       "openrouter": {
         "retired": true,
@@ -6836,13 +6832,10 @@
     "displayName": "o4-mini",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
-    "retired": false,
+    "retired": true,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o4-mini-deep-research": {
     "format": "openai",
@@ -6928,19 +6921,20 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       }
     },
     "displayName": "o4-mini (2025-04-16)",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "parent": "o4-mini",
+    "retired": true,
+    "retirement_date": "2026-11-19",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o3": {
     "format": "openai",
@@ -6997,15 +6991,24 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-11",
+        "retirement_date": "2026-12-11"
+      },
+      "azure": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      },
+      "openrouter": {}
+    },
     "displayName": "o3",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
-    "retirement_date": "2026-12-11",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
       "openai",
-      "azure",
       "openrouter"
     ]
   },
@@ -7024,17 +7027,18 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       }
     },
     "displayName": "o3 Deep Research",
     "deprecation_date": "2026-04-22",
+    "retired": true,
+    "retirement_date": "2026-11-19",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o3-mini": {
     "format": "openai",
@@ -7051,7 +7055,9 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       },
       "openrouter": {
         "retired": true,
@@ -7062,13 +7068,10 @@
     "displayName": "o3 mini",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
-    "retired": false,
+    "retired": true,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o3-pro": {
     "format": "openai",
@@ -7089,15 +7092,24 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-11",
+        "retirement_date": "2026-12-11"
+      },
+      "azure": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      },
+      "openrouter": {}
+    },
     "displayName": "o3 Pro",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
-    "retirement_date": "2026-12-11",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
       "openai",
-      "azure",
       "openrouter"
     ]
   },
@@ -7116,18 +7128,19 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       }
     },
     "displayName": "o3 Deep Research (2025-06-26)",
     "deprecation_date": "2026-04-22",
     "parent": "o3-deep-research",
+    "retired": true,
+    "retirement_date": "2026-11-19",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o3-pro-2025-06-10": {
     "format": "openai",
@@ -7135,6 +7148,16 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 20,
     "output_cost_per_mil_tokens": 80,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-11",
+        "retirement_date": "2026-12-11"
+      },
+      "azure": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      }
+    },
     "displayName": "o3 Pro (2025-06-10)",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
@@ -7143,8 +7166,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
-      "openai",
-      "azure"
+      "openai"
     ]
   },
   "o3-2025-04-16": {
@@ -7168,6 +7190,16 @@
         ]
       }
     },
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-11",
+        "retirement_date": "2026-12-11"
+      },
+      "azure": {
+        "retirement_date": "2026-11-19",
+        "retired": true
+      }
+    },
     "displayName": "o3 (2025-04-16)",
     "reasoning": true,
     "deprecation_date": "2026-06-11",
@@ -7176,8 +7208,7 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
-      "openai",
-      "azure"
+      "openai"
     ]
   },
   "o3-mini-2025-01-31": {
@@ -7195,19 +7226,20 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       }
     },
     "displayName": "o3 mini (2025-01-31)",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "parent": "o3-mini",
+    "retired": true,
+    "retirement_date": "2026-11-19",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o1": {
     "format": "openai",
@@ -7224,7 +7256,9 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       },
       "openrouter": {
         "retired": true,
@@ -7235,13 +7269,10 @@
     "displayName": "o1",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
-    "retired": false,
+    "retired": true,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o1-mini": {
     "format": "openai",
@@ -7356,7 +7387,9 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       },
       "openrouter": {
         "retired": true,
@@ -7367,13 +7400,10 @@
     "displayName": "o1 Pro",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
-    "retired": false,
+    "retired": true,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o1-pro-2025-03-19": {
     "format": "openai",
@@ -7389,19 +7419,20 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       }
     },
     "displayName": "o1 Pro (2025-03-19)",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "parent": "o1-pro",
+    "retired": true,
+    "retirement_date": "2026-11-19",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "o1-2024-12-17": {
     "format": "openai",
@@ -7418,19 +7449,20 @@
       },
       "azure": {
         "max_input_tokens": 200000,
-        "max_output_tokens": 100000
+        "max_output_tokens": 100000,
+        "retirement_date": "2026-11-19",
+        "retired": true
       }
     },
     "displayName": "o1 (2024-12-17)",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "parent": "o1",
+    "retired": true,
+    "retirement_date": "2026-11-19",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "gpt-audio-2025-08-28": {
     "format": "openai",
@@ -8066,11 +8098,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Square",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8078,11 +8119,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Portrait",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8090,11 +8140,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Landscape",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8105,11 +8164,20 @@
     "input_cost_per_mil_tokens": 5,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8117,11 +8185,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 High Square",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8129,11 +8206,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 High Portrait",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8141,11 +8227,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 High Landscape",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8153,11 +8248,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Low Square",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8165,11 +8269,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Low Portrait",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8177,11 +8290,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Low Landscape",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8189,11 +8311,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Medium Square",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8201,11 +8332,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Medium Portrait",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8213,11 +8353,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Medium Landscape",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8225,11 +8374,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Standard Square",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8237,11 +8395,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Standard Portrait",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8249,11 +8416,20 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Standard Landscape",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8261,12 +8437,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Square (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "1024-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8274,12 +8459,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Portrait (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "1024-x-1536/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8287,12 +8481,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Landscape (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "1536-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8303,12 +8506,21 @@
     "input_cost_per_mil_tokens": 5,
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8316,12 +8528,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 High Square (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "high/1024-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8329,12 +8550,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 High Portrait (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "high/1024-x-1536/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8342,12 +8572,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 High Landscape (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "high/1536-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8355,12 +8594,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Low Square (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "low/1024-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8368,12 +8616,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Low Portrait (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "low/1024-x-1536/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8381,12 +8638,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Low Landscape (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "low/1536-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8394,12 +8660,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Medium Square (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "medium/1024-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8407,12 +8682,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Medium Portrait (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "medium/1024-x-1536/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8420,12 +8704,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Medium Landscape (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "medium/1536-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8433,12 +8726,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Standard Square (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "standard/1024-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8446,12 +8748,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Standard Portrait (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "standard/1024-x-1536/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8459,12 +8770,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-06-16"
+      }
+    },
     "displayName": "GPT Image 1.5 Standard Landscape (2025-12-16)",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-06-16",
     "parent": "standard/1536-x-1024/gpt-image-1.5",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8479,190 +8799,336 @@
         "retirement_date": "2026-10-23",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
     },
     "displayName": "GPT Image 1",
     "deprecation_date": "2026-04-22",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "retired": true,
+    "retirement_date": "2026-10-28",
+    "available_providers": []
   },
   "gpt-image-1-mini": {
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 2,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-04-07"
+      }
+    },
     "displayName": "GPT Image 1 mini",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-04-07",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
   "high/1024-x-1024/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 High Square",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "high/1024-x-1536/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 High Portrait",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "high/1536-x-1024/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 High Landscape",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "low/1024-x-1024/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 Low Square",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "low/1024-x-1024/gpt-image-1-mini": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-04-07"
+      }
+    },
     "displayName": "GPT Image 1 mini Low Square",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-04-07",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
   "low/1024-x-1536/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 Low Portrait",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "low/1024-x-1536/gpt-image-1-mini": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-04-07"
+      }
+    },
     "displayName": "GPT Image 1 mini Low Portrait",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-04-07",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
   "low/1536-x-1024/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 Low Landscape",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "low/1536-x-1024/gpt-image-1-mini": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-04-07"
+      }
+    },
     "displayName": "GPT Image 1 mini Low Landscape",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-04-07",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
   "medium/1024-x-1024/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 Medium Square",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "medium/1024-x-1024/gpt-image-1-mini": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-04-07"
+      }
+    },
     "displayName": "GPT Image 1 mini Medium Square",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-04-07",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
   "medium/1024-x-1536/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 Medium Portrait",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "medium/1024-x-1536/gpt-image-1-mini": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-04-07"
+      }
+    },
     "displayName": "GPT Image 1 mini Medium Portrait",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-04-07",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
   "medium/1536-x-1024/gpt-image-1": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-10-28",
+        "retired": true
+      }
+    },
     "displayName": "GPT Image 1 Medium Landscape",
     "deprecation_date": "2026-04-22",
+    "retired": true,
     "retirement_date": "2026-10-28",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "medium/1536-x-1024/gpt-image-1-mini": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-06-02",
+        "retirement_date": "2026-12-01",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-04-07"
+      }
+    },
     "displayName": "GPT Image 1 mini Medium Landscape",
     "deprecation_date": "2026-06-02",
     "retirement_date": "2027-04-07",
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -8689,113 +9155,196 @@
         "retirement_date": "2026-05-12",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "retirement_date": "2026-03-04",
+        "retired": true
+      }
     },
     "displayName": "DALL-E 3",
     "deprecation_date": "2025-11-14",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "retired": true,
+    "retirement_date": "2026-05-12",
+    "available_providers": []
   },
   "hd/1024-x-1024/dall-e-3": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-03-04",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 3 HD Square",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "hd/1024-x-1792/dall-e-3": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-03-04",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 3 HD Portrait",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "hd/1792-x-1024/dall-e-3": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-03-04",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 3 HD Landscape",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "standard/1024-x-1024/dall-e-3": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-03-04",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 3 Standard Square",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "standard/1024-x-1792/dall-e-3": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-03-04",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 3 Standard Portrait",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "standard/1792-x-1024/dall-e-3": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-03-04",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 3 Standard Landscape",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "1024-x-1024/dall-e-2": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2025-01-27",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 2 1024x1024",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "256-x-256/dall-e-2": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2025-01-27",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 2 256x256",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "512-x-512/dall-e-2": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2025-11-14",
+        "retirement_date": "2026-05-12",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2025-01-27",
+        "retired": true
+      }
+    },
     "displayName": "DALL-E 2 512x512",
     "deprecation_date": "2025-11-14",
+    "retired": true,
     "retirement_date": "2026-05-12",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "dall-e-2": {
     "format": "openai",
@@ -8806,25 +9355,36 @@
         "retirement_date": "2026-05-12",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "retirement_date": "2025-01-27",
+        "retired": true
+      }
     },
     "displayName": "DALL-E 2",
     "deprecation_date": "2025-11-14",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "retired": true,
+    "retirement_date": "2026-05-12",
+    "available_providers": []
   },
   "openai/sora-2": {
     "format": "openai",
     "flavor": "chat",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-03-24",
+        "retirement_date": "2026-09-24",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2026-11-02",
+        "retired": true
+      }
+    },
     "displayName": "Sora 2",
     "deprecation_date": "2026-03-24",
+    "retired": true,
     "retirement_date": "2026-11-02",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "openai/sora-2-pro": {
     "format": "openai",
@@ -8856,14 +9416,16 @@
         "retirement_date": "2026-09-24",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "retirement_date": "2026-11-02",
+        "retired": true
+      }
     },
     "displayName": "Sora 2",
     "deprecation_date": "2026-03-24",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "retired": true,
+    "retirement_date": "2026-11-02",
+    "available_providers": []
   },
   "sora-2-pro": {
     "format": "openai",
@@ -8896,6 +9458,15 @@
   "tts-1": {
     "format": "openai",
     "flavor": "speech",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-10-01",
+        "retirement_date": "2027-01-06"
+      },
+      "azure": {
+        "retirement_date": "2026-12-15"
+      }
+    },
     "displayName": "TTS-1",
     "deprecation_date": "2026-10-01",
     "retirement_date": "2027-01-06",
@@ -8907,6 +9478,15 @@
   "tts-1-hd": {
     "format": "openai",
     "flavor": "speech",
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-10-01",
+        "retirement_date": "2027-01-06"
+      },
+      "azure": {
+        "retirement_date": "2026-12-15"
+      }
+    },
     "displayName": "TTS-1 HD",
     "deprecation_date": "2026-10-01",
     "retirement_date": "2027-01-06",
@@ -8941,6 +9521,48 @@
             "audio_duration_cost_per_second": 0.0001
           }
         ]
+      },
+      "azure": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.00011,
+            "supported_regions": [
+              "eastus2",
+              "northcentralus",
+              "southindia"
+            ],
+            "deployment_type": "Standard",
+            "model_version": "001"
+          },
+          {
+            "audio_duration_cost_per_second": 0.000121,
+            "supported_regions": [
+              "norwayeast",
+              "swedencentral",
+              "switzerlandnorth",
+              "uaenorth"
+            ],
+            "deployment_type": "Standard",
+            "model_version": "001"
+          },
+          {
+            "audio_duration_cost_per_second": 0.000132,
+            "supported_regions": [
+              "westeurope"
+            ],
+            "deployment_type": "Standard",
+            "model_version": "001"
+          }
+        ]
+      }
+    },
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-08-26",
+        "retirement_date": "2027-02-26"
+      },
+      "azure": {
+        "retirement_date": "2026-12-15"
       }
     },
     "displayName": "Whisper 1",
@@ -9045,17 +9667,18 @@
       },
       "azure": {
         "max_input_tokens": 16384,
-        "max_output_tokens": 4096
+        "max_output_tokens": 4096,
+        "retirement_date": "2025-01-27",
+        "retired": true
       }
     },
     "displayName": "Babbage 002",
     "deprecation_date": "2025-09-26",
+    "retired": true,
+    "retirement_date": "2026-09-28",
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "davinci-002": {
     "format": "openai",
@@ -9070,17 +9693,18 @@
       },
       "azure": {
         "max_input_tokens": 16384,
-        "max_output_tokens": 4096
+        "max_output_tokens": 4096,
+        "retirement_date": "2025-01-27",
+        "retired": true
       }
     },
     "displayName": "Davinci 002",
     "deprecation_date": "2025-09-26",
+    "retired": true,
+    "retirement_date": "2026-09-28",
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "available_providers": []
   },
   "ft:gpt-4.1-2025-04-14": {
     "format": "openai",
@@ -9133,13 +9757,22 @@
     "input_cost_per_mil_tokens": 4,
     "output_cost_per_mil_tokens": 16,
     "input_cache_read_cost_per_mil_tokens": 1,
+    "providers": {
+      "openai": {
+        "deprecation_date": "2026-04-22",
+        "retirement_date": "2026-10-23",
+        "retired": true
+      },
+      "azure": {
+        "retirement_date": "2027-11-19"
+      }
+    },
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "retirement_date": "2027-11-19",
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -9345,7 +9978,6 @@
     "max_input_tokens": 8192,
     "max_output_tokens": 1024,
     "available_providers": [
-      "openai",
       "azure"
     ]
   },
@@ -15200,6 +15832,10 @@
       "openrouter": {
         "max_input_tokens": 128000,
         "max_output_tokens": 4096
+      },
+      "azure": {
+        "retirement_date": "2027-09-15",
+        "max_output_tokens": 131072
       }
     },
     "displayName": "OpenAI GPT-OSS (120B)",
@@ -15208,7 +15844,8 @@
     "max_output_tokens": 4096,
     "available_providers": [
       "cerebras",
-      "openrouter"
+      "openrouter",
+      "azure"
     ]
   },
   "openai/gpt-oss-120b": {
@@ -18139,15 +18776,18 @@
         "retirement_date": "2024-01-04",
         "retired": true
       },
-      "azure": {}
+      "azure": {
+        "deprecation_date": "2023-07-06",
+        "retirement_date": "2024-06-14",
+        "retired": true
+      }
     },
     "displayName": "Text Davinci 003",
     "deprecated": true,
     "deprecation_date": "2023-07-06",
-    "available_providers": [
-      "openai",
-      "azure"
-    ]
+    "retired": true,
+    "retirement_date": "2024-06-14",
+    "available_providers": []
   },
   "text-embedding-3-large": {
     "format": "openai",
@@ -45467,6 +46107,42 @@
     "max_output_tokens": 128000,
     "available_providers": [
       "openrouter"
+    ]
+  },
+  "gpt-chat-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "providers": {
+      "azure": {
+        "retirement_date": "2027-02-02",
+        "max_input_tokens": 111616,
+        "max_output_tokens": 16384
+      }
+    },
+    "displayName": "GPT Chat Latest",
+    "reasoning": true,
+    "experimental": true,
+    "retirement_date": "2027-02-02",
+    "max_input_tokens": 111616,
+    "max_output_tokens": 16384,
+    "available_providers": [
+      "azure"
+    ]
+  },
+  "model-router": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "providers": {
+      "azure": {
+        "retirement_date": "2027-05-20"
+      }
+    },
+    "displayName": "Model Router",
+    "retirement_date": "2027-05-20",
+    "available_providers": [
+      "azure"
     ]
   },
   "openai/gpt-chat-latest": {

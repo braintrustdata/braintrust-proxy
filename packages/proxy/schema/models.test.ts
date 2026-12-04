@@ -5,6 +5,7 @@ import { getDirectModelEndpointTypes, getModelEndpointTypes } from "./index";
 import {
   getAvailableModels,
   markModelsPastDeprecationDate,
+  ModelEndpointType,
   ModelSchema,
   ModelPricingSchema,
   PricingTiers,
@@ -332,7 +333,10 @@ it("preserves provider prices and their conditions throughout the catalog", () =
       model.retired === true &&
       models[name].available_providers?.length === 0;
     for (const [provider, tiers] of Object.entries(models[name].pricing!)) {
-      if (!retiredWithoutRoutes) {
+      const providerRetired =
+        models[name].providers?.[provider as ModelEndpointType]?.retired ===
+        true;
+      if (!retiredWithoutRoutes && !providerRetired) {
         expect(models[name].available_providers, name).toContain(provider);
       }
       for (const [tier, prices] of Object.entries(tiers)) {

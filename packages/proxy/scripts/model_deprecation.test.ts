@@ -474,7 +474,9 @@ describe("applyDeprecations", () => {
       max_input_tokens: 20,
     });
     expect(out.indexContent).toContain('"model-c": ["azure"]');
-    expect(out.catalog["model-c"].pricing).toBeUndefined();
+    expect(out.catalog["model-c"].pricing).toEqual({
+      openai: { standard: [{ input_cost_per_mil_tokens: 1 }] },
+    });
   });
 
   // A repeated audit must not remove an explicitly retained retired route.
@@ -520,9 +522,7 @@ describe("applyDeprecations", () => {
       together: { max_input_tokens: 64 },
       baseten: { retired: true, max_input_tokens: 64 },
     });
-    expect(out.catalog["model-a"].pricing).toEqual({
-      together: { standard: [{ input_cost_per_mil_tokens: 1 }] },
-    });
+    expect(out.catalog["model-a"].pricing).toEqual(catalog["model-a"].pricing);
     expect(out.indexContent).toContain('"model-a": ["together"],');
     expect(out.result.retiredModels).toEqual([]);
     expect(out.result.narrowedModels[0]).toMatchObject({

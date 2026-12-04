@@ -35311,6 +35311,56 @@
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "pricing": {
+      "google": {
+        "standard": [
+          {
+            "input_audio_cost_per_mil_tokens": 1,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.1,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_audio_cost_per_mil_tokens": 0.3,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.03,
+            "valid_from": "2026-12-01"
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.15,
+            "output_cost_per_mil_tokens": 1.25,
+            "input_cache_read_cost_per_mil_tokens": 0.03,
+            "input_audio_cost_per_mil_tokens": 0.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.1,
+            "valid_until": "2026-11-30"
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.15,
+            "output_cost_per_mil_tokens": 1.25,
+            "input_cache_read_cost_per_mil_tokens": 0.03,
+            "input_audio_cost_per_mil_tokens": 0.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.1,
+            "endpoints": [
+              "generativelanguage.googleapis.com"
+            ],
+            "valid_until": "2026-11-30"
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 0.54,
+            "output_cost_per_mil_tokens": 4.5,
+            "input_cache_read_cost_per_mil_tokens": 0.054,
+            "input_audio_cost_per_mil_tokens": 1.8,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.18,
+            "endpoints": [
+              "generativelanguage.googleapis.com"
+            ],
+            "valid_until": "2026-11-30"
+          }
+        ]
+      },
       "vertex": {
         "standard": [
           {
@@ -35647,6 +35697,105 @@
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.125,
     "pricing": {
+      "google": {
+        "standard": [
+          {
+            "input_audio_cost_per_mil_tokens": 1.25,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.125,
+            "max_input_tokens": 200000,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_audio_cost_per_mil_tokens": 2.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.25,
+            "min_input_tokens": 200001,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_audio_cost_per_mil_tokens": 0.75,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.075,
+            "valid_from": "2026-12-01",
+            "valid_until": "2026-12-31"
+          },
+          {
+            "input_audio_cost_per_mil_tokens": 1.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.15,
+            "valid_from": "2027-01-01"
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.625,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.125,
+            "input_audio_cost_per_mil_tokens": 0.625,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.125,
+            "max_input_tokens": 200000,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.25,
+            "input_audio_cost_per_mil_tokens": 1.25,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.25,
+            "min_input_tokens": 200001,
+            "valid_until": "2026-11-30"
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.625,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.125,
+            "input_audio_cost_per_mil_tokens": 0.625,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.125,
+            "endpoints": [
+              "generativelanguage.googleapis.com"
+            ],
+            "max_input_tokens": 200000,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.25,
+            "input_audio_cost_per_mil_tokens": 1.25,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.25,
+            "endpoints": [
+              "generativelanguage.googleapis.com"
+            ],
+            "min_input_tokens": 200001,
+            "valid_until": "2026-11-30"
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 2.25,
+            "output_cost_per_mil_tokens": 18,
+            "input_cache_read_cost_per_mil_tokens": 0.225,
+            "input_audio_cost_per_mil_tokens": 2.25,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.225,
+            "endpoints": [
+              "generativelanguage.googleapis.com"
+            ],
+            "max_input_tokens": 200000,
+            "valid_until": "2026-11-30"
+          },
+          {
+            "input_cost_per_mil_tokens": 4.5,
+            "output_cost_per_mil_tokens": 27,
+            "input_cache_read_cost_per_mil_tokens": 0.45,
+            "input_audio_cost_per_mil_tokens": 4.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.45,
+            "endpoints": [
+              "generativelanguage.googleapis.com"
+            ],
+            "min_input_tokens": 200001,
+            "valid_until": "2026-11-30"
+          }
+        ]
+      },
       "vertex": {
         "standard": [
           {

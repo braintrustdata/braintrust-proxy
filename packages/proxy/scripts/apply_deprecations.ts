@@ -247,14 +247,6 @@ export function applyDeprecations(
       continue;
     }
     const remaining = effective.filter((p) => !dropped.includes(p));
-    if (spec?.pricing && (spec.providers || remaining.length > 0)) {
-      for (const provider of dropped) {
-        delete spec.pricing[provider as keyof typeof spec.pricing];
-      }
-      if (Object.keys(spec.pricing).length === 0) {
-        delete spec.pricing;
-      }
-    }
     if (spec?.providers) {
       spec.providers = {
         ...Object.fromEntries(effective.map((provider) => [provider, {}])),

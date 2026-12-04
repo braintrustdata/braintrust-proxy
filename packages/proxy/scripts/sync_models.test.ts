@@ -251,6 +251,21 @@ describe("sync_models", () => {
     );
   });
 
+  it("preserves legacy lifecycle dates with no matching provider metadata", () => {
+    const model = {
+      format: "openai",
+      flavor: "chat",
+      deprecation_date: "2026-10-19",
+      retirement_date: "2026-11-19",
+      providers: { xAI: {}, openrouter: { retired: true } },
+      available_providers: ["xAI"],
+    } satisfies ModelSpec;
+    expect(
+      canonicalizeLocalModelsContent(JSON.stringify({ example: model })).models
+        .example,
+    ).toEqual(model);
+  });
+
   it("retires the model only when all providers have retired", () => {
     const { canonicalContent } = canonicalizeLocalModelsContent(
       JSON.stringify({

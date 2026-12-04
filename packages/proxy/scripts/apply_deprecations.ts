@@ -90,10 +90,15 @@ export function applyRetirements(
       const provider =
         spec.providers[r.provider as keyof typeof spec.providers];
       if (!provider || provider.retirement_date === r.retirement_date) continue;
+      const existingRetirementDate =
+        spec.retirement_date === provider.retirement_date
+          ? undefined
+          : spec.retirement_date;
       provider.retirement_date = r.retirement_date;
       const summary = summarizeModelProviders(
         spec.providers,
         spec.available_providers,
+        existingRetirementDate,
       );
       if (spec.retired) {
         spec.retirement_date = summary.retirement_date ?? spec.retirement_date;
@@ -206,18 +211,26 @@ export function applyDeprecations(
   indexContent: string,
   deprecatedIds: string[],
   deprecations: Deprecation[],
+  retirements: RetirementUpdate[] = [],
 ): {
   catalog: Catalog;
   indexContent: string;
   deprecatedIds: string[];
   result: ApplyResult;
 } {
-  const deadByModel = new Map<string, Set<string>>();
+  const deadByModel = new Map<string, Map<string, Deprecation>>();
   for (const d of deprecations) {
-    const set = deadByModel.get(d.model) ?? new Set<string>();
-    set.add(d.provider);
-    deadByModel.set(d.model, set);
+    const byProvider =
+      deadByModel.get(d.model) ?? new Map<string, Deprecation>();
+    byProvider.set(d.provider, d);
+    deadByModel.set(d.model, byProvider);
   }
+  const publishedDates = new Map(
+    retirements.map((r) => [
+      JSON.stringify([r.model, r.provider]),
+      r.retirement_date,
+    ]),
+  );
 
   const retiredModels: string[] = [];
   const removedRoutes: string[] = [];
@@ -247,6 +260,18 @@ export function applyDeprecations(
       continue;
     }
     const remaining = effective.filter((p) => !dropped.includes(p));
+    const lifecycleFields = (provider: string) => {
+      const evidence = dead.get(provider)?.lifecycle;
+      const date =
+        evidence?.retirement_date ??
+        publishedDates.get(JSON.stringify([model, provider]));
+      return {
+        ...(evidence?.deprecation_date && {
+          deprecation_date: evidence.deprecation_date,
+        }),
+        ...(date && { retirement_date: date }),
+      };
+    };
     if (spec?.providers) {
       spec.providers = {
         ...Object.fromEntries(effective.map((provider) => [provider, {}])),
@@ -254,11 +279,13 @@ export function applyDeprecations(
       };
       for (const name of dropped) {
         const provider = spec.providers[name as keyof typeof spec.providers];
-        if (provider) provider.retired = true;
+        if (provider)
+          Object.assign(provider, lifecycleFields(name), { retired: true });
       }
       const summary = summarizeModelProviders(
         spec.providers,
         avail.filter((p) => !dropped.includes(p)),
+        spec.retirement_date,
       );
       if (summary.retired && spec.retirement_date) {
         summary.retirement_date = spec.retirement_date;
@@ -311,17 +338,14 @@ export function applyDeprecations(
           provider,
           {
             ...(dropped.includes(provider) ? { retired: true } : {}),
-            ...(effective.length === 1
-              ? {
-                  deprecation_date: spec.deprecation_date,
-                  retirement_date: spec.retirement_date,
-                }
-              : {}),
+            ...(dropped.includes(provider) ? lifecycleFields(provider) : {}),
             max_input_tokens: spec.max_input_tokens,
             max_output_tokens: spec.max_output_tokens,
           },
         ]),
       );
+      const date = summarizeModelProviders(spec.providers).retirement_date;
+      if (date && !spec.retirement_date) spec.retirement_date = date;
     }
   }
 
@@ -401,6 +425,7 @@ async function main(): Promise<void> {
     indexContent,
     deprecatedIds,
     report.deprecations,
+    report.retirements,
   );
   const reviewNotes = [...(report.reviewNotes ?? []), ...retirementNotes];
   console.log(`Set retirement_date on ${retired.length} model(s).`);

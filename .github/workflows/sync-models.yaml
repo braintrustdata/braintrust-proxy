@@ -367,6 +367,7 @@ jobs:
         run: pnpm exec vitest run packages/proxy/schema/models.test.ts packages/proxy/schema/index.test.ts packages/proxy/scripts/sync_models.test.ts packages/proxy/scripts/sync_typesafe.test.ts packages/proxy/scripts/collect_changed_model_ids.test.ts packages/proxy/scripts/model_deprecation.test.ts
 
       - name: Check model display names
+        id: display_names
         if: steps.changes.outputs.changed == 'true'
         continue-on-error: true
         run: |
@@ -470,6 +471,7 @@ jobs:
           title: ${{ env.PR_TITLE }}
           body-path: ${{ runner.temp }}/pr-body.md
           labels: auto-sync
+          draft: ${{ steps.display_names.outcome != 'success' && 'always-true' || 'false' }}
           signoff: false
 
       - name: Report sync failure in GitHub Issues

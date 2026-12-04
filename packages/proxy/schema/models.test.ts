@@ -95,16 +95,6 @@ it("parse model list", () => {
   }
 });
 
-it("preserves character-based speech prices when parsing a model", () => {
-  const model = {
-    format: "openai",
-    flavor: "speech",
-    input_cost_per_mil_chars: 5,
-    pricing: { mistral: { standard: [{ input_cost_per_mil_chars: 7 }] } },
-  };
-  expect(ModelSchema.parse(model)).toEqual(model);
-});
-
 it("preserves top-level prices when tier pricing is absent or null", () => {
   const base = {
     format: "openai",

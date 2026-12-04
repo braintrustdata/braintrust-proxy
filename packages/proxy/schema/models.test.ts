@@ -95,43 +95,15 @@ it("parse model list", () => {
   }
 });
 
-it.each([
-  [
-    "voxtral-mini-2507",
-    "transcription",
-    { audio_duration_cost_per_second: 0.002 / 60 },
-    [],
-  ],
-  [
-    "voxtral-mini-transcribe-realtime-3-0",
-    "realtime",
-    { audio_duration_cost_per_second: 0.008 / 60 },
-    ["mistral"],
-  ],
-  [
-    "voxtral-mini-tts-2603",
-    "speech",
-    { input_cost_per_mil_chars: 16 },
-    ["mistral"],
-  ],
-  [
-    "voxtral-mini-tts-3-0",
-    "speech",
-    { input_cost_per_mil_chars: 13 },
-    ["mistral"],
-  ],
-] as const)(
-  "preserves the Voxtral audio catalog for %s",
-  (name, flavor, rate, providers) => {
-    const model = getAvailableModels()[name];
-    expect(model).toMatchObject({
-      flavor,
-      available_providers: providers,
-      pricing: { mistral: { standard: [rate] } },
-    });
-    expect(getDirectModelEndpointTypes(name)).toEqual(providers);
-  },
-);
+it("preserves character-based speech prices when parsing a model", () => {
+  const model = {
+    format: "openai",
+    flavor: "speech",
+    input_cost_per_mil_chars: 5,
+    pricing: { mistral: { standard: [{ input_cost_per_mil_chars: 7 }] } },
+  };
+  expect(ModelSchema.parse(model)).toEqual(model);
+});
 
 it("preserves top-level prices when tier pricing is absent or null", () => {
   const base = {

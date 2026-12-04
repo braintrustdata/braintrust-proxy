@@ -1134,6 +1134,17 @@ describe("isModelExcludedFromSync", () => {
     // provider uses the Bedrock runtime, so it is not invocable and must not be
     // auto-added by the daily bot.
     expect(isModelExcludedFromSync("anthropic.claude-mythos-5")).toBe(true);
+    for (const scope of ["us", "eu", "apac", "global", "au", "jp"]) {
+      expect(
+        isModelExcludedFromSync(`${scope}.anthropic.claude-mythos-5`),
+      ).toBe(true);
+    }
+    expect(isModelExcludedFromSync("global.anthropic.claude-mythos-5-1")).toBe(
+      false,
+    );
+    expect(isModelExcludedFromSync("global.anthropic.claude-mythos-5-2")).toBe(
+      false,
+    );
   });
 });
 

@@ -321,6 +321,15 @@ describe("getModelEndpointTypes", () => {
 });
 
 describe("getDirectModelEndpointTypes", () => {
+  it("does not route Mantle-only Claude Mythos 5 through Bedrock Runtime", () => {
+    expect(getDirectModelEndpointTypes("claude-mythos-5")).toEqual([
+      "anthropic",
+    ]);
+    expect(
+      getDirectModelEndpointTypes("global.anthropic.claude-mythos-5"),
+    ).toEqual([]);
+  });
+
   it("keeps direct Muse IDs on Meta and leaves the OpenRouter slug separate", () => {
     expect(getDirectModelEndpointTypes("muse-wonder-1.0")).toEqual(["meta"]);
     expect(getDirectModelEndpointTypes("meta/muse-wonder")).toEqual([

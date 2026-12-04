@@ -17,8 +17,11 @@ import { translateParams } from "./translate";
 it("keeps catalog provider metadata and direct endpoint mappings in sync", () => {
   for (const [name, model] of Object.entries(getAvailableModels())) {
     if (!model.providers) continue;
+    const metadata = Object.values(model.providers);
+    const allRetired =
+      metadata.length > 0 && metadata.every((provider) => provider.retired);
     expect(getDirectModelEndpointTypes(name), name).toEqual(
-      model.available_providers,
+      allRetired ? [] : model.available_providers,
     );
   }
 });

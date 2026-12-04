@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { AvailableEndpointTypes } from "../schema";
 import { type StoredModelSpec as ModelSpec } from "../schema/models";
 import modelList from "../schema/model_list.json";
 import {
@@ -2218,8 +2219,14 @@ describe("provider metadata sync", () => {
     ).toBe(scheduled);
   });
 
-  it("creates a map only when matched data covers every current provider without raising a limit", () => {
-    const id = "o4-mini-2025-04-16";
+  it("creates a map only when matched data covers every current provider without raising a limit", ({
+    onTestFinished,
+  }) => {
+    const id = "test-model-with-openai-and-azure";
+    AvailableEndpointTypes[id] = ["openai", "azure"];
+    onTestFinished(() => {
+      delete AvailableEndpointTypes[id];
+    });
     const legacy: ModelSpec = {
       format: "openai",
       flavor: "chat",

@@ -1,5 +1,5 @@
-import { describe, expect } from "vitest";
-import { callProxyV1, it } from "../../utils/tests";
+import { describe, expect, test } from "vitest";
+import { callProxyV1, createCapturingFetch, it } from "../../utils/tests";
 import {
   OpenAIChatCompletion,
   OpenAIChatCompletionChunk,
@@ -2241,336 +2241,124 @@ describe("fromOpenAPIToJSONSchema", () => {
 });
 
 describe("file content part handling", () => {
-  it("should handle file content parts with PDF data", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
+  test.each([
+    {
+      name: "file content parts with PDF data",
+      text: "What's in this document?",
+      fileData: PDF_DATA_URL,
+      filename: "test.pdf",
+      mimeType: "application/pdf",
+    },
+    {
+      name: "file content parts with image data",
+      text: "Describe this image.",
+      fileData: IMAGE_DATA_URL,
+      filename: "test.png",
+      mimeType: "image/png",
+    },
+    {
+      name: "mixed content with file and image_url parts",
+      text: "Compare these two images.",
+      imageUrl: IMAGE_DATA_URL,
+      fileData: IMAGE_DATA_URL,
+      filename: "test.png",
+      mimeType: "image/png",
+    },
+    {
+      name: "file content parts with audio data",
+      text: "What's in this audio file?",
+      fileData: AUDIO_DATA_URL,
+      filename: "test.wav",
+      mimeType: "audio/wav",
+    },
+    {
+      name: "file content parts with video data",
+      text: "What's in this video file?",
+      fileData: VIDEO_DATA_URL,
+      filename: "test.mp4",
+      mimeType: "video/mp4",
+    },
+    {
+      name: "file content parts with plain text data",
+      text: "What's in this text file?",
+      fileData: TEXT_DATA_URL,
+      filename: "test.txt",
+      mimeType: "text/plain",
+    },
+    {
+      name: "file content parts with markdown data",
+      text: "What's in this markdown file?",
+      fileData: MD_DATA_URL,
+      filename: "test.md",
+      mimeType: "text/markdown",
+    },
+    {
+      name: "file content parts with muppets CSV data",
+      text: "List the first 3 muppet names from this CSV file",
+      fileData: CSV_DATA_URL,
+      filename: "muppets.csv",
+      mimeType: "text/csv",
+    },
+  ])(
+    "should handle $name",
+    async ({ text, imageUrl, fileData, filename, mimeType }) => {
+      const { fetch, requests } = createCapturingFetch({ captureOnly: true });
+      await callProxyV1<
+        OpenAIChatCompletionCreateParams,
+        OpenAIChatCompletionChunk
+      >({
+        body: {
+          model: "gemini-2.5-flash",
+          messages: [
+            {
+              role: "user",
+              content: [
+                { type: "text", text },
+                ...(imageUrl
+                  ? [
+                      {
+                        type: "image_url" as const,
+                        image_url: { url: imageUrl },
+                      },
+                    ]
+                  : []),
+                { type: "file", file: { file_data: fileData, filename } },
+              ],
+            },
+          ],
+          stream: false,
+        },
+        fetch,
+        getApiSecrets: async () => [
+          { type: "google", name: "google", secret: "test-token" },
+        ],
+      });
+
+      expect(requests).toHaveLength(1);
+      expect(requests[0].url).toContain(
+        "/models/gemini-2.5-flash:generateContent",
+      );
+      expect(requests[0].body).toMatchObject({
+        contents: [
           {
             role: "user",
-            content: [
-              {
-                type: "text",
-                text: "What's in this document?",
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: PDF_DATA_URL,
-                  filename: "test.pdf",
-                },
-              },
+            parts: [
+              { text },
+              ...(imageUrl
+                ? [
+                    {
+                      inlineData: {
+                        mimeType: "image/png",
+                        data: imageUrl.split(",")[1],
+                      },
+                    },
+                  ]
+                : []),
+              { inlineData: { mimeType, data: fileData.split(",")[1] } },
             ],
           },
         ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-    expect(typeof response.choices[0].message.content).toBe("string");
-  });
-
-  it("should handle file content parts with image data", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "Describe this image.",
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: IMAGE_DATA_URL,
-                  filename: "test.png",
-                },
-              },
-            ],
-          },
-        ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-    expect(typeof response.choices[0].message.content).toBe("string");
-  });
-
-  it("should handle mixed content with file and image_url parts", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "Compare these two images.",
-              },
-              {
-                type: "image_url",
-                image_url: {
-                  url: IMAGE_DATA_URL,
-                },
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: IMAGE_DATA_URL,
-                  filename: "test.png",
-                },
-              },
-            ],
-          },
-        ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-  });
-
-  it("should handle file content parts with audio data", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "What's in this audio file?",
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: AUDIO_DATA_URL,
-                  filename: "test.wav",
-                },
-              },
-            ],
-          },
-        ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-    expect(typeof response.choices[0].message.content).toBe("string");
-  });
-
-  it("should handle file content parts with video data", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "What's in this video file?",
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: VIDEO_DATA_URL,
-                  filename: "test.mp4",
-                },
-              },
-            ],
-          },
-        ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-    expect(typeof response.choices[0].message.content).toBe("string");
-  });
-
-  it("should handle file content parts with plain text data", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "What's in this text file?",
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: TEXT_DATA_URL,
-                  filename: "test.txt",
-                },
-              },
-            ],
-          },
-        ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-    expect(typeof response.choices[0].message.content).toBe("string");
-  });
-
-  it("should handle file content parts with markdown data", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "What's in this markdown file?",
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: MD_DATA_URL,
-                  filename: "test.md",
-                },
-              },
-            ],
-          },
-        ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-    expect(typeof response.choices[0].message.content).toBe("string");
-  });
-
-  it("should handle file content parts with muppets CSV data", async () => {
-    const { json } = await callProxyV1<
-      OpenAIChatCompletionCreateParams,
-      OpenAIChatCompletionChunk
-    >({
-      body: {
-        model: "gemini-2.5-flash",
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "List the first 3 muppet names from this CSV file",
-              },
-              {
-                type: "file",
-                file: {
-                  file_data: CSV_DATA_URL,
-                  filename: "muppets.csv",
-                },
-              },
-            ],
-          },
-        ],
-        stream: false,
-      },
-    });
-
-    const response = json();
-    expect(response).toBeTruthy();
-    expect(response.error).not.toBeDefined();
-    expect(response.choices).toBeDefined();
-    expect(Array.isArray(response.choices)).toBe(true);
-    expect(response.choices.length).toBeGreaterThan(0);
-    expect(response.choices[0].message).toBeDefined();
-    expect(response.choices[0].message.role).toBe("assistant");
-    expect(response.choices[0].message.content).toBeTruthy();
-    expect(typeof response.choices[0].message.content).toBe("string");
-  });
+      });
+    },
+  );
 });

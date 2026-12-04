@@ -16487,7 +16487,7 @@
           },
           {
             "input_cost_per_mil_tokens": 4.4,
-            "output_cost_per_mil_tokens": 22.0,
+            "output_cost_per_mil_tokens": 22,
             "input_cache_read_cost_per_mil_tokens": 0.22,
             "supported_regions": [
               "us",
@@ -16599,7 +16599,7 @@
           },
           {
             "input_cost_per_mil_tokens": 4.4,
-            "output_cost_per_mil_tokens": 22.0,
+            "output_cost_per_mil_tokens": 22,
             "input_cache_read_cost_per_mil_tokens": 0.22,
             "supported_regions": [
               "us",
@@ -17984,6 +17984,8 @@
     "displayName": "Gemini 2.5 Flash",
     "reasoning": true,
     "reasoning_budget": true,
+    "deprecation_date": "2026-04-02",
+    "retirement_date": "2026-10-20",
     "max_input_tokens": 1048576,
     "max_output_tokens": 65535,
     "retired": true,
@@ -18065,6 +18067,8 @@
     "displayName": "Gemini 2.5 Flash-Lite",
     "reasoning": true,
     "reasoning_budget": true,
+    "deprecation_date": "2026-04-02",
+    "retirement_date": "2026-10-20",
     "max_input_tokens": 1048576,
     "max_output_tokens": 65535,
     "retired": true,
@@ -18147,6 +18151,8 @@
     "displayName": "Gemini 2.5 Pro",
     "reasoning": true,
     "reasoning_budget": true,
+    "deprecation_date": "2026-04-02",
+    "retirement_date": "2026-10-20",
     "max_input_tokens": 1048576,
     "max_output_tokens": 65535,
     "retired": true,
@@ -34425,7 +34431,7 @@
           },
           {
             "input_cost_per_mil_tokens": 4.4,
-            "output_cost_per_mil_tokens": 22.0,
+            "output_cost_per_mil_tokens": 22,
             "input_cache_read_cost_per_mil_tokens": 0.22,
             "supported_regions": [
               "us",
@@ -34676,7 +34682,7 @@
           },
           {
             "input_cost_per_mil_tokens": 4.4,
-            "output_cost_per_mil_tokens": 22.0,
+            "output_cost_per_mil_tokens": 22,
             "input_cache_read_cost_per_mil_tokens": 0.22,
             "supported_regions": [
               "us",
@@ -37173,6 +37179,7 @@
       "google": {},
       "openrouter": {},
       "vertex": {
+        "deprecation_date": "2026-04-02",
         "retirement_date": "2026-10-20",
         "retired": true
       }

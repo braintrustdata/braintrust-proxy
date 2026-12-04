@@ -705,6 +705,24 @@ export const AvailableEndpointTypes = {
     ).toEqual(["vertex"]);
   });
 
+  it("keeps bedrock-mantle-only variants out of the Claude Mythos 5 fallbacks", () => {
+    const bedrockModel: ModelSpec = {
+      format: "anthropic",
+      flavor: "chat",
+      available_providers: ["bedrock"],
+    };
+    const models = applyEquivalentModels({
+      "claude-mythos-5": {
+        format: "anthropic",
+        flavor: "chat",
+        available_providers: ["anthropic"],
+      },
+      "anthropic.claude-mythos-5": bedrockModel,
+      "global.anthropic.claude-mythos-5": bedrockModel,
+    });
+    expect(models["claude-mythos-5"].fallback_models).toBeUndefined();
+  });
+
   it.each([
     "claude-sonnet-4-6",
     "anthropic.claude-sonnet-4-6",
@@ -1079,6 +1097,7 @@ describe("isModelExcludedFromSync", () => {
   });
 
   it("does not exclude real model ids", () => {
+    expect(isModelExcludedFromSync("claude-mythos-5")).toBe(false);
     expect(isModelExcludedFromSync("claude-opus-4-7")).toBe(false);
     expect(isModelExcludedFromSync("gpt-5")).toBe(false);
     expect(isModelExcludedFromSync("")).toBe(false);
@@ -1115,6 +1134,17 @@ describe("isModelExcludedFromSync", () => {
     // provider uses the Bedrock runtime, so it is not invocable and must not be
     // auto-added by the daily bot.
     expect(isModelExcludedFromSync("anthropic.claude-mythos-5")).toBe(true);
+    for (const scope of ["us", "eu", "apac", "global", "au", "jp"]) {
+      expect(
+        isModelExcludedFromSync(`${scope}.anthropic.claude-mythos-5`),
+      ).toBe(true);
+    }
+    expect(isModelExcludedFromSync("global.anthropic.claude-mythos-5-1")).toBe(
+      false,
+    );
+    expect(isModelExcludedFromSync("global.anthropic.claude-mythos-5-2")).toBe(
+      false,
+    );
   });
 });
 

@@ -182,6 +182,16 @@ export function isFieldManuallyPreserved(
   return SYNC_PRESERVED_FIELDS[modelName]?.includes(field) ?? false;
 }
 
+const ANTHROPIC_BEDROCK_SCOPES = new Set([
+  "us",
+  "eu",
+  "apac",
+  "global",
+  "au",
+  "jp",
+]);
+const BEDROCK_MANTLE_ONLY_ANTHROPIC_MODEL = "claude-mythos-5";
+
 // Model ids that must NEVER be auto-added by the LiteLLM sync, even though the
 // remote source lists them. These are entries the source carries but that are
 // not real, invocable models at the provider, so `add-models` re-introduces
@@ -272,7 +282,11 @@ const MANUAL_SYNC_EXCLUDED_MODELS: ReadonlyArray<string> = [
   // model-card-anthropic-claude-mythos-5.html). Our `bedrock` provider uses the
   // Bedrock runtime (InvokeModel/Converse), so this id is not invocable via the
   // gateway and must not be auto-added until Mantle routing exists.
-  "anthropic.claude-mythos-5",
+  `anthropic.${BEDROCK_MANTLE_ONLY_ANTHROPIC_MODEL}`,
+  ...Array.from(
+    ANTHROPIC_BEDROCK_SCOPES,
+    (scope) => `${scope}.anthropic.${BEDROCK_MANTLE_ONLY_ANTHROPIC_MODEL}`,
+  ),
 ];
 
 // The full exclusion set: manual quirks above + the provider-confirmed
@@ -1602,14 +1616,6 @@ export function getUpdatedAvailableProviders(
   return mergedProviders;
 }
 
-const ANTHROPIC_BEDROCK_SCOPES = new Set([
-  "us",
-  "eu",
-  "apac",
-  "global",
-  "au",
-  "jp",
-]);
 const MISTRAL_VERTEX_EQUIVALENT_MODELS = new Set([
   "codestral-2501",
   "mistral-large-2411",
@@ -1663,8 +1669,10 @@ function equivalentModelCandidate(
   }
 
   if (modelName.startsWith("anthropic.")) {
+    const canonicalName = modelName.substring("anthropic.".length);
+    if (canonicalName === BEDROCK_MANTLE_ONLY_ANTHROPIC_MODEL) return;
     return {
-      canonicalName: modelName.substring("anthropic.".length),
+      canonicalName,
       managed: true,
     };
   }
@@ -1675,8 +1683,10 @@ function equivalentModelCandidate(
     ANTHROPIC_BEDROCK_SCOPES.has(parts[0]) &&
     parts[1] === "anthropic"
   ) {
+    const canonicalName = parts.slice(2).join(".");
+    if (canonicalName === BEDROCK_MANTLE_ONLY_ANTHROPIC_MODEL) return;
     return {
-      canonicalName: parts.slice(2).join("."),
+      canonicalName,
       managed: true,
     };
   }

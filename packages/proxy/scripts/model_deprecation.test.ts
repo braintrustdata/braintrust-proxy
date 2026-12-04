@@ -848,8 +848,14 @@ This retirement includes \`claude-past\`.
 `;
     expect(parseAnthropicRetirements(markdown)).toEqual({
       scheduled: new Map([
-        ["claude-example-20251101", "2027-01-22"],
-        ["claude-example", "2027-01-22"],
+        [
+          "claude-example-20251101",
+          { deprecation_date: "2026-11-23", retirement_date: "2027-01-22" },
+        ],
+        [
+          "claude-example",
+          { deprecation_date: "2026-11-23", retirement_date: "2027-01-22" },
+        ],
       ]),
       retired: new Map(
         ["claude-past-20241001", "claude-past"].map((model) => [

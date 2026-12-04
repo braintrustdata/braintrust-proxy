@@ -22704,6 +22704,7 @@
     },
     "providers": {
       "anthropic": {
+        "deprecation_date": "2026-11-23",
         "retirement_date": "2027-01-22",
         "max_input_tokens": 200000,
         "max_output_tokens": 64000
@@ -22712,7 +22713,7 @@
     "displayName": "Claude Opus 4.5",
     "reasoning": true,
     "reasoning_budget": true,
-    "deprecation_date": "2026-11-24",
+    "deprecation_date": "2026-11-23",
     "retirement_date": "2027-01-22",
     "max_input_tokens": 200000,
     "max_output_tokens": 64000,
@@ -22747,6 +22748,7 @@
     },
     "providers": {
       "anthropic": {
+        "deprecation_date": "2026-11-23",
         "retirement_date": "2027-01-22",
         "max_input_tokens": 200000,
         "max_output_tokens": 64000
@@ -22755,7 +22757,7 @@
     "displayName": "Claude Opus 4.5 (2025-11-01)",
     "reasoning": true,
     "reasoning_budget": true,
-    "deprecation_date": "2026-11-24",
+    "deprecation_date": "2026-11-23",
     "retirement_date": "2027-01-22",
     "parent": "claude-opus-4-5",
     "max_input_tokens": 200000,

@@ -9,7 +9,10 @@ import type {
   RetirementUpdate,
   ReviewNote,
 } from "./reconcile_provider_models";
-import { parseIndexEndpointTypes } from "./reconcile_provider_models";
+import {
+  isSoleProvider,
+  parseIndexEndpointTypes,
+} from "./reconcile_provider_models";
 import {
   retiredModelFields,
   summarizeModelProviders,
@@ -76,25 +79,39 @@ export function addToDeprecatedIds(
   return Array.from(new Set([...current, ...models])).sort();
 }
 
-// Set retirement_date from provider-published dates. The canonicalizer puts the
-// key in its standard position afterwards.
+// Apply provider-published lifecycle dates; the canonicalizer orders the fields.
 export function applyRetirements(
   catalog: Catalog,
   retirements: RetirementUpdate[],
+  indexMap = new Map<string, string[]>(),
 ): string[] {
   const applied: string[] = [];
   for (const r of retirements) {
     const spec = catalog[r.model];
     if (!spec) continue;
+    const deprecationDate = r.deprecation_date;
+    const applyModelDeprecation =
+      deprecationDate !== undefined &&
+      isSoleProvider(r.model, spec, indexMap, r.provider) &&
+      spec.deprecation_date !== deprecationDate;
     if (spec.providers) {
       const provider =
         spec.providers[r.provider as keyof typeof spec.providers];
-      if (!provider || provider.retirement_date === r.retirement_date) continue;
+      if (
+        !provider ||
+        (provider.retirement_date === r.retirement_date &&
+          (!deprecationDate || provider.deprecation_date === deprecationDate) &&
+          !applyModelDeprecation)
+      ) {
+        continue;
+      }
       const existingRetirementDate =
         spec.retirement_date === provider.retirement_date
           ? undefined
           : spec.retirement_date;
       provider.retirement_date = r.retirement_date;
+      if (deprecationDate) provider.deprecation_date = deprecationDate;
+      clearInvalidDeprecationDate(provider);
       const summary = summarizeModelProviders(
         spec.providers,
         spec.available_providers,
@@ -106,9 +123,12 @@ export function applyRetirements(
         Object.assign(spec, { ...summary, retired: spec.retired });
       }
     } else {
-      if (spec.retirement_date === r.retirement_date) continue;
+      if (spec.retirement_date === r.retirement_date && !applyModelDeprecation)
+        continue;
       spec.retirement_date = r.retirement_date;
     }
+    if (applyModelDeprecation) spec.deprecation_date = deprecationDate;
+    clearInvalidDeprecationDate(spec);
     applied.push(r.model);
   }
   return applied;
@@ -189,8 +209,9 @@ export function planRetirements(
 }
 
 // Mark verified removal without turning the audit observation into a date.
-export function markRetired(spec: ModelSpec): void {
-  spec.retired = true;
+function clearInvalidDeprecationDate(
+  spec: Pick<ModelSpec, "deprecation_date" | "retirement_date">,
+): void {
   if (
     spec.retirement_date &&
     spec.deprecation_date &&
@@ -198,6 +219,11 @@ export function markRetired(spec: ModelSpec): void {
   ) {
     delete spec.deprecation_date;
   }
+}
+
+export function markRetired(spec: ModelSpec): void {
+  spec.retired = true;
+  clearInvalidDeprecationDate(spec);
 }
 
 export type ApplyResult = {
@@ -226,10 +252,7 @@ export function applyDeprecations(
     deadByModel.set(d.model, byProvider);
   }
   const publishedDates = new Map(
-    retirements.map((r) => [
-      JSON.stringify([r.model, r.provider]),
-      r.retirement_date,
-    ]),
+    retirements.map((r) => [JSON.stringify([r.model, r.provider]), r]),
   );
 
   const retiredModels: string[] = [];
@@ -262,13 +285,15 @@ export function applyDeprecations(
     const remaining = effective.filter((p) => !dropped.includes(p));
     const lifecycleFields = (provider: string) => {
       const evidence = dead.get(provider)?.lifecycle;
-      const date =
-        evidence?.retirement_date ??
-        publishedDates.get(JSON.stringify([model, provider]));
+      const published = publishedDates.get(JSON.stringify([model, provider]));
+      const date = evidence?.retirement_date ?? published?.retirement_date;
+      const deprecationDate =
+        evidence?.deprecation_date ?? published?.deprecation_date;
       return {
-        ...(evidence?.deprecation_date && {
-          deprecation_date: evidence.deprecation_date,
-        }),
+        ...(deprecationDate &&
+          (!date || deprecationDate <= date) && {
+            deprecation_date: deprecationDate,
+          }),
         ...(date && { retirement_date: date }),
       };
     };
@@ -414,7 +439,11 @@ async function main(): Promise<void> {
   );
 
   const now = new Date();
-  const retired = applyRetirements(catalog, report.retirements ?? []);
+  const retired = applyRetirements(
+    catalog,
+    report.retirements ?? [],
+    parseIndexEndpointTypes(indexContent),
+  );
   const retirementNotes = retirementReviewNotes(
     catalog,
     planRetirements(catalog, indexContent, report.deprecations),

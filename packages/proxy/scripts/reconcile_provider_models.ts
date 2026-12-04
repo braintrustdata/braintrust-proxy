@@ -30,6 +30,7 @@ const LOCAL_MODEL_LIST_PATH = path.resolve(
 type ModelSpec = {
   available_providers?: string[];
   providers?: StoredModelSpec["providers"];
+  deprecation_date?: string | null;
   retired?: boolean | null;
   retirement_date?: string | null;
 };
@@ -52,6 +53,7 @@ export type Deprecation = {
 export type RetirementUpdate = {
   model: string;
   provider: string;
+  deprecation_date?: string;
   retirement_date: string;
   previous_retirement_date: string | null;
   source: string;
@@ -100,9 +102,13 @@ const ANTHROPIC_LIFECYCLE_URL =
 const XAI_LIFECYCLE_URL = "https://docs.x.ai/developers/release-notes.md";
 
 type PublicNotice = Omit<NonNullable<Deprecation["lifecycle"]>, "source">;
+type ScheduledNotice = Pick<
+  RetirementUpdate,
+  "deprecation_date" | "retirement_date"
+>;
 type PublicLifecycle = {
   retired: Map<string, PublicNotice>;
-  scheduled?: Map<string, string>;
+  scheduled?: Map<string, ScheduledNotice>;
 };
 
 function noticeDate(value: string): string | undefined {
@@ -134,7 +140,12 @@ export function parseAnthropicRetirements(markdown: string): PublicLifecycle {
     if (!retired && !retirement_date) continue;
     notices.set(row[1], {
       retired,
-      notice: { deprecation_date: noticeDate(row[3]), retirement_date },
+      notice: {
+        deprecation_date: retired
+          ? noticeDate(row[3])
+          : scheduledAnthropicDate(row[3]),
+        retirement_date,
+      },
     });
   }
   for (const section of markdown.split(/^#{1,6} /m)) {
@@ -150,12 +161,13 @@ export function parseAnthropicRetirements(markdown: string): PublicLifecycle {
     }
   }
   const retired = new Map<string, PublicNotice>();
-  const scheduled = new Map<string, string>();
+  const scheduled = new Map<string, ScheduledNotice>();
   for (const [model, entry] of notices) {
     if (entry.retired) {
       retired.set(model, entry.notice);
     } else if (entry.notice.retirement_date) {
-      scheduled.set(model, entry.notice.retirement_date);
+      const { deprecation_date, retirement_date } = entry.notice;
+      scheduled.set(model, { deprecation_date, retirement_date });
     }
   }
   return { retired, scheduled };
@@ -191,7 +203,7 @@ const PUBLIC_LIFECYCLE_SOURCES = new Map<
 
 async function fetchPublicLifecycle(provider: string): Promise<{
   retired: Map<string, NonNullable<Deprecation["lifecycle"]>>;
-  scheduled?: Map<string, string>;
+  scheduled?: Map<string, ScheduledNotice>;
 }> {
   const source = PUBLIC_LIFECYCLE_SOURCES.get(provider);
   if (!source) return { retired: new Map() };
@@ -274,6 +286,19 @@ export function effectiveProviders(
   );
 }
 
+export function isSoleProvider(
+  model: string,
+  spec: ModelSpec,
+  indexMap: Map<string, string[]>,
+  provider: string,
+): boolean {
+  const providers = new Set([
+    ...effectiveProviders(model, spec, indexMap),
+    ...Object.keys(spec.providers ?? {}),
+  ]);
+  return providers.size === 1 && providers.has(provider);
+}
+
 function catalogModelsByProvider(
   catalog: Catalog,
   indexMap: Map<string, string[]>,
@@ -335,27 +360,41 @@ export function retirementUpdatesFromDates(args: {
   models: string[];
   catalog: Catalog;
   indexMap: Map<string, string[]>;
-  dates: Map<string, string>;
+  dates: ReadonlyMap<string, string | ScheduledNotice>;
 }): RetirementUpdate[] {
   const updates: RetirementUpdate[] = [];
   for (const model of args.models) {
-    const date = args.dates.get(model);
-    if (!date) continue;
+    const notice = args.dates.get(model);
+    if (!notice) continue;
+    const date = typeof notice === "string" ? notice : notice.retirement_date;
+    const announced =
+      typeof notice === "string" ? undefined : notice.deprecation_date;
+    const deprecationDate =
+      announced && announced <= date ? announced : undefined;
     const spec = args.catalog[model];
-    const provider = spec?.providers?.[args.provider as ModelEndpointType];
-    if (spec?.providers) {
+    if (!spec) continue;
+    const soleProvider = isSoleProvider(
+      model,
+      spec,
+      args.indexMap,
+      args.provider,
+    );
+    const provider = spec.providers?.[args.provider as ModelEndpointType];
+    if (spec.providers) {
       if (!provider) continue;
-    } else {
-      const providers = effectiveProviders(model, spec, args.indexMap);
-      if (providers.length !== 1 || providers[0] !== args.provider) continue;
-    }
-    const previousDate = spec?.providers
+    } else if (!soleProvider) continue;
+    const previousDate = spec.providers
       ? provider?.retirement_date
-      : spec?.retirement_date;
-    if (previousDate === date) continue;
+      : spec.retirement_date;
+    const announcementChanged =
+      deprecationDate &&
+      ((provider && provider.deprecation_date !== deprecationDate) ||
+        (soleProvider && spec.deprecation_date !== deprecationDate));
+    if (previousDate === date && !announcementChanged) continue;
     updates.push({
       model,
       provider: args.provider,
+      ...(deprecationDate && { deprecation_date: deprecationDate }),
       retirement_date: date,
       previous_retirement_date: previousDate ?? null,
       source: RETIREMENT_SOURCES[args.provider] ?? args.provider,
@@ -405,18 +444,24 @@ async function auditProvider(
 }> {
   const publicLifecycle =
     provider === "anthropic" ? await fetchPublicLifecycle(provider) : null;
-  let publishedDates = publicLifecycle?.scheduled ?? new Map<string, string>();
+  const scheduled = publicLifecycle?.scheduled;
+  let publishedDates = new Map(
+    [...(scheduled ?? [])].map(([model, notice]) => [
+      model,
+      notice.retirement_date,
+    ]),
+  );
   const lifecycle: {
     retirements: RetirementUpdate[];
     reviewNotes: ReviewNote[];
   } = {
-    retirements: publishedDates.size
+    retirements: scheduled?.size
       ? retirementUpdatesFromDates({
           provider,
           models,
           catalog,
           indexMap,
-          dates: publishedDates,
+          dates: scheduled,
         })
       : [],
     reviewNotes: [],

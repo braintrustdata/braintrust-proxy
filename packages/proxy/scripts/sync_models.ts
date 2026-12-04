@@ -1893,23 +1893,21 @@ function normalizeModelProviders(
     };
   }
   if (!model.providers) return model;
+  const providers = model.providers;
   const summary = summarizeModelProviders(
-    model.providers,
-    model.available_providers ?? [],
+    providers,
+    [
+      ...(model.available_providers ?? []),
+      ...indexedProviders.filter(
+        (provider) =>
+          !Object.prototype.hasOwnProperty.call(providers, provider),
+      ),
+    ],
     model.retirement_date,
   );
   return {
     ...model,
     ...summary,
-    available_providers: [
-      ...new Set([
-        ...summary.available_providers,
-        ...[...(model.available_providers ?? []), ...indexedProviders].filter(
-          (provider) =>
-            !Object.prototype.hasOwnProperty.call(model.providers, provider),
-        ),
-      ]),
-    ],
     retired: model.retired == null ? undefined : false,
   };
 }

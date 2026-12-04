@@ -33849,7 +33849,6 @@
     "reasoning": true,
     "reasoning_budget": true,
     "deprecation_date": "2026-10-08",
-    "retirement_date": "2027-01-28",
     "fallback_models": [
       "publishers/google/models/gemini-3.7-flash"
     ],
@@ -35389,7 +35388,6 @@
     "displayName": "Gemini 3.6 Flash",
     "reasoning": true,
     "reasoning_budget": true,
-    "retirement_date": "2027-01-28",
     "fallback_models": [
       "publishers/google/models/gemini-3.6-flash"
     ],

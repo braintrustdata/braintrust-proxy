@@ -10102,6 +10102,7 @@
   "fireworks_ai/kimi-latest": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Kimi Latest",
     "available_providers": [
       "fireworks"
     ]
@@ -10109,6 +10110,7 @@
   "fireworks_ai/minimax-latest": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "MiniMax Latest",
     "available_providers": [
       "fireworks"
     ]
@@ -10126,6 +10128,7 @@
         "max_output_tokens": 1048576
       }
     },
+    "displayName": "MiniMax M3.1 Flash",
     "reasoning": true,
     "fallback_models": [
       "minimax/minimax-m3.1-flash"
@@ -10149,6 +10152,7 @@
         "max_output_tokens": 393216
       }
     },
+    "displayName": "DeepSeek V4.1 Flash (1017, US)",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 393216,
@@ -10690,6 +10694,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.56,
     "output_cost_per_mil_tokens": 1.68,
+    "displayName": "DeepSeek V3.1",
     "reasoning": true,
     "retirement_date": "2026-05-14",
     "max_input_tokens": 128000,
@@ -10709,6 +10714,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "DeepSeek V3.1 Terminus",
     "reasoning": true,
     "max_input_tokens": 128000,
     "max_output_tokens": 8192,
@@ -10763,6 +10769,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "DeepSeek V2.5",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -10780,6 +10787,7 @@
         "max_output_tokens": 163840
       }
     },
+    "displayName": "DeepSeek V2 Lite Chat",
     "max_input_tokens": 163840,
     "max_output_tokens": 163840,
     "available_providers": [
@@ -10797,6 +10805,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "DeepSeek Coder 33B Instruct",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -10814,6 +10823,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "DeepSeek Coder 7B Base v1.5",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -10831,6 +10841,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "DeepSeek Coder 7B Instruct v1.5",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -10848,6 +10859,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "DeepSeek Coder 7B Base",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -10865,6 +10877,7 @@
         "max_output_tokens": 65536
       }
     },
+    "displayName": "DeepSeek Coder V2 Instruct",
     "max_input_tokens": 65536,
     "max_output_tokens": 65536,
     "available_providers": [
@@ -10882,6 +10895,7 @@
         "max_output_tokens": 163840
       }
     },
+    "displayName": "DeepSeek Coder V2 Lite Base",
     "max_input_tokens": 163840,
     "max_output_tokens": 163840,
     "available_providers": [
@@ -10899,6 +10913,7 @@
         "max_output_tokens": 163840
       }
     },
+    "displayName": "DeepSeek Coder V2 Lite Instruct",
     "max_input_tokens": 163840,
     "max_output_tokens": 163840,
     "available_providers": [
@@ -10916,6 +10931,7 @@
         "max_output_tokens": 163840
       }
     },
+    "displayName": "DeepSeek Prover V2",
     "max_input_tokens": 163840,
     "max_output_tokens": 163840,
     "available_providers": [
@@ -10933,6 +10949,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "DeepSeek R1 Distill Llama 70B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -10951,6 +10968,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "DeepSeek R1 Distill Qwen 32B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -10969,6 +10987,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "DeepSeek R1 Distill Qwen 14B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -10987,6 +11006,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "DeepSeek R1 Distill Llama 8B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -11005,6 +11025,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "DeepSeek R1 Distill Qwen 7B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -11023,6 +11044,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "DeepSeek R1 0528 Distill Qwen3 8B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -11041,6 +11063,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "DeepSeek R1 Distill Qwen 1.5B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -11059,6 +11082,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "DeepSeek Coder 1.3B Base",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -11218,6 +11242,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 VL 235B A22B Instruct",
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -11235,6 +11260,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 VL 235B A22B Thinking",
     "reasoning": true,
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
@@ -11271,6 +11297,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 235B A22B Thinking 2507",
     "reasoning": true,
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
@@ -11289,6 +11316,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Qwen3 Next 80B A3B Instruct",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -11306,6 +11334,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Qwen3 Next 80B A3B Thinking",
     "reasoning": true,
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -11324,6 +11353,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen3 32B",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -11342,6 +11372,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Qwen3 VL 32B Instruct",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -11377,6 +11408,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 Coder 30B A3B Instruct",
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -11388,6 +11420,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.6,
+    "displayName": "Qwen3 VL 30B A3B Instruct",
     "retirement_date": "2026-05-14",
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
@@ -11400,6 +11433,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.6,
+    "displayName": "Qwen3 VL 30B A3B Thinking",
     "reasoning": true,
     "retirement_date": "2026-05-14",
     "max_input_tokens": 262144,
@@ -11419,6 +11453,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 30B A3B Instruct 2507",
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -11436,6 +11471,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 30B A3B Thinking 2507",
     "reasoning": true,
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
@@ -11454,6 +11490,7 @@
         "max_output_tokens": 40960
       }
     },
+    "displayName": "Qwen3 14B",
     "max_input_tokens": 40960,
     "max_output_tokens": 40960,
     "available_providers": [
@@ -11465,6 +11502,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.2,
+    "displayName": "Qwen3 8B",
     "reasoning": true,
     "retirement_date": "2026-05-14",
     "max_input_tokens": 40960,
@@ -11519,6 +11557,7 @@
         "max_output_tokens": 40960
       }
     },
+    "displayName": "Qwen3 4B",
     "max_input_tokens": 40960,
     "max_output_tokens": 40960,
     "available_providers": [
@@ -11534,6 +11573,7 @@
         "max_output_tokens": 40960
       }
     },
+    "displayName": "Qwen3 Reranker 4B",
     "max_input_tokens": 40960,
     "max_output_tokens": 40960,
     "available_providers": [
@@ -11551,6 +11591,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 4B Instruct 2507",
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -11568,6 +11609,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "Qwen3 1.7B FP8 Draft",
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -11585,6 +11627,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen3 1.7B FP8 Draft 128K",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -11602,6 +11645,7 @@
         "max_output_tokens": 40960
       }
     },
+    "displayName": "Qwen3 1.7B FP8 Draft 40K",
     "max_input_tokens": 40960,
     "max_output_tokens": 40960,
     "available_providers": [
@@ -11619,6 +11663,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen3 1.7B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -11636,6 +11681,7 @@
         "max_output_tokens": 40960
       }
     },
+    "displayName": "Qwen3 0.6B",
     "max_input_tokens": 40960,
     "max_output_tokens": 40960,
     "available_providers": [
@@ -11651,6 +11697,7 @@
         "max_output_tokens": 40960
       }
     },
+    "displayName": "Qwen3 Reranker 0.6B",
     "max_input_tokens": 40960,
     "max_output_tokens": 40960,
     "available_providers": [
@@ -11668,6 +11715,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen2.5 72B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -11703,6 +11751,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Qwen2.5-Math 72B Instruct",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -11720,6 +11769,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Qwen2.5-VL 72B Instruct",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -11737,6 +11787,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen2.5-Coder 32B Instruct 128K",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -11754,6 +11805,7 @@
         "max_output_tokens": 65536
       }
     },
+    "displayName": "Qwen2.5-Coder 32B Instruct 64K",
     "max_input_tokens": 65536,
     "max_output_tokens": 65536,
     "available_providers": [
@@ -11771,6 +11823,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 32B Instruct 32K RoPE",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11788,6 +11841,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen2.5 32B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -11805,6 +11859,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5 32B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11822,6 +11877,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 32B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11857,6 +11913,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Qwen2.5-VL 32B Instruct",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -11874,6 +11931,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5 14B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11891,6 +11949,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen2.5 14B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -11908,6 +11967,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 14B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11925,6 +11985,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 14B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11942,6 +12003,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Qwen2.5 7B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -11959,6 +12021,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5 7B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11976,6 +12039,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 7B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -11993,6 +12057,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 7B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12010,6 +12075,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Qwen2.5-VL 7B Instruct",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -12027,6 +12093,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 3B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12044,6 +12111,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 3B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12061,6 +12129,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Qwen2.5-VL 3B Instruct",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -12078,6 +12147,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5 1.5B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12095,6 +12165,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 1.5B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12112,6 +12183,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 1.5B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12129,6 +12201,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5 0.5B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12146,6 +12219,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 0.5B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12163,6 +12237,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2.5-Coder 0.5B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12180,6 +12255,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2 72B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12215,6 +12291,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2 7B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12232,6 +12309,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2-VL 7B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12249,6 +12327,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen2-VL 2B Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12266,6 +12345,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Qwen1.5 72B Chat",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12470,6 +12550,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "GLM 4.5V",
     "reasoning": true,
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
@@ -12556,6 +12637,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Kimi K2 Instruct",
     "max_input_tokens": 131072,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -12592,6 +12674,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Kimi K2 Instruct 0905",
     "max_input_tokens": 262144,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -12706,6 +12789,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "MiniMax M1 80K",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -12723,6 +12807,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Llama 3 70B Instruct",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -12740,6 +12825,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Llama 3 70B Instruct (HF version)",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -12757,6 +12843,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Llama 3 8B",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -12774,6 +12861,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Llama 3 8B Instruct (HF version)",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -12842,6 +12930,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Llama 3.2 3B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -12877,6 +12966,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Llama 3.2 1B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -12948,6 +13038,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Llama 3.1 70B Instruct 1B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -12983,6 +13074,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Llama 3.1 Nemotron 70B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13018,6 +13110,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Llama 2 70B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13035,6 +13128,7 @@
         "max_output_tokens": 2048
       }
     },
+    "displayName": "Llama 2 70B Chat",
     "max_input_tokens": 2048,
     "max_output_tokens": 2048,
     "available_providers": [
@@ -13052,6 +13146,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Llama 2 13B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13069,6 +13164,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Llama 2 13B Chat",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13086,6 +13182,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Llama 2 7B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13103,6 +13200,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Llama 2 7B Chat",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13157,6 +13255,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Code Llama 70B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13174,6 +13273,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Code Llama 70B Instruct",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13191,6 +13291,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Code Llama 70B Python",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13208,6 +13309,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 34B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13225,6 +13327,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 34B Instruct",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13242,6 +13345,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 34B Python",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13259,6 +13363,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 13B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13276,6 +13381,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 13B Instruct",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13293,6 +13399,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 13B Python",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13310,6 +13417,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 7B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13327,6 +13435,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 7B Instruct",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13344,6 +13453,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Code Llama 7B Python",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -13361,6 +13471,7 @@
         "max_output_tokens": 65536
       }
     },
+    "displayName": "Mixtral MoE 8x22B",
     "max_input_tokens": 65536,
     "max_output_tokens": 65536,
     "available_providers": [
@@ -13396,6 +13507,7 @@
         "max_output_tokens": 65536
       }
     },
+    "displayName": "Mixtral MoE 8x22B Instruct (HF version)",
     "max_input_tokens": 65536,
     "max_output_tokens": 65536,
     "available_providers": [
@@ -13413,6 +13525,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mixtral 8x7B v0.1",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13448,6 +13561,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mixtral MoE 8x7B Instruct (HF version)",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13465,6 +13579,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mistral 7B Instruct v0.1",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13482,6 +13597,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mistral 7B Instruct v0.3",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13499,6 +13615,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mistral 7B Instruct v0.2",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13516,6 +13633,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mistral 7B v0.2",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13533,6 +13651,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mistral 7B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13550,6 +13669,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Gemma 7B",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -13567,6 +13687,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Gemma 7B Instruct",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -13584,6 +13705,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Gemma 3 27B Instruct",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13601,6 +13723,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Gemma 2 9B Instruct",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -13618,6 +13741,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Gemma 2B Instruct",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -13635,6 +13759,7 @@
         "max_output_tokens": 200000
       }
     },
+    "displayName": "Nous Capybara 34B V1.9",
     "max_input_tokens": 200000,
     "max_output_tokens": 200000,
     "available_providers": [
@@ -13652,6 +13777,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Yi 34B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13669,6 +13795,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Yi 34B Chat",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13686,6 +13813,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Yi 6B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13703,6 +13831,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Phi-3 Mini 128k Instruct",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13739,6 +13868,7 @@
         "max_output_tokens": 2048
       }
     },
+    "displayName": "Phi-2 3B",
     "max_input_tokens": 2048,
     "max_output_tokens": 2048,
     "available_providers": [
@@ -13756,6 +13886,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Chronos Hermes 13B v2",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -13773,6 +13904,7 @@
         "max_output_tokens": 65536
       }
     },
+    "displayName": "CodeQwen 1.5 7B",
     "max_input_tokens": 65536,
     "max_output_tokens": 65536,
     "available_providers": [
@@ -13790,6 +13922,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "CodeGemma 7B",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -13807,6 +13940,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "CodeGemma 2B",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -13824,6 +13958,7 @@
         "max_output_tokens": 163840
       }
     },
+    "displayName": "Cogito v2.1 671B",
     "max_input_tokens": 163840,
     "max_output_tokens": 163840,
     "available_providers": [
@@ -13841,6 +13976,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Cogito v1 Preview Llama 70B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13858,6 +13994,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Cogito v1 Preview Qwen 32B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13875,6 +14012,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Cogito v1 Preview Qwen 14B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13892,6 +14030,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Cogito v1 Preview Llama 8B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13909,6 +14048,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Cogito v1 Preview Llama 3B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13926,6 +14066,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "DBRX Instruct",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -13943,6 +14084,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Devstral Small (2505)",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13960,6 +14102,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Dobby Mini Unhinged Plus Llama 3.1 8B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13977,6 +14120,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Dobby Unhinged Llama 3.3 70B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -13994,6 +14138,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Dolphin 2.9.2 Qwen2 72B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14011,6 +14156,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Dolphin 2.6 Mixtral 8x7B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -14064,6 +14210,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "FARE-20B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14081,6 +14228,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "FireFunction V2",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -14098,6 +14246,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "FireFunction V1",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -14115,6 +14264,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "FireLLaVA 13B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -14132,6 +14282,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Firesearch OCR V6",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -14143,6 +14294,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 1.2,
     "output_cost_per_mil_tokens": 1.2,
+    "displayName": "Fireworks MoE 56.1B to 176B",
     "available_providers": [
       "fireworks"
     ]
@@ -14152,6 +14304,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.5,
     "output_cost_per_mil_tokens": 0.5,
+    "displayName": "Fireworks MoE Up to 56B",
     "available_providers": [
       "fireworks"
     ]
@@ -14161,6 +14314,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.9,
     "output_cost_per_mil_tokens": 0.9,
+    "displayName": "Fireworks Above 16B",
     "available_providers": [
       "fireworks"
     ]
@@ -14170,6 +14324,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.2,
+    "displayName": "Fireworks 4.1B to 16B",
     "available_providers": [
       "fireworks"
     ]
@@ -14179,6 +14334,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.2,
+    "displayName": "Fireworks Up to 4B",
     "available_providers": [
       "fireworks"
     ]
@@ -14186,6 +14342,7 @@
   "fireworks-ai-default": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Fireworks Default",
     "available_providers": [
       "fireworks"
     ]
@@ -14199,6 +14356,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Fireworks ASR v2",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14215,6 +14373,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Fireworks ASR Large",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14227,6 +14386,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.0005,
     "output_cost_per_mil_tokens": 0.0005,
+    "displayName": "FLUX.1 [dev] FP8",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14239,6 +14399,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.00035,
     "output_cost_per_mil_tokens": 0.00035,
+    "displayName": "FLUX.1 [schnell] FP8",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14257,6 +14418,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "FLUX.1 [dev]",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14275,6 +14437,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "FLUX.1 [dev] ControlNet",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14293,6 +14456,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "FLUX.1 [schnell]",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14305,6 +14469,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.08,
     "output_cost_per_mil_tokens": 0.08,
+    "displayName": "FLUX.1 Kontext [max]",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14317,6 +14482,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.04,
     "output_cost_per_mil_tokens": 0.04,
+    "displayName": "FLUX.1 Kontext [pro]",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14373,6 +14539,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "GPT-OSS Safeguard (120B)",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14405,6 +14572,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "GPT-OSS Safeguard (20B)",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14415,6 +14583,7 @@
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.008,
+    "displayName": "GTE Base",
     "max_input_tokens": 512,
     "available_providers": [
       "fireworks"
@@ -14424,6 +14593,7 @@
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.016,
+    "displayName": "GTE Large",
     "max_input_tokens": 512,
     "available_providers": [
       "fireworks"
@@ -14440,6 +14610,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Hermes 2 Pro Mistral 7B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -14457,6 +14628,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "InternVL3 78B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -14474,6 +14646,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "InternVL3 38B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -14491,6 +14664,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "InternVL3 8B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -14502,6 +14676,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.00013,
     "output_cost_per_mil_tokens": 0.00013,
+    "displayName": "Japanese Stable Diffusion XL",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -14520,6 +14695,7 @@
         "max_output_tokens": 262144
       }
     },
+    "displayName": "KAT Coder",
     "max_input_tokens": 262144,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -14537,6 +14713,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "KAT Dev 72B Exp",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14554,6 +14731,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "KAT Dev 32B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14571,6 +14749,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Llama Guard 3 8B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14588,6 +14767,7 @@
         "max_output_tokens": 131072
       }
     },
+    "displayName": "Llama Guard 3 1B",
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "available_providers": [
@@ -14605,6 +14785,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "Llama Guard 2 8B",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -14622,6 +14803,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Llama Guard 7B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -14639,6 +14821,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "LLaVA V1.6 Yi 34B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -14656,6 +14839,7 @@
         "max_output_tokens": 256000
       }
     },
+    "displayName": "Ministral 3 14B Instruct 2512",
     "max_input_tokens": 256000,
     "max_output_tokens": 256000,
     "available_providers": [
@@ -14673,6 +14857,7 @@
         "max_output_tokens": 256000
       }
     },
+    "displayName": "Ministral 3 8B Instruct 2512",
     "max_input_tokens": 256000,
     "max_output_tokens": 256000,
     "available_providers": [
@@ -14690,6 +14875,7 @@
         "max_output_tokens": 256000
       }
     },
+    "displayName": "Ministral 3 3B Instruct 2512",
     "max_input_tokens": 256000,
     "max_output_tokens": 256000,
     "available_providers": [
@@ -14707,6 +14893,7 @@
         "max_output_tokens": 256000
       }
     },
+    "displayName": "Mistral Large 3 675B Instruct 2512",
     "max_input_tokens": 256000,
     "max_output_tokens": 256000,
     "available_providers": [
@@ -14724,6 +14911,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Mistral Nemo Base 2407",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -14741,6 +14929,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Mistral Nemo Instruct 2407",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -14776,6 +14965,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "MythoMax L2 13B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -14842,6 +15032,7 @@
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.008,
+    "displayName": "Nomic Embed Text v1.5",
     "max_input_tokens": 8192,
     "available_providers": [
       "fireworks"
@@ -14851,6 +15042,7 @@
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.008,
+    "displayName": "Nomic Embed Text v1",
     "max_input_tokens": 8192,
     "available_providers": [
       "fireworks"
@@ -14867,6 +15059,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Nous Capybara 7B V1.9",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -14884,6 +15077,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Nous Hermes Llama2 70B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -14901,6 +15095,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Nous Hermes 2 Yi 34B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -14918,6 +15113,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Nous Hermes Llama2 13B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -14935,6 +15131,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Nous Hermes 2 Mixtral 8x7B DPO",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -14952,6 +15149,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Nous Hermes Llama2 7B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -15005,6 +15203,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "OpenChat 3.5 0106",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -15022,6 +15221,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "OpenHermes 2 Mistral 7B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -15039,6 +15239,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "OpenHermes 2.5 Mistral 7B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -15056,6 +15257,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Mistral 7B OpenOrca",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -15073,6 +15275,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Phind CodeLlama 34B v2",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -15090,6 +15293,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Phind CodeLlama 34B Python v1",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -15107,6 +15311,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "Phind CodeLlama 34B v1",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -15118,6 +15323,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.00013,
     "output_cost_per_mil_tokens": 0.00013,
+    "displayName": "Playground v2.5 1024px Aesthetic",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -15130,6 +15336,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.00013,
     "output_cost_per_mil_tokens": 0.00013,
+    "displayName": "Playground v2 1024px Aesthetic",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -15148,6 +15355,7 @@
         "max_output_tokens": 2048
       }
     },
+    "displayName": "Pythia 12B",
     "max_input_tokens": 2048,
     "max_output_tokens": 2048,
     "available_providers": [
@@ -15165,6 +15373,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Rolm OCR",
     "max_input_tokens": 128000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -15182,6 +15391,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Snorkel Mistral PairRM DPO",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -15193,6 +15403,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.00013,
     "output_cost_per_mil_tokens": 0.00013,
+    "displayName": "SSD-1B",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -15205,6 +15416,7 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.00013,
     "output_cost_per_mil_tokens": 0.00013,
+    "displayName": "Stable Diffusion XL 1.0",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -15223,6 +15435,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Stable Code 3B",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
     "available_providers": [
@@ -15240,6 +15453,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "StarCoder 16B",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -15257,6 +15471,7 @@
         "max_output_tokens": 8192
       }
     },
+    "displayName": "StarCoder 7B",
     "max_input_tokens": 8192,
     "max_output_tokens": 8192,
     "available_providers": [
@@ -15274,6 +15489,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "StarCoder2 15B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -15291,6 +15507,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "StarCoder2 7B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -15308,6 +15525,7 @@
         "max_output_tokens": 16384
       }
     },
+    "displayName": "StarCoder2 3B",
     "max_input_tokens": 16384,
     "max_output_tokens": 16384,
     "available_providers": [
@@ -15325,6 +15543,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Toppy M 7B",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -15335,6 +15554,7 @@
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.016,
+    "displayName": "UAE Large V1",
     "max_input_tokens": 512,
     "available_providers": [
       "fireworks"
@@ -15367,6 +15587,7 @@
         "max_output_tokens": 1048576
       }
     },
+    "displayName": "Ultramarine 1 Flash (US)",
     "max_input_tokens": 1048576,
     "max_output_tokens": 1048576,
     "available_providers": [
@@ -15376,6 +15597,7 @@
   "accounts/fireworks/models/whisper-v3": {
     "format": "openai",
     "flavor": "transcription",
+    "displayName": "Whisper V3 Large",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -15386,6 +15608,7 @@
   "accounts/fireworks/models/whisper-v3-turbo": {
     "format": "openai",
     "flavor": "transcription",
+    "displayName": "Whisper V3 Turbo",
     "deprecation_date": "2026-06-10",
     "max_input_tokens": 4096,
     "max_output_tokens": 4096,
@@ -15404,6 +15627,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Yi Large",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -15421,6 +15645,7 @@
         "max_output_tokens": 32768
       }
     },
+    "displayName": "Zephyr 7B Beta",
     "max_input_tokens": 32768,
     "max_output_tokens": 32768,
     "available_providers": [

@@ -20031,6 +20031,7 @@
         "retired": true
       }
     },
+    "displayName": "Mistral Small 3 (2501)",
     "deprecation_date": "2025-11-06",
     "retired": true,
     "retirement_date": "2025-11-30",
@@ -20049,6 +20050,7 @@
         "retired": true
       }
     },
+    "displayName": "Ministral 8B (2410)",
     "deprecation_date": "2025-12-02",
     "retired": true,
     "retirement_date": "2025-12-31",
@@ -20067,6 +20069,7 @@
         "retired": true
       }
     },
+    "displayName": "Ministral 3B (2410)",
     "deprecation_date": "2025-12-02",
     "retired": true,
     "retirement_date": "2025-12-31",
@@ -20103,6 +20106,7 @@
         "retired": true
       }
     },
+    "displayName": "Mistral Saba (2502)",
     "deprecation_date": "2025-06-10",
     "retired": true,
     "retirement_date": "2025-09-30",
@@ -33063,6 +33067,7 @@
         "max_output_tokens": 8191
       }
     },
+    "displayName": "Mistral Medium 3 (2505)",
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-08-31",
@@ -33150,6 +33155,7 @@
         "retired": true
       }
     },
+    "displayName": "Codestral (2501)",
     "deprecation_date": "2025-11-06",
     "retired": true,
     "retirement_date": "2025-11-30",
@@ -33560,6 +33566,7 @@
         ]
       }
     },
+    "displayName": "Voxtral Small (2507)",
     "max_input_tokens": 32000,
     "available_providers": [
       "mistral"
@@ -33791,6 +33798,7 @@
         ]
       }
     },
+    "displayName": "Voxtral Mini Transcribe 3",
     "parent": "voxtral-mini-transcribe-latest",
     "available_providers": [
       "mistral"
@@ -33843,6 +33851,7 @@
         ]
       }
     },
+    "displayName": "Voxtral Small Transcribe 3",
     "parent": "voxtral-small-transcribe-latest",
     "available_providers": [
       "mistral"
@@ -34094,6 +34103,7 @@
         "max_output_tokens": 128000
       }
     },
+    "displayName": "Mistral NeMo (2407)",
     "deprecation_date": "2026-05-22",
     "retired": true,
     "retirement_date": "2026-07-31",

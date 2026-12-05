@@ -9522,6 +9522,7 @@
   "tts-1-1106": {
     "format": "openai",
     "flavor": "speech",
+    "displayName": "TTS-1 (1106)",
     "available_providers": [
       "openai",
       "azure"
@@ -9530,6 +9531,7 @@
   "tts-1-hd-1106": {
     "format": "openai",
     "flavor": "speech",
+    "displayName": "TTS-1 HD (1106)",
     "available_providers": [
       "openai",
       "azure"
@@ -9600,6 +9602,7 @@
   "omni-moderation-latest": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Omni Moderation",
     "max_input_tokens": 32768,
     "available_providers": [
       "openai",
@@ -9609,6 +9612,7 @@
   "omni-moderation-2024-09-26": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Omni Moderation (2024-09-26)",
     "max_input_tokens": 32768,
     "available_providers": [
       "openai",
@@ -9732,6 +9736,7 @@
     "input_cost_per_mil_tokens": 3,
     "output_cost_per_mil_tokens": 12,
     "input_cache_read_cost_per_mil_tokens": 0.75,
+    "displayName": "GPT-4.1 2025-04-14 (Fine-tune)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-10-14",
     "max_input_tokens": 1047576,
@@ -9747,6 +9752,7 @@
     "input_cost_per_mil_tokens": 0.8,
     "output_cost_per_mil_tokens": 3.2,
     "input_cache_read_cost_per_mil_tokens": 0.2,
+    "displayName": "GPT-4.1 mini 2025-04-14 (Fine-tune)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-10-14",
     "max_input_tokens": 1047576,
@@ -9762,6 +9768,7 @@
     "input_cost_per_mil_tokens": 0.2,
     "output_cost_per_mil_tokens": 0.8,
     "input_cache_read_cost_per_mil_tokens": 0.05,
+    "displayName": "GPT-4.1 nano 2025-04-14 (Fine-tune)",
     "deprecation_date": "2026-04-22",
     "retirement_date": "2028-04-13",
     "max_input_tokens": 1047576,
@@ -9789,6 +9796,7 @@
         "max_output_tokens": 100000
       }
     },
+    "displayName": "o4-mini 2025-04-16 (Fine-tune)",
     "reasoning": true,
     "deprecation_date": "2026-04-22",
     "retirement_date": "2027-11-19",
@@ -9804,6 +9812,7 @@
     "input_cost_per_mil_tokens": 3.75,
     "output_cost_per_mil_tokens": 15,
     "input_cache_write_cost_per_mil_tokens": 1.875,
+    "displayName": "GPT-4o 2024-11-20 (Fine-tune)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-01-14",
     "max_input_tokens": 128000,
@@ -9820,6 +9829,7 @@
     "input_cost_per_mil_tokens": 3.75,
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 1.875,
+    "displayName": "GPT-4o 2024-08-06 (Fine-tune)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-10-01",
     "max_input_tokens": 128000,
@@ -9835,6 +9845,7 @@
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 1.2,
     "input_cache_read_cost_per_mil_tokens": 0.15,
+    "displayName": "GPT-4o mini 2024-07-18 (Fine-tune)",
     "deprecation_date": "2026-10-14",
     "retirement_date": "2027-10-01",
     "max_input_tokens": 128000,
@@ -9860,6 +9871,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "GPT-4 0613 (Fine-tune)",
     "deprecation_date": "2026-04-22",
     "max_input_tokens": 8192,
     "max_output_tokens": 4096,
@@ -9883,6 +9895,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "GPT-3.5 Turbo (Fine-tune)",
     "deprecation_date": "2026-04-22",
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
@@ -9944,6 +9957,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "GPT-3.5 Turbo 0125 (Fine-tune)",
     "deprecation_date": "2026-04-22",
     "max_input_tokens": 16385,
     "max_output_tokens": 4096,
@@ -9967,6 +9981,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Babbage 002 (Fine-tune)",
     "deprecation_date": "2025-09-26",
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
@@ -9990,6 +10005,7 @@
         "max_output_tokens": 4096
       }
     },
+    "displayName": "Davinci 002 (Fine-tune)",
     "deprecation_date": "2025-09-26",
     "max_input_tokens": 16384,
     "max_output_tokens": 4096,
@@ -10000,6 +10016,7 @@
   "openai/container": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Code Interpreter Container",
     "available_providers": [
       "openai",
       "azure"

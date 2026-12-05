@@ -38150,6 +38150,7 @@
   "xai/grok-latest": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Grok Latest",
     "available_providers": [
       "xAI"
     ]

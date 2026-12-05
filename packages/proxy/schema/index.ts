@@ -495,8 +495,6 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "ministral-3b-latest": ["mistral"],
   "ministral-3b-2410": [],
   "open-mistral-nemo-2407": [],
-  mistral: ["ollama"],
-  phi: ["ollama"],
   "accounts/fireworks/models/llama-guard-3-8b": ["fireworks"],
   "accounts/fireworks/models/gemma-3-27b-it": ["fireworks"],
   "accounts/fireworks/models/llama-guard-3-1b": ["fireworks"],

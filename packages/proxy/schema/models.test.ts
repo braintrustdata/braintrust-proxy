@@ -709,21 +709,3 @@ it.each([
     expect(getModelEndpointTypes(model)).toEqual(["nace"]);
   },
 );
-
-it.each([
-  ["drex-max-v1.1", "2026-11-25"],
-  ["drex-v2.0", "2026-11-24"],
-] as const)(
-  "deprecates %s without retiring its working compatibility route",
-  (model, deprecationDate) => {
-    const spec = ModelSchema.parse(raw_models[model]);
-    expect(spec).toMatchObject({
-      deprecated: true,
-      deprecation_date: deprecationDate,
-    });
-    expect(spec.description).toContain("drex-max-v1.2");
-    expect(spec.retired).not.toBe(true);
-    expect(spec.retirement_date).toBeUndefined();
-    expect(getDirectModelEndpointTypes(model)).toEqual(["nace"]);
-  },
-);

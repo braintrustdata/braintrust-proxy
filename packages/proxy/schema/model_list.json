@@ -30638,6 +30638,7 @@
   "tiny-aya-water": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Tiny Aya Water",
     "max_input_tokens": 8192,
     "available_providers": [
       "cohere"
@@ -30646,6 +30647,7 @@
   "tiny-aya-global": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Tiny Aya Global",
     "max_input_tokens": 8192,
     "available_providers": [
       "cohere"
@@ -30654,6 +30656,7 @@
   "tiny-aya-fire": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Tiny Aya Fire",
     "max_input_tokens": 8192,
     "available_providers": [
       "cohere"
@@ -30662,6 +30665,7 @@
   "tiny-aya-earth": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Tiny Aya Earth",
     "max_input_tokens": 8192,
     "available_providers": [
       "cohere"
@@ -30670,6 +30674,7 @@
   "command-r7b-arabic-02-2025": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Command R7B Arabic",
     "max_input_tokens": 128000,
     "available_providers": [
       "cohere"
@@ -30678,6 +30683,7 @@
   "command-a-vision-07-2025": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Command A Vision",
     "max_input_tokens": 128000,
     "available_providers": [
       "cohere"
@@ -30686,6 +30692,7 @@
   "command-a-translate-08-2025": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Command A Translate",
     "max_input_tokens": 8992,
     "available_providers": [
       "cohere"
@@ -30694,6 +30701,7 @@
   "command-a-reasoning-08-2025": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Command A Reasoning",
     "max_input_tokens": 288768,
     "available_providers": [
       "cohere"
@@ -30702,6 +30710,7 @@
   "command-a-plus-05-2026": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Command A+",
     "max_input_tokens": 436000,
     "available_providers": [
       "cohere"
@@ -30710,6 +30719,7 @@
   "c4ai-aya-vision-32b": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Aya Vision 32B",
     "max_input_tokens": 16384,
     "available_providers": [
       "cohere"
@@ -30780,6 +30790,7 @@
   "north-mini-code-1.0": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "North Mini Code 1.0",
     "max_input_tokens": 436000,
     "available_providers": [
       "cohere"
@@ -30788,6 +30799,7 @@
   "north-small-translate-1.0": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "North Small Translate 1.0",
     "max_input_tokens": 32768,
     "available_providers": [
       "cohere"

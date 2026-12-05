@@ -17915,6 +17915,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash-Lite Preview (09-2025)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
@@ -17939,6 +17940,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash Preview (09-2025)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
@@ -17962,6 +17964,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash-Lite Preview (09-2025)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
@@ -17980,6 +17983,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash Preview (09-2025)",
     "reasoning": true,
     "reasoning_budget": true,
     "retired": true,
@@ -18001,6 +18005,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash-Lite Preview (06-17)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
@@ -18023,6 +18028,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash-Lite Preview (06-17)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": true,
@@ -18046,6 +18052,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Pro Preview (06-05)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
@@ -18070,6 +18077,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash Preview (05-20)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
@@ -18091,6 +18099,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash Preview (05-20)",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecated": true,
@@ -18114,6 +18123,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Pro Preview (05-06)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
@@ -18135,6 +18145,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Pro Preview (05-06)",
     "deprecated": true,
     "deprecation_date": "2025-06-17",
     "retired": true,
@@ -18156,6 +18167,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash Preview (04-17)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
@@ -18179,6 +18191,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Flash Preview (04-17)",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecated": true,
@@ -18201,6 +18214,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Pro Experimental",
     "reasoning": true,
     "experimental": true,
     "retired": true,
@@ -18222,6 +18236,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Pro Preview (03-25)",
     "reasoning": true,
     "reasoning_budget": true,
     "experimental": false,
@@ -18260,6 +18275,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.5 Pro Preview (03-25)",
     "deprecated": true,
     "deprecation_date": "2025-06-17",
     "retired": true,
@@ -18503,6 +18519,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 2.0 Pro Experimental",
     "experimental": true,
     "deprecated": true,
     "retired": true,
@@ -18525,6 +18542,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Flash (002)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-09-24",
@@ -18544,6 +18562,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Pro (002)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-09-24",
@@ -18561,6 +18580,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Flash (002)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-09-24",
@@ -18578,6 +18598,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Pro (002)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-09-24",
@@ -18599,6 +18620,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Flash (001)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-05-24",
@@ -18618,6 +18640,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Pro (001)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-05-24",
@@ -18635,6 +18658,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Flash (001)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-05-24",
@@ -18652,6 +18676,7 @@
         "retired": true
       }
     },
+    "displayName": "Gemini 1.5 Pro (001)",
     "deprecation_date": "2025-04-29",
     "retired": true,
     "retirement_date": "2025-05-24",
@@ -18709,6 +18734,7 @@
   "publishers/google/models/gemini-1.0-pro-002": {
     "format": "google",
     "flavor": "chat",
+    "displayName": "Gemini 1.0 Pro (002)",
     "deprecation_date": "2024-11-05",
     "retirement_date": "2025-04-21",
     "parent": "publishers/google/models/gemini-1.0-pro"
@@ -18716,6 +18742,7 @@
   "publishers/google/models/gemini-1.0-pro-001": {
     "format": "google",
     "flavor": "chat",
+    "displayName": "Gemini 1.0 Pro (001)",
     "deprecation_date": "2024-11-05",
     "retirement_date": "2025-04-21",
     "parent": "publishers/google/models/gemini-1.0-pro"
@@ -18724,6 +18751,7 @@
     "format": "google",
     "flavor": "chat",
     "multimodal": true,
+    "displayName": "Gemini 1.0 Pro Vision (001)",
     "deprecation_date": "2024-11-05",
     "retirement_date": "2025-04-21",
     "parent": "publishers/google/models/gemini-1.0-pro-vision"
@@ -20140,6 +20168,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.0375,
     "output_cost_per_mil_tokens": 0.15,
+    "displayName": "Gemini 1.5 Flash-8B",
     "deprecation_date": "2025-08-01",
     "retirement_date": "2025-09-29",
     "parent": "gemini-1.5-flash-8b"
@@ -20150,6 +20179,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.0375,
     "output_cost_per_mil_tokens": 0.15,
+    "displayName": "Gemini 1.5 Flash-8B (001)",
     "deprecation_date": "2025-08-01",
     "retirement_date": "2025-09-29",
     "parent": "gemini-1.5-flash-8b"

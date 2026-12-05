@@ -24439,6 +24439,7 @@
         "max_output_tokens": 64000
       }
     },
+    "displayName": "Claude Opus 4.5",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecated": true,
@@ -42388,6 +42389,7 @@
         "max_output_tokens": 64000
       }
     },
+    "displayName": "Global Claude Opus 4.5",
     "reasoning": true,
     "reasoning_budget": true,
     "deprecated": true,

@@ -19382,11 +19382,13 @@
   },
   "mistral": {
     "format": "openai",
-    "flavor": "chat"
+    "flavor": "chat",
+    "displayName": "Mistral"
   },
   "phi": {
     "format": "openai",
     "flavor": "chat",
+    "displayName": "Phi",
     "deprecated": true
   },
   "meta-llama/Llama-3.2-90B-Vision-Instruct-Turbo": {

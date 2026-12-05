@@ -4427,6 +4427,8 @@ async function syncOpenRouterModelsCommand(argv: any) {
     const endpointTargets = new Map<string, OpenRouterModel>();
     const priceRefreshSlugs = new Map<string, string>();
     const priceAudit: ReturnType<typeof openRouterPriceAuditEntry>[] = [];
+    const unionTargets = new Set<string>();
+    const newModels = new Map<string, ModelSpec>();
     let variantSkipped = 0;
 
     for (const openRouterModel of openRouterModels) {
@@ -4470,16 +4472,8 @@ async function syncOpenRouterModelsCommand(argv: any) {
         if (existing.retired) continue;
         const providers = existing.available_providers ?? [];
         if (!existing.providers && !providers.includes("openrouter")) {
-          localModels[target] = {
-            ...existing,
-            available_providers: [
-              ...providers,
-              "openrouter",
-            ] as ModelSpec["available_providers"],
-          };
+          unionTargets.add(target);
           endpointTargets.set(target, openRouterModel);
-          providerUnions.push(target);
-          console.log(`  [UNION] add openrouter to ${target}`);
         } else if (providers.length === 1 && providers[0] === "openrouter") {
           priceRefreshSlugs.set(target, slug);
           if (!endpointTargets.has(target)) {
@@ -4492,10 +4486,48 @@ async function syncOpenRouterModelsCommand(argv: any) {
       // No first-class provider serves this model — add a new openrouter-only
       // entry keyed by the full slug. stablyOrderByExisting sinks it to the
       // bottom of the catalog for display ordering.
-      const model = convertOpenRouterToLocalModel(openRouterModel);
-      modelsToAdd.push({ name: slug, model });
+      newModels.set(slug, convertOpenRouterToLocalModel(openRouterModel));
       endpointTargets.set(slug, openRouterModel);
-      console.log(`  [NEW] ${slug} (openrouter-only)`);
+    }
+
+    // The directory also lists models that no provider serves yet. Requests
+    // to them fail, so only add routes that have at least one endpoint.
+    const endpointSnapshots = new Map<string, OpenRouterEndpointSnapshot>();
+    const routeCandidates = [...endpointTargets].filter(
+      ([name]) => unionTargets.has(name) || newModels.has(name),
+    );
+    for (let i = 0; i < routeCandidates.length; i += 8) {
+      await Promise.all(
+        routeCandidates.slice(i, i + 8).map(async ([name, model]) => {
+          const snapshot = await fetchOpenRouterEndpoints(model.id);
+          if (snapshot.endpoints.length > 0) {
+            endpointSnapshots.set(model.id, snapshot);
+            return;
+          }
+          console.warn(
+            `  [REVIEW] Skipping ${name}: OpenRouter lists ${model.id} but no endpoint serves it`,
+          );
+          endpointTargets.delete(name);
+          unionTargets.delete(name);
+          newModels.delete(name);
+        }),
+      );
+    }
+    for (const target of unionTargets) {
+      const existing = localModels[target];
+      localModels[target] = {
+        ...existing,
+        available_providers: [
+          ...(existing.available_providers ?? []),
+          "openrouter",
+        ] as ModelSpec["available_providers"],
+      };
+      providerUnions.push(target);
+      console.log(`  [UNION] add openrouter to ${target}`);
+    }
+    for (const [name, model] of newModels) {
+      modelsToAdd.push({ name, model });
+      console.log(`  [NEW] ${name} (openrouter-only)`);
     }
 
     // Run the final backfill with both feeds so a model shared by LiteLLM
@@ -4520,7 +4552,9 @@ async function syncOpenRouterModelsCommand(argv: any) {
     for (let i = 0; i < targets.length; i += 8) {
       const results = await Promise.all(
         targets.slice(i, i + 8).map(async ([name, model]) => {
-          const snapshot = await fetchOpenRouterEndpoints(model.id);
+          const snapshot =
+            endpointSnapshots.get(model.id) ??
+            (await fetchOpenRouterEndpoints(model.id));
           const addition = addedModels.get(name);
           const before = localModels[name];
           const proposed =

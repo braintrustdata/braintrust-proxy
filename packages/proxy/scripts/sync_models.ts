@@ -925,23 +925,28 @@ async function fetchOpenRouterEndpoints(
   };
 }
 
+// OpenRouter only routes a request to endpoints whose limits fit it, so the
+// largest endpoint limit is what the model accepts. Tier endpoints (flex,
+// priority) don't count toward the output limit.
 function getOpenRouterEndpointLimits(
   endpoints: OpenRouterEndpoint[],
 ): ProviderMetadata {
-  const minKnown = (values: (number | null | undefined)[]) => {
+  const maxKnown = (values: (number | null | undefined)[]) => {
     const known = values.filter(
       (value): value is number => value != null && value > 0,
     );
-    return known.length ? Math.min(...known) : undefined;
+    return known.length ? Math.max(...known) : undefined;
   };
   return {
-    max_input_tokens: minKnown(
+    max_input_tokens: maxKnown(
       endpoints.map(
         (endpoint) => endpoint.max_prompt_tokens ?? endpoint.context_length,
       ),
     ),
-    max_output_tokens: minKnown(
-      endpoints.map((endpoint) => endpoint.max_completion_tokens),
+    max_output_tokens: maxKnown(
+      endpoints
+        .filter((endpoint) => endpoint.service_tier === null)
+        .map((endpoint) => endpoint.max_completion_tokens),
     ),
   };
 }

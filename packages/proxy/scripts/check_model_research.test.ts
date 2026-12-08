@@ -626,6 +626,46 @@ describe("providerCapabilityLookup", () => {
       expect.objectContaining({ redirect: "error" }),
     );
   });
+
+  const metaIds =
+    "<tr><td>Model IDs</td><td><code>muse-test-2.0</code></td></tr>";
+  it.each([
+    [
+      "no At a glance table",
+      `<table>${metaIds}</table>`,
+      "multimodal",
+      undefined,
+    ],
+    [
+      "no input row",
+      `At a glance<table>${metaIds}</table>`,
+      "multimodal",
+      undefined,
+    ],
+    [
+      "no reasoning row",
+      `At a glance<table>${metaIds}</table>`,
+      "reasoning",
+      undefined,
+    ],
+    [
+      "text-only input",
+      `At a glance<table>${metaIds}<tr><td>Input</td><td>Text</td></tr></table>`,
+      "multimodal",
+      false,
+    ],
+  ] as const)(
+    "handles a Meta family page with %s",
+    async (_, html, flag, expected) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => new Response(html)),
+      );
+      await expect(
+        providerCapabilityLookup()("muse-test-2.0", "meta", flag),
+      ).resolves.toBe(expected);
+    },
+  );
 });
 
 describe("checkModelResearch", () => {

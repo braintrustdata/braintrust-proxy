@@ -17989,6 +17989,47 @@
       "vertex"
     ]
   },
+  "publishers/google/models/gemini-nano-banana-3": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "pricing": {
+      "vertex": {
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "supported_regions": [
+              "global"
+            ]
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.27,
+            "supported_regions": [
+              "global"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Nano Banana 3",
+    "locations": [
+      "global"
+    ],
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
   "publishers/google/models/gemini-nano-banana-2.1": {
     "format": "google",
     "flavor": "chat",
@@ -36995,6 +37036,58 @@
       "google",
       "vertex",
       "openrouter"
+    ]
+  },
+  "gemini-nano-banana-3": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.15,
+            "supported_regions": [
+              "global"
+            ]
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "supported_regions": [
+              "global"
+            ]
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.27,
+            "supported_regions": [
+              "global"
+            ]
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Nano Banana 3",
+    "fallback_models": [
+      "publishers/google/models/gemini-nano-banana-3"
+    ],
+    "supported_regions": [
+      "global"
+    ],
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "google",
+      "vertex"
     ]
   },
   "gemini-nano-banana-2.1": {

@@ -606,6 +606,8 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "openrouter/auto-beta": ["openrouter"],
   "moonshotai/kimi-k3": ["relace", "openrouter"],
   "meta/muse-spark-1.1": ["openrouter"],
+  "openai/gpt-5.4-nano": ["openrouter"],
+  "openai/gpt-6-luna": ["openrouter"],
   "openai/gpt-5.6-luna": ["openrouter"],
   "openai/gpt-5.6-luna-pro": ["openrouter"],
   "openai/gpt-5.6-terra-pro": ["openrouter"],

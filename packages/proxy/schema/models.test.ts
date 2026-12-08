@@ -471,6 +471,18 @@ it("keeps equivalent model references within the catalog", () => {
   }
 });
 
+it("routes Vertex only through publishers/ IDs that have a bare twin", () => {
+  const models = getAvailableModels();
+  const twins = Object.keys(models).filter(
+    (name) => name.startsWith("publishers/") && !models[name].retired,
+  );
+  for (const twin of twins) {
+    const name = twin.split("/models/")[1];
+    if (!models[name] || models[name].retired) continue;
+    expect(getDirectModelEndpointTypes(name), name).not.toContain("vertex");
+  }
+});
+
 it("Uses available providers for Fireworks model endpoint types", () => {
   expect(getModelEndpointTypes("accounts/fireworks/models/minimax-m3")).toEqual(
     ["fireworks"],

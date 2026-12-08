@@ -88,7 +88,7 @@ const pricingRoutes: Record<
   },
   fireworks: { domains: ["fireworks.ai"], surfaces: ["Serverless"] },
   google: {
-    domains: ["ai.google.dev", "ai.google"],
+    domains: ["ai.google.dev", "ai.google", "aistudio.google.com"],
     surfaces: ["Gemini API", "Gemini Developer API"],
   },
   groq: { domains: ["groq.com"], surfaces: ["GroqCloud"] },
@@ -106,7 +106,10 @@ const pricingRoutes: Record<
     surfaces: ["Serverless"],
   },
   typesafe: null,
-  vertex: { domains: ["cloud.google.com"], surfaces: ["Vertex AI"] },
+  vertex: {
+    domains: ["cloud.google.com"],
+    surfaces: ["Vertex AI", "Agent Platform"],
+  },
   xAI: { domains: ["x.ai"], surfaces: ["xAI API"] },
 };
 

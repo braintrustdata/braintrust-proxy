@@ -106,6 +106,40 @@ describe("checkModelPrices", () => {
     ).toThrow("missing exact-provider pricing evidence");
   });
 
+  it.each([
+    ["google", "Gemini API", "https://aistudio.google.com/docs/pricing"],
+    [
+      "vertex",
+      "Agent Platform",
+      "https://cloud.google.com/model-garden/pricing",
+    ],
+  ])("accepts %s pricing from %s", (provider, surface, source) => {
+    const gemini = "gemini-nano-banana-3";
+    expect(() =>
+      checkModelPrices(
+        {},
+        { [gemini]: { [field]: 1.5 } },
+        [
+          {
+            model: gemini,
+            provider,
+            surface,
+            field,
+            value: 1.5,
+            source,
+            quote: `${surface}: ${gemini}, $1.50 per million input tokens`,
+          },
+        ],
+        {
+          before: "",
+          after: `export const AvailableEndpointTypes = {
+      "${gemini}": ["${provider}"],
+};`,
+        },
+      ),
+    ).not.toThrow();
+  });
+
   it("rejects a quoted surface that does not serve the catalog route", () => {
     const surface = "Provisioned Throughput";
     const quote = evidence.quote.replace(evidence.surface, surface);

@@ -592,6 +592,47 @@ const capabilityModelLists = new Map([
   ["openrouter", { url: "https://openrouter.ai/api/v1/models" }],
 ]);
 
+function htmlText(html: string): string {
+  return normalizeQuote(html.replace(/<[^>]*>/g, "")).toLowerCase();
+}
+
+async function loadMetaFamily(family: string) {
+  const response = await fetch(`https://dev.meta.ai/docs/${family}`, {
+    redirect: "error",
+    signal: AbortSignal.timeout(15_000),
+  });
+  checkEvidenceResponse(response);
+  if (!response.ok) return undefined;
+  const glance = /At a glance[\s\S]*?<table\b[^>]*>([\s\S]*?)<\/table>/.exec(
+    await response.text(),
+  )?.[1];
+  if (!glance) return undefined;
+  const rows = new Map<string, string>();
+  for (const [, label, value] of glance.matchAll(
+    /<tr\b[^>]*>\s*<td\b[^>]*>([\s\S]*?)<\/td>\s*<td\b[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/g,
+  )) {
+    rows.set(htmlText(label), value);
+  }
+  const input = rows.get("input");
+  const capabilities = {
+    input_modalities: input
+      ?.split(/,|\band\b/)
+      .map(htmlText)
+      .filter(Boolean),
+    supported_features: rows.has("reasoning effort")
+      ? ["reasoning"]
+      : undefined,
+  };
+  const models = new Map<string, z.infer<typeof modelMetadata>>();
+  for (const [label, value] of rows) {
+    if (!/model ids?$|variants$/.test(label)) continue;
+    for (const [, id] of value.matchAll(/<code\b[^>]*>([^<]+)<\/code>/g)) {
+      models.set(id.trim(), { id: id.trim(), ...capabilities });
+    }
+  }
+  return models;
+}
+
 export function providerCapabilityLookup() {
   type Metadata = z.infer<typeof modelMetadata>;
   const cache = new Map<string, Promise<Map<string, Metadata> | undefined>>();
@@ -624,10 +665,13 @@ export function providerCapabilityLookup() {
       return undefined;
     }
     if (provider === "xAI" && flag !== "multimodal") return undefined;
-    let result = cache.get(provider);
+    const key =
+      provider === "meta" ? /^muse-[a-z]+(?=-\d)/.exec(model)?.[0] : provider;
+    if (!key) return undefined;
+    let result = cache.get(key);
     if (!result) {
-      result = load(provider);
-      cache.set(provider, result);
+      result = provider === "meta" ? loadMetaFamily(key) : load(provider);
+      cache.set(key, result);
     }
     const metadata = (await result)?.get(model);
     if (!metadata) return undefined;

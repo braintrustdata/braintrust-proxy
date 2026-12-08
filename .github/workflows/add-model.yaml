@@ -256,6 +256,32 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Fetch Gemini API model metadata
+        if: needs.target.outputs.provider == 'google'
+        shell: bash
+        env:
+          INPUT_MODEL_SLUG: ${{ needs.target.outputs.model_slug }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::GEMINI_API_KEY is not set; research will rely on Gemini API documentation."
+            exit 0
+          fi
+          metadata="$RUNNER_TEMP/gemini-model-metadata.json"
+          status=$(curl -sS --retry 3 -o "$metadata" -w '%{http_code}' \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            "https://generativelanguage.googleapis.com/v1beta/models/$INPUT_MODEL_SLUG")
+          case "$status" in
+            200) ;;
+            404) rm -f "$metadata" ;;
+            *)
+              echo "::error::Gemini API models.get returned HTTP $status"
+              exit 1
+              ;;
+          esac
+
       - name: Set up Braintrust Claude Code tracing
         id: claude_trace
         continue-on-error: true
@@ -306,6 +332,7 @@ jobs:
 
             1. Read neighboring entries plus `packages/proxy/schema/models.ts`, `packages/proxy/schema/index.ts`, and `.github/model-pricing.md` to match the catalog schema and provider-mapping conventions.
             2. Unless a priced endpoint already added or updated the target, verify that the requested target model is publicly available through the requested provider's shared inference surface using official provider sources. The cloud-companion assumptions below are an explicit exception for availability and IDs only.
+               For Google, `${{ runner.temp }}/gemini-model-metadata.json`, if it exists, is the Gemini API `models.get` response for the target. It is official evidence that the target is available on the Gemini API and gives its display name and token limits. It is not pricing evidence.
             3. Look up official public on-demand pricing for the exact model, provider, and inference surface, including routes added by a priced endpoint. Apply the same rule independently to each companion, including regional variants. Keep only top-level prices verified by an official source for that provider and omit unverified fields. Never copy prices from another provider, surface, or model, or use third-party sources, free tiers, batch pricing, promotional pricing, or reserved capacity. Preserve existing prices on unchanged routes. If adding a route to a priced entry, verify existing default prices for the new route too; omit any prices that do not apply across the entry's routes.
             4. Add a complete, schema-valid target entry using verified values only. Include token limits, capabilities, and lifecycle metadata only when official sources make them clear; omit uncertain fields.
                Verify token limits already populated by a provider script as well. Use the exact model or documented snapshot's explicit input and output caps, and check them against the total context window. If the sources conflict, report the conflict and cite the sources in the model validation prompt.
@@ -334,7 +361,8 @@ jobs:
 
             - **OpenAI**: Always inspect `https://developers.openai.com/api/docs/models`, follow the relevant model page or catalog data, and check the official pricing linked from the model documentation.
             - **Anthropic**: Always inspect `https://platform.claude.com/docs/en/about-claude/pricing` and follow the relevant official model documentation linked from that page.
-            - **Google Gemini**: Always inspect `https://ai.google.dev/gemini-api/docs/pricing`, follow the relevant official model documentation linked from that page, and verify that the pricing applies to the requested Gemini API model and usage tier.
+            - **Google Gemini**: Always inspect `https://ai.google.dev/gemini-api/docs/pricing` (it redirects to `aistudio.google.com`), follow the relevant official model documentation linked from that page, and verify that the pricing applies to the requested Gemini API model and usage tier. These pages can lag behind the API, so a model that Gemini API `models.get` returns is available even when they omit it.
+            - **Vertex AI**: For Google models, always inspect `https://cloud.google.com/model-garden/pricing`, which Google now titles "Agent Platform". New Gemini models can appear there before the Gemini API pricing page lists them. Use its prices only for `vertex` routes.
 
             Search engines are discovery aids only. Do not conclude that the target is unavailable merely because a general search returned no results, a site-restricted search did not find it, another marketing or pricing page omitted it, or a newly published page may not yet be indexed. Verify the exact target model and requested inference surface from the canonical provider page and its linked official documentation. Omit any standard price without an exact-provider source.
 

@@ -599,6 +599,73 @@ describe("providerCapabilityLookup", () => {
       );
     },
   );
+
+  it("reads Meta family page model IDs and capabilities once per family", async () => {
+    const fetch = vi.fn(
+      async () =>
+        new Response(`<h2>At a glance</h2><table><tbody>
+<tr><td><strong><a><span>Standard mode</span></a> model IDs</strong></td><td><code>muse-test-2.0</code>, <code>muse-test-1.0</code></td></tr>
+<tr><td><strong>Contributor-mode variants</strong></td><td><code>muse-test-2.0-contributor</code></td></tr>
+<tr><td><strong>Input</strong></td><td>Text, image, and PDF</td></tr>
+<tr><td><strong><a><span>Reasoning effort</span></a></strong></td><td><code>&quot;minimal&quot;</code> to <code>&quot;max&quot;</code></td></tr>
+</tbody></table>`),
+    );
+    vi.stubGlobal("fetch", fetch);
+    const lookup = providerCapabilityLookup();
+    await expect(lookup("muse-test-2.0", "meta", "multimodal")).resolves.toBe(
+      true,
+    );
+    await expect(
+      lookup("muse-test-2.0-contributor", "meta", "reasoning"),
+    ).resolves.toBe(true);
+    await expect(
+      lookup("muse-test-3.0", "meta", "multimodal"),
+    ).resolves.toBeUndefined();
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
+      "https://dev.meta.ai/docs/muse-test",
+      expect.objectContaining({ redirect: "error" }),
+    );
+  });
+
+  const metaIds =
+    "<tr><td>Model IDs</td><td><code>muse-test-2.0</code></td></tr>";
+  it.each([
+    [
+      "no At a glance table",
+      `<table>${metaIds}</table>`,
+      "multimodal",
+      undefined,
+    ],
+    [
+      "no input row",
+      `At a glance<table>${metaIds}</table>`,
+      "multimodal",
+      undefined,
+    ],
+    [
+      "no reasoning row",
+      `At a glance<table>${metaIds}</table>`,
+      "reasoning",
+      undefined,
+    ],
+    [
+      "text-only input",
+      `At a glance<table>${metaIds}<tr><td>Input</td><td>Text</td></tr></table>`,
+      "multimodal",
+      false,
+    ],
+  ] as const)(
+    "handles a Meta family page with %s",
+    async (_, html, flag, expected) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => new Response(html)),
+      );
+      await expect(
+        providerCapabilityLookup()("muse-test-2.0", "meta", flag),
+      ).resolves.toBe(expected);
+    },
+  );
 });
 
 describe("checkModelResearch", () => {

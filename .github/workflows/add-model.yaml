@@ -57,6 +57,7 @@ jobs:
               "fireworks",
               "google",
               "groq",
+              "meta",
               "mistral",
               "openai",
               "openrouter",
@@ -364,6 +365,7 @@ jobs:
             - **Anthropic**: Always inspect `https://platform.claude.com/docs/en/about-claude/pricing` and follow the relevant official model documentation linked from that page.
             - **Google Gemini**: Always inspect `https://ai.google.dev/gemini-api/docs/pricing` (it redirects to `aistudio.google.com`), follow the relevant official model documentation linked from that page, and verify that the pricing applies to the requested Gemini API model and usage tier. These pages can lag behind the API, so a model that Gemini API `models.get` returns is available even when they omit it.
             - **Vertex AI**: For Google models, always inspect `https://cloud.google.com/model-garden/pricing`, which Google now titles "Agent Platform". New Gemini models can appear there before the Gemini API pricing page lists them. Use its prices only for `vertex` routes.
+            - **Meta**: Always inspect `https://dev.meta.ai/docs/models`, `https://dev.meta.ai/docs/pricing-rate-limits`, and the model's family page (for example, `https://dev.meta.ai/docs/muse-ember` for `muse-ember-*`). The family page's "At a glance" table lists the exact model IDs with their input modalities and reasoning effort support. Use Model API Standard mode rates; Contributor mode rates apply only to the `-contributor` model IDs. A free launch period is promotional pricing, so record the rates that apply after it.
 
             Search engines are discovery aids only. Do not conclude that the target is unavailable merely because a general search returned no results, a site-restricted search did not find it, another marketing or pricing page omitted it, or a newly published page may not yet be indexed. Verify the exact target model and requested inference surface from the canonical provider page and its linked official documentation. Omit any standard price without an exact-provider source.
 

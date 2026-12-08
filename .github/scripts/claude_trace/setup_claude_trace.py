@@ -145,9 +145,9 @@ def main() -> None:
     append_runner_lines(
         "GITHUB_ENV",
         [
-            f"BT_DAEMON_CONFIG={result.config_path}",
-            f"BT_DAEMON_DATA_DIR={result.data_dir}",
-            f"BT_DAEMON_SOCKET={result.socket_path}",
+            f"BRAINTRUST_DAEMON_CONFIG={result.config_path}",
+            f"BRAINTRUST_DAEMON_DATA_DIR={result.data_dir}",
+            f"BRAINTRUST_DAEMON_SOCKET={result.socket_path}",
         ],
     )
     append_runner_lines("GITHUB_OUTPUT", [f"plugin_dir={result.plugin_dir}"])

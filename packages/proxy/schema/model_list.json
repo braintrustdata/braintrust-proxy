@@ -18331,6 +18331,19 @@
       "vertex"
     ]
   },
+  "gemini-2.5-computer-use-preview-10-2025": {
+    "format": "google",
+    "flavor": "chat",
+    "displayName": "Gemini 2.5 Computer Use Preview 10-2025",
+    "fallback_models": [
+      "publishers/google/models/gemini-2.5-computer-use-preview-10-2025"
+    ],
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "google"
+    ]
+  },
   "gemini-2.5-flash-lite-preview-09-2025": {
     "format": "google",
     "flavor": "chat",
@@ -48307,7 +48320,7 @@
         "fast": [
           {
             "input_cost_per_mil_tokens": 0.2,
-            "output_cost_per_mil_tokens": 1.0,
+            "output_cost_per_mil_tokens": 1,
             "input_cache_read_cost_per_mil_tokens": 0.02,
             "input_cache_write_cost_per_mil_tokens": 0.25,
             "endpoints": [

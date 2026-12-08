@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 bt trace stop || echo "::warning::bt trace stop failed."
-log="$BT_DAEMON_DATA_DIR/serve.log"
+log="$BRAINTRUST_DAEMON_DATA_DIR/serve.log"
 if [ ! -f "$log" ]; then
   echo "::warning::No bt daemon log at $log; the trace hooks did not run."
   exit 0

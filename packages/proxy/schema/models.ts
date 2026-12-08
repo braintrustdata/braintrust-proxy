@@ -116,8 +116,18 @@ export const PricingRateSchema = pricingFieldsSchema.extend({
     .number()
     .nullish()
     .describe("Inclusive upper bound on prompt length for these rates."),
-  valid_from: z.string().nullish(),
-  valid_until: z.string().nullish(),
+  valid_from: z
+    .string()
+    .nullish()
+    .describe(
+      "Inclusive start of these rates: a UTC date (YYYY-MM-DD, from midnight UTC) or an RFC 3339 timestamp. Flex rates must use a date.",
+    ),
+  valid_until: z
+    .string()
+    .nullish()
+    .describe(
+      "End of these rates: a UTC date (YYYY-MM-DD), inclusive through the end of that day, or an RFC 3339 timestamp, exclusive. Flex rates must use a date.",
+    ),
 });
 export type PricingRate = z.infer<typeof PricingRateSchema>;
 

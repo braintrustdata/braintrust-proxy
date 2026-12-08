@@ -18334,6 +18334,7 @@
   "gemini-2.5-computer-use-preview-10-2025": {
     "format": "google",
     "flavor": "chat",
+    "multimodal": true,
     "displayName": "Gemini 2.5 Computer Use Preview 10-2025",
     "fallback_models": [
       "publishers/google/models/gemini-2.5-computer-use-preview-10-2025"

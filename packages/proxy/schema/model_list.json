@@ -18335,15 +18335,16 @@
     "format": "google",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "google": {
+        "retirement_date": "2026-07-28",
+        "retired": true
+      }
+    },
     "displayName": "Gemini 2.5 Computer Use Preview 10-2025",
-    "fallback_models": [
-      "publishers/google/models/gemini-2.5-computer-use-preview-10-2025"
-    ],
-    "max_input_tokens": 131072,
-    "max_output_tokens": 65536,
-    "available_providers": [
-      "google"
-    ]
+    "retired": true,
+    "retirement_date": "2026-07-28",
+    "available_providers": []
   },
   "gemini-2.5-flash-lite-preview-09-2025": {
     "format": "google",

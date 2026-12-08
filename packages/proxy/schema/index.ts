@@ -1446,7 +1446,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "gemini-3-pro-image-preview": ["vertex", "openrouter"],
   "gemini-3-flash-preview": ["google", "openrouter"],
   "gemini-2.5-flash-image": ["google", "vertex", "openrouter"],
-  "gemini-nano-banana-3": ["google", "vertex"],
+  "gemini-nano-banana-3": ["google"],
   "gemini-nano-banana-2.1": ["google", "openrouter", "vertex"],
   "publishers/google/models/gemini-3.5-flash": ["vertex"],
   "publishers/google/models/gemini-3.6-flash": ["vertex"],

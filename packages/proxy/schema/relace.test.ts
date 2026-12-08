@@ -39,13 +39,19 @@ describe("Relace Open Models", () => {
     ).toBe("relace");
   });
 
-  it("lists exactly the documented open chat models", () => {
+  it("lists exactly the documented chat models", () => {
     const models = getAvailableModels();
     expect(
       Object.keys(models)
         .filter((id) => models[id].available_providers?.includes("relace"))
         .sort(),
-    ).toEqual(openModels.map(([id]) => id).sort());
+    ).toEqual(
+      [
+        ...openModels.map(([id]) => id),
+        "relace-apply-3",
+        "relace-search",
+      ].sort(),
+    );
   });
 
   it.each(openModels)(
@@ -92,14 +98,19 @@ describe("Relace Open Models", () => {
     ).toBe("2026-08-27");
   });
 
-  it.each(["relace/relace-apply-3", "relace/relace-search"])(
-    "keeps %s on OpenRouter",
+  it.each(["relace-apply-3", "relace-search"])(
+    "routes %s to Relace and keeps its relace/ ID on OpenRouter",
     (id) => {
-      expect(getDirectModelEndpointTypes(id)).toEqual(["openrouter"]);
-      expect(getAvailableModels()[id].available_providers).toEqual([
+      const models = getAvailableModels();
+      expect(getDirectModelEndpointTypes(id)).toEqual(["relace"]);
+      expect(models[id].available_providers).toEqual(["relace"]);
+      expect(getDirectModelEndpointTypes(`relace/${id}`)).toEqual([
         "openrouter",
       ]);
-      expect(getAvailableModels()[id].pricing?.relace).toBeUndefined();
+      expect(models[`relace/${id}`].available_providers).toEqual([
+        "openrouter",
+      ]);
+      expect(models[`relace/${id}`].pricing?.relace).toBeUndefined();
     },
   );
 });

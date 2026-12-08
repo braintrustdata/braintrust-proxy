@@ -44003,8 +44003,8 @@
     "providers": {
       "openrouter": {
         "retired": true,
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 262144
+        "max_input_tokens": 262144,
+        "max_output_tokens": 235929
       }
     },
     "displayName": "Ling 3.2 Flash",
@@ -44933,12 +44933,31 @@
       "relace"
     ]
   },
+  "amazon/nova-premier-v1": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2.5,
+    "output_cost_per_mil_tokens": 12.5,
+    "input_cache_read_cost_per_mil_tokens": 0.625,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 32000
+      }
+    },
+    "displayName": "Nova Premier 1.0",
+    "retired": true,
+    "available_providers": []
+  },
   "stealth/tinsel-alpha": {
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
     "displayName": "Tinsel Alpha",
     "reasoning": true,
+    "retirement_date": "2026-12-08",
     "max_input_tokens": 1048576,
     "max_output_tokens": 943718,
     "available_providers": [
@@ -45011,6 +45030,12 @@
     "input_cost_per_mil_tokens": 0.28,
     "output_cost_per_mil_tokens": 1.13,
     "input_cache_read_cost_per_mil_tokens": 0.028,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 1024000,
+        "max_output_tokens": 921600
+      }
+    },
     "displayName": "ERNIE-5.5-Flash-Preview",
     "reasoning": true,
     "max_input_tokens": 1024000,
@@ -45452,8 +45477,33 @@
     "format": "openai",
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.25,
-    "output_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 2.43,
     "input_cache_read_cost_per_mil_tokens": 0.025,
+    "pricing": {
+      "openrouter": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.256,
+            "output_cost_per_mil_tokens": 2.56,
+            "endpoints": [
+              "deepinfra/fp8/flex"
+            ]
+          }
+        ],
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.48,
+            "output_cost_per_mil_tokens": 4.8,
+            "endpoints": [
+              "deepinfra/fp8/priority"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        }
+      }
+    },
     "displayName": "Qwen3.6 27B",
     "experimental": true,
     "max_input_tokens": 131072,
@@ -46016,26 +46066,6 @@
       "openrouter"
     ]
   },
-  "amazon/nova-premier-v1": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 2.5,
-    "output_cost_per_mil_tokens": 12.5,
-    "input_cache_read_cost_per_mil_tokens": 0.625,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1000000,
-        "max_output_tokens": 32000
-      }
-    },
-    "displayName": "Nova Premier 1.0",
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 32000,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
   "amazon/nova-2-lite-v1": {
     "format": "openai",
     "flavor": "chat",
@@ -46284,14 +46314,14 @@
     "input_cache_read_cost_per_mil_tokens": 0.04,
     "providers": {
       "openrouter": {
-        "max_input_tokens": 262144,
-        "max_output_tokens": 235929
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
       }
     },
     "displayName": "Nemotron 3.5 Lightning",
     "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 235929,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 943718,
     "available_providers": [
       "openrouter"
     ]
@@ -46953,12 +46983,12 @@
     "input_cache_read_cost_per_mil_tokens": 0.01,
     "providers": {
       "openrouter": {
-        "max_input_tokens": 256000,
+        "max_input_tokens": 131072,
         "max_output_tokens": 32768
       }
     },
     "displayName": "Mistral Small 3.2 24B",
-    "max_input_tokens": 256000,
+    "max_input_tokens": 131072,
     "max_output_tokens": 32768,
     "available_providers": [
       "openrouter"
@@ -47080,12 +47110,14 @@
     "input_cache_read_cost_per_mil_tokens": 0.012,
     "providers": {
       "openrouter": {
+        "retirement_date": "2026-12-15",
         "max_input_tokens": 131072,
         "max_output_tokens": 32768
       }
     },
     "displayName": "Ling 3.0 Flash VL",
     "reasoning": true,
+    "retirement_date": "2026-12-15",
     "max_input_tokens": 131072,
     "max_output_tokens": 32768,
     "available_providers": [
@@ -47110,9 +47142,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.06,
-    "output_cost_per_mil_tokens": 0.18,
-    "input_cache_read_cost_per_mil_tokens": 0.012,
+    "input_cost_per_mil_tokens": 0.12,
+    "output_cost_per_mil_tokens": 0.36,
+    "input_cache_read_cost_per_mil_tokens": 0.024,
     "providers": {
       "openrouter": {
         "max_input_tokens": 131072,
@@ -47134,6 +47166,12 @@
     "input_cost_per_mil_tokens": 0.5,
     "output_cost_per_mil_tokens": 1,
     "input_cache_read_cost_per_mil_tokens": 0.05,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
     "displayName": "Ling 3.2 Air",
     "reasoning": true,
     "max_input_tokens": 262144,
@@ -47210,6 +47248,12 @@
     "input_cost_per_mil_tokens": 1,
     "output_cost_per_mil_tokens": 2.7,
     "input_cache_read_cost_per_mil_tokens": 0.1,
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
+      }
+    },
     "displayName": "Step 5",
     "reasoning": true,
     "max_input_tokens": 1048576,
@@ -47449,6 +47493,7 @@
     "input_cache_read_cost_per_mil_tokens": 0.11,
     "providers": {
       "openrouter": {
+        "retirement_date": "2026-12-31",
         "max_input_tokens": 131072,
         "max_output_tokens": 98304
       }
@@ -47471,6 +47516,7 @@
     "input_cache_read_cost_per_mil_tokens": 0.11,
     "providers": {
       "openrouter": {
+        "retirement_date": "2026-12-31",
         "max_input_tokens": 65536,
         "max_output_tokens": 16384
       }
@@ -47794,12 +47840,14 @@
     "input_cache_read_cost_per_mil_tokens": 0.042,
     "providers": {
       "openrouter": {
+        "retirement_date": "2026-12-09",
         "max_input_tokens": 1048576,
         "max_output_tokens": 262144
       }
     },
     "displayName": "Hy4 Preview",
     "reasoning": true,
+    "retirement_date": "2026-12-09",
     "max_input_tokens": 1048576,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -50979,9 +51027,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.15,
-    "output_cost_per_mil_tokens": 0.47,
-    "input_cache_read_cost_per_mil_tokens": 0.016,
+    "input_cost_per_mil_tokens": 0.113,
+    "output_cost_per_mil_tokens": 0.382,
+    "input_cache_read_cost_per_mil_tokens": 0.014,
     "providers": {
       "openrouter": {
         "max_input_tokens": 983616,
@@ -51558,11 +51606,33 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.32,
-    "output_cost_per_mil_tokens": 1.28,
-    "input_cache_read_cost_per_mil_tokens": 0.064,
+    "input_cost_per_mil_tokens": 0.2208,
+    "output_cost_per_mil_tokens": 0.8808,
+    "input_cache_read_cost_per_mil_tokens": 0.0448,
     "pricing": {
       "openrouter": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.2208,
+            "output_cost_per_mil_tokens": 0.8808,
+            "input_cache_read_cost_per_mil_tokens": 0.0448,
+            "input_cache_write_cost_per_mil_tokens": 0.2752,
+            "endpoints": [
+              "alibaba"
+            ],
+            "max_input_tokens": 255999
+          },
+          {
+            "input_cost_per_mil_tokens": 0.6608,
+            "output_cost_per_mil_tokens": 2.6408,
+            "input_cache_read_cost_per_mil_tokens": 0.1328,
+            "input_cache_write_cost_per_mil_tokens": 0.8256,
+            "endpoints": [
+              "alibaba"
+            ],
+            "min_input_tokens": 256000
+          }
+        ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.23,
@@ -51887,9 +51957,36 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.09,
-    "output_cost_per_mil_tokens": 0.3,
-    "input_cache_read_cost_per_mil_tokens": 0.05,
+    "input_cost_per_mil_tokens": 0.04455,
+    "output_cost_per_mil_tokens": 0.16335,
+    "input_cache_read_cost_per_mil_tokens": 0.0125,
+    "pricing": {
+      "openrouter": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.05,
+            "output_cost_per_mil_tokens": 0.18,
+            "input_cache_read_cost_per_mil_tokens": 0.025,
+            "endpoints": [
+              "primeintellect/flex"
+            ]
+          }
+        ],
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.2,
+            "output_cost_per_mil_tokens": 0.72,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "endpoints": [
+              "primeintellect/fast"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        }
+      }
+    },
     "providers": {
       "openrouter": {
         "max_input_tokens": 262144,

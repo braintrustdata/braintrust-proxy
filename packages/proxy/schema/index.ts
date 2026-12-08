@@ -685,7 +685,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "deepseek/deepseek-v3.2": ["openrouter"],
   "anthropic/claude-opus-4.5": ["openrouter"],
   "moonshotai/kimi-k2-thinking": [],
-  "amazon/nova-premier-v1": ["openrouter"],
+  "amazon/nova-premier-v1": [],
   "perplexity/sonar-pro-search": ["openrouter"],
   "mistralai/voxtral-small-24b-2507": ["openrouter"],
   "minimax/minimax-m2": [],

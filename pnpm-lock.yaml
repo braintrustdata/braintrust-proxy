@@ -13,7 +13,7 @@ overrides:
   path-to-regexp@<1: ^0.1.13
   ws: '>=8.20.1'
   sharp@<0.35.5: ^0.35.5
-  undici@>=7 <7.30.1: ^7.30.1
+  undici@>=7 <7.30.4: ^7.30.4
   esbuild@>=0.27.3 <0.28.1: ^0.28.1
 
 importers:
@@ -4347,8 +4347,8 @@ packages:
     resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
     engines: {node: '>=18.17'}
 
-  undici@7.30.1:
-    resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   unenv@2.0.0-rc.24:
@@ -8147,7 +8147,7 @@ snapshots:
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       sharp: 0.35.5(@types/node@20.19.40)
-      undici: 7.30.1
+      undici: 7.30.5
       workerd: 1.20260504.1
       ws: 8.20.1(bufferutil@4.0.8)(utf-8-validate@5.0.10)
       youch: 4.1.0-beta.10
@@ -9231,7 +9231,7 @@ snapshots:
 
   undici@6.29.2: {}
 
-  undici@7.30.1: {}
+  undici@7.30.5: {}
 
   unenv@2.0.0-rc.24:
     dependencies:

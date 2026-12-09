@@ -34952,6 +34952,16 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 3.7 Flash",
     "reasoning": true,
     "reasoning_budget": true,
@@ -34959,6 +34969,8 @@
     "fallback_models": [
       "publishers/google/models/gemini-3.7-flash"
     ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
     "available_providers": [
       "google",
       "openrouter"
@@ -35107,6 +35119,16 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
       }
     },
     "displayName": "Gemini 3.8 Flash",
@@ -35939,12 +35961,24 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 3.6 Flash",
     "reasoning": true,
     "reasoning_budget": true,
     "fallback_models": [
       "publishers/google/models/gemini-3.6-flash"
     ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
     "available_providers": [
       "google",
       "openrouter"
@@ -36004,6 +36038,16 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
       }
     },
     "displayName": "Gemini 3.5 Flash",
@@ -36125,6 +36169,16 @@
         ]
       }
     },
+    "providers": {
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
     "displayName": "Gemini 3.5 Flash-Lite",
     "reasoning": true,
     "reasoning_budget": true,
@@ -36197,36 +36251,6 @@
     "max_output_tokens": 32768,
     "available_providers": [
       "google",
-      "openrouter"
-    ]
-  },
-  "gemini-3.1-flash-image-preview": {
-    "format": "google",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.5,
-    "output_cost_per_mil_tokens": 3,
-    "providers": {
-      "google": {
-        "deprecation_date": "2026-05-28",
-        "retirement_date": "2026-06-25",
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 32768
-      },
-      "openrouter": {
-        "max_input_tokens": 131072,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "Gemini 3.1 Flash Image Preview",
-    "deprecation_date": "2026-05-28",
-    "fallback_models": [
-      "publishers/google/models/gemini-3.1-flash-image-preview"
-    ],
-    "max_input_tokens": 131072,
-    "max_output_tokens": 32768,
-    "available_providers": [
       "openrouter"
     ]
   },
@@ -36386,55 +36410,6 @@
     "max_output_tokens": 4096,
     "available_providers": [
       "google",
-      "openrouter"
-    ]
-  },
-  "gemini-3.1-flash-lite-preview": {
-    "format": "google",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.25,
-    "output_cost_per_mil_tokens": 1.5,
-    "input_cache_read_cost_per_mil_tokens": 0.025,
-    "pricing": {
-      "openrouter": {
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 0.125,
-            "output_cost_per_mil_tokens": 0.75,
-            "input_cache_read_cost_per_mil_tokens": 0.0125,
-            "input_cache_write_cost_per_mil_tokens": 0.1666666666666667,
-            "endpoints": [
-              "google-ai-studio/flex"
-            ]
-          }
-        ]
-      }
-    },
-    "providers": {
-      "google": {
-        "deprecation_date": "2026-05-07",
-        "retirement_date": "2026-05-25",
-        "retired": true,
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 65536
-      },
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 65536
-      }
-    },
-    "displayName": "Gemini 3.1 Flash-Lite (Preview)",
-    "reasoning": true,
-    "reasoning_budget": true,
-    "deprecated": true,
-    "deprecation_date": "2026-05-07",
-    "fallback_models": [
-      "publishers/google/models/gemini-3.1-flash-lite-preview"
-    ],
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 65536,
-    "available_providers": [
       "openrouter"
     ]
   },
@@ -37061,51 +37036,6 @@
     "available_providers": [
       "google",
       "vertex",
-      "openrouter"
-    ]
-  },
-  "gemini-3-pro-image-preview": {
-    "format": "google",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 2,
-    "output_cost_per_mil_tokens": 12,
-    "pricing": {
-      "openrouter": {
-        "flex": [
-          {
-            "input_cost_per_mil_tokens": 1,
-            "output_cost_per_mil_tokens": 6,
-            "input_cache_read_cost_per_mil_tokens": 0.1,
-            "input_cache_write_cost_per_mil_tokens": 1.1875,
-            "endpoints": [
-              "google-ai-studio/global/flex"
-            ]
-          }
-        ]
-      }
-    },
-    "providers": {
-      "google": {
-        "deprecation_date": "2026-05-28",
-        "retirement_date": "2026-06-25",
-        "retired": true,
-        "max_input_tokens": 65536,
-        "max_output_tokens": 32768
-      },
-      "openrouter": {
-        "max_input_tokens": 65536,
-        "max_output_tokens": 32768
-      }
-    },
-    "displayName": "Gemini 3 Pro Image Preview",
-    "deprecation_date": "2026-05-28",
-    "fallback_models": [
-      "publishers/google/models/gemini-3-pro-image-preview"
-    ],
-    "max_input_tokens": 65536,
-    "max_output_tokens": 32768,
-    "available_providers": [
       "openrouter"
     ]
   },
@@ -43999,11 +43929,139 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
+      }
+    },
     "displayName": "Tinsel Alpha",
     "reasoning": true,
+    "retired": true,
     "retirement_date": "2026-12-08",
+    "available_providers": []
+  },
+  "gemini-3.1-flash-image-preview": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.5,
+    "output_cost_per_mil_tokens": 3,
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-28",
+        "retirement_date": "2026-06-25",
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Gemini 3.1 Flash Image Preview",
+    "deprecation_date": "2026-05-28",
+    "fallback_models": [
+      "publishers/google/models/gemini-3.1-flash-image-preview"
+    ],
+    "max_input_tokens": 131072,
+    "max_output_tokens": 32768,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
+  "gemini-3.1-flash-lite-preview": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.25,
+    "output_cost_per_mil_tokens": 1.5,
+    "input_cache_read_cost_per_mil_tokens": 0.025,
+    "pricing": {
+      "openrouter": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.125,
+            "output_cost_per_mil_tokens": 0.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0125,
+            "input_cache_write_cost_per_mil_tokens": 0.1666666666666667,
+            "endpoints": [
+              "google-ai-studio/flex"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-07",
+        "retirement_date": "2026-05-25",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
+      }
+    },
+    "displayName": "Gemini 3.1 Flash-Lite (Preview)",
+    "reasoning": true,
+    "reasoning_budget": true,
+    "deprecated": true,
+    "deprecation_date": "2026-05-07",
+    "fallback_models": [
+      "publishers/google/models/gemini-3.1-flash-lite-preview"
+    ],
     "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
+  "gemini-3-pro-image-preview": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 12,
+    "pricing": {
+      "openrouter": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 1,
+            "output_cost_per_mil_tokens": 6,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 1.1875,
+            "endpoints": [
+              "google-ai-studio/global/flex"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "google": {
+        "deprecation_date": "2026-05-28",
+        "retirement_date": "2026-06-25",
+        "retired": true,
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      },
+      "openrouter": {
+        "max_input_tokens": 65536,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Gemini 3 Pro Image Preview",
+    "deprecation_date": "2026-05-28",
+    "fallback_models": [
+      "publishers/google/models/gemini-3-pro-image-preview"
+    ],
+    "max_input_tokens": 65536,
+    "max_output_tokens": 32768,
     "available_providers": [
       "openrouter"
     ]
@@ -44520,9 +44578,9 @@
   "qwen/qwen3.6-27b": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.25,
+    "input_cost_per_mil_tokens": 0.249,
     "output_cost_per_mil_tokens": 2.43,
-    "input_cache_read_cost_per_mil_tokens": 0.025,
+    "input_cache_read_cost_per_mil_tokens": 0.09462,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -45532,9 +45590,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.0503,
+    "input_cost_per_mil_tokens": 0.12,
     "output_cost_per_mil_tokens": 0.48,
-    "input_cache_read_cost_per_mil_tokens": 0.018,
+    "input_cache_read_cost_per_mil_tokens": 0.0024,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -45565,6 +45623,14 @@
             "input_cache_read_cost_per_mil_tokens": 0.009,
             "endpoints": [
               "parasail/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.58,
+            "output_cost_per_mil_tokens": 2.4,
+            "input_cache_read_cost_per_mil_tokens": 0.014,
+            "endpoints": [
+              "crusoe/fp8/fast"
             ]
           }
         ],
@@ -48403,14 +48469,14 @@
     },
     "providers": {
       "openrouter": {
-        "max_input_tokens": 922000,
+        "max_input_tokens": 1050000,
         "max_output_tokens": 128000
       }
     },
     "displayName": "GPT-6 Luna",
     "reasoning": true,
     "parent": "gpt-6-luna",
-    "max_input_tokens": 922000,
+    "max_input_tokens": 1050000,
     "max_output_tokens": 128000,
     "available_providers": [
       "openrouter"

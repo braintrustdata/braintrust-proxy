@@ -2086,7 +2086,7 @@
         "max_output_tokens": 128000
       },
       "openrouter": {
-        "max_input_tokens": 1050000,
+        "max_input_tokens": 922000,
         "max_output_tokens": 128000
       }
     },
@@ -48469,14 +48469,14 @@
     },
     "providers": {
       "openrouter": {
-        "max_input_tokens": 1050000,
+        "max_input_tokens": 922000,
         "max_output_tokens": 128000
       }
     },
     "displayName": "GPT-6 Luna",
     "reasoning": true,
     "parent": "gpt-6-luna",
-    "max_input_tokens": 1050000,
+    "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "available_providers": [
       "openrouter"

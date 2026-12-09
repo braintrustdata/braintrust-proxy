@@ -37,6 +37,7 @@ import {
   formatProviderMappingProviders,
   getExplicitProviderMapping,
   getMissingProviderMappings,
+  getOpenRouterEndpointLimits,
   getProviderMappingWidenings,
   getUpdatedAvailableProviders,
   isBasetenDeprecated,
@@ -1694,6 +1695,45 @@ describe("convertOpenRouterToLocalModel", () => {
     expect(spec.max_input_tokens).toBeUndefined();
     expect(spec.max_output_tokens).toBeUndefined();
     expect(spec.available_providers).toEqual(["openrouter"]);
+  });
+});
+
+describe("getOpenRouterEndpointLimits", () => {
+  it("caps uncapped endpoints at the model creator's prompt limit for the same context", () => {
+    expect(
+      getOpenRouterEndpointLimits(
+        [
+          {
+            tag: "openai",
+            context_length: 1050000,
+            max_prompt_tokens: 922000,
+            max_completion_tokens: 128000,
+            service_tier: null,
+          },
+          {
+            tag: "google-vertex/global",
+            context_length: 1050000,
+            max_completion_tokens: 128000,
+            service_tier: null,
+          },
+        ],
+        "openai/gpt-6-luna",
+      ).max_input_tokens,
+    ).toBe(922000);
+    expect(
+      getOpenRouterEndpointLimits(
+        [
+          {
+            tag: "minimax",
+            context_length: 524288,
+            max_prompt_tokens: 524288,
+            service_tier: null,
+          },
+          { tag: "parasail/fp8", context_length: 1048576, service_tier: null },
+        ],
+        "minimax/minimax-m3",
+      ).max_input_tokens,
+    ).toBe(1048576);
   });
 });
 

@@ -404,7 +404,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "google/gemma-2-27b-it": ["together"],
   "liquid/lfm-3-1.7b": ["openrouter"],
   "google/gemini-omni-1.1-flash": ["openrouter"],
-  "stealth/tinsel-alpha": ["openrouter"],
+  "stealth/tinsel-alpha": [],
   "qwen/qwen4-35b-a3b": ["openrouter"],
   "amazon/ergo-1.0": ["openrouter"],
   "stepfun/step-5": ["openrouter"],

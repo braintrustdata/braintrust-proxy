@@ -928,8 +928,9 @@ async function fetchOpenRouterEndpoints(
 // OpenRouter only routes a request to endpoints whose limits fit it, so the
 // largest endpoint limit is what the model accepts. Tier endpoints (flex,
 // priority) don't count toward the output limit.
-function getOpenRouterEndpointLimits(
+export function getOpenRouterEndpointLimits(
   endpoints: OpenRouterEndpoint[],
+  slug: string,
 ): ProviderMetadata {
   const maxKnown = (values: (number | null | undefined)[]) => {
     const known = values.filter(
@@ -937,10 +938,29 @@ function getOpenRouterEndpointLimits(
     );
     return known.length ? Math.max(...known) : undefined;
   };
+  // Resellers often omit max_prompt_tokens; at the creator's context window,
+  // the creator's own prompt cap still applies.
+  const vendor = slug.split("/")[0];
+  const creatorPromptCaps = new Map<number, number>();
+  for (const endpoint of endpoints) {
+    if (
+      endpoint.tag?.split("/")[0] === vendor &&
+      endpoint.context_length != null &&
+      endpoint.max_prompt_tokens != null
+    ) {
+      creatorPromptCaps.set(
+        endpoint.context_length,
+        endpoint.max_prompt_tokens,
+      );
+    }
+  }
   return {
     max_input_tokens: maxKnown(
       endpoints.map(
-        (endpoint) => endpoint.max_prompt_tokens ?? endpoint.context_length,
+        (endpoint) =>
+          endpoint.max_prompt_tokens ??
+          creatorPromptCaps.get(endpoint.context_length ?? 0) ??
+          endpoint.context_length,
       ),
     ),
     max_output_tokens: maxKnown(
@@ -4618,7 +4638,7 @@ async function syncOpenRouterModelsCommand(argv: any) {
           );
         }
 
-        const limits = getOpenRouterEndpointLimits(endpoints);
+        const limits = getOpenRouterEndpointLimits(endpoints, model.id);
         const remote = metadata.get(name) ?? {};
         metadata.set(name, {
           ...remote,

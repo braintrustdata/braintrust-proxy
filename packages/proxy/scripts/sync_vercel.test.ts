@@ -294,6 +294,8 @@ describe("planVercelCatalog", () => {
       "vendor/reopened": chat([], {
         retired: true,
         retirement_date: "2026-11-19",
+        input_cost_per_mil_tokens: 1,
+        output_cost_per_mil_tokens: 2,
         providers: { openrouter: openrouterRetired },
       }),
       "vendor/gone": chat([], {
@@ -311,6 +313,12 @@ describe("planVercelCatalog", () => {
     expect(reopened.available_providers).toEqual(["vercel_ai_gateway"]);
     expect(reopened.providers?.openrouter).toEqual(openrouterRetired);
     expect(reopened.providers?.vercel_ai_gateway).toBeDefined();
+    // Spans priced at the old provider's rates keep them.
+    expect(reopened.input_cost_per_mil_tokens).toBe(1);
+    expect(reopened.output_cost_per_mil_tokens).toBe(2);
+    expect(reopened.pricing?.vercel_ai_gateway?.standard).toEqual([
+      { input_cost_per_mil_tokens: 3, output_cost_per_mil_tokens: 15 },
+    ]);
     expect(plan.unions).toEqual(["vendor/reopened"]);
     expect(plan.skipped).toEqual([
       { id: "vendor/gone", reason: "retired on Vercel AI Gateway" },

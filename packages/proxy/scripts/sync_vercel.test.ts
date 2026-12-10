@@ -288,6 +288,35 @@ describe("planVercelCatalog", () => {
     ]);
   });
 
+  it("reopens a model other providers retired, but not one Vercel retired", () => {
+    const openrouterRetired = { retired: true, retirement_date: "2026-11-19" };
+    const catalog = {
+      "vendor/reopened": chat([], {
+        retired: true,
+        retirement_date: "2026-11-19",
+        providers: { openrouter: openrouterRetired },
+      }),
+      "vendor/gone": chat([], {
+        retired: true,
+        providers: { vercel_ai_gateway: { retired: true } },
+      }),
+    };
+    const plan = planVercelCatalog(
+      catalog,
+      [vercelModel("vendor/reopened"), vercelModel("vendor/gone")],
+      new Map(),
+    );
+    const reopened = plan.models["vendor/reopened"];
+    expect(reopened.retired).toBeUndefined();
+    expect(reopened.available_providers).toEqual(["vercel_ai_gateway"]);
+    expect(reopened.providers?.openrouter).toEqual(openrouterRetired);
+    expect(reopened.providers?.vercel_ai_gateway).toBeDefined();
+    expect(plan.unions).toEqual(["vendor/reopened"]);
+    expect(plan.skipped).toEqual([
+      { id: "vendor/gone", reason: "retired on Vercel AI Gateway" },
+    ]);
+  });
+
   it("names linked IDs after their canonical model and trims Vercel names", () => {
     const plan = planVercelCatalog(
       { "gpt-9-pro": chat(["openai"], { displayName: "GPT-9 Pro" }) },

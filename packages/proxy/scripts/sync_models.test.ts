@@ -43,6 +43,7 @@ import {
   isBasetenDeprecated,
   isFieldManuallyPreserved,
   isModelExcludedFromSync,
+  isModelManuallyExcludedFromSync,
   isSupportedRemoteModel,
   normalizeLocalModels,
   parseRemoteModelList,
@@ -1156,6 +1157,15 @@ describe("isModelExcludedFromSync", () => {
     ]) {
       expect(isModelExcludedFromSync(id)).toBe(true);
     }
+  });
+
+  it("leaves audit-deprecated ids out of the manual exclusions", () => {
+    expect(isModelExcludedFromSync("moonshotai/kimi-k2")).toBe(true);
+    expect(isModelManuallyExcludedFromSync("moonshotai/kimi-k2")).toBe(false);
+    expect(isModelManuallyExcludedFromSync("inception/mercury-2")).toBe(true);
+    expect(isModelManuallyExcludedFromSync("decision-models/new-model")).toBe(
+      true,
+    );
   });
 
   it("excludes the known phantom model id", () => {

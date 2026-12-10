@@ -327,10 +327,22 @@ export const SYNC_EXCLUDED_MODELS: ReadonlySet<string> = new Set<string>([
   ...deprecatedModelIds,
 ]);
 
+const MANUAL_SYNC_EXCLUDED_SET: ReadonlySet<string> = new Set<string>(
+  MANUAL_SYNC_EXCLUDED_MODELS,
+);
+
+// Only the manual quirks above, without the audit's deprecated IDs.
+export function isModelManuallyExcludedFromSync(modelName: string): boolean {
+  return (
+    modelName.toLowerCase().startsWith("decision-models/") ||
+    MANUAL_SYNC_EXCLUDED_SET.has(modelName)
+  );
+}
+
 // Returns true if `modelName` must not be auto-added by the sync.
 export function isModelExcludedFromSync(modelName: string): boolean {
   return (
-    modelName.toLowerCase().startsWith("decision-models/") ||
+    isModelManuallyExcludedFromSync(modelName) ||
     SYNC_EXCLUDED_MODELS.has(modelName)
   );
 }
@@ -4808,9 +4820,11 @@ async function syncVercelModelsCommand(argv: any) {
       await readLocalModels(LOCAL_MODEL_LIST_PATH),
     ).models;
 
+    // deprecated_model_ids.json lists IDs every other provider retired (mostly
+    // OpenRouter, which shares Vercel's IDs); Vercel's lifecycle decides its own.
+    const isExcluded = isModelManuallyExcludedFromSync;
     const candidates = vercelModels.filter(
-      (model) =>
-        isSupportedVercelModel(model) && !isModelExcludedFromSync(model.id),
+      (model) => isSupportedVercelModel(model) && !isExcluded(model.id),
     );
     const endpointsById = new Map<string, VercelEndpoint[] | null>();
     for (let i = 0; i < candidates.length; i += 8) {
@@ -4833,7 +4847,7 @@ async function syncVercelModelsCommand(argv: any) {
       localModels,
       vercelModels,
       endpointsById,
-      isModelExcludedFromSync,
+      isExcluded,
       getDirectModelEndpointTypes,
     );
     for (const { id, reason } of plan.skipped) {

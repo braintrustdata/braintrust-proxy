@@ -680,11 +680,15 @@ export function planVercelCatalog(
       ? models[id]
       : undefined;
     if (existing) {
-      if (existing.retired || existing.providers?.[VERCEL_PROVIDER]?.retired) {
-        skip("retired in the catalog");
+      if (existing.providers?.[VERCEL_PROVIDER]?.retired) {
+        skip("retired on Vercel AI Gateway");
         continue;
       }
       const before = JSON.stringify(existing);
+      // Other providers' retirements stay in their `providers` entries.
+      if (existing.retired) {
+        delete existing.retired;
+      }
       const listed = existing.available_providers ?? [];
       const providers = existing.providers
         ? listed

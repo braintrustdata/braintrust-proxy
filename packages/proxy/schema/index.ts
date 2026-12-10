@@ -581,7 +581,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "anthropic/claude-fable-5.2": ["openrouter"],
   "anthropic/claude-fable-5.1": ["openrouter"],
   "ibm-granite/granite-4.2-8b": ["openrouter"],
-  "tencent/hy4-preview": ["openrouter"],
+  "tencent/hy4-preview": [],
   "qwen/qwen3.8-flash": ["openrouter"],
   "z-ai/glm-5.3-flash": ["relace", "openrouter"],
   "z-ai/glm-5.4": ["openrouter"],

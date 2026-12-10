@@ -145,6 +145,8 @@ const priceLabels = new Map(
   Object.entries({
     input: "input",
     output: "output",
+    "image output": "output_image",
+    "output image": "output_image",
     "cached input": "input_cache_read",
     "cache read": "input_cache_read",
     "input cache read": "input_cache_read",

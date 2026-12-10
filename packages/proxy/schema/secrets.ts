@@ -238,6 +238,7 @@ export const APISecretSchema = z.union([
         "relace",
         "xAI",
         "openrouter",
+        "vercel_ai_gateway",
         "typesafe",
         "nace",
         "meta",

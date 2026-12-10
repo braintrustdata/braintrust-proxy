@@ -2,6 +2,7 @@ import https from "https";
 import { z } from "zod";
 import type { ProviderSecret } from "./braintrust_secrets";
 import { openRouterCanonicalId } from "./sync_models";
+import { fetchVercelModels, parseVercelRetirementDates } from "./sync_vercel";
 
 // Per-provider model-list and direct-probe adapters used by the deprecation
 // audit. Probes hit the provider directly (not the gateway) because the gateway
@@ -521,6 +522,17 @@ export const PROVIDER_APIS: Record<string, ProviderApi> = {
     },
     listRetirementDates: async (_secret) =>
       parseOpenRouterRetirementDates(await fetchOpenRouterModels()),
+  },
+  // Vercel's public /v1/models lists every ID the gateway serves; `deprecated_at`
+  // is the provider-specific removal date.
+  vercel_ai_gateway: {
+    listIsAuthoritative: true,
+    listRequiresSecret: false,
+    probeModel: null,
+    listModels: async (_secret) =>
+      new Set((await fetchVercelModels()).map((model) => model.id)),
+    listRetirementDates: async (_secret) =>
+      parseVercelRetirementDates(await fetchVercelModels()),
   },
 };
 

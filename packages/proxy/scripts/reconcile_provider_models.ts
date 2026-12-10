@@ -341,6 +341,7 @@ const RETIREMENT_SOURCES: Record<string, string> = {
   anthropic: ANTHROPIC_LIFECYCLE_URL,
   baseten: BASETEN_DEPRECATION_URL,
   openrouter: "https://openrouter.ai/api/v1/models (expiration_date)",
+  vercel_ai_gateway: "https://ai-gateway.vercel.sh/v1/models (deprecated_at)",
 };
 
 // A model already retired in the catalog (by hand or by a past

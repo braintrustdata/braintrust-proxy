@@ -224,11 +224,26 @@ function compareDescendingNumberLists(a: number[], b: number[]): number {
   return 0;
 }
 
+// Vercel AI Gateway prices and IDs come from its own /v1/models (sync-vercel).
+export function isVercelAiGatewayLiteLLMModel(
+  remoteModelName: string,
+  remoteModel: RemoteModelDescriptor,
+): boolean {
+  return (
+    remoteModelName.toLowerCase().startsWith("vercel_ai_gateway/") ||
+    remoteModel.litellm_provider === "vercel_ai_gateway"
+  );
+}
+
 export function getRemoteAccessProvider(
   remoteModelName: string,
   remoteModel: RemoteModelDescriptor,
 ): string | undefined {
   const lowerModelName = remoteModelName.toLowerCase();
+
+  if (isVercelAiGatewayLiteLLMModel(remoteModelName, remoteModel)) {
+    return undefined;
+  }
 
   if (
     lowerModelName.startsWith("vertex_ai/") ||

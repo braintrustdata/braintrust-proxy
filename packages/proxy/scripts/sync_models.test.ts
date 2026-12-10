@@ -609,6 +609,16 @@ export const AvailableEndpointTypes = {
       ).toEqual(["groq", "together", "openrouter"]);
     });
 
+    it("keeps aggregators last behind native providers", () => {
+      expect(
+        providersForExactModelName("some-model", [
+          "vercel_ai_gateway",
+          "openrouter",
+          "openai",
+        ]),
+      ).toEqual(["openai", "openrouter", "vercel_ai_gateway"]);
+    });
+
     it("leaves openrouter-only entries as openrouter", () => {
       expect(providersForExactModelName("vendor/x", ["openrouter"])).toEqual([
         "openrouter",
@@ -687,6 +697,17 @@ export const AvailableEndpointTypes = {
     expect(parsed["databricks/databricks-gpt-5"].input_cost_per_token).toBe(
       1.25e-6,
     );
+  });
+
+  it("drops LiteLLM's vercel_ai_gateway records, which sync-vercel owns", () => {
+    const parsed = parseRemoteModelList({
+      "vercel_ai_gateway/openai/gpt-4o": {
+        mode: "chat",
+        litellm_provider: "vercel_ai_gateway",
+      },
+      "gpt-4o": { mode: "chat", litellm_provider: "openai" },
+    });
+    expect(Object.keys(parsed)).toEqual(["gpt-4o"]);
   });
 
   it("adds deterministic equivalent model groups for provider-native model ids", () => {

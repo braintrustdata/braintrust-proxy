@@ -30,6 +30,7 @@ import {
 import deprecatedModelIds from "./deprecated_model_ids.json";
 import {
   getProviderMappingForModel,
+  isVercelAiGatewayLiteLLMModel,
   matchesProviderFilter,
   orderModelsByProviderAndClass,
 } from "./sync_model_catalog";
@@ -39,6 +40,15 @@ import {
   syncVertexSupportedRegions,
 } from "./sync_vertex_regions";
 import { fetchTypesafeModels, mergeTypesafeModels } from "./sync_typesafe";
+import {
+  VERCEL_MODELS_URL,
+  VERCEL_PROVIDER,
+  type VercelEndpoint,
+  fetchVercelEndpoints,
+  fetchVercelModels,
+  isSupportedVercelModel,
+  planVercelCatalog,
+} from "./sync_vercel";
 
 const execAsync = promisify(exec);
 
@@ -512,7 +522,11 @@ export function parseRemoteModelList(jsonData: unknown): LiteLLMModelList {
   if (jsonData && typeof jsonData === "object" && "sample_spec" in jsonData) {
     delete (jsonData as Record<string, unknown>).sample_spec;
   }
-  return liteLLMModelListSchema.parse(jsonData);
+  return Object.fromEntries(
+    Object.entries(liteLLMModelListSchema.parse(jsonData)).filter(
+      ([name, model]) => !isVercelAiGatewayLiteLLMModel(name, model),
+    ),
+  );
 }
 
 async function fetchRemoteModels(url: string): Promise<LiteLLMModelList> {
@@ -2009,6 +2023,13 @@ async function writeLocalModels(localModels: LocalModelList): Promise<void> {
 // "flopping"); a genuinely-new id is inserted among its siblings according to
 // the family/version ordering. Falls back to appending if the provider group
 // does not exist yet.
+// Aggregators route to models that other providers host.
+const AGGREGATOR_PROVIDERS: readonly string[] = ["openrouter", VERCEL_PROVIDER];
+
+const isAggregatorOnly = (providers: readonly string[] | null | undefined) =>
+  !!providers?.length &&
+  providers.every((provider) => AGGREGATOR_PROVIDERS.includes(provider));
+
 export function stablyOrderByExisting(
   localModels: LocalModelList,
 ): LocalModelList {
@@ -2065,21 +2086,15 @@ export function stablyOrderByExisting(
     }
     orderedNames.splice(insertAt, 0, name);
   }
-  // Display ordering: keep openrouter-only entries (available_providers is
-  // exactly ["openrouter"]) below every other model. These are mirrored from
-  // OpenRouter for models no first-class provider serves, so they sort last.
+  // Display ordering: keep aggregator-only entries (every provider is
+  // openrouter or vercel_ai_gateway) below every other model. These are
+  // mirrored for models no first-class provider serves, so they sort last.
   // Stable partition preserves relative order within each side.
-  const isOpenRouterOnly = (name: string): boolean => {
-    const providers = localModels[name]?.available_providers;
-    return (
-      Array.isArray(providers) &&
-      providers.length === 1 &&
-      providers[0] === "openrouter"
-    );
-  };
+  const sinks = (name: string) =>
+    isAggregatorOnly(localModels[name]?.available_providers);
   const sunkOrder = [
-    ...orderedNames.filter((name) => !isOpenRouterOnly(name)),
-    ...orderedNames.filter((name) => isOpenRouterOnly(name)),
+    ...orderedNames.filter((name) => !sinks(name)),
+    ...orderedNames.filter((name) => sinks(name)),
   ];
   const ordered: LocalModelList = {};
   for (const name of sunkOrder) {
@@ -2234,14 +2249,17 @@ export function providersForExactModelName(
   const nativeProviders = providers.filter(
     (provider) =>
       (provider !== "vertex" || isVertexModelName(modelName)) &&
-      provider !== "openrouter",
+      !AGGREGATOR_PROVIDERS.includes(provider),
   );
-  // openrouter is an aggregator fallback: keep it in a model's DIRECT index.ts
-  // endpoint types so the model is reachable when openrouter is the customer's
-  // only configured provider.
-  return providers.includes("openrouter")
-    ? [...nativeProviders, "openrouter"]
-    : nativeProviders;
+  // Aggregators are fallbacks: keep them last in a model's DIRECT index.ts
+  // endpoint types so the model is reachable when an aggregator is the
+  // customer's only configured provider.
+  return [
+    ...nativeProviders,
+    ...AGGREGATOR_PROVIDERS.filter((provider) =>
+      providers.includes(provider as ModelEndpointType),
+    ),
+  ] as NonNullable<ModelSpec["available_providers"]>;
 }
 
 export function getMissingProviderMappings(
@@ -2971,6 +2989,12 @@ function openRouterStandardPrices(pricing: OpenRouterModel["pricing"]) {
   };
 }
 
+function isOpenRouterPriced(
+  providers: readonly string[] | null | undefined,
+): boolean {
+  return !!providers?.includes("openrouter") && isAggregatorOnly(providers);
+}
+
 export function convertOpenRouterToLocalModel(
   model: OpenRouterModel,
 ): ModelSpec {
@@ -3019,12 +3043,11 @@ export function applyOpenRouterPricing(
   model: ModelSpec,
   openRouterModel: OpenRouterModel,
 ): ModelSpec | null {
-  // Only ever write OpenRouter pricing when openrouter is the model's ONLY
-  // provider. For a model any first-class provider also serves, that provider's
-  // pricing is authoritative and must not be overwritten with OpenRouter's
-  // (which carries an aggregator markup).
-  const providers = model.available_providers ?? [];
-  if (providers.length !== 1 || providers[0] !== "openrouter") {
+  // Only ever write OpenRouter pricing when no first-class provider serves the
+  // model. That provider's pricing is authoritative and must not be overwritten
+  // with OpenRouter's (which carries an aggregator markup). Vercel AI Gateway
+  // keeps its prices under pricing.vercel_ai_gateway.
+  if (!isOpenRouterPriced(model.available_providers)) {
     return null;
   }
   const prices = openRouterStandardPrices(openRouterModel.pricing);
@@ -4499,7 +4522,7 @@ async function syncOpenRouterModelsCommand(argv: any) {
         if (!existing.providers && !providers.includes("openrouter")) {
           unionTargets.add(target);
           endpointTargets.set(target, openRouterModel);
-        } else if (providers.length === 1 && providers[0] === "openrouter") {
+        } else if (isOpenRouterPriced(providers)) {
           priceRefreshSlugs.set(target, slug);
           if (!endpointTargets.has(target)) {
             endpointTargets.set(target, openRouterModel);
@@ -4768,6 +4791,110 @@ async function syncOpenRouterModelsCommand(argv: any) {
     await syncProviderMappingsForLocalModels(updatedModels, completeModelOrder);
   } catch (error) {
     console.error("Error during sync-openrouter command:", error);
+    process.exit(1);
+  }
+}
+
+// Sync the catalog against Vercel AI Gateway's public /v1/models and each
+// model's /endpoints. Key, link, and price rules are in sync_vercel.ts.
+async function syncVercelModelsCommand(argv: any) {
+  try {
+    console.log("Fetching Vercel AI Gateway models from:", VERCEL_MODELS_URL);
+    const vercelModels = await fetchVercelModels();
+    console.log(`Fetched ${vercelModels.length} Vercel AI Gateway models.`);
+
+    console.log("Reading local models from:", LOCAL_MODEL_LIST_PATH);
+    const localModels = normalizeLocalModels(
+      await readLocalModels(LOCAL_MODEL_LIST_PATH),
+    ).models;
+
+    const candidates = vercelModels.filter(
+      (model) =>
+        isSupportedVercelModel(model) && !isModelExcludedFromSync(model.id),
+    );
+    const endpointsById = new Map<string, VercelEndpoint[] | null>();
+    for (let i = 0; i < candidates.length; i += 8) {
+      await Promise.all(
+        candidates.slice(i, i + 8).map(async (model) => {
+          endpointsById.set(model.id, await fetchVercelEndpoints(model.id));
+        }),
+      );
+    }
+    const unlisted = candidates.filter(
+      (model) => endpointsById.get(model.id) === null,
+    );
+    if (unlisted.length > 0) {
+      console.log(
+        `${unlisted.length} model(s) have no endpoint listing; using model directory prices.`,
+      );
+    }
+
+    const plan = planVercelCatalog(
+      localModels,
+      vercelModels,
+      endpointsById,
+      isModelExcludedFromSync,
+    );
+    for (const { id, reason } of plan.skipped) {
+      console.log(`  [SKIP] ${id}: ${reason}`);
+    }
+    for (const name of plan.added) {
+      console.log(`  [NEW] ${name}`);
+    }
+    for (const name of plan.unions) {
+      console.log(`  [UNION] ${VERCEL_PROVIDER} -> ${name}`);
+    }
+    for (const name of plan.updated) {
+      console.log(`  [UPDATE] ${name}`);
+    }
+    for (const { model, fallback } of plan.links) {
+      console.log(`  [LINK] ${model} -> ${fallback}`);
+    }
+    if (
+      plan.added.length +
+        plan.unions.length +
+        plan.updated.length +
+        plan.links.length ===
+      0
+    ) {
+      console.log(
+        "Vercel AI Gateway catalog already in sync. No changes needed.",
+      );
+      return;
+    }
+    console.log(
+      `${plan.added.length} new model(s), ${plan.unions.length} provider union(s), ${plan.updated.length} refresh(es), ${plan.links.length} fallback link(s).`,
+    );
+    if (!argv.write) {
+      console.log("\n📋 Dry run. Re-run with --write to apply.");
+      return;
+    }
+
+    const completeModelOrder = orderModelsByProviderAndClass(plan.models);
+    const updatedModels: LocalModelList = Object.fromEntries(
+      completeModelOrder.map((name) => [name, plan.models[name]]),
+    );
+    await writeLocalModels(updatedModels);
+    console.log(`\n✅ Wrote ${LOCAL_MODEL_LIST_PATH}`);
+
+    if (plan.added.length > 0) {
+      await updateProviderMapping(
+        plan.added.map((name) => ({ name, providers: [VERCEL_PROVIDER] })),
+        completeModelOrder,
+      );
+    }
+    if (plan.unions.length > 0) {
+      const widened = await addProviderToExistingMappings(
+        plan.unions,
+        VERCEL_PROVIDER,
+      );
+      console.log(
+        `✅ Widened ${widened.length} existing provider mapping(s) with ${VERCEL_PROVIDER}`,
+      );
+    }
+    await syncProviderMappingsForLocalModels(updatedModels, completeModelOrder);
+  } catch (error) {
+    console.error("Error during sync-vercel command:", error);
     process.exit(1);
   }
 }
@@ -5311,6 +5438,20 @@ async function main() {
       },
       async (argv) => {
         await syncOpenRouterModelsCommand(argv);
+      },
+    )
+    .command(
+      "sync-vercel",
+      "Sync the catalog against Vercel AI Gateway's public /v1/models and per-model endpoints. Keys are Vercel's IDs: existing keys gain the vercel_ai_gateway provider and pricing.vercel_ai_gateway, new IDs are added as vercel_ai_gateway-only entries, and non -fast/-batch IDs link to their canonical model through fallback_models. No API key required.",
+      (y) =>
+        y.option("write", {
+          type: "boolean",
+          description:
+            "Write the new models and provider mappings to model_list.json / index.ts",
+          default: false,
+        }),
+      async (argv) => {
+        await syncVercelModelsCommand(argv);
       },
     )
     .command(

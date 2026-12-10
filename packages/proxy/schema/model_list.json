@@ -34348,9 +34348,6 @@
     },
     "displayName": "Mistral Small",
     "deprecated": true,
-    "fallback_models": [
-      "mistral/mistral-small"
-    ],
     "max_input_tokens": 32000,
     "max_output_tokens": 8191,
     "available_providers": [

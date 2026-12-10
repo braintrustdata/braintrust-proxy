@@ -44420,6 +44420,17 @@
     "input_cost_per_mil_tokens": 1,
     "output_cost_per_mil_tokens": 2.7,
     "input_cache_read_cost_per_mil_tokens": 0.1,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1,
+            "output_cost_per_mil_tokens": 2.7,
+            "input_cache_read_cost_per_mil_tokens": 0.1
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
         "retired": true,
@@ -44444,7 +44455,18 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.3,
     "output_cost_per_mil_tokens": 1.2,
-    "input_cache_read_cost_per_mil_tokens": 0.15,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.3,
+            "output_cost_per_mil_tokens": 1.2,
+            "input_cache_read_cost_per_mil_tokens": 0.15
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
         "retirement_date": "2026-11-19",
@@ -44470,6 +44492,16 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.57,
     "output_cost_per_mil_tokens": 2.3,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.57,
+            "output_cost_per_mil_tokens": 2.3
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
         "retired": true,
@@ -44494,6 +44526,17 @@
     "input_cost_per_mil_tokens": 0.834,
     "output_cost_per_mil_tokens": 2.501,
     "input_cache_read_cost_per_mil_tokens": 0.042,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.834,
+            "output_cost_per_mil_tokens": 2.501,
+            "input_cache_read_cost_per_mil_tokens": 0.042
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
         "retirement_date": "2026-12-09",

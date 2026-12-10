@@ -706,7 +706,8 @@ export function planVercelCatalog(
           ...vercelLimits(model),
         },
       };
-      const soleProvider = (existing.available_providers ?? []).every(
+      // Retired providers count too: their spans still price at top level.
+      const soleProvider = Object.keys(existing.providers).every(
         (provider) => provider === VERCEL_PROVIDER,
       );
       const prices = soleProvider ? vercelTopLevelPrices(model) : undefined;

@@ -180,8 +180,11 @@ export function vercelLinkTarget(
   if (!canonical || canonical === id || isVercelVariantId(id)) {
     return null;
   }
+  // A deprecated catalog name can be an older model than the one Vercel's
+  // alias serves now (mistral-small is 32k, mistral/mistral-small is Small 4).
   return Object.prototype.hasOwnProperty.call(models, canonical) &&
-    !models[canonical].retired
+    !models[canonical].retired &&
+    !models[canonical].deprecated
     ? canonical
     : null;
 }
@@ -579,6 +582,18 @@ function listedProviderLimits(
   );
 }
 
+// Gaining a providers map makes the catalog's provider order replace the
+// index.ts route order, so keep the order the entry already routes in.
+function inRouteOrder(
+  providers: readonly ModelEndpointType[],
+  routed: readonly ModelEndpointType[],
+): ModelEndpointType[] {
+  return [
+    ...routed.filter((provider) => providers.includes(provider)),
+    ...providers.filter((provider) => !routed.includes(provider)),
+  ];
+}
+
 // Linked IDs reuse the display name of the model they serve.
 function newVercelModel(
   model: VercelModel,
@@ -627,6 +642,7 @@ export function planVercelCatalog(
   vercelModels: readonly VercelModel[],
   endpointsById: ReadonlyMap<string, VercelEndpoint[] | null>,
   isExcluded: (id: string) => boolean = () => false,
+  routedProviders: (id: string) => readonly ModelEndpointType[] = () => [],
 ): VercelCatalogPlan {
   const models: Record<string, ModelSpec> = structuredClone({ ...catalog });
   const plan: VercelCatalogPlan = {
@@ -669,7 +685,10 @@ export function planVercelCatalog(
         continue;
       }
       const before = JSON.stringify(existing);
-      const providers = existing.available_providers ?? [];
+      const listed = existing.available_providers ?? [];
+      const providers = existing.providers
+        ? listed
+        : inRouteOrder(listed, routedProviders(id));
       if (!providers.includes(VERCEL_PROVIDER)) {
         existing.available_providers = [...providers, VERCEL_PROVIDER];
         plan.unions.push(id);

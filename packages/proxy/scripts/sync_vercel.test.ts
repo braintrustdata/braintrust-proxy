@@ -202,6 +202,76 @@ describe("planVercelCatalog", () => {
       ]),
     ).toEqual(new Map([["vendor/new", "2027-01-28"]]));
   });
+
+  it("skips IDs whose Vercel endpoints are all inactive, even existing keys", () => {
+    const paused = [
+      endpoint(
+        "upstream",
+        { prompt: "0.000003", completion: "0.000015" },
+        {
+          status: 1,
+        },
+      ),
+    ];
+    const catalog: Record<string, ModelSpec> = {
+      "vendor/paused": chat(["openrouter"], { providers: { openrouter: {} } }),
+    };
+    const plan = planVercelCatalog(
+      catalog,
+      [vercelModel("vendor/paused"), vercelModel("vendor/new-paused")],
+      new Map([
+        ["vendor/paused", paused],
+        ["vendor/new-paused", paused],
+      ]),
+    );
+    expect(plan.unions).toEqual([]);
+    expect(plan.added).toEqual([]);
+    expect(plan.skipped).toEqual([
+      { id: "vendor/paused", reason: "no active endpoints" },
+      { id: "vendor/new-paused", reason: "no active endpoints" },
+    ]);
+    expect(plan.models).toEqual(catalog);
+  });
+
+  it("keeps model-level limits on listed providers when adding Vercel metadata", () => {
+    const plan = planVercelCatalog(
+      {
+        "vendor/legacy": chat(["openrouter", "together"], {
+          max_input_tokens: 131072,
+          max_output_tokens: 32768,
+        }),
+      },
+      [
+        vercelModel("vendor/legacy", {
+          deprecated_at: Date.parse("2027-01-28T05:05:00Z"),
+        }),
+      ],
+      new Map(),
+    );
+    const listed = { max_input_tokens: 131072, max_output_tokens: 32768 };
+    expect(plan.models["vendor/legacy"].providers).toEqual({
+      openrouter: listed,
+      together: listed,
+      vercel_ai_gateway: {
+        retirement_date: "2027-01-28",
+        max_input_tokens: 200000,
+        max_output_tokens: 64000,
+      },
+    });
+  });
+
+  it("names linked IDs after their canonical model and trims Vercel names", () => {
+    const plan = planVercelCatalog(
+      { "gpt-9-pro": chat(["openai"], { displayName: "GPT-9 Pro" }) },
+      [
+        vercelModel("openai/gpt-9-pro", { name: "GPT 9 " }),
+        vercelModel("vendor/solo", { name: " Solo " }),
+      ],
+      new Map(),
+    );
+    expect(plan.models["openai/gpt-9-pro"].displayName).toBe("GPT-9 Pro");
+    expect(plan.models["vendor/solo"].displayName).toBe("Solo");
+  });
 });
 
 describe("vercelPricing", () => {

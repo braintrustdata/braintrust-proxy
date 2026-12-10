@@ -558,20 +558,44 @@ function setVercelPricing(
   }
 }
 
+// Without per-provider metadata, an entry's limits describe the providers it
+// already lists; keep them there so adding Vercel's limits doesn't replace them.
+function listedProviderLimits(
+  spec: ModelSpec,
+  providers: readonly ModelEndpointType[],
+): NonNullable<ModelSpec["providers"]> {
+  const limits = {
+    ...(spec.max_input_tokens != null && {
+      max_input_tokens: spec.max_input_tokens,
+    }),
+    ...(spec.max_output_tokens != null && {
+      max_output_tokens: spec.max_output_tokens,
+    }),
+  };
+  return Object.fromEntries(
+    providers
+      .filter((provider) => provider !== VERCEL_PROVIDER)
+      .map((provider) => [provider, { ...limits }]),
+  );
+}
+
+// Linked IDs reuse the display name of the model they serve.
 function newVercelModel(
   model: VercelModel,
   tiers: Partial<Record<PricingTier, PricingRate[]>>,
+  linkedDisplayName?: string | null,
 ): ModelSpec {
   const prices = vercelTopLevelPrices(model);
   const limits = vercelLimits(model);
   const retirementDate = vercelRetirementDate(model);
+  const displayName = linkedDisplayName || model.name?.trim();
   const spec: ModelSpec = {
     format: "openai",
     flavor: "chat",
     ...prices,
     ...(model.modalities?.input?.includes("image") && { multimodal: true }),
     ...(model.tags?.includes("reasoning") && { reasoning: true }),
-    ...(model.name && { displayName: model.name }),
+    ...(displayName && { displayName }),
     ...limits,
     available_providers: [VERCEL_PROVIDER],
     providers: {
@@ -630,7 +654,12 @@ export function planVercelCatalog(
       continue;
     }
     const endpoints = endpointsById.get(id) ?? null;
+    if (endpoints && activeEndpoints(endpoints).length === 0) {
+      skip("no active endpoints");
+      continue;
+    }
     const tiers = vercelPricing(model, endpoints);
+    const target = vercelLinkTarget(models, id);
     const existing = Object.prototype.hasOwnProperty.call(models, id)
       ? models[id]
       : undefined;
@@ -645,14 +674,15 @@ export function planVercelCatalog(
         existing.available_providers = [...providers, VERCEL_PROVIDER];
         plan.unions.push(id);
       }
-      if (existing.providers) {
-        const retirementDate = vercelRetirementDate(model);
-        existing.providers[VERCEL_PROVIDER] = {
-          ...(existing.providers[VERCEL_PROVIDER] ??
+      const retirementDate = vercelRetirementDate(model);
+      existing.providers = {
+        ...(existing.providers ?? listedProviderLimits(existing, providers)),
+        [VERCEL_PROVIDER]: {
+          ...(existing.providers?.[VERCEL_PROVIDER] ??
             (retirementDate && { retirement_date: retirementDate })),
           ...vercelLimits(model),
-        };
-      }
+        },
+      };
       const soleProvider = (existing.available_providers ?? []).every(
         (provider) => provider === VERCEL_PROVIDER,
       );
@@ -673,14 +703,13 @@ export function planVercelCatalog(
         plan.updated.push(id);
       }
     } else {
-      if (endpoints && activeEndpoints(endpoints).length === 0) {
-        skip("no active endpoints");
-        continue;
-      }
-      models[id] = newVercelModel(model, tiers);
+      models[id] = newVercelModel(
+        model,
+        tiers,
+        target && models[target].displayName,
+      );
       plan.added.push(id);
     }
-    const target = vercelLinkTarget(models, id);
     if (target && !models[target].fallback_models?.includes(id)) {
       models[target].fallback_models = [
         ...(models[target].fallback_models ?? []),

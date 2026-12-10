@@ -30,6 +30,7 @@ import {
 import deprecatedModelIds from "./deprecated_model_ids.json";
 import {
   getProviderMappingForModel,
+  isVercelAiGatewayLiteLLMModel,
   matchesProviderFilter,
   orderModelsByProviderAndClass,
 } from "./sync_model_catalog";
@@ -521,7 +522,11 @@ export function parseRemoteModelList(jsonData: unknown): LiteLLMModelList {
   if (jsonData && typeof jsonData === "object" && "sample_spec" in jsonData) {
     delete (jsonData as Record<string, unknown>).sample_spec;
   }
-  return liteLLMModelListSchema.parse(jsonData);
+  return Object.fromEntries(
+    Object.entries(liteLLMModelListSchema.parse(jsonData)).filter(
+      ([name, model]) => !isVercelAiGatewayLiteLLMModel(name, model),
+    ),
+  );
 }
 
 async function fetchRemoteModels(url: string): Promise<LiteLLMModelList> {

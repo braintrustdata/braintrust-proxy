@@ -699,6 +699,17 @@ export const AvailableEndpointTypes = {
     );
   });
 
+  it("drops LiteLLM's vercel_ai_gateway records, which sync-vercel owns", () => {
+    const parsed = parseRemoteModelList({
+      "vercel_ai_gateway/openai/gpt-4o": {
+        mode: "chat",
+        litellm_provider: "vercel_ai_gateway",
+      },
+      "gpt-4o": { mode: "chat", litellm_provider: "openai" },
+    });
+    expect(Object.keys(parsed)).toEqual(["gpt-4o"]);
+  });
+
   it("adds deterministic equivalent model groups for provider-native model ids", () => {
     const models = applyEquivalentModels({
       "claude-sonnet-4-6": {

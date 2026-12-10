@@ -57,6 +57,7 @@ describe("Vercel AI Gateway IDs", () => {
       "deepseek.v3.2": chat(["bedrock"]),
       "llama3-1-70b": chat(["lepton"]),
       "retired-model": chat([], { retired: true }),
+      "mistral-small": chat(["mistral"], { deprecated: true }),
     };
     expect(vercelLinkTarget(models, "anthropic/claude-opus-5.5")).toBe(
       "claude-opus-5-5",
@@ -67,6 +68,7 @@ describe("Vercel AI Gateway IDs", () => {
       "deepseek/deepseek-v3.2",
       "meta/llama-3.1-70b",
       "vendor/retired-model",
+      "mistral/mistral-small",
     ]) {
       expect(vercelLinkTarget(models, id), id).toBeNull();
     }
@@ -258,6 +260,32 @@ describe("planVercelCatalog", () => {
         max_output_tokens: 64000,
       },
     });
+  });
+
+  it("keeps the index.ts route order when an entry gains a providers map", () => {
+    const catalog = {
+      "vendor/routed": chat(["openrouter", "together"]),
+      "vendor/mapped": chat(["openrouter", "together"], {
+        providers: { openrouter: {}, together: {} },
+      }),
+    };
+    const plan = planVercelCatalog(
+      catalog,
+      [vercelModel("vendor/routed"), vercelModel("vendor/mapped")],
+      new Map(),
+      undefined,
+      () => ["together", "openrouter"],
+    );
+    expect(plan.models["vendor/routed"].available_providers).toEqual([
+      "together",
+      "openrouter",
+      "vercel_ai_gateway",
+    ]);
+    expect(plan.models["vendor/mapped"].available_providers).toEqual([
+      "openrouter",
+      "together",
+      "vercel_ai_gateway",
+    ]);
   });
 
   it("names linked IDs after their canonical model and trims Vercel names", () => {

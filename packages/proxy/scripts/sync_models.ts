@@ -4834,6 +4834,7 @@ async function syncVercelModelsCommand(argv: any) {
       vercelModels,
       endpointsById,
       isModelExcludedFromSync,
+      getDirectModelEndpointTypes,
     );
     for (const { id, reason } of plan.skipped) {
       console.log(`  [SKIP] ${id}: ${reason}`);

@@ -16824,11 +16824,11 @@
         "max_input_tokens": 131072,
         "max_output_tokens": 65536
       },
-      "openrouter": {
+      "together": {
         "max_input_tokens": 131072,
         "max_output_tokens": 65536
       },
-      "together": {
+      "openrouter": {
         "max_input_tokens": 131072,
         "max_output_tokens": 65536
       },
@@ -16843,8 +16843,8 @@
     "max_output_tokens": 8192,
     "available_providers": [
       "groq",
-      "openrouter",
       "together",
+      "openrouter",
       "vercel_ai_gateway"
     ]
   },
@@ -33638,11 +33638,11 @@
       }
     },
     "providers": {
-      "openrouter": {
+      "together": {
         "max_input_tokens": 1048576,
         "max_output_tokens": 32768
       },
-      "together": {
+      "openrouter": {
         "max_input_tokens": 1048576,
         "max_output_tokens": 32768
       },
@@ -33657,8 +33657,8 @@
     "max_input_tokens": 1000000,
     "max_output_tokens": 32768,
     "available_providers": [
-      "openrouter",
       "together",
+      "openrouter",
       "vercel_ai_gateway"
     ]
   },
@@ -33681,11 +33681,11 @@
       }
     },
     "providers": {
-      "openrouter": {
+      "together": {
         "max_input_tokens": 1048576,
         "max_output_tokens": 32768
       },
-      "together": {
+      "openrouter": {
         "max_input_tokens": 1048576,
         "max_output_tokens": 32768
       },
@@ -33700,8 +33700,8 @@
     "max_input_tokens": 256000,
     "max_output_tokens": 32768,
     "available_providers": [
-      "openrouter",
       "together",
+      "openrouter",
       "vercel_ai_gateway"
     ]
   },

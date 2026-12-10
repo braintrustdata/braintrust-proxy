@@ -34,6 +34,17 @@ describe("sync_model_catalog", () => {
     }
   });
 
+  it("ignores LiteLLM's Vercel AI Gateway entries", () => {
+    for (const id of [
+      "vercel_ai_gateway/anthropic/claude-4-opus",
+      "vercel_ai_gateway/openai/gpt-4o",
+    ]) {
+      const remote = { litellm_provider: "vercel_ai_gateway" };
+      expect(getRemoteAccessProvider(id, remote)).toBeUndefined();
+      expect(getProviderMappingForModel(id, remote)).toEqual([]);
+    }
+  });
+
   it("keeps provider filtering scoped to the access platform", () => {
     expect(
       matchesProviderFilter(

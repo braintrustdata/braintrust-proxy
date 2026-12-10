@@ -206,6 +206,14 @@ jobs:
           path: ${{ runner.temp }}/openrouter-price-audit.json
           if-no-files-found: error
 
+      - name: Sync Vercel AI Gateway models from /v1/models
+        run: |
+          set -euo pipefail
+
+          # Vercel's public /v1/models and per-model /endpoints are the only
+          # source for vercel_ai_gateway IDs and prices. No API key required.
+          pnpm exec tsx packages/proxy/scripts/sync_models.ts sync-vercel --write
+
       - name: Canonicalize before planning enrichment
         run: |
           if ! git diff --quiet -- packages/proxy/schema/model_list.json packages/proxy/schema/index.ts; then
@@ -364,7 +372,7 @@ jobs:
 
       - name: Validate model schema
         if: ${{ steps.changes.outputs.changed == 'true' }}
-        run: pnpm exec vitest run packages/proxy/schema/models.test.ts packages/proxy/schema/index.test.ts packages/proxy/scripts/sync_models.test.ts packages/proxy/scripts/sync_typesafe.test.ts packages/proxy/scripts/collect_changed_model_ids.test.ts packages/proxy/scripts/model_deprecation.test.ts
+        run: pnpm exec vitest run packages/proxy/schema/models.test.ts packages/proxy/schema/index.test.ts packages/proxy/scripts/sync_models.test.ts packages/proxy/scripts/sync_vercel.test.ts packages/proxy/scripts/sync_typesafe.test.ts packages/proxy/scripts/collect_changed_model_ids.test.ts packages/proxy/scripts/model_deprecation.test.ts
 
       - name: Check model display names
         id: display_names

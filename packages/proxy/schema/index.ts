@@ -1895,6 +1895,7 @@ export const AISecretTypes: { [keyName: string]: ModelEndpointType } = {
   BASETEN_API_KEY: "baseten",
   COHERE_API_KEY: "cohere",
   OPENROUTER_API_KEY: "openrouter",
+  VERCEL_AI_GATEWAY_API_KEY: "vercel_ai_gateway",
 };
 
 export const CloudSecretTypes: { [keyName: string]: ModelEndpointType } = {
@@ -1933,6 +1934,7 @@ export const EndpointProviderToBaseURL: {
   xAI: "https://api.x.ai/v1",
   cohere: "https://api.cohere.com/compatibility/v1",
   openrouter: "https://openrouter.ai/api/v1",
+  vercel_ai_gateway: "https://ai-gateway.vercel.sh/v1",
   bedrock: null,
   vertex: null,
   azure: null,

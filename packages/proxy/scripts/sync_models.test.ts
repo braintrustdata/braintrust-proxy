@@ -609,6 +609,16 @@ export const AvailableEndpointTypes = {
       ).toEqual(["groq", "together", "openrouter"]);
     });
 
+    it("keeps aggregators last behind native providers", () => {
+      expect(
+        providersForExactModelName("some-model", [
+          "vercel_ai_gateway",
+          "openrouter",
+          "openai",
+        ]),
+      ).toEqual(["openai", "openrouter", "vercel_ai_gateway"]);
+    });
+
     it("leaves openrouter-only entries as openrouter", () => {
       expect(providersForExactModelName("vendor/x", ["openrouter"])).toEqual([
         "openrouter",

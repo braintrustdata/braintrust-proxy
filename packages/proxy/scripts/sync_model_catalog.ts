@@ -230,6 +230,14 @@ export function getRemoteAccessProvider(
 ): string | undefined {
   const lowerModelName = remoteModelName.toLowerCase();
 
+  // Vercel AI Gateway prices and IDs come from its own /v1/models (sync-vercel).
+  if (
+    lowerModelName.startsWith("vercel_ai_gateway/") ||
+    remoteModel.litellm_provider === "vercel_ai_gateway"
+  ) {
+    return undefined;
+  }
+
   if (
     lowerModelName.startsWith("vertex_ai/") ||
     lowerModelName.startsWith("publishers/")

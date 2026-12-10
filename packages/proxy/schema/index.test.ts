@@ -376,6 +376,16 @@ describe("APISecretSchema compatibility", () => {
     expect(EndpointProviderToBaseURL.nace).toBe("https://console.nace.ai/v1");
   });
 
+  it("accepts Vercel AI Gateway credentials and resolves their endpoint", () => {
+    expect(
+      APISecretSchema.parse({ type: "vercel_ai_gateway", secret: null }),
+    ).toEqual({ type: "vercel_ai_gateway", secret: null });
+    expect(AISecretTypes.VERCEL_AI_GATEWAY_API_KEY).toBe("vercel_ai_gateway");
+    expect(EndpointProviderToBaseURL.vercel_ai_gateway).toBe(
+      "https://ai-gateway.vercel.sh/v1",
+    );
+  });
+
   it("accepts Typesafe provider secrets", () => {
     expect(APISecretSchema.parse({ type: "typesafe", secret: null })).toEqual({
       type: "typesafe",

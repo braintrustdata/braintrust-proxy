@@ -74,6 +74,82 @@ describe("openrouter deprecation adapter", () => {
   });
 });
 
+describe("vercel_ai_gateway lifecycle adapter", () => {
+  it("is registered as a public, authoritative, list-only provider", () => {
+    const api = PROVIDER_APIS.vercel_ai_gateway;
+    expect(api.listIsAuthoritative).toBe(true);
+    expect(api.listRequiresSecret).toBe(false);
+    expect(api.probeModel).toBeNull();
+    expect(REPORT_ONLY_PROVIDERS.has("vercel_ai_gateway")).toBe(false);
+  });
+
+  it("applies removals and deprecated_at to the Vercel provider only", async () => {
+    const fetchSecrets = vi
+      .spyOn(braintrustSecrets, "fetchProviderSecrets")
+      .mockResolvedValue(new Map());
+    const adapter = PROVIDER_APIS.vercel_ai_gateway;
+    PROVIDER_APIS.vercel_ai_gateway = {
+      ...adapter,
+      listModels: async () => new Set(["vendor/dated"]),
+      listRetirementDates: async () =>
+        new Map([["vendor/dated", "2027-01-28"]]),
+    };
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-10T12:00:00Z"));
+    const shared = () => ({
+      available_providers: ["openrouter", "vercel_ai_gateway"],
+      providers: { openrouter: {}, vercel_ai_gateway: {} },
+    });
+    const catalog: Record<string, Record<string, unknown>> = {
+      "vendor/gone": shared(),
+      "vendor/dated": shared(),
+    };
+
+    try {
+      const report = await runAudit({
+        braintrustApiKey: "",
+        catalog,
+        indexContent: "",
+        concurrency: 1,
+        providerFilter: ["vercel_ai_gateway"],
+      });
+      expect(report.deprecations).toMatchObject([
+        { model: "vendor/gone", provider: "vercel_ai_gateway" },
+      ]);
+      expect(report.retirements).toMatchObject([
+        {
+          model: "vendor/dated",
+          provider: "vercel_ai_gateway",
+          retirement_date: "2027-01-28",
+        },
+      ]);
+
+      const { catalog: applied } = applyDeprecations(
+        catalog,
+        "",
+        [],
+        report.deprecations,
+        report.retirements,
+      );
+      applyRetirements(applied, report.retirements);
+      expect(applied["vendor/gone"]).toMatchObject({
+        available_providers: ["openrouter"],
+        providers: { openrouter: {}, vercel_ai_gateway: { retired: true } },
+        retired: false,
+      });
+      expect(applied["vendor/dated"].retirement_date).toBeUndefined();
+      expect(applied["vendor/dated"].providers).toEqual({
+        openrouter: {},
+        vercel_ai_gateway: { retirement_date: "2027-01-28" },
+      });
+    } finally {
+      vi.useRealTimers();
+      PROVIDER_APIS.vercel_ai_gateway = adapter;
+      fetchSecrets.mockRestore();
+    }
+  });
+});
+
 it("does not retire every model when an authoritative list is empty", async () => {
   const fetchSecrets = vi
     .spyOn(braintrustSecrets, "fetchProviderSecrets")

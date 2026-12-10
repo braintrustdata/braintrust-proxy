@@ -106,6 +106,7 @@ const pricingRoutes: Record<
     surfaces: ["Serverless"],
   },
   typesafe: null,
+  vercel_ai_gateway: { domains: ["vercel.com"], surfaces: ["AI Gateway"] },
   vertex: {
     domains: ["cloud.google.com"],
     surfaces: ["Vertex AI", "Agent Platform"],

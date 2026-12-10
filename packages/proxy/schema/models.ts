@@ -56,6 +56,7 @@ export const ModelEndpointType = [
   "nace",
   "meta",
   "openrouter",
+  "vercel_ai_gateway",
   "js",
 ] as const;
 export type ModelEndpointType = (typeof ModelEndpointType)[number];

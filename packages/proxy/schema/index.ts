@@ -486,6 +486,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "gpt-6-luna": ["openai", "azure", "openrouter"],
   "gpt-6-rosalind": ["openai", "azure"],
   "gpt-6-sol": ["openai", "azure", "openrouter"],
+  "gpt-6.3-astra": ["openai", "openrouter"],
   "gpt-6.2-astra": ["openai", "azure", "openrouter"],
   "gpt-6.2-astra-law": ["openai", "azure"],
   "gpt-6.2-astra-healthcare": ["openai"],

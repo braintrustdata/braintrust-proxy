@@ -109,16 +109,18 @@ jobs:
               if (context.eventName === "repository_dispatch") {
                 // A dispatch queued during another attempt can outlive the watcher's eligibility check.
                 const title = `add-model could not add ${modelSlug} (${provider})`.toLowerCase();
-                for await (const { data } of github.paginate.iterator(github.rest.issues.listForRepo, {
-                  owner, repo, state: "open", labels: "autofix-blocked", per_page: 100,
-                })) {
-                  const issue = data.find((item) => !item.pull_request && item.title.toLowerCase() === title);
-                  if (!issue) continue;
-                  const retry = issue.body?.split(/\r?\n/, 1)[0].match(/^<!-- add-model-retry: [1-3] (\S+) -->$/);
-                  if (!retry || !(Date.parse(retry[1]) <= Date.now())) {
-                    core.notice(`Skipping ${provider}/${modelSlug}: automation is paused by issue #${issue.number}.`);
-                    core.setOutput("proceed", "false");
-                    return;
+                for (const label of ["autofix-blocked", "autofix-waiting-for-pricing"]) {
+                  for await (const { data } of github.paginate.iterator(github.rest.issues.listForRepo, {
+                    owner, repo, state: "open", labels: label, per_page: 100,
+                  })) {
+                    const issue = data.find((item) => !item.pull_request && item.title.toLowerCase() === title);
+                    if (!issue) continue;
+                    const retry = issue.body?.split(/\r?\n/, 1)[0].match(/^<!-- add-model-(?:retry: [1-3]|pricing-recheck:) (\S+) -->$/);
+                    if (!retry || !(Date.parse(retry[1]) <= Date.now())) {
+                      core.notice(`Skipping ${provider}/${modelSlug}: automation is paused by issue #${issue.number}.`);
+                      core.setOutput("proceed", "false");
+                      return;
+                    }
                   }
                 }
               }
@@ -361,7 +363,7 @@ jobs:
 
             Treat the following pages as authoritative provider sources. For the requested provider, inspect the applicable canonical page directly before concluding that the model or its pricing cannot be verified, even if searches or other official pages return nothing:
 
-            - **OpenAI**: Always inspect `https://developers.openai.com/api/docs/models`, follow the relevant model page or catalog data, and check the official pricing linked from the model documentation.
+            - **OpenAI**: Always inspect `https://developers.openai.com/api/docs/models`, follow the relevant model page or catalog data, and check `https://developers.openai.com/api/docs/pricing` even if there is no model page.
             - **Anthropic**: Always inspect `https://platform.claude.com/docs/en/about-claude/pricing` and follow the relevant official model documentation linked from that page.
             - **Google Gemini**: Always inspect `https://ai.google.dev/gemini-api/docs/pricing` (it redirects to `aistudio.google.com`), follow the relevant official model documentation linked from that page, and verify that the pricing applies to the requested Gemini API model and usage tier. These pages can lag behind the API, so a model that Gemini API `models.get` returns is available even when they omit it.
             - **Vertex AI**: For Google models, always inspect `https://cloud.google.com/model-garden/pricing`, which Google now titles "Agent Platform". New Gemini models can appear there before the Gemini API pricing page lists them. Use its prices only for `vertex` routes.
@@ -379,6 +381,8 @@ jobs:
             Write a JSON array to `${{ runner.temp }}/model-price-evidence.json` (empty if there are no claims). Relative to the checked-out base commit, include one record per provider route for each new or changed top-level price, and one per existing top-level price for each new provider route. This includes prices and routes added by direct sync. Use `{"model":"exact catalog ID","provider":"catalog provider ID","surface":"allowed route surface","field":"input_cost_per_mil_tokens","value":0.30,"source":"https://official-provider-page","quote":"verbatim evidence"}`. Read `pricingRoutes` in `packages/proxy/scripts/check_model_research.ts` for the surface names accepted for each catalog provider. The quote must identify the exact catalog model ID or its documented displayName, name the allowed surface, and put the price field label, USD amount, and applicable token or duration unit in the same clause (e.g. `$0.30 per million input tokens` or `Input: $0.0003 per 1K tokens`). For duration prices, the quote must distinguish metered or active duration from standby (e.g. `Standby: $0.02/min`). Use USD per second for the catalog value, converting quoted minutes or hours as needed. Keep separate rates in separate clauses or lines and use the converted price in catalog units for `value`. Include only the relevant pricing row and its surface/header context from the same source. Omit any price without matching evidence. No records are needed for unchanged prices on unchanged routes.
 
             # Final report
+
+            If official on-demand pricing for a new target route remains unresolved, leave the catalog unchanged. When pricing is the only blocker, start your final report with the exact line `Outcome: waiting-for-pricing`. Use this outcome only after verifying availability for the exact model and provider, and checking the official pricing sources successfully. For OpenAI, the model watcher's authenticated `/v1/models` discovery can establish account-level availability for this outcome. It does not establish public availability for publication. This dispatch carries that discovery: `${{ github.event_name == 'repository_dispatch' && github.event.client_payload.provider == 'openai' && github.event.client_payload.source == 'model-drop-watch' }}`. Include the availability evidence and the pricing URLs checked in the report. If either access or pricing research failed with a tool or API error, do not use this outcome.
 
             List every official URL checked and, for each requested model, state:
 
@@ -535,50 +539,100 @@ jobs:
             const fs = require("node:fs");
             const { owner, repo } = context.repo;
             const title = `add-model could not add ${process.env.MODEL_SLUG} (${process.env.PROVIDER})`;
-            const outcome = process.env.MODEL_OUTCOME;
-            const label = "autofix-blocked";
-            const issues = await github.paginate(github.rest.issues.listForRepo, {
-              owner, repo, state: "open", labels: label, per_page: 100,
-            });
-            const issue = issues.find((item) => !item.pull_request && item.title.toLowerCase() === title.toLowerCase());
-            if (outcome === "published") {
-              if (issue) {
-                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: "closed" });
-              }
-              return;
-            }
-
-            const previousRetry = issue?.body?.match(/^<!-- add-model-retry: ([1-3]) \S+ -->/);
-            const delays = [15, 60, 240];
-            const attempt = Number(previousRetry?.[1] ?? 0) + 1;
-            const retryAt = outcome === "retry" && (!issue || previousRetry) && attempt <= delays.length
-              ? new Date(Date.now() + delays[attempt - 1] * 60_000).toISOString()
-              : undefined;
-            const lines = [
-              retryAt
-                ? `<!-- add-model-retry: ${attempt} ${retryAt} -->`
-                : "<!-- add-model-blocked -->",
-              `Latest workflow run: ${process.env.RUN_URL}`,
-              "",
-              retryAt
-                ? `Automatic retry ${attempt} is eligible at ${retryAt}.`
-                : "Automatic retries are paused. Close this issue or run Add model with refresh after investigating.",
-            ];
+            const blockedLabel = "autofix-blocked";
+            const pricingLabel = "autofix-waiting-for-pricing";
+            const outcomeLabels = [blockedLabel, pricingLabel];
+            let report;
             const executionFile = process.env.EXECUTION_FILE;
             if (executionFile && fs.existsSync(executionFile)) {
               try {
                 const execution = JSON.parse(fs.readFileSync(executionFile, "utf8"));
                 const result = Array.isArray(execution) && execution.filter((entry) => entry?.type === "result").at(-1)?.result;
-                if (typeof result === "string") {
-                  lines.push("", "Agent final report:", result.slice(0, 20_000));
-                }
+                if (typeof result === "string") report = result.slice(0, 20_000);
               } catch {
                 core.warning("Could not read the model research report. See the linked run.");
               }
             }
+
+            let outcome = process.env.MODEL_OUTCOME;
+            if (outcome === "blocked" && process.env.CATALOG_UNCHANGED === "true" &&
+                report?.split(/\r?\n/, 1)[0] === "Outcome: waiting-for-pricing") {
+              outcome = "waiting-for-pricing";
+            }
+            let issue;
+            for (const label of outcomeLabels) {
+              for await (const { data } of github.paginate.iterator(github.rest.issues.listForRepo, {
+                owner, repo, state: "open", labels: label, per_page: 100,
+              })) {
+                issue = data.find((item) => !item.pull_request && item.title.toLowerCase() === title.toLowerCase());
+                if (issue) break;
+              }
+              if (issue) break;
+            }
+            if (outcome === "published") {
+              if (issue) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number,
+                  body: `Catalog PR opened: #${process.env.PR_NUMBER}.`,
+                });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: "closed" });
+              }
+              return;
+            }
+
+            const waiting = outcome === "waiting-for-pricing";
+            const label = waiting ? pricingLabel : blockedLabel;
+            const previousRetry = issue?.body?.match(/^<!-- add-model-retry: ([1-3]) \S+ -->/);
+            const wasWaiting = issue?.labels.some(({ name }) => name === pricingLabel);
+            const delays = [15, 60, 240];
+            const attempt = Number(previousRetry?.[1] ?? 0) + 1;
+            const retryAt = outcome === "retry" && (!issue || previousRetry || wasWaiting) && attempt <= delays.length
+              ? new Date(Date.now() + delays[attempt - 1] * 60_000).toISOString()
+              : undefined;
+            const pricingRecheckAt = waiting ? new Date(Date.now() + 5 * 60_000).toISOString() : undefined;
+            const marker = waiting
+              ? `<!-- add-model-pricing-recheck: ${pricingRecheckAt} -->`
+              : retryAt ? `<!-- add-model-retry: ${attempt} ${retryAt} -->` : "<!-- add-model-blocked -->";
+            const status = waiting
+              ? `Waiting for official pricing. The next automatic check is eligible at ${pricingRecheckAt}.`
+              : retryAt ? `Automatic retry ${attempt} is eligible at ${retryAt}.`
+                : "Automatic retries are paused. Close this issue or run Add model with refresh after investigating.";
+            const lines = [marker, `Latest workflow run: ${process.env.RUN_URL}`, "", status];
+            if (report) lines.push("", "Agent final report:", report);
             const body = lines.join("\n");
+
+            if (waiting) {
+              const getLabel = () => github.rest.issues.getLabel({ owner, repo, name: label });
+              try {
+                await getLabel();
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                try {
+                  await github.rest.issues.createLabel({
+                    owner, repo, name: label, color: "FBCA04",
+                    description: "Model availability verified; waiting for official pricing.",
+                  });
+                } catch (error) {
+                  if (error.status !== 422) throw error;
+                  await getLabel();
+                }
+              }
+            }
             if (issue) {
-              await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
+              const { data: current } = await github.rest.issues.get({ owner, repo, issue_number: issue.number });
+              if (current.state !== "open") return;
+              const labels = current.labels.map(({ name }) => name);
+              const notes = current.body?.match(/^#{1,6} Human-Written Notes\s*$/m);
+              const updatedBody = notes ? `${body}\n\n${current.body.slice(notes.index)}` : body;
+              await github.rest.issues.update({
+                owner, repo, issue_number: issue.number, body: updatedBody,
+                labels: [...labels.filter((name) => !outcomeLabels.includes(name)), label],
+              });
+              if (!labels.includes(label)) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number, body: `${status} [Workflow run](${process.env.RUN_URL}).`,
+                });
+              }
             } else {
               await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
             }

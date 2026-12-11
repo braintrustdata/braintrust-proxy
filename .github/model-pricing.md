@@ -8,8 +8,8 @@ Check each applicable tier independently, even when top-level standard prices di
 This includes `batch`, `fast`, and `ultrafast`, as well as `flex` and `priority`.
 Batch API support and synchronous service-tier support are separate checks.
 
-- Keep default standard prices in the top-level price fields.
-  Record conditional standard rates, including prompt-length overrides, in `pricing[provider].standard`.
+- Keep default standard prices in top-level fields when the same rate is verified for every effective provider on the entry.
+  Use `pricing[provider].standard` for verified provider-specific prices and conditional rates, including prompt-length overrides. If a route has unverified prices, leave that route unpriced and keep verified prices scoped to their providers.
   `PricingTiers` includes this standard category and the non-standard tiers.
   Store verified tier rates in `pricing[provider][tier]`, with a nonempty array of rate entries or an explicit alias for each provider/tier pair.
   When a provider documents two names for the same tier, store the rates once and use `{"alias": "fast"}` for the other name.

@@ -6578,7 +6578,8 @@
       "openai": {
         "standard": [
           {
-            "input_audio_cost_per_mil_tokens": 2.5
+            "input_audio_cost_per_mil_tokens": 2.5,
+            "audio_duration_cost_per_second": 0.0001
           }
         ]
       }

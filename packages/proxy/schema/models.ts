@@ -399,6 +399,7 @@ declare global {
   var _proxy_availableModels: { [name: string]: ModelSpec } | undefined;
   var _proxy_cachedModels: { [name: string]: ModelSpec } | null;
   var _proxy_cacheTimestamp: number | null;
+  var _proxy_cacheFailureTimestamp: number | null | undefined;
 }
 
 // This function will always return at least the static model list,
@@ -412,7 +413,7 @@ export function getAvailableModels(): { [name: string]: ModelSpec } {
 // available models. It is not required to call. If you don't, you'll
 // just get whatever models are in the static list.
 export async function refreshModels(appUrl: string): Promise<void> {
-  if (isCacheValid()) {
+  if (isCacheValid() || isInFailureBackoff()) {
     return;
   }
 
@@ -436,6 +437,60 @@ function isCacheValid(): boolean {
   );
 }
 
+// After a failed load, wait before asking the control plane again. Without
+// this, every caller of refreshModels re-fetches and re-fails.
+const FAILURE_RETRY_MS = 5 * 60 * 1000; // 5 minutes in milliseconds
+
+function isInFailureBackoff(): boolean {
+  return !!(
+    globalThis._proxy_cacheFailureTimestamp &&
+    Date.now() - globalThis._proxy_cacheFailureTimestamp < FAILURE_RETRY_MS
+  );
+}
+
+const KNOWN_ENDPOINT_TYPES: ReadonlySet<string> = new Set(ModelEndpointType);
+const KNOWN_PRICING_TIERS: ReadonlySet<string> = new Set(PricingTiers);
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// The control plane can serve a newer catalog than this build understands, so
+// drop providers and pricing tiers this build has no name for (and aliases
+// that point at them) before validating. Entries under known names are still
+// validated strictly.
+function dropUnknownPricingKeys(pricing: unknown): unknown {
+  if (!isRecord(pricing)) {
+    return pricing;
+  }
+  const knownProviders: Record<string, unknown> = {};
+  for (const [provider, tiers] of Object.entries(pricing)) {
+    if (!KNOWN_ENDPOINT_TYPES.has(provider)) {
+      continue;
+    }
+    if (!isRecord(tiers)) {
+      knownProviders[provider] = tiers;
+      continue;
+    }
+    const knownTiers: Record<string, unknown> = {};
+    for (const [tier, entry] of Object.entries(tiers)) {
+      if (!KNOWN_PRICING_TIERS.has(tier)) {
+        continue;
+      }
+      if (
+        isRecord(entry) &&
+        typeof entry.alias === "string" &&
+        !KNOWN_PRICING_TIERS.has(entry.alias)
+      ) {
+        continue;
+      }
+      knownTiers[tier] = entry;
+    }
+    knownProviders[provider] = knownTiers;
+  }
+  return knownProviders;
+}
+
 // Global variable to track ongoing fetch request (acts as a mutex)
 let _loadModelsPromise: Promise<{ [name: string]: ModelSpec } | null> | null =
   null;
@@ -443,8 +498,8 @@ let _loadModelsPromise: Promise<{ [name: string]: ModelSpec } | null> | null =
 async function loadModelsFromControlPlane(
   appUrl: string,
 ): Promise<{ [name: string]: ModelSpec } | null> {
-  // Return cached models if still valid
-  if (isCacheValid()) {
+  // Return cached models if still valid, or if a recent load failed
+  if (isCacheValid() || isInFailureBackoff()) {
     return globalThis._proxy_cachedModels;
   }
 
@@ -465,12 +520,16 @@ async function loadModelsFromControlPlane(
       const data: { [name: string]: ModelSpec } = await response.json();
       for (const model of Object.values(data)) {
         if (model.pricing != null) {
-          model.pricing = ModelPricingSchema.parse(model.pricing);
+          model.pricing = ModelPricingSchema.parse(
+            dropUnknownPricingKeys(model.pricing),
+          );
         }
       }
       globalThis._proxy_cachedModels = data;
       globalThis._proxy_cacheTimestamp = Date.now();
+      globalThis._proxy_cacheFailureTimestamp = null;
     } catch (error) {
+      globalThis._proxy_cacheFailureTimestamp = Date.now();
       console.warn(
         `Failed to load models dynamically from control plane (${fetchUrl}), falling back to static import:`,
         error,

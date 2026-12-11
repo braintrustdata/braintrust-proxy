@@ -143,6 +143,7 @@ describe("dynamic model pricing", () => {
     vi.stubGlobal("_proxy_availableModels", undefined);
     vi.stubGlobal("_proxy_cachedModels", null);
     vi.stubGlobal("_proxy_cacheTimestamp", null);
+    vi.stubGlobal("_proxy_cacheFailureTimestamp", null);
   });
 
   afterEach(() => {
@@ -198,5 +199,52 @@ describe("dynamic model pricing", () => {
     ).toEqual(getAvailableModels()["gpt-6.1-sol"].pricing?.openai?.fast);
     expect(globalThis._proxy_cachedModels).toBeNull();
     expect(globalThis._proxy_cacheTimestamp).toBeNull();
+  });
+
+  it("drops pricing providers and tiers this build does not know", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          "remote-model": {
+            ...stored,
+            pricing: {
+              openai: {
+                priority: rates,
+                future_tier: rates,
+                flex: { alias: "future_tier" },
+              },
+              future_provider: { priority: rates },
+            },
+          },
+        }),
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await refreshModels("https://control-plane.example");
+    await refreshModels("https://control-plane.example");
+
+    expect(getAvailableModels()["remote-model"].pricing).toEqual({
+      openai: { priority: rates },
+    });
+    expect(warn).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not refetch right after a failed load", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchMock = vi
+      .fn()
+      .mockImplementation(
+        async () => new Response("unavailable", { status: 503 }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await refreshModels("https://control-plane.example");
+    await refreshModels("https://control-plane.example");
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(getAvailableModels()["remote-model"]).toBeUndefined();
   });
 });

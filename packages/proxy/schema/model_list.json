@@ -16415,6 +16415,20 @@
       "fireworks"
     ]
   },
+  "inkling-2-small": {
+    "format": "openai",
+    "flavor": "chat",
+    "displayName": "Inkling 2 Small",
+    "fallback_models": [
+      "databricks-inkling-2-small",
+      "thinkingmachines/inkling-2-small"
+    ],
+    "max_input_tokens": 8192,
+    "max_output_tokens": 4096,
+    "available_providers": [
+      "cerebras"
+    ]
+  },
   "qwen-3.8-27b": {
     "format": "openai",
     "flavor": "chat",

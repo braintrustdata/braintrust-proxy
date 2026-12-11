@@ -10,6 +10,7 @@ import { promisify } from "util";
 import { pathToFileURL } from "url";
 import {
   type ModelEndpointType,
+  type PricingRate,
   retiredModelFields,
   StoredModelSchema as ModelSchema,
   type StoredModelSpec as ModelSpec,
@@ -860,6 +861,9 @@ const openRouterPricingSchema = z
     prompt: z.string().optional(),
     completion: z.string().optional(),
     input_cache_read: z.string().optional(),
+    input_cache_write: z.string().optional().catch(undefined),
+    discount: z.number().optional().catch(undefined),
+    overrides: z.array(z.record(z.unknown())).optional().catch(undefined),
   })
   .passthrough();
 
@@ -3177,6 +3181,225 @@ export async function confirmOpenRouterPriceRefresh(
   };
 }
 
+type OpenRouterPrices = Partial<
+  Record<(typeof INPUT_OUTPUT_CACHE_COST_FIELDS)[number], number | null>
+>;
+
+const sameOpenRouterPrices = (a: OpenRouterPrices, b: OpenRouterPrices) =>
+  INPUT_OUTPUT_CACHE_COST_FIELDS.every(
+    (field) => (a[field] ?? undefined) === (b[field] ?? undefined),
+  );
+
+const OPENROUTER_SERVICE_TIERS: Partial<
+  Record<string, "fast" | "flex" | "ultrafast">
+> = {
+  priority: "fast",
+  flex: "flex",
+  ultrafast: "ultrafast",
+};
+const OPENROUTER_SYNCED_TIERS = ["fast", "flex", "ultrafast", "batch"] as const;
+
+// The endpoint tags OpenRouter lists for each tier, with their rates. A null
+// rate marks prices one plain row can't express (prompt-length or time-of-day
+// overrides, cache writes, discounts). Tiers that weren't fetched are absent.
+export type OpenRouterTierEndpoints = Partial<
+  Record<
+    (typeof OPENROUTER_SYNCED_TIERS)[number],
+    Map<string, PricingRate | null>
+  >
+>;
+
+function openRouterEndpointRate(
+  endpoint: OpenRouterEndpoint,
+): PricingRate | null {
+  const pricing = endpoint.pricing;
+  const prices = openRouterStandardPrices(pricing);
+  if (
+    prices.input_cost_per_mil_tokens === undefined ||
+    prices.output_cost_per_mil_tokens === undefined ||
+    (parseBasetenPrice(pricing?.input_cache_write) ?? 0) > 0 ||
+    (pricing?.discount ?? 0) !== 0 ||
+    (pricing?.overrides?.length ?? 0) > 0
+  ) {
+    return null;
+  }
+  return Object.fromEntries(
+    Object.entries(prices).filter(([, value]) => value !== undefined),
+  );
+}
+
+export function openRouterTierEndpoints(
+  endpoints: OpenRouterEndpoint[],
+  batchEndpoints: OpenRouterEndpoint[] | null,
+): OpenRouterTierEndpoints {
+  const tiers: OpenRouterTierEndpoints = {
+    fast: new Map(),
+    flex: new Map(),
+    ultrafast: new Map(),
+  };
+  for (const endpoint of endpoints) {
+    if (!endpoint.service_tier || !endpoint.tag) continue;
+    const tier = OPENROUTER_SERVICE_TIERS[endpoint.service_tier];
+    const listed = tier && tiers[tier];
+    if (!listed) {
+      console.warn(
+        `  [REVIEW] Unsupported OpenRouter service tier ${endpoint.service_tier} on ${endpoint.tag}`,
+      );
+      continue;
+    }
+    listed.set(endpoint.tag, openRouterEndpointRate(endpoint));
+  }
+  if (batchEndpoints) {
+    tiers.batch = new Map();
+    for (const endpoint of batchEndpoints) {
+      if (endpoint.tag) {
+        tiers.batch.set(endpoint.tag, openRouterEndpointRate(endpoint));
+      }
+    }
+  }
+  return tiers;
+}
+
+const PLAIN_RATE_KEYS: ReadonlySet<string> = new Set([
+  ...INPUT_OUTPUT_CACHE_COST_FIELDS,
+  "endpoints",
+]);
+
+// Keep `pricing.openrouter` tier rows in line with the endpoints OpenRouter
+// lists for each tier. Plain rows (rates and endpoints only) follow listed
+// price changes and drop resellers that left the tier, and each listed
+// endpoint with plain prices that no row covers gets a row. Rows with other
+// conditions, and the model creator's own endpoints, are left for review.
+export function syncOpenRouterTierPricing(
+  model: ModelSpec,
+  live: OpenRouterTierEndpoints,
+  slug: string,
+) {
+  const vendor = slug.split("/")[0];
+  const removed: string[] = [];
+  const unlisted: string[] = [];
+  const review: string[] = [];
+  const tiers = { ...model.pricing?.openrouter };
+  for (const tier of OPENROUTER_SYNCED_TIERS) {
+    const listed = live[tier];
+    const current = tiers[tier] ?? [];
+    if (!listed || !Array.isArray(current)) continue;
+    const covered = new Set<string>();
+    const rows = current.flatMap((row): PricingRate[] => {
+      if (!row.endpoints) {
+        for (const tag of listed.keys()) covered.add(tag);
+        return [row];
+      }
+      const plain = Object.keys(row).every((key) => PLAIN_RATE_KEYS.has(key));
+      const repriced: PricingRate[] = [];
+      const unchanged = row.endpoints.filter((tag) => {
+        if (!listed.has(tag)) {
+          const removable = plain && tag.split("/")[0] !== vendor;
+          (removable ? removed : unlisted).push(`${tier} ${tag}`);
+          return !removable;
+        }
+        covered.add(tag);
+        const rate = listed.get(tag);
+        if (!plain || !rate || sameOpenRouterPrices(rate, row)) return true;
+        repriced.push({ ...rate, endpoints: [tag] });
+        return false;
+      });
+      if (unchanged.length === row.endpoints.length) return [row];
+      return unchanged.length > 0
+        ? [{ ...row, endpoints: unchanged }, ...repriced]
+        : repriced;
+    });
+    for (const [tag, rate] of listed) {
+      if (covered.has(tag)) continue;
+      if (rate) {
+        rows.push({ ...rate, endpoints: [tag] });
+      } else {
+        review.push(`${tier} ${tag}`);
+      }
+    }
+    if (rows.length > 0) {
+      tiers[tier] = rows;
+    } else {
+      delete tiers[tier];
+    }
+  }
+  if (Array.isArray(tiers.fast)) {
+    tiers.priority ??= { alias: "fast" };
+  } else if (
+    tiers.priority &&
+    !Array.isArray(tiers.priority) &&
+    tiers.priority.alias === "fast"
+  ) {
+    delete tiers.priority;
+  }
+  const pricing: NonNullable<ModelSpec["pricing"]> = { ...model.pricing };
+  if (Object.keys(tiers).length > 0) {
+    pricing.openrouter = tiers;
+  } else {
+    delete pricing.openrouter;
+  }
+  const updated: ModelSpec = { ...model, pricing };
+  if (Object.keys(pricing).length === 0) delete updated.pricing;
+  return {
+    model: JSON.stringify(updated) === JSON.stringify(model) ? model : updated,
+    removed,
+    unlisted,
+    review,
+  };
+}
+
+// Batch prices are listed under the model's `:batch` variant.
+async function fetchOpenRouterBatchEndpoints(
+  slug: string,
+): Promise<OpenRouterEndpoint[] | null> {
+  try {
+    return (await fetchOpenRouterEndpoints(`${slug}:batch`)).endpoints;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn(
+      `  [REVIEW] Skipping OpenRouter batch pricing for ${slug}: ${message}`,
+    );
+    return null;
+  }
+}
+
+// Endpoints drop in and out of the listing, so a row loses an endpoint only
+// when a second fetch also omits it.
+async function fetchOpenRouterTierEndpoints(
+  model: ModelSpec,
+  slug: string,
+  endpoints: OpenRouterEndpoint[],
+): Promise<OpenRouterTierEndpoints | null> {
+  const first = openRouterTierEndpoints(
+    endpoints,
+    await fetchOpenRouterBatchEndpoints(slug),
+  );
+  if (syncOpenRouterTierPricing(model, first, slug).removed.length === 0) {
+    return first;
+  }
+  let second: OpenRouterTierEndpoints;
+  try {
+    const [again, batch] = await Promise.all([
+      fetchOpenRouterEndpoints(slug),
+      fetchOpenRouterBatchEndpoints(slug),
+    ]);
+    second = openRouterTierEndpoints(again.endpoints, batch);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn(
+      `  [REVIEW] Keeping OpenRouter tier pricing for ${slug}: ${message}`,
+    );
+    return null;
+  }
+  return Object.fromEntries(
+    OPENROUTER_SYNCED_TIERS.flatMap((tier) => {
+      const a = first[tier];
+      const b = second[tier];
+      return a && b ? [[tier, new Map([...b, ...a])]] : [];
+    }),
+  );
+}
+
 const topLevelPriceKeys = Object.keys(ModelSchema.shape).filter((key) =>
   /_cost_per_(?:(?:mil_)?tokens?|second)$/.test(key),
 ) as (keyof ModelSpec)[];
@@ -4482,6 +4705,7 @@ async function syncOpenRouterModelsCommand(argv: any) {
     const modelsToAdd: Array<{ name: string; model: ModelSpec }> = [];
     const providerUnions: string[] = [];
     const pricingUpdates: string[] = [];
+    const tierPricingUpdates: string[] = [];
     const metadataUpdates: string[] = [];
     const today = fetchedAt.slice(0, 10);
     const endpointTargets = new Map<string, OpenRouterModel>();
@@ -4629,7 +4853,26 @@ async function syncOpenRouterModelsCommand(argv: any) {
                 () => fetchOpenRouterEndpoints(model.id),
               )
             : null;
-          return { name, model, snapshot, addition, before, proposed, checks };
+          const current = addition?.model ?? before;
+          const tierEndpoints =
+            snapshot.endpoints.length > 0 &&
+            !current.providers?.openrouter?.retired
+              ? await fetchOpenRouterTierEndpoints(
+                  current,
+                  model.id,
+                  snapshot.endpoints,
+                )
+              : null;
+          return {
+            name,
+            model,
+            snapshot,
+            addition,
+            before,
+            proposed,
+            checks,
+            tierEndpoints,
+          };
         }),
       );
       for (const {
@@ -4640,6 +4883,7 @@ async function syncOpenRouterModelsCommand(argv: any) {
         before,
         proposed,
         checks,
+        tierEndpoints,
       } of results) {
         const { endpoints, evidence } = snapshot;
         if (addition) {
@@ -4671,6 +4915,33 @@ async function syncOpenRouterModelsCommand(argv: any) {
               checks,
             }),
           );
+        }
+        if (tierEndpoints) {
+          const current = addition?.model ?? localModels[name];
+          const synced = syncOpenRouterTierPricing(
+            current,
+            tierEndpoints,
+            model.id,
+          );
+          for (const entry of synced.review) {
+            console.warn(
+              `  [REVIEW] ${name}: OpenRouter ${entry} needs prices with conditions; add them by hand`,
+            );
+          }
+          for (const entry of synced.unlisted) {
+            console.warn(
+              `  [REVIEW] ${name}: OpenRouter no longer lists ${entry}; remove its row by hand if it's gone`,
+            );
+          }
+          if (synced.model !== current) {
+            if (addition) {
+              addition.model = synced.model;
+            } else {
+              localModels[name] = synced.model;
+              tierPricingUpdates.push(name);
+            }
+            console.log(`  [TIERS] refresh OpenRouter tier pricing on ${name}`);
+          }
         }
 
         const limits = getOpenRouterEndpointLimits(endpoints, model.id);
@@ -4731,6 +5002,7 @@ async function syncOpenRouterModelsCommand(argv: any) {
       modelsToAdd.length === 0 &&
       providerUnions.length === 0 &&
       pricingUpdates.length === 0 &&
+      tierPricingUpdates.length === 0 &&
       metadataUpdates.length === 0
     ) {
       console.log("OpenRouter catalog already in sync. No changes needed.");
@@ -4738,7 +5010,7 @@ async function syncOpenRouterModelsCommand(argv: any) {
     }
 
     console.log(
-      `${modelsToAdd.length} new openrouter-only model(s), ${providerUnions.length} provider union(s), ${pricingUpdates.length} pricing refresh(es), ${metadataUpdates.length} provider metadata refresh(es).`,
+      `${modelsToAdd.length} new openrouter-only model(s), ${providerUnions.length} provider union(s), ${pricingUpdates.length} pricing refresh(es), ${tierPricingUpdates.length} tier pricing refresh(es), ${metadataUpdates.length} provider metadata refresh(es).`,
     );
 
     if (!argv.write) {
@@ -4751,6 +5023,11 @@ async function syncOpenRouterModelsCommand(argv: any) {
       }
       for (const name of pricingUpdates) {
         console.log(`  would refresh OpenRouter pricing on: ${name}`);
+      }
+      for (const name of tierPricingUpdates) {
+        console.log(
+          `  would refresh OpenRouter tier pricing on ${name}: ${JSON.stringify(localModels[name].pricing?.openrouter)}`,
+        );
       }
       for (const name of metadataUpdates) {
         console.log(

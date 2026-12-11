@@ -28,6 +28,8 @@ import {
   confirmOpenRouterPriceRefresh,
   openRouterPriceAuditEntry,
   openRouterPriceDecision,
+  openRouterTierEndpoints,
+  syncOpenRouterTierPricing,
   convertOpenRouterToLocalModel,
   openRouterCanonicalId,
   openRouterCatalogTarget,
@@ -1884,6 +1886,109 @@ describe("applyOpenRouterPricing", () => {
       pricing: { prompt: "0.000009", completion: "0.000009" },
     };
     expect(applyOpenRouterPricing("x-ai/grok-4.5", model, orModel)).toBeNull();
+  });
+});
+
+describe("syncOpenRouterTierPricing", () => {
+  const slug = "moonshotai/kimi-k3";
+  const rate = (input: number, output: number, endpoints: string[]) => ({
+    input_cost_per_mil_tokens: input,
+    output_cost_per_mil_tokens: output,
+    endpoints,
+  });
+  const endpoint = (
+    tag: string,
+    service_tier: string | null,
+    prompt: string,
+    completion: string,
+    extra: Record<string, unknown> = {},
+  ) => ({ tag, service_tier, pricing: { prompt, completion, ...extra } });
+  const conditionedBatch = {
+    ...rate(0.5, 2, ["deepinfra/bf16"]),
+    max_input_tokens: 128000,
+  };
+  const creatorFlex = rate(0.3, 1.5, ["moonshotai/flex"]);
+  const model: ModelSpec = {
+    format: "openai",
+    flavor: "chat",
+    available_providers: ["openrouter"],
+    pricing: {
+      openrouter: {
+        priority: { alias: "fast" },
+        fast: [
+          rate(0.45, 18, ["inference-net/fast"]),
+          rate(0.2, 0.72, ["gone/fast"]),
+        ],
+        flex: [rate(0.05, 0.18, ["gone/flex"]), creatorFlex],
+        batch: [conditionedBatch],
+      },
+    },
+  };
+
+  it("reprices, adds, and removes rows to match the listed endpoints", () => {
+    const live = openRouterTierEndpoints(
+      [
+        endpoint("deepinfra/bf16", null, "0.000001", "0.000004"),
+        endpoint("inference-net/fast", "priority", "0.00000187", "0.000018"),
+        endpoint("relace/fast", "priority", "0.0000003", "0.0000009"),
+      ],
+      [endpoint("deepinfra/bf16", null, "0.0000006", "0.0000024")],
+    );
+    const synced = syncOpenRouterTierPricing(model, live, slug);
+    expect(synced.model.pricing?.openrouter).toEqual({
+      priority: { alias: "fast" },
+      fast: [
+        rate(1.87, 18, ["inference-net/fast"]),
+        rate(0.3, 0.9, ["relace/fast"]),
+      ],
+      flex: [creatorFlex],
+      batch: [conditionedBatch],
+    });
+    expect(synced.removed).toEqual(["fast gone/fast", "flex gone/flex"]);
+    expect(syncOpenRouterTierPricing(synced.model, live, slug).model).toBe(
+      synced.model,
+    );
+  });
+
+  it("drops the priority alias with the last fast row and keeps conditioned and creator rows", () => {
+    const synced = syncOpenRouterTierPricing(
+      model,
+      openRouterTierEndpoints([], []),
+      slug,
+    );
+    expect(synced.model.pricing?.openrouter).toEqual({
+      flex: [creatorFlex],
+      batch: [conditionedBatch],
+    });
+    expect(synced.unlisted).toEqual([
+      "flex moonshotai/flex",
+      "batch deepinfra/bf16",
+    ]);
+  });
+
+  it("flags endpoints whose prices need conditions instead of adding them", () => {
+    const live = openRouterTierEndpoints(
+      [
+        endpoint("a/fast", "priority", "0.000001", "0.000004", {
+          overrides: [{ utc_start: 0, utc_end: 1400, prompt: "0.000002" }],
+        }),
+        endpoint("b/fast", "priority", "0.000001", "0.000004", {
+          input_cache_write: "0.00000125",
+        }),
+        endpoint("c/fast", "priority", "0.000001", "0.000004"),
+      ],
+      null,
+    );
+    const synced = syncOpenRouterTierPricing(
+      { format: "openai", flavor: "chat" },
+      live,
+      slug,
+    );
+    expect(synced.review).toEqual(["fast a/fast", "fast b/fast"]);
+    expect(synced.model.pricing?.openrouter).toEqual({
+      fast: [rate(1, 4, ["c/fast"])],
+      priority: { alias: "fast" },
+    });
   });
 });
 

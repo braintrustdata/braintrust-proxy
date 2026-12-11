@@ -853,7 +853,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "openai/gpt-5.6-sol-pro": ["openrouter"],
   "aion-labs/aion-3.0-mini": ["openrouter"],
   "aion-labs/aion-3.0": ["openrouter"],
-  "tencent/hy3": ["openrouter", "vercel_ai_gateway"],
+  "tencent/hy3": ["vercel_ai_gateway"],
   "sakana/fugu-ultra": ["openrouter", "vercel_ai_gateway"],
   "z-ai/glm-5.2": ["relace", "openrouter"],
   "openrouter/fusion": ["openrouter"],

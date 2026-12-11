@@ -534,6 +534,7 @@ jobs:
           MODEL_SLUG: ${{ needs.target.outputs.model_slug }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           EXECUTION_FILE: ${{ steps.research.outputs.execution_file }}
+          CATALOG_UNCHANGED: ${{ steps.catalog_changes.outputs.changed == 'false' }}
           MODEL_OUTCOME: ${{ steps.pr.outputs.pull-request-number != '' && 'published' || (steps.evidence.outputs.blocked == 'true' || steps.changes.outputs.changed == 'false') && 'blocked' || 'retry' }}
         with:
           retries: 3

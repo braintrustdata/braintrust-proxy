@@ -37,6 +37,36 @@
               "api.openai.com"
             ],
             "min_input_tokens": 272001
+          },
+          {
+            "input_cost_per_mil_tokens": 8.8,
+            "output_cost_per_mil_tokens": 44,
+            "input_cache_read_cost_per_mil_tokens": 0.44,
+            "input_cache_write_cost_per_mil_tokens": 11,
+            "input_cache_write_30m_cost_per_mil_tokens": 11,
+            "input_cache_write_12h_cost_per_mil_tokens": 22,
+            "input_audio_cost_per_mil_tokens": 8.8,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.44,
+            "endpoints": [
+              "us.api.openai.com",
+              "eu.api.openai.com"
+            ],
+            "max_input_tokens": 272000
+          },
+          {
+            "input_cost_per_mil_tokens": 17.6,
+            "output_cost_per_mil_tokens": 66,
+            "input_cache_read_cost_per_mil_tokens": 0.88,
+            "input_cache_write_cost_per_mil_tokens": 22,
+            "input_cache_write_30m_cost_per_mil_tokens": 22,
+            "input_cache_write_12h_cost_per_mil_tokens": 44,
+            "input_audio_cost_per_mil_tokens": 8.8,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.44,
+            "endpoints": [
+              "us.api.openai.com",
+              "eu.api.openai.com"
+            ],
+            "min_input_tokens": 272001
           }
         ],
         "batch": [
@@ -87,6 +117,32 @@
             "input_cache_write_12h_cost_per_mil_tokens": 80,
             "endpoints": [
               "api.openai.com"
+            ],
+            "min_input_tokens": 272001
+          },
+          {
+            "input_cost_per_mil_tokens": 17.6,
+            "output_cost_per_mil_tokens": 88,
+            "input_cache_read_cost_per_mil_tokens": 0.88,
+            "input_cache_write_cost_per_mil_tokens": 22,
+            "input_cache_write_30m_cost_per_mil_tokens": 22,
+            "input_cache_write_12h_cost_per_mil_tokens": 44,
+            "endpoints": [
+              "us.api.openai.com",
+              "eu.api.openai.com"
+            ],
+            "max_input_tokens": 272000
+          },
+          {
+            "input_cost_per_mil_tokens": 35.2,
+            "output_cost_per_mil_tokens": 132,
+            "input_cache_read_cost_per_mil_tokens": 1.76,
+            "input_cache_write_cost_per_mil_tokens": 44,
+            "input_cache_write_30m_cost_per_mil_tokens": 44,
+            "input_cache_write_12h_cost_per_mil_tokens": 88,
+            "endpoints": [
+              "us.api.openai.com",
+              "eu.api.openai.com"
             ],
             "min_input_tokens": 272001
           }

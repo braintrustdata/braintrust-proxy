@@ -175,6 +175,19 @@ describe("checkModelPrices", () => {
       wrong: 0.3,
     },
     {
+      field: "output_image_cost_per_mil_tokens",
+      rates:
+        "$10 per million output tokens; $30 per million image output tokens",
+      correct: 30,
+      wrong: 10,
+    },
+    {
+      field: "output_image_cost_per_mil_tokens",
+      rates: "Output: $10 per 1M tokens | Output image: $30 per 1M tokens",
+      correct: 30,
+      wrong: 10,
+    },
+    {
       field: "input_cache_read_cost_per_mil_tokens",
       rates:
         "cache write $0.30 per 1M tokens | cached input $0.60 per 1M tokens",

@@ -40344,6 +40344,47 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 10,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "input_cache_write_cost_per_mil_tokens": 2.5,
+    "pricing_fallback_model": "gpt-6.1-sol",
+    "pricing": {
+      "databricks": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 2.5,
+            "max_input_tokens": 272000
+          },
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 15,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "input_cache_write_cost_per_mil_tokens": 5,
+            "min_input_tokens": 272001
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "input_cache_write_cost_per_mil_tokens": 5,
+            "max_input_tokens": 272000
+          },
+          {
+            "input_cost_per_mil_tokens": 8,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.4,
+            "input_cache_write_cost_per_mil_tokens": 10,
+            "min_input_tokens": 272001
+          }
+        ]
+      }
+    },
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -40366,6 +40407,7 @@
     "output_cost_per_mil_tokens": 5,
     "input_cache_read_cost_per_mil_tokens": 0.05,
     "input_cache_write_cost_per_mil_tokens": 1.25,
+    "pricing_fallback_model": "gpt-6.1-terra",
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -40384,6 +40426,7 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "pricing_fallback_model": "gpt-6-luna",
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -40402,6 +40445,7 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "pricing_fallback_model": "gpt-6-sol",
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -40457,6 +40501,7 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "pricing_fallback_model": "gpt-6-astra",
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -41004,6 +41049,7 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "pricing_fallback_model": "gpt-5.6-luna",
     "displayName": "GPT-5.6 Luna",
     "reasoning": true,
     "max_input_tokens": 400000,
@@ -41016,6 +41062,47 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "input_cost_per_mil_tokens": 5,
+    "output_cost_per_mil_tokens": 30,
+    "input_cache_read_cost_per_mil_tokens": 0.5,
+    "input_cache_write_cost_per_mil_tokens": 6.25,
+    "pricing_fallback_model": "gpt-5.6-sol",
+    "pricing": {
+      "databricks": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.5,
+            "input_cache_write_cost_per_mil_tokens": 6.25,
+            "max_input_tokens": 272000
+          },
+          {
+            "input_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 45,
+            "input_cache_read_cost_per_mil_tokens": 1,
+            "input_cache_write_cost_per_mil_tokens": 12.5,
+            "min_input_tokens": 272001
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 60,
+            "input_cache_read_cost_per_mil_tokens": 1,
+            "input_cache_write_cost_per_mil_tokens": 12.5,
+            "max_input_tokens": 272000
+          },
+          {
+            "input_cost_per_mil_tokens": 20,
+            "output_cost_per_mil_tokens": 90,
+            "input_cache_read_cost_per_mil_tokens": 2,
+            "input_cache_write_cost_per_mil_tokens": 25,
+            "min_input_tokens": 272001
+          }
+        ]
+      }
+    },
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -41034,6 +41121,7 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "pricing_fallback_model": "gpt-5.6-terra",
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -41052,6 +41140,7 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "pricing_fallback_model": "gpt-5.5",
     "displayName": "GPT-5.5",
     "max_input_tokens": 272000,
     "max_output_tokens": 128000,
@@ -41065,6 +41154,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 2.49998,
     "output_cost_per_mil_tokens": 15.00002,
+    "pricing_fallback_model": "gpt-5.4",
     "displayName": "GPT-5.4",
     "max_input_tokens": 272000,
     "max_output_tokens": 128000,
@@ -41078,6 +41168,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.19999,
     "output_cost_per_mil_tokens": 1.24999,
+    "pricing_fallback_model": "gpt-5.4-nano",
     "providers": {
       "databricks": {
         "max_input_tokens": 272000,
@@ -41097,6 +41188,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 1.75,
     "output_cost_per_mil_tokens": 14,
+    "pricing_fallback_model": "gpt-5.2",
     "providers": {
       "databricks": {
         "max_input_tokens": 272000,
@@ -41116,6 +41208,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 1.24999,
     "output_cost_per_mil_tokens": 9.99999,
+    "pricing_fallback_model": "gpt-5.1",
     "providers": {
       "databricks": {
         "max_input_tokens": 272000,
@@ -41135,6 +41228,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 1.24999,
     "output_cost_per_mil_tokens": 9.99999,
+    "pricing_fallback_model": "gpt-5",
     "providers": {
       "databricks": {
         "max_input_tokens": 272000,
@@ -41154,6 +41248,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.24997,
     "output_cost_per_mil_tokens": 1.99997,
+    "pricing_fallback_model": "gpt-5-mini",
     "providers": {
       "databricks": {
         "max_input_tokens": 272000,
@@ -41173,6 +41268,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 0.04998,
     "output_cost_per_mil_tokens": 0.39998,
+    "pricing_fallback_model": "gpt-5-nano",
     "providers": {
       "databricks": {
         "max_input_tokens": 272000,
@@ -41379,6 +41475,7 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
+    "pricing_fallback_model": "gpt-5.5-pro",
     "providers": {
       "databricks": {
         "max_input_tokens": 922000,
@@ -41417,6 +41514,7 @@
     "multimodal": true,
     "input_cost_per_mil_tokens": 1.75,
     "output_cost_per_mil_tokens": 14,
+    "pricing_fallback_model": "gpt-5.3-codex",
     "providers": {
       "databricks": {
         "max_input_tokens": 272000,

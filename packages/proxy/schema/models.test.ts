@@ -13,6 +13,26 @@ import {
 } from "./models";
 import { z } from "zod";
 
+// The catalog loader requires pricing fallback targets to have their own prices.
+it("uses directly priced models as pricing fallback targets", () => {
+  const models = z.record(ModelSchema).parse(raw_models);
+  for (const [name, model] of Object.entries(models)) {
+    if (model.pricing_fallback_model === undefined) {
+      continue;
+    }
+    const source = models[model.pricing_fallback_model];
+    expect(source?.pricing_fallback_model, name).toBeUndefined();
+    expect(
+      source?.input_cost_per_mil_tokens ?? source?.input_cost_per_token,
+      name,
+    ).toEqual(expect.any(Number));
+    expect(
+      source?.output_cost_per_mil_tokens ?? source?.output_cost_per_token,
+      name,
+    ).toEqual(expect.any(Number));
+  }
+});
+
 it("model list lifecycle dates are valid and ordered", () => {
   const models = z.record(ModelSchema).parse(raw_models);
   const problems: string[] = [];

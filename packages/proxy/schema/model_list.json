@@ -45857,6 +45857,75 @@
       "vercel_ai_gateway"
     ]
   },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "pricing": {
+      "openrouter": {
+        "priority": {
+          "alias": "fast"
+        },
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.02,
+            "output_cost_per_mil_tokens": 0.5,
+            "input_cache_read_cost_per_mil_tokens": 0.015,
+            "endpoints": [
+              "relace/prime"
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.1,
+            "output_cost_per_mil_tokens": 0.4,
+            "input_cache_read_cost_per_mil_tokens": 0.002,
+            "endpoints": [
+              "relace/fp4"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.15,
+            "output_cost_per_mil_tokens": 0.6,
+            "input_cache_read_cost_per_mil_tokens": 0.003,
+            "endpoints": [
+              "inferact-vllm",
+              "cloudflare"
+            ]
+          }
+        ]
+      },
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.15,
+            "output_cost_per_mil_tokens": 0.6,
+            "input_cache_read_cost_per_mil_tokens": 0.003
+          }
+        ]
+      }
+    },
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 393216
+      },
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 384000
+      }
+    },
+    "displayName": "DeepSeek V4.1 Flash 1214",
+    "reasoning": true,
+    "parent": "deepseek/deepseek-v4.1-flash",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 384000,
+    "available_providers": [
+      "openrouter",
+      "vercel_ai_gateway"
+    ]
+  },
   "deepseek/deepseek-v4.1-flash-1017": {
     "format": "openai",
     "flavor": "chat",

@@ -811,6 +811,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "sakana/fugu-ultra-v2": ["openrouter", "vercel_ai_gateway"],
   "sakana/fugu-max": ["openrouter", "vercel_ai_gateway"],
   "deepseek/deepseek-v4.1-flash": ["openrouter", "vercel_ai_gateway"],
+  "deepseek/deepseek-v4.1-flash-1214": ["openrouter", "vercel_ai_gateway"],
   "deepseek/deepseek-v4.1-flash-1017": ["openrouter", "vercel_ai_gateway"],
   "inception/mercury-2.5": [],
   "openai/gpt-6-astra-pro": ["openrouter"],

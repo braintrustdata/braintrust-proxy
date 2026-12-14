@@ -180,6 +180,21 @@ export const ModelPricingSchema = z.record(
 );
 export type ModelPricing = z.infer<typeof ModelPricingSchema>;
 
+// A newer catalog can add providers and tiers before this reader knows about them.
+const remoteProviderPricingSchema = z
+  .object(Object.fromEntries(PricingTiers.map((tier) => [tier, z.unknown()])))
+  .optional();
+const remoteModelPricingSchema = z
+  .object(
+    Object.fromEntries(
+      ModelEndpointType.map((provider) => [
+        provider,
+        remoteProviderPricingSchema,
+      ]),
+    ),
+  )
+  .pipe(ModelPricingSchema);
+
 const ProviderMetadataSchema = z.object({
   deprecation_date: z.string().nullish(),
   retirement_date: z.string().nullish(),
@@ -469,7 +484,7 @@ async function loadModelsFromControlPlane(
       const data: { [name: string]: ModelSpec } = await response.json();
       for (const model of Object.values(data)) {
         if (model.pricing != null) {
-          model.pricing = ModelPricingSchema.parse(model.pricing);
+          model.pricing = remoteModelPricingSchema.parse(model.pricing);
         }
       }
       globalThis._proxy_cachedModels = data;

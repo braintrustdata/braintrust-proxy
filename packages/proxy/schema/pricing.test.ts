@@ -150,11 +150,19 @@ describe("dynamic model pricing", () => {
     vi.restoreAllMocks();
   });
 
-  it("resolves remote aliases before caching and preserves other remote metadata", async () => {
+  it("caches known pricing and metadata when the catalog adds providers or tiers", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify({
-          "remote-model": { ...stored, future_metadata: "preserved" },
+          "remote-model": {
+            ...stored,
+            future_metadata: "preserved",
+            pricing: {
+              ...stored.pricing,
+              openai: { ...stored.pricing?.openai, future_tier: rates },
+              future_provider: { standard: rates },
+            },
+          },
         }),
       ),
     );

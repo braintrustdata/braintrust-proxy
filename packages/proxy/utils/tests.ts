@@ -271,12 +271,15 @@ export async function callProxyV1<Input extends object, Output extends object>({
   proxyHeaders,
   customFetch,
   fetch,
+  timeoutMs = 30_000,
+  signal: callerSignal,
   ...request
 }: Partial<Omit<Parameters<typeof proxyV1>[0], "body" | "proxyHeaders">> & {
   body: Input;
   proxyHeaders?: Record<string, string>;
   customFetch?: FetchFn;
   fetch?: FetchFn;
+  timeoutMs?: number;
 }): Promise<
   ReturnType<typeof createHeaderHandlers> & {
     chunks: Uint8Array[];
@@ -288,11 +291,18 @@ export async function callProxyV1<Input extends object, Output extends object>({
   const [writableStream, chunksPromise] = createResponseStream();
   const ref = createHeaderHandlers();
 
-  let timeoutId: NodeJS.Timeout | null = null;
-  const timeoutPromise = new Promise<Uint8Array[]>((_, reject) => {
+  const controller = new AbortController();
+  const signal = callerSignal
+    ? AbortSignal.any([callerSignal, controller.signal])
+    : controller.signal;
+  const upstreamFetch = customFetch ?? fetch ?? globalThis.fetch;
+  let progress = "before upstream fetch";
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_, reject) => {
     timeoutId = setTimeout(() => {
-      reject(new Error(`Request timed out after 30s`));
-    }, 30000);
+      reject(new Error(`Request timed out after ${timeoutMs}ms (${progress})`));
+      controller.abort();
+    }, timeoutMs);
   });
 
   try {
@@ -314,13 +324,25 @@ export async function callProxyV1<Input extends object, Output extends object>({
       cachePut: async () => {},
       digest: async (message: string) =>
         Buffer.from(message).toString("base64"),
-      customFetch: customFetch ?? fetch ?? globalThis.fetch,
+      customFetch: async (url, init) => {
+        const startedAt = performance.now();
+        progress = "waiting for upstream headers";
+        const response = await upstreamFetch(url, init);
+        const headersMs = Math.round(performance.now() - startedAt);
+        progress = `upstream HTTP ${response.status} headers after ${headersMs}ms, waiting for response body`;
+        return response;
+      },
       ...request,
       body: requestBody,
+      signal,
     });
 
+    let chunks: Uint8Array[];
     try {
-      await proxyPromise;
+      [, chunks] = await Promise.race([
+        Promise.all([proxyPromise, chunksPromise]),
+        timeoutPromise,
+      ]);
     } catch (e) {
       if (e instanceof CaptureOnlyError) {
         // Return early with empty response - caller just wanted to capture requests
@@ -338,7 +360,6 @@ export async function callProxyV1<Input extends object, Output extends object>({
       throw e;
     }
 
-    const chunks = await Promise.race([chunksPromise, timeoutPromise]);
     const responseText = new TextDecoder().decode(Buffer.concat(chunks));
 
     // Surface upstream rate-limit / overload responses as a typed error so the
@@ -365,12 +386,8 @@ export async function callProxyV1<Input extends object, Output extends object>({
 
     // @ts-expect-error
     return ref;
-  } catch (error) {
-    throw error;
   } finally {
-    if (timeoutId) {
-      clearTimeout(timeoutId);
-    }
+    clearTimeout(timeoutId);
   }
 }
 

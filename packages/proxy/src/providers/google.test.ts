@@ -31,6 +31,8 @@ import {
 } from "../../tests/fixtures/base64";
 
 // Integration tests that actually call the Google API
+// Leave room for the provider test wrapper to retry within Vitest's 30s limit.
+const GEMINI_REQUEST_TIMEOUT_MS = 12_000;
 for (const model of [
   "gemini-2.5-flash-lite",
   // TODO: re-enable when we have a working CI/CD solution
@@ -42,6 +44,7 @@ for (const model of [
         OpenAIChatCompletionCreateParams,
         OpenAIChatCompletionChunk
       >({
+        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
         body: {
           model,
           reasoning_effort: "medium",
@@ -85,6 +88,7 @@ for (const model of [
         OpenAIChatCompletionCreateParams,
         OpenAIChatCompletionChunk
       >({
+        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
         body: {
           model,
           reasoning_effort: "medium",
@@ -153,6 +157,7 @@ for (const model of [
         OpenAIChatCompletionCreateParams,
         OpenAIChatCompletionChunk
       >({
+        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
         body: {
           model,
           reasoning_enabled: true,
@@ -259,6 +264,7 @@ for (const model of [
         OpenAIChatCompletionCreateParams,
         OpenAIChatCompletionChunk
       >({
+        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
         body,
       });
 
@@ -358,6 +364,7 @@ for (const model of [
         OpenAIChatCompletionCreateParams,
         OpenAIChatCompletionChunk
       >({
+        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
         body,
       });
 
@@ -445,6 +452,7 @@ for (const model of [
         OpenAIChatCompletionCreateParams,
         OpenAIChatCompletionChunk
       >({
+        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
         body,
       });
 

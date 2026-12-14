@@ -38,6 +38,7 @@ const AUDIO_MEDIA_TYPES = [
   "audio/mp3",
   "audio/mpeg",
   "audio/mp4",
+  "audio/ogg",
   "audio/webm",
 ] as const;
 

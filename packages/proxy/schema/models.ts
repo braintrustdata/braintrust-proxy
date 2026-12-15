@@ -283,38 +283,32 @@ export const ModelSchema = z.object({
 
 export type ModelSpec = z.infer<typeof ModelSchema>;
 
-function objectWithKnownKeys<T extends z.ZodTypeAny>(
-  keys: readonly string[],
-  schema: T,
-) {
-  const optionalValue = schema.optional();
-  return z.object(Object.fromEntries(keys.map((key) => [key, optionalValue])));
+function knownKeys<T extends z.ZodTypeAny>(keys: readonly string[], value: T) {
+  return z
+    .object(Object.fromEntries(keys.map((key) => [key, value])))
+    .partial();
 }
 
-const knownEndpointTypes = new Set<string>(ModelEndpointType);
+const remoteEndpointType = z
+  .string()
+  .pipe(z.enum(ModelEndpointType).optional().catch(undefined));
 const remoteEndpointTypesSchema = z
-  .array(z.string())
-  .transform((providers) =>
-    providers.filter((provider) => knownEndpointTypes.has(provider)),
-  )
-  .pipe(ModelSchema.shape.endpoint_types)
+  .array(remoteEndpointType)
+  .transform((types) => types.filter((type) => type !== undefined))
   .nullish();
 
-// A newer catalog can add providers and pricing tiers before this reader knows about them.
 const remoteModelSchema = ModelSchema.extend({
-  pricing: objectWithKnownKeys(
-    ModelEndpointType,
-    objectWithKnownKeys(PricingTiers, z.unknown()),
-  )
+  pricing: knownKeys(ModelEndpointType, knownKeys(PricingTiers, z.unknown()))
     .pipe(ModelPricingSchema)
     .nullish(),
-  providers: objectWithKnownKeys(
+  providers: knownKeys(
     ModelEndpointType,
     ProviderMetadataSchema.passthrough(),
   ).optional(),
   endpoint_types: remoteEndpointTypesSchema,
   available_providers: remoteEndpointTypesSchema,
 }).passthrough();
+const remoteCatalogSchema = z.record(remoteModelSchema.nullable().catch(null));
 
 // Catalog editors retain references; ModelSchema resolves them for consumers.
 export const StoredModelSchema = ModelSchema.extend({
@@ -500,12 +494,11 @@ async function loadModelsFromControlPlane(
         throw new Error(`Failed to fetch models: ${response.statusText}`);
       }
       const models = Object.entries(
-        z.record(z.unknown()).parse(await response.json()),
+        remoteCatalogSchema.parse(await response.json()),
       );
-      const compatible = models.flatMap(([name, model]) => {
-        const parsed = remoteModelSchema.safeParse(model);
-        return parsed.success ? [[name, parsed.data] as const] : [];
-      });
+      const compatible = models.flatMap(([name, model]) =>
+        model ? [[name, model] as const] : [],
+      );
       const skipped = models.length - compatible.length;
       if (skipped > 0) {
         if (compatible.length === 0) {

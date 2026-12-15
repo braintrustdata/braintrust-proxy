@@ -533,6 +533,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
     "together",
     "relace",
   ],
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": ["baseten"],
   "deepseek-ai/DeepSeek-V4.1-Flash-1017": ["baseten", "relace"],
   "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast": ["baseten"],
   "accounts/fireworks/models/deepseek-v4p1-flash-1017-fast": ["fireworks"],

@@ -180,21 +180,6 @@ export const ModelPricingSchema = z.record(
 );
 export type ModelPricing = z.infer<typeof ModelPricingSchema>;
 
-// A newer catalog can add providers and tiers before this reader knows about them.
-const remoteProviderPricingSchema = z
-  .object(Object.fromEntries(PricingTiers.map((tier) => [tier, z.unknown()])))
-  .optional();
-const remoteModelPricingSchema = z
-  .object(
-    Object.fromEntries(
-      ModelEndpointType.map((provider) => [
-        provider,
-        remoteProviderPricingSchema,
-      ]),
-    ),
-  )
-  .pipe(ModelPricingSchema);
-
 const ProviderMetadataSchema = z.object({
   deprecation_date: z.string().nullish(),
   retirement_date: z.string().nullish(),
@@ -297,6 +282,39 @@ export const ModelSchema = z.object({
 });
 
 export type ModelSpec = z.infer<typeof ModelSchema>;
+
+function objectWithKnownKeys<T extends z.ZodTypeAny>(
+  keys: readonly string[],
+  schema: T,
+) {
+  const optionalValue = schema.optional();
+  return z.object(Object.fromEntries(keys.map((key) => [key, optionalValue])));
+}
+
+const knownEndpointTypes = new Set<string>(ModelEndpointType);
+const remoteEndpointTypesSchema = z
+  .array(z.string())
+  .transform((providers) =>
+    providers.filter((provider) => knownEndpointTypes.has(provider)),
+  )
+  .pipe(ModelSchema.shape.endpoint_types)
+  .nullish();
+
+// A newer catalog can add providers and pricing tiers before this reader knows about them.
+const remoteModelSchema = ModelSchema.extend({
+  pricing: objectWithKnownKeys(
+    ModelEndpointType,
+    objectWithKnownKeys(PricingTiers, z.unknown()),
+  )
+    .pipe(ModelPricingSchema)
+    .nullish(),
+  providers: objectWithKnownKeys(
+    ModelEndpointType,
+    ProviderMetadataSchema.passthrough(),
+  ).optional(),
+  endpoint_types: remoteEndpointTypesSchema,
+  available_providers: remoteEndpointTypesSchema,
+}).passthrough();
 
 // Catalog editors retain references; ModelSchema resolves them for consumers.
 export const StoredModelSchema = ModelSchema.extend({
@@ -481,13 +499,23 @@ async function loadModelsFromControlPlane(
       if (!response.ok) {
         throw new Error(`Failed to fetch models: ${response.statusText}`);
       }
-      const data: { [name: string]: ModelSpec } = await response.json();
-      for (const model of Object.values(data)) {
-        if (model.pricing != null) {
-          model.pricing = remoteModelPricingSchema.parse(model.pricing);
+      const models = Object.entries(
+        z.record(z.unknown()).parse(await response.json()),
+      );
+      const compatible = models.flatMap(([name, model]) => {
+        const parsed = remoteModelSchema.safeParse(model);
+        return parsed.success ? [[name, parsed.data] as const] : [];
+      });
+      const skipped = models.length - compatible.length;
+      if (skipped > 0) {
+        if (compatible.length === 0) {
+          throw new Error("No compatible models in the control-plane catalog");
         }
+        console.warn(
+          `Skipped ${skipped} incompatible models from the control-plane catalog (${fetchUrl})`,
+        );
       }
-      globalThis._proxy_cachedModels = data;
+      globalThis._proxy_cachedModels = Object.fromEntries(compatible);
       globalThis._proxy_cacheTimestamp = Date.now();
     } catch (error) {
       console.warn(

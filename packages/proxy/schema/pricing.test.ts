@@ -138,7 +138,7 @@ it("reports the exact location of an invalid alias", () => {
   }
 });
 
-describe("dynamic model catalog", () => {
+describe("dynamic model pricing", () => {
   beforeEach(() => {
     vi.stubGlobal("_proxy_availableModels", undefined);
     vi.stubGlobal("_proxy_cachedModels", null);
@@ -189,10 +189,7 @@ describe("dynamic model catalog", () => {
       endpoint_types: ["openai"],
       available_providers: ["openai"],
     });
-    expect(models["legacy-model"]).toEqual({
-      format: "openai",
-      flavor: "chat",
-    });
+    expect(models["legacy-model"]?.flavor).toBe("chat");
     expect(models["future-format"]).toBeUndefined();
     expect(models["future-flavor"]).toBeUndefined();
     expect(

@@ -289,11 +289,9 @@ function knownKeys<T extends z.ZodTypeAny>(keys: readonly string[], value: T) {
     .partial();
 }
 
-const remoteEndpointType = z
-  .string()
-  .pipe(z.enum(ModelEndpointType).optional().catch(undefined));
+const knownEndpointType = z.enum(ModelEndpointType).optional().catch(undefined);
 const remoteEndpointTypesSchema = z
-  .array(remoteEndpointType)
+  .array(z.string().pipe(knownEndpointType))
   .transform((types) => types.filter((type) => type !== undefined))
   .nullish();
 
@@ -493,11 +491,11 @@ async function loadModelsFromControlPlane(
       if (!response.ok) {
         throw new Error(`Failed to fetch models: ${response.statusText}`);
       }
-      const models = Object.entries(
+      const models: [string, ModelSpec | null][] = Object.entries(
         remoteCatalogSchema.parse(await response.json()),
       );
-      const compatible = models.flatMap(([name, model]) =>
-        model ? [[name, model] as const] : [],
+      const compatible = models.filter(
+        (entry): entry is [string, ModelSpec] => entry[1] !== null,
       );
       const skipped = models.length - compatible.length;
       if (skipped > 0) {

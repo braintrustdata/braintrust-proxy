@@ -33348,6 +33348,30 @@
       "fireworks"
     ]
   },
+  "accounts/fireworks/models/deepseek-v4p1-flash-1214": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.15,
+    "output_cost_per_mil_tokens": 0.6,
+    "input_cache_read_cost_per_mil_tokens": 0.003,
+    "displayName": "DeepSeek V4.1 Flash 1214",
+    "parent": "accounts/fireworks/models/deepseek-v4p1-flash",
+    "fallback_models": [
+      "databricks-deepseek-v4-1-flash-1214",
+      "deepseek/deepseek-v4.1-flash-1214"
+    ],
+    "available_providers": [
+      "fireworks"
+    ]
+  },
+  "databricks-deepseek-v4-1-flash-1214": {
+    "format": "openai",
+    "flavor": "chat",
+    "displayName": "DeepSeek V4.1 Flash 1214",
+    "available_providers": [
+      "databricks"
+    ]
+  },
   "databricks-deepseek-v4-1-flash-1017": {
     "format": "openai",
     "flavor": "chat",

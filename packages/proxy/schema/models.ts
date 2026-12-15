@@ -283,30 +283,37 @@ export const ModelSchema = z.object({
 
 export type ModelSpec = z.infer<typeof ModelSchema>;
 
-function knownKeys<T extends z.ZodTypeAny>(keys: readonly string[], value: T) {
+function dropUnknownKeys<T extends z.ZodTypeAny>(
+  keys: readonly string[],
+  value: T,
+) {
   return z
     .object(Object.fromEntries(keys.map((key) => [key, value])))
     .partial();
 }
 
-const knownEndpointType = z.enum(ModelEndpointType).optional().catch(undefined);
+const endpointTypes = new Set<string>(ModelEndpointType);
 const remoteEndpointTypesSchema = z
-  .array(z.string().pipe(knownEndpointType))
-  .transform((types) => types.filter((type) => type !== undefined))
+  .array(z.string())
+  .transform((types) =>
+    types.filter((type): type is ModelEndpointType => endpointTypes.has(type)),
+  )
   .nullish();
 
 const remoteModelSchema = ModelSchema.extend({
-  pricing: knownKeys(ModelEndpointType, knownKeys(PricingTiers, z.unknown()))
+  pricing: dropUnknownKeys(
+    ModelEndpointType,
+    dropUnknownKeys(PricingTiers, z.unknown()),
+  )
     .pipe(ModelPricingSchema)
     .nullish(),
-  providers: knownKeys(
+  providers: dropUnknownKeys(
     ModelEndpointType,
     ProviderMetadataSchema.passthrough(),
   ).optional(),
   endpoint_types: remoteEndpointTypesSchema,
   available_providers: remoteEndpointTypesSchema,
 }).passthrough();
-const remoteCatalogSchema = z.record(remoteModelSchema.nullable().catch(null));
 
 // Catalog editors retain references; ModelSchema resolves them for consumers.
 export const StoredModelSchema = ModelSchema.extend({
@@ -491,22 +498,26 @@ async function loadModelsFromControlPlane(
       if (!response.ok) {
         throw new Error(`Failed to fetch models: ${response.statusText}`);
       }
-      const models: [string, ModelSpec | null][] = Object.entries(
-        remoteCatalogSchema.parse(await response.json()),
-      );
-      const compatible = models.filter(
-        (entry): entry is [string, ModelSpec] => entry[1] !== null,
-      );
-      const skipped = models.length - compatible.length;
-      if (skipped > 0) {
-        if (compatible.length === 0) {
+      const catalog = z.record(z.unknown()).parse(await response.json());
+      const models: { [name: string]: ModelSpec } = {};
+      const skipped: string[] = [];
+      for (const [name, model] of Object.entries(catalog)) {
+        const parsed = remoteModelSchema.safeParse(model);
+        if (parsed.success) {
+          models[name] = parsed.data;
+        } else {
+          skipped.push(name);
+        }
+      }
+      if (skipped.length > 0) {
+        if (Object.keys(models).length === 0) {
           throw new Error("No compatible models in the control-plane catalog");
         }
         console.warn(
-          `Skipped ${skipped} incompatible models from the control-plane catalog (${fetchUrl})`,
+          `Skipped incompatible models from the control-plane catalog (${fetchUrl}): ${skipped.join(", ")}`,
         );
       }
-      globalThis._proxy_cachedModels = Object.fromEntries(compatible);
+      globalThis._proxy_cachedModels = models;
       globalThis._proxy_cacheTimestamp = Date.now();
     } catch (error) {
       console.warn(

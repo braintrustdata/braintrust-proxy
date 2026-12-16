@@ -33616,6 +33616,7 @@
   "accounts/fireworks/models/deepseek-v4p1-flash-1214": {
     "format": "openai",
     "flavor": "chat",
+    "multimodal": true,
     "input_cost_per_mil_tokens": 0.15,
     "output_cost_per_mil_tokens": 0.6,
     "input_cache_read_cost_per_mil_tokens": 0.003,
@@ -33640,6 +33641,7 @@
   "databricks-deepseek-v4-1-flash-1214": {
     "format": "openai",
     "flavor": "chat",
+    "multimodal": true,
     "providers": {
       "databricks": {
         "max_input_tokens": 1000000,
@@ -33647,6 +33649,7 @@
       }
     },
     "displayName": "DeepSeek V4.1 Flash 1214",
+    "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 384000,
     "available_providers": [
@@ -44378,17 +44381,17 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "input_cost_per_mil_tokens": 1.617,
+            "output_cost_per_mil_tokens": 5.082,
+            "input_cache_read_cost_per_mil_tokens": 0.1617,
             "endpoints": [
               "baseten/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "input_cost_per_mil_tokens": 1.617,
+            "output_cost_per_mil_tokens": 5.082,
+            "input_cache_read_cost_per_mil_tokens": 0.1617,
             "endpoints": [
               "baseten/fast"
             ]
@@ -46251,9 +46254,9 @@
         },
         "fast": [
           {
-            "input_cost_per_mil_tokens": 0.033,
+            "input_cost_per_mil_tokens": 0.035,
             "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.033,
+            "input_cache_read_cost_per_mil_tokens": 0.035,
             "endpoints": [
               "relace/prime"
             ]
@@ -46309,11 +46312,18 @@
             ]
           },
           {
+            "input_cost_per_mil_tokens": 0.058,
+            "output_cost_per_mil_tokens": 0.6,
+            "input_cache_read_cost_per_mil_tokens": 0.0134,
+            "endpoints": [
+              "inferact-vllm"
+            ]
+          },
+          {
             "input_cost_per_mil_tokens": 0.15,
             "output_cost_per_mil_tokens": 0.6,
             "input_cache_read_cost_per_mil_tokens": 0.003,
             "endpoints": [
-              "inferact-vllm",
               "cloudflare"
             ]
           }
@@ -53646,9 +53656,9 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 3.911,
-            "output_cost_per_mil_tokens": 17.307,
-            "input_cache_read_cost_per_mil_tokens": 0.262,
+            "input_cost_per_mil_tokens": 4.224,
+            "output_cost_per_mil_tokens": 18.692,
+            "input_cache_read_cost_per_mil_tokens": 0.283,
             "endpoints": [
               "particle-ai/mxfp4/fast"
             ]
@@ -53672,15 +53682,15 @@
           {
             "input_cost_per_mil_tokens": 0.1995,
             "output_cost_per_mil_tokens": 8,
-            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "input_cache_read_cost_per_mil_tokens": 0.19,
             "endpoints": [
               "relace/prime"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 3,
-            "output_cost_per_mil_tokens": 15,
-            "input_cache_read_cost_per_mil_tokens": 0.23,
+            "input_cost_per_mil_tokens": 3.5,
+            "output_cost_per_mil_tokens": 16,
+            "input_cache_read_cost_per_mil_tokens": 0.25,
             "endpoints": [
               "primalabs/fast"
             ]

@@ -44838,8 +44838,7 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 524288,
     "available_providers": [
-      "meta",
-      "openrouter"
+      "meta"
     ]
   },
   "muse-ember-1.0": {
@@ -63533,7 +63532,8 @@
     "max_input_tokens": 1048576,
     "max_output_tokens": 1048576,
     "available_providers": [
-      "vercel_ai_gateway"
+      "vercel_ai_gateway",
+      "openrouter"
     ]
   },
   "meta/muse-wonder-1.0": {

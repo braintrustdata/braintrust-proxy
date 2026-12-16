@@ -283,6 +283,38 @@ export const ModelSchema = z.object({
 
 export type ModelSpec = z.infer<typeof ModelSchema>;
 
+function dropUnknownKeys<T extends z.ZodTypeAny>(
+  keys: readonly string[],
+  value: T,
+) {
+  return z
+    .object(Object.fromEntries(keys.map((key) => [key, value])))
+    .partial();
+}
+
+const endpointTypes = new Set<string>(ModelEndpointType);
+const remoteEndpointTypesSchema = z
+  .array(z.string())
+  .transform((types) =>
+    types.filter((type): type is ModelEndpointType => endpointTypes.has(type)),
+  )
+  .nullish();
+
+const remoteModelSchema = ModelSchema.extend({
+  pricing: dropUnknownKeys(
+    ModelEndpointType,
+    dropUnknownKeys(PricingTiers, z.unknown()),
+  )
+    .pipe(ModelPricingSchema)
+    .nullish(),
+  providers: dropUnknownKeys(
+    ModelEndpointType,
+    ProviderMetadataSchema.passthrough(),
+  ).optional(),
+  endpoint_types: remoteEndpointTypesSchema,
+  available_providers: remoteEndpointTypesSchema,
+}).passthrough();
+
 // Catalog editors retain references; ModelSchema resolves them for consumers.
 export const StoredModelSchema = ModelSchema.extend({
   pricing: StoredModelPricingSchema.nullish().describe(
@@ -466,13 +498,26 @@ async function loadModelsFromControlPlane(
       if (!response.ok) {
         throw new Error(`Failed to fetch models: ${response.statusText}`);
       }
-      const data: { [name: string]: ModelSpec } = await response.json();
-      for (const model of Object.values(data)) {
-        if (model.pricing != null) {
-          model.pricing = ModelPricingSchema.parse(model.pricing);
+      const catalog = z.record(z.unknown()).parse(await response.json());
+      const models: { [name: string]: ModelSpec } = {};
+      const skipped: string[] = [];
+      for (const [name, model] of Object.entries(catalog)) {
+        const parsed = remoteModelSchema.safeParse(model);
+        if (parsed.success) {
+          models[name] = parsed.data;
+        } else {
+          skipped.push(name);
         }
       }
-      globalThis._proxy_cachedModels = data;
+      if (skipped.length > 0) {
+        if (Object.keys(models).length === 0) {
+          throw new Error("No compatible models in the control-plane catalog");
+        }
+        console.warn(
+          `Skipped incompatible models from the control-plane catalog (${fetchUrl}): ${skipped.join(", ")}`,
+        );
+      }
+      globalThis._proxy_cachedModels = models;
       globalThis._proxy_cacheTimestamp = Date.now();
     } catch (error) {
       console.warn(

@@ -150,11 +150,29 @@ describe("dynamic model pricing", () => {
     vi.restoreAllMocks();
   });
 
-  it("resolves remote aliases before caching and preserves other remote metadata", async () => {
+  it("loads known models when the remote catalog adds providers, tiers, formats, or flavors", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify({
-          "remote-model": { ...stored, future_metadata: "preserved" },
+          "remote-model": {
+            ...stored,
+            future_metadata: "preserved",
+            providers: {
+              openai: { max_input_tokens: 4096, future_metadata: true },
+              future_provider: { max_input_tokens: 8192 },
+            },
+            endpoint_types: ["openai", "future_provider"],
+            available_providers: ["openai", "future_provider"],
+            pricing: {
+              ...stored.pricing,
+              openai: { ...stored.pricing?.openai, future_tier: rates },
+              future_provider: { standard: rates },
+            },
+          },
+          "legacy-model": { format: "openai", flavor: "chat" },
+          "future-format": { ...stored, format: "future_format" },
+          "future-flavor": { ...stored, flavor: "future_flavor" },
         }),
       ),
     );
@@ -163,10 +181,17 @@ describe("dynamic model pricing", () => {
     await refreshModels("https://control-plane.example");
     await refreshModels("https://control-plane.example");
 
-    expect(getAvailableModels()["remote-model"]).toEqual({
+    const models = getAvailableModels();
+    expect(models["remote-model"]).toEqual({
       ...ModelSchema.parse(stored),
       future_metadata: "preserved",
+      providers: { openai: { max_input_tokens: 4096, future_metadata: true } },
+      endpoint_types: ["openai"],
+      available_providers: ["openai"],
     });
+    expect(models["legacy-model"]?.flavor).toBe("chat");
+    expect(models["future-format"]).toBeUndefined();
+    expect(models["future-flavor"]).toBeUndefined();
     expect(
       globalThis._proxy_cachedModels?.["remote-model"].pricing?.openai
         ?.priority,

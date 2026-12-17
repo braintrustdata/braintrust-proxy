@@ -38778,6 +38778,23 @@
       "xAI"
     ]
   },
+  "grok-voice-3.0": {
+    "format": "openai",
+    "flavor": "realtime",
+    "displayName": "Grok Voice 3.0",
+    "available_providers": [
+      "xAI"
+    ]
+  },
+  "grok-voice-latest": {
+    "format": "openai",
+    "flavor": "realtime",
+    "displayName": "Grok Voice (Latest)",
+    "parent": "grok-voice-3.0",
+    "available_providers": [
+      "xAI"
+    ]
+  },
   "grok-voice-transcribe-1.0": {
     "format": "openai",
     "flavor": "transcription",

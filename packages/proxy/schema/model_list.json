@@ -49717,9 +49717,28 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.105,
-    "output_cost_per_mil_tokens": 0.3,
-    "input_cache_read_cost_per_mil_tokens": 0.0125,
+    "input_cost_per_mil_tokens": 0.21,
+    "output_cost_per_mil_tokens": 0.6,
+    "input_cache_read_cost_per_mil_tokens": 0.025,
+    "pricing": {
+      "openrouter": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.105,
+            "output_cost_per_mil_tokens": 0.3,
+            "input_cache_read_cost_per_mil_tokens": 0.0125,
+            "valid_from": "2026-12-17",
+            "valid_until": "2026-12-31"
+          },
+          {
+            "input_cost_per_mil_tokens": 0.21,
+            "output_cost_per_mil_tokens": 0.6,
+            "input_cache_read_cost_per_mil_tokens": 0.025,
+            "valid_from": "2027-01-01"
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
         "max_input_tokens": 1048576,
@@ -49739,9 +49758,28 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.0525,
-    "output_cost_per_mil_tokens": 0.15,
-    "input_cache_read_cost_per_mil_tokens": 0.00625,
+    "input_cost_per_mil_tokens": 0.105,
+    "output_cost_per_mil_tokens": 0.3,
+    "input_cache_read_cost_per_mil_tokens": 0.0125,
+    "pricing": {
+      "openrouter": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.0525,
+            "output_cost_per_mil_tokens": 0.15,
+            "input_cache_read_cost_per_mil_tokens": 0.00625,
+            "valid_from": "2026-12-17",
+            "valid_until": "2026-12-31"
+          },
+          {
+            "input_cost_per_mil_tokens": 0.105,
+            "output_cost_per_mil_tokens": 0.3,
+            "input_cache_read_cost_per_mil_tokens": 0.0125,
+            "valid_from": "2027-01-01"
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
         "max_input_tokens": 1048576,

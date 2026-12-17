@@ -33,185 +33,202 @@ import {
 // Integration tests that actually call the Google API
 // Leave room for the provider test wrapper to retry within Vitest's 30s limit.
 const GEMINI_REQUEST_TIMEOUT_MS = 12_000;
+// Gemini reasoning can take longer to send headers or finish streaming.
+const GEMINI_REASONING_REQUEST_TIMEOUT_MS = 30_000;
+// Allow both request attempts to complete before Vitest times out.
+const GEMINI_REASONING_TEST_TIMEOUT_MS =
+  2 * GEMINI_REASONING_REQUEST_TIMEOUT_MS + 5_000;
 for (const model of [
   "gemini-2.5-flash-lite",
   // TODO: re-enable when we have a working CI/CD solution
   // "publishers/google/models/gemini-2.5-flash",
 ]) {
   describe(model, () => {
-    it("should accept reasoning/thinking params and detail streaming", async () => {
-      const { events } = await callProxyV1<
-        OpenAIChatCompletionCreateParams,
-        OpenAIChatCompletionChunk
-      >({
-        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
-        body: {
-          model,
-          reasoning_effort: "medium",
-          messages: [
+    it(
+      "should accept reasoning/thinking params and detail streaming",
+      async () => {
+        const { events } = await callProxyV1<
+          OpenAIChatCompletionCreateParams,
+          OpenAIChatCompletionChunk
+        >({
+          timeoutMs: GEMINI_REASONING_REQUEST_TIMEOUT_MS,
+          body: {
+            model,
+            reasoning_effort: "medium",
+            messages: [
+              {
+                role: "user",
+                content: "How many rs in 'ferrocarril'",
+              },
+              {
+                role: "assistant",
+                content: "There are 4 letter 'r's in the word \"ferrocarril\".",
+                refusal: null,
+                reasoning: [
+                  {
+                    id: "",
+                    content:
+                      "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
+                  },
+                ],
+              },
+              {
+                role: "user",
+                content: "How many e in what you said?",
+              },
+            ],
+            stream: true,
+          },
+        });
+
+        const streamedEvents = events();
+        expect(streamedEvents.length).toBeGreaterThan(0);
+
+        const hasContent = streamedEvents.some(
+          (event) => event.data.choices[0]?.delta?.content !== undefined,
+        );
+        expect(hasContent).toBe(true);
+      },
+      GEMINI_REASONING_TEST_TIMEOUT_MS,
+    );
+
+    it(
+      "should accept and return reasoning/thinking params and detail non-streaming",
+      async () => {
+        const { json } = await callProxyV1<
+          OpenAIChatCompletionCreateParams,
+          OpenAIChatCompletionChunk
+        >({
+          timeoutMs: GEMINI_REASONING_REQUEST_TIMEOUT_MS,
+          body: {
+            model,
+            reasoning_effort: "medium",
+            stream: false,
+            messages: [
+              {
+                role: "user",
+                content: "How many rs in 'ferrocarril'",
+              },
+              {
+                role: "assistant",
+                content: "There are 4 letter 'r's in the word \"ferrocarril\".",
+                refusal: null,
+                reasoning: [
+                  {
+                    id: "",
+                    content:
+                      "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
+                  },
+                ],
+              },
+              {
+                role: "user",
+                content: "How many e in what you said?",
+              },
+            ],
+          },
+        });
+
+        expect(json()).toEqual({
+          choices: [
             {
-              role: "user",
-              content: "How many rs in 'ferrocarril'",
-            },
-            {
-              role: "assistant",
-              content: "There are 4 letter 'r's in the word \"ferrocarril\".",
-              refusal: null,
-              reasoning: [
-                {
-                  id: "",
-                  content:
-                    "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
-                },
-              ],
-            },
-            {
-              role: "user",
-              content: "How many e in what you said?",
+              finish_reason: "stop",
+              index: 0,
+              logprobs: null,
+              message: {
+                content: expect.any(String),
+                reasoning: [
+                  {
+                    id: expect.any(String),
+                    content: expect.any(String),
+                  },
+                ],
+                refusal: null,
+                role: "assistant",
+              },
             },
           ],
-          stream: true,
-        },
-      });
-
-      const streamedEvents = events();
-      expect(streamedEvents.length).toBeGreaterThan(0);
-
-      const hasContent = streamedEvents.some(
-        (event) => event.data.choices[0]?.delta?.content !== undefined,
-      );
-      expect(hasContent).toBe(true);
-    });
-
-    it("should accept and return reasoning/thinking params and detail non-streaming", async () => {
-      const { json } = await callProxyV1<
-        OpenAIChatCompletionCreateParams,
-        OpenAIChatCompletionChunk
-      >({
-        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
-        body: {
+          created: expect.any(Number),
+          id: expect.any(String),
           model,
-          reasoning_effort: "medium",
-          stream: false,
-          messages: [
-            {
-              role: "user",
-              content: "How many rs in 'ferrocarril'",
+          object: "chat.completion",
+          usage: {
+            completion_tokens: expect.any(Number),
+            completion_tokens_details: {
+              reasoning_tokens: expect.any(Number),
             },
+            prompt_tokens: expect.any(Number),
+            total_tokens: expect.any(Number),
+          },
+        });
+      },
+      GEMINI_REASONING_TEST_TIMEOUT_MS,
+    );
+
+    it(
+      "should disable reasoning/thinking non-streaming",
+      async () => {
+        const { json } = await callProxyV1<
+          OpenAIChatCompletionCreateParams,
+          OpenAIChatCompletionChunk
+        >({
+          timeoutMs: GEMINI_REASONING_REQUEST_TIMEOUT_MS,
+          body: {
+            model,
+            reasoning_enabled: true,
+            reasoning_budget: 0,
+            stream: false,
+            messages: [
+              {
+                role: "user",
+                content: "How many rs in 'ferrocarril'",
+              },
+              {
+                role: "assistant",
+                content: "There are 4 letter 'r's in the word \"ferrocarril\".",
+                refusal: null,
+                reasoning: [
+                  {
+                    id: "",
+                    content:
+                      "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
+                  },
+                ],
+              },
+              {
+                role: "user",
+                content: "How many e in what you said?",
+              },
+            ],
+          },
+        });
+
+        expect(json()).toEqual({
+          choices: [
             {
-              role: "assistant",
-              content: "There are 4 letter 'r's in the word \"ferrocarril\".",
-              refusal: null,
-              reasoning: [
-                {
-                  id: "",
-                  content:
-                    "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
-                },
-              ],
-            },
-            {
-              role: "user",
-              content: "How many e in what you said?",
+              finish_reason: "stop",
+              index: 0,
+              logprobs: null,
+              message: {
+                content: expect.any(String),
+                refusal: null,
+                role: "assistant",
+              },
             },
           ],
-        },
-      });
-
-      expect(json()).toEqual({
-        choices: [
-          {
-            finish_reason: "stop",
-            index: 0,
-            logprobs: null,
-            message: {
-              content: expect.any(String),
-              reasoning: [
-                {
-                  id: expect.any(String),
-                  content: expect.any(String),
-                },
-              ],
-              refusal: null,
-              role: "assistant",
-            },
-          },
-        ],
-        created: expect.any(Number),
-        id: expect.any(String),
-        model,
-        object: "chat.completion",
-        usage: {
-          completion_tokens: expect.any(Number),
-          completion_tokens_details: {
-            reasoning_tokens: expect.any(Number),
-          },
-          prompt_tokens: expect.any(Number),
-          total_tokens: expect.any(Number),
-        },
-      });
-    });
-
-    it("should disable reasoning/thinking non-streaming", async () => {
-      const { json } = await callProxyV1<
-        OpenAIChatCompletionCreateParams,
-        OpenAIChatCompletionChunk
-      >({
-        timeoutMs: GEMINI_REQUEST_TIMEOUT_MS,
-        body: {
+          created: expect.any(Number),
+          id: expect.any(String),
           model,
-          reasoning_enabled: true,
-          reasoning_budget: 0,
-          stream: false,
-          messages: [
-            {
-              role: "user",
-              content: "How many rs in 'ferrocarril'",
-            },
-            {
-              role: "assistant",
-              content: "There are 4 letter 'r's in the word \"ferrocarril\".",
-              refusal: null,
-              reasoning: [
-                {
-                  id: "",
-                  content:
-                    "To count the number of 'r's in the word 'ferrocarril', I'll just go through the word letter by letter.\n\n'ferrocarril' has the following letters:\nf-e-r-r-o-c-a-r-r-i-l\n\nLooking at each letter:\n- 'f': not an 'r'\n- 'e': not an 'r'\n- 'r': This is an 'r', so that's 1.\n- 'r': This is an 'r', so that's 2.\n- 'o': not an 'r'\n- 'c': not an 'r'\n- 'a': not an 'r'\n- 'r': This is an 'r', so that's 3.\n- 'r': This is an 'r', so that's 4.\n- 'i': not an 'r'\n- 'l': not an 'r'\n\nSo there are 4 'r's in the word 'ferrocarril'.",
-                },
-              ],
-            },
-            {
-              role: "user",
-              content: "How many e in what you said?",
-            },
-          ],
-        },
-      });
-
-      expect(json()).toEqual({
-        choices: [
-          {
-            finish_reason: "stop",
-            index: 0,
-            logprobs: null,
-            message: {
-              content: expect.any(String),
-              refusal: null,
-              role: "assistant",
-            },
+          object: "chat.completion",
+          usage: {
+            completion_tokens: expect.any(Number),
+            prompt_tokens: expect.any(Number),
+            total_tokens: expect.any(Number),
           },
-        ],
-        created: expect.any(Number),
-        id: expect.any(String),
-        model,
-        object: "chat.completion",
-        usage: {
-          completion_tokens: expect.any(Number),
-          prompt_tokens: expect.any(Number),
-          total_tokens: expect.any(Number),
-        },
-      });
-    });
+        });
+      },
+      GEMINI_REASONING_TEST_TIMEOUT_MS,
+    );
 
     it("should work with zod-json-schemafied parameters (convert to valid gemini (openapi 3) objects)", async () => {
       // Test union types that include null with more than 2 options

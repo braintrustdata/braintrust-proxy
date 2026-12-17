@@ -82,8 +82,8 @@ export function parseTypesafePricing(markdown: string): ModelCatalog {
       );
     }
     knownModelIds.add(modelId);
-    const priceRow = rows.find(
-      ([label]) => label === "Price (per Btok / per Mtok)",
+    const priceRow = rows.find(([label]) =>
+      /^(?:Price|Standard price) \(per Btok \/ per Mtok\)$/.test(label),
     );
     if (!priceRow) {
       console.warn(`Typesafe: skipping ${modelId}; no documented token price.`);

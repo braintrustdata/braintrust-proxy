@@ -35885,6 +35885,21 @@
     "retirement_date": "2026-09-30",
     "available_providers": []
   },
+  "gemini-decision-2": {
+    "format": "google",
+    "flavor": "decisions",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0,
+    "input_audio_cost_per_mil_tokens": 0.1,
+    "displayName": "Gemini Decision 2",
+    "max_input_tokens": 262144,
+    "max_output_tokens": 0,
+    "supports_decisions": true,
+    "available_providers": [
+      "google"
+    ]
+  },
   "gemini-decision-1": {
     "format": "google",
     "flavor": "decisions",

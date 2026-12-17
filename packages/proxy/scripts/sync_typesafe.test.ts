@@ -63,15 +63,17 @@ afterEach(() => {
 });
 
 describe("Typesafe documented pricing", () => {
-  it("prices each column in the current multi-model documentation layout", () => {
+  it("prices each model from the standard rate row when the docs also advertise a promotion", () => {
     const source = documentation
       .replace(
         /\| Jev 1\.13[^]*?Output tokens are free\./,
         `| | Jev 1.14 | Jev 1.13 |
 | :- | :- | :- |
 | Model ID | \`jev-1.14.0\` | \`jev-1.13.0\` |
-| Price (per Btok / per Mtok) | $60 / $0.06 | $42 / $0.042 |
+| Standard price (per Btok / per Mtok) | $60 / $0.06 | $42 / $0.042 |
 | Input | Text | Text |
+
+The introductory rate is $0.03 per million input tokens through December 31.
 
 Output tokens are free.`,
       )

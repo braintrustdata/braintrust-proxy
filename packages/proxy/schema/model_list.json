@@ -42844,6 +42844,28 @@
       "nace"
     ]
   },
+  "jev-1.16.0": {
+    "format": "typesafe",
+    "flavor": "decisions",
+    "input_cost_per_mil_tokens": 0.042,
+    "output_cost_per_mil_tokens": 0,
+    "pricing": {
+      "typesafe": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.021,
+            "output_cost_per_mil_tokens": 0,
+            "valid_from": "2026-12-16",
+            "valid_until": "2026-12-31"
+          }
+        ]
+      }
+    },
+    "displayName": "Jev 1.16",
+    "available_providers": [
+      "typesafe"
+    ]
+  },
   "jev-1.14.0": {
     "format": "typesafe",
     "flavor": "decisions",
@@ -42859,6 +42881,18 @@
     "flavor": "decisions",
     "input_cost_per_mil_tokens": 0.042,
     "output_cost_per_mil_tokens": 0,
+    "pricing": {
+      "typesafe": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.021,
+            "output_cost_per_mil_tokens": 0,
+            "valid_from": "2026-12-16",
+            "valid_until": "2026-12-31"
+          }
+        ]
+      }
+    },
     "displayName": "jev-preview",
     "description": "Preview the next version of Jev before it gets promoted to jev-latest. Most of the time this is the same as jev-latest",
     "available_providers": [

@@ -7624,6 +7624,24 @@
       "azure"
     ]
   },
+  "gpt-live-1.2": {
+    "format": "openai",
+    "flavor": "live",
+    "pricing": {
+      "openai": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0008333333333333334,
+            "audio_standby_cost_per_second": 0.0003333333333333333
+          }
+        ]
+      }
+    },
+    "displayName": "GPT-Live 1.2",
+    "available_providers": [
+      "openai"
+    ]
+  },
   "gpt-live-1.1": {
     "format": "openai",
     "flavor": "live",

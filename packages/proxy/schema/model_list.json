@@ -13712,10 +13712,18 @@
     "input_cost_per_mil_tokens": 0.8,
     "output_cost_per_mil_tokens": 3.1,
     "input_cache_read_cost_per_mil_tokens": 0.05,
+    "providers": {
+      "fireworks": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576
+      }
+    },
     "displayName": "MiniMax M4",
     "fallback_models": [
       "minimax/minimax-m4"
     ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 1048576,
     "available_providers": [
       "fireworks"
     ]
@@ -24157,6 +24165,410 @@
       "bedrock"
     ]
   },
+  "anthropic_google_cloud/claude-fable-5-2": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 8,
+    "output_cost_per_mil_tokens": 40,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "input_cache_write_cost_per_mil_tokens": 10,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Fable 5.2",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-opus-5-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "input_cache_write_cost_per_mil_tokens": 5,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Opus 5.5",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-sonnet-5-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 10,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "input_cache_write_cost_per_mil_tokens": 2.5,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Sonnet 5.5",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-haiku-5-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.01,
+    "input_cache_write_cost_per_mil_tokens": 0.125,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Haiku 5.5",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-mythos-5-2": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 8,
+    "output_cost_per_mil_tokens": 40,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "input_cache_write_cost_per_mil_tokens": 10,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Mythos 5.2",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-fable-5-1": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 10,
+    "output_cost_per_mil_tokens": 50,
+    "input_cache_read_cost_per_mil_tokens": 0.25,
+    "input_cache_write_cost_per_mil_tokens": 12.5,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Fable 5.1",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-opus-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 5,
+    "output_cost_per_mil_tokens": 25,
+    "input_cache_read_cost_per_mil_tokens": 0.5,
+    "input_cache_write_cost_per_mil_tokens": 6.25,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Opus 5",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-sonnet-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 10,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "input_cache_write_cost_per_mil_tokens": 2.5,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Sonnet 5",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-haiku-4-5-20251001": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 5,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "input_cache_write_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 64000
+      }
+    },
+    "displayName": "Claude Haiku 4.5 (2025-10-01)",
+    "reasoning": true,
+    "parent": "claude-haiku-4-5",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 64000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-mythos-5-1": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 10,
+    "output_cost_per_mil_tokens": 50,
+    "input_cache_read_cost_per_mil_tokens": 0.25,
+    "input_cache_write_cost_per_mil_tokens": 12.5,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Mythos 5.1",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-fable-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 10,
+    "output_cost_per_mil_tokens": 50,
+    "input_cache_read_cost_per_mil_tokens": 1,
+    "input_cache_write_cost_per_mil_tokens": 12.5,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Fable 5",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-opus-4-8": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 5,
+    "output_cost_per_mil_tokens": 25,
+    "input_cache_read_cost_per_mil_tokens": 0.5,
+    "input_cache_write_cost_per_mil_tokens": 6.25,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Opus 4.8",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-sonnet-4-6": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 3,
+    "output_cost_per_mil_tokens": 15,
+    "input_cache_read_cost_per_mil_tokens": 0.3,
+    "input_cache_write_cost_per_mil_tokens": 3.75,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Sonnet 4.6",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-haiku-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-mythos-5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 10,
+    "output_cost_per_mil_tokens": 50,
+    "input_cache_read_cost_per_mil_tokens": 1,
+    "input_cache_write_cost_per_mil_tokens": 12.5,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Mythos 5",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-fable-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-opus-4-7": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 5,
+    "output_cost_per_mil_tokens": 25,
+    "input_cache_read_cost_per_mil_tokens": 0.5,
+    "input_cache_write_cost_per_mil_tokens": 6.25,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Opus 4.7",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-sonnet-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-opus-4-6": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 5,
+    "output_cost_per_mil_tokens": 25,
+    "input_cache_read_cost_per_mil_tokens": 0.5,
+    "input_cache_write_cost_per_mil_tokens": 6.25,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Opus 4.6",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-opus-4-5-20251101": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 5,
+    "output_cost_per_mil_tokens": 25,
+    "input_cache_read_cost_per_mil_tokens": 0.5,
+    "input_cache_write_cost_per_mil_tokens": 6.25,
+    "providers": {
+      "anthropic": {
+        "max_input_tokens": 200000,
+        "max_output_tokens": 64000
+      }
+    },
+    "displayName": "Claude Opus 4.5 (2025-11-01)",
+    "reasoning": true,
+    "parent": "claude-opus-4-5",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 64000,
+    "available_providers": [
+      "anthropic"
+    ]
+  },
+  "anthropic_google_cloud/claude-opus-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "available_providers": [
+      "anthropic"
+    ]
+  },
   "claude-mythos-5-1": {
     "format": "anthropic",
     "flavor": "chat",
@@ -33458,9 +33870,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 1.2,
-    "input_cache_read_cost_per_mil_tokens": 0.007,
+    "input_cost_per_mil_tokens": 0.25,
+    "output_cost_per_mil_tokens": 1,
+    "input_cache_read_cost_per_mil_tokens": 0.005,
     "providers": {
       "baseten": {
         "max_input_tokens": 1048576,
@@ -33483,12 +33895,19 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.6,
-    "output_cost_per_mil_tokens": 2.4,
-    "input_cache_read_cost_per_mil_tokens": 0.014,
+    "input_cost_per_mil_tokens": 0.5,
+    "output_cost_per_mil_tokens": 2,
+    "input_cache_read_cost_per_mil_tokens": 0.01,
+    "providers": {
+      "baseten": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      }
+    },
     "displayName": "DeepSeek V4.1 Flash 1214 Fast",
     "reasoning": true,
     "max_input_tokens": 1048576,
+    "max_output_tokens": 262144,
     "available_providers": [
       "baseten"
     ]
@@ -34393,6 +34812,7 @@
         "max_output_tokens": 32768
       },
       "openrouter": {
+        "retirement_date": "2026-12-24",
         "max_input_tokens": 524288,
         "max_output_tokens": 262144
       },
@@ -34437,7 +34857,7 @@
       },
       "openrouter": {
         "max_input_tokens": 1048576,
-        "max_output_tokens": 471859
+        "max_output_tokens": 262144
       },
       "vercel_ai_gateway": {
         "max_input_tokens": 256000,
@@ -34513,6 +34933,9 @@
     "displayName": "Mistral 5 Flash",
     "reasoning": true,
     "parent": "mistral-5-0-flash",
+    "fallback_models": [
+      "mistral/mistral-5-flash"
+    ],
     "max_input_tokens": 1000000,
     "max_output_tokens": 256000,
     "available_providers": [
@@ -34535,6 +34958,9 @@
     "displayName": "Mistral 5 Nano",
     "reasoning": true,
     "parent": "mistral-5-0-nano",
+    "fallback_models": [
+      "mistral/mistral-5-nano"
+    ],
     "max_input_tokens": 1000000,
     "max_output_tokens": 256000,
     "available_providers": [
@@ -44435,14 +44861,6 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.395,
-            "output_cost_per_mil_tokens": 1.295,
-            "input_cache_read_cost_per_mil_tokens": 0.079,
-            "endpoints": [
-              "morph/turbo"
-            ]
-          },
-          {
             "input_cost_per_mil_tokens": 0.4,
             "output_cost_per_mil_tokens": 1.3,
             "input_cache_read_cost_per_mil_tokens": 0.08,
@@ -44539,17 +44957,17 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 1.617,
-            "output_cost_per_mil_tokens": 5.082,
-            "input_cache_read_cost_per_mil_tokens": 0.1617,
+            "input_cost_per_mil_tokens": 2.73,
+            "output_cost_per_mil_tokens": 8.58,
+            "input_cache_read_cost_per_mil_tokens": 0.273,
             "endpoints": [
               "baseten/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 1.617,
-            "output_cost_per_mil_tokens": 5.082,
-            "input_cache_read_cost_per_mil_tokens": 0.1617,
+            "input_cost_per_mil_tokens": 2.73,
+            "output_cost_per_mil_tokens": 8.58,
+            "input_cache_read_cost_per_mil_tokens": 0.273,
             "endpoints": [
               "baseten/fast"
             ]
@@ -44904,9 +45322,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.002,
     "displayName": "Muse Spark 1.3 Contributor",
     "reasoning": true,
-    "fallback_models": [
-      "meta/muse-spark-1.3-contributor"
-    ],
     "max_input_tokens": 1048576,
     "available_providers": [
       "meta"
@@ -44938,9 +45353,6 @@
     "input_cache_read_cost_per_mil_tokens": 0.002,
     "displayName": "Muse Spark 1.2 Contributor",
     "reasoning": true,
-    "fallback_models": [
-      "meta/muse-spark-1.2-contributor"
-    ],
     "max_input_tokens": 1048576,
     "available_providers": [
       "meta"
@@ -45700,6 +46112,99 @@
     "retired": true,
     "available_providers": []
   },
+  "meta/muse-spark-1.3-contributor": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.2,
+    "input_cache_read_cost_per_mil_tokens": 0.002,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.1,
+            "output_cost_per_mil_tokens": 0.2,
+            "input_cache_read_cost_per_mil_tokens": 0.002
+          }
+        ]
+      }
+    },
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
+      },
+      "vercel_ai_gateway": {
+        "retirement_date": "2026-12-16",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576
+      }
+    },
+    "displayName": "Muse Spark 1.3 Contributor",
+    "reasoning": true,
+    "retired": true,
+    "parent": "meta/muse-spark-1.3",
+    "available_providers": []
+  },
+  "meta/muse-spark-1.2-contributor": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.2,
+    "input_cache_read_cost_per_mil_tokens": 0.002,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.1,
+            "output_cost_per_mil_tokens": 0.2,
+            "input_cache_read_cost_per_mil_tokens": 0.002
+          }
+        ]
+      }
+    },
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
+      },
+      "vercel_ai_gateway": {
+        "retirement_date": "2026-12-16",
+        "retired": true,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576
+      }
+    },
+    "displayName": "Muse Spark 1.2 Contributor",
+    "reasoning": true,
+    "retired": true,
+    "parent": "meta/muse-spark-1.2",
+    "available_providers": []
+  },
+  "qwen/qwen3.8-flash-next": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.15,
+    "output_cost_per_mil_tokens": 0.5,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768
+      }
+    },
+    "displayName": "Qwen3.8 Flash Next",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
   "quiverai/arrow-2.5": {
     "format": "openai",
     "flavor": "chat",
@@ -45902,13 +46407,34 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 4,
-    "output_cost_per_mil_tokens": 22,
+    "input_cost_per_mil_tokens": 3.2,
+    "output_cost_per_mil_tokens": 17.6,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 22
+          }
+        ]
+      }
+    },
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 32000,
+        "max_output_tokens": 28800
+      },
+      "vercel_ai_gateway": {
+        "max_input_tokens": 32000,
+        "max_output_tokens": 32000
+      }
+    },
     "displayName": "Juice 1",
     "max_input_tokens": 32000,
     "max_output_tokens": 28800,
     "available_providers": [
-      "openrouter"
+      "openrouter",
+      "vercel_ai_gateway"
     ]
   },
   "gemini-3.1-flash-image-preview": {
@@ -46119,9 +46645,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.15,
-    "output_cost_per_mil_tokens": 1.875,
-    "input_cache_read_cost_per_mil_tokens": 0.0375,
+    "input_cost_per_mil_tokens": 0.2,
+    "output_cost_per_mil_tokens": 2.5,
+    "input_cache_read_cost_per_mil_tokens": 0.05,
     "providers": {
       "openrouter": {
         "max_input_tokens": 262144,
@@ -46253,18 +46779,11 @@
       "vercel_ai_gateway": {
         "standard": [
           {
-            "input_cost_per_mil_tokens": 0.24,
-            "output_cost_per_mil_tokens": 0.8,
-            "input_cache_read_cost_per_mil_tokens": 0.024,
-            "endpoints": [
-              "deepinfra"
-            ]
-          },
-          {
             "input_cost_per_mil_tokens": 0.3,
             "output_cost_per_mil_tokens": 1,
             "input_cache_read_cost_per_mil_tokens": 0.03,
             "endpoints": [
+              "deepinfra",
               "fireworks",
               "modal",
               "togetherai"
@@ -46288,13 +46807,13 @@
       },
       "vercel_ai_gateway": {
         "max_input_tokens": 1048576,
-        "max_output_tokens": 262144
+        "max_output_tokens": 131072
       }
     },
     "displayName": "Inkling 2 Small",
     "reasoning": true,
     "max_input_tokens": 1048576,
-    "max_output_tokens": 262144,
+    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter",
       "vercel_ai_gateway"
@@ -46343,9 +46862,9 @@
   "reflection/beam-1.0-501b-a23b": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.3,
-    "output_cost_per_mil_tokens": 1,
-    "input_cache_read_cost_per_mil_tokens": 0.04,
+    "input_cost_per_mil_tokens": 0.125,
+    "output_cost_per_mil_tokens": 0.4,
+    "input_cache_read_cost_per_mil_tokens": 0.015,
     "providers": {
       "openrouter": {
         "max_input_tokens": 1048576,
@@ -46411,49 +46930,49 @@
         },
         "fast": [
           {
-            "input_cost_per_mil_tokens": 0.035,
+            "input_cost_per_mil_tokens": 0.02,
             "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.035,
+            "input_cache_read_cost_per_mil_tokens": 0.015,
             "endpoints": [
               "relace/prime"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.6,
-            "output_cost_per_mil_tokens": 2.4,
-            "input_cache_read_cost_per_mil_tokens": 0.012,
+            "input_cost_per_mil_tokens": 0.8,
+            "output_cost_per_mil_tokens": 3.2,
+            "input_cache_read_cost_per_mil_tokens": 0.016,
             "endpoints": [
               "particle-ai/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.6,
-            "output_cost_per_mil_tokens": 2.4,
-            "input_cache_read_cost_per_mil_tokens": 0.014,
+            "input_cost_per_mil_tokens": 0.5,
+            "output_cost_per_mil_tokens": 2,
+            "input_cache_read_cost_per_mil_tokens": 0.01,
             "endpoints": [
               "baseten/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.6,
-            "output_cost_per_mil_tokens": 2.4,
-            "input_cache_read_cost_per_mil_tokens": 0.014,
+            "input_cost_per_mil_tokens": 0.27,
+            "output_cost_per_mil_tokens": 1.08,
+            "input_cache_read_cost_per_mil_tokens": 0.005,
             "endpoints": [
               "morph/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.8,
-            "output_cost_per_mil_tokens": 3.2,
-            "input_cache_read_cost_per_mil_tokens": 0.016,
+            "input_cost_per_mil_tokens": 0.35,
+            "output_cost_per_mil_tokens": 1.4,
+            "input_cache_read_cost_per_mil_tokens": 0.007,
             "endpoints": [
               "doubleword/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.8,
-            "output_cost_per_mil_tokens": 3.2,
-            "input_cache_read_cost_per_mil_tokens": 0.016,
+            "input_cost_per_mil_tokens": 0.35,
+            "output_cost_per_mil_tokens": 1.4,
+            "input_cache_read_cost_per_mil_tokens": 0.007,
             "endpoints": [
               "doubleword/fast"
             ]
@@ -46503,27 +47022,51 @@
             "endpoints": [
               "morph/fp8"
             ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.05,
+            "output_cost_per_mil_tokens": 0.15,
+            "endpoints": [
+              "sail-research/fp4"
+            ]
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.0375,
+            "output_cost_per_mil_tokens": 0.3,
+            "endpoints": [
+              "fireworks/spot/flex"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.075,
+            "output_cost_per_mil_tokens": 0.6,
+            "endpoints": [
+              "fireworks/flex"
+            ]
           }
         ]
       },
       "vercel_ai_gateway": {
         "standard": [
           {
-            "input_cost_per_mil_tokens": 0.3,
-            "output_cost_per_mil_tokens": 1.2,
-            "input_cache_read_cost_per_mil_tokens": 0.007,
-            "endpoints": [
-              "baseten"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.3,
-            "output_cost_per_mil_tokens": 1.2,
-            "input_cache_read_cost_per_mil_tokens": 0.007,
+            "input_cost_per_mil_tokens": 0.25,
+            "output_cost_per_mil_tokens": 1,
+            "input_cache_read_cost_per_mil_tokens": 0.005,
             "endpoints": [
               "baseten"
             ],
             "inference_geo": "us"
+          },
+          {
+            "input_cost_per_mil_tokens": 0.25,
+            "output_cost_per_mil_tokens": 1,
+            "input_cache_read_cost_per_mil_tokens": 0.005,
+            "endpoints": [
+              "baseten",
+              "modal"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.098,
@@ -46548,33 +47091,26 @@
             "endpoints": [
               "deepseek",
               "fireworks",
-              "parasail"
+              "parasail",
+              "runware"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.088,
-            "output_cost_per_mil_tokens": 0.698,
+            "input_cost_per_mil_tokens": 0.07,
+            "output_cost_per_mil_tokens": 0.5,
             "input_cache_read_cost_per_mil_tokens": 0.007,
             "endpoints": [
               "inference-net"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.088,
-            "output_cost_per_mil_tokens": 0.698,
+            "input_cost_per_mil_tokens": 0.07,
+            "output_cost_per_mil_tokens": 0.5,
             "input_cache_read_cost_per_mil_tokens": 0.007,
             "endpoints": [
               "inference-net"
             ],
             "inference_geo": "us"
-          },
-          {
-            "input_cost_per_mil_tokens": 0.25,
-            "output_cost_per_mil_tokens": 1,
-            "input_cache_read_cost_per_mil_tokens": 0.005,
-            "endpoints": [
-              "modal"
-            ]
           },
           {
             "input_cost_per_mil_tokens": 0.075,
@@ -46610,6 +47146,14 @@
             ]
           },
           {
+            "input_cost_per_mil_tokens": 0.24,
+            "output_cost_per_mil_tokens": 0.96,
+            "input_cache_read_cost_per_mil_tokens": 0.0048,
+            "endpoints": [
+              "togetherai"
+            ]
+          },
+          {
             "input_cost_per_mil_tokens": 0.3,
             "output_cost_per_mil_tokens": 1.2,
             "input_cache_read_cost_per_mil_tokens": 0.006,
@@ -46625,6 +47169,13 @@
               "wafer"
             ],
             "inference_geo": "us"
+          }
+        ],
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.5,
+            "output_cost_per_mil_tokens": 2,
+            "input_cache_read_cost_per_mil_tokens": 0.01
           }
         ]
       }
@@ -46693,14 +47244,6 @@
             "output_cost_per_mil_tokens": 2.4,
             "input_cache_read_cost_per_mil_tokens": 0.014,
             "endpoints": [
-              "morph/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.78,
-            "output_cost_per_mil_tokens": 3.12,
-            "input_cache_read_cost_per_mil_tokens": 0.0182,
-            "endpoints": [
               "baseten/fast"
             ]
           },
@@ -46733,7 +47276,7 @@
             "output_cost_per_mil_tokens": 2.4,
             "input_cache_read_cost_per_mil_tokens": 0.012,
             "endpoints": [
-              "particle-ai/us/fast"
+              "together/fast"
             ]
           },
           {
@@ -46741,7 +47284,7 @@
             "output_cost_per_mil_tokens": 2.4,
             "input_cache_read_cost_per_mil_tokens": 0.012,
             "endpoints": [
-              "together/fast"
+              "particle-ai/fp8/fast"
             ]
           }
         ],
@@ -46751,14 +47294,6 @@
             "output_cost_per_mil_tokens": 0.15,
             "endpoints": [
               "sail-research/fp4"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.036,
-            "output_cost_per_mil_tokens": 0.15,
-            "input_cache_read_cost_per_mil_tokens": 0.003,
-            "endpoints": [
-              "morph/fp8"
             ]
           },
           {
@@ -46860,17 +47395,17 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 0.088,
-            "output_cost_per_mil_tokens": 0.698,
-            "input_cache_read_cost_per_mil_tokens": 0.007,
+            "input_cost_per_mil_tokens": 0.07,
+            "output_cost_per_mil_tokens": 0.5,
+            "input_cache_read_cost_per_mil_tokens": 0.006,
             "endpoints": [
               "inference-net"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.088,
-            "output_cost_per_mil_tokens": 0.698,
-            "input_cache_read_cost_per_mil_tokens": 0.007,
+            "input_cost_per_mil_tokens": 0.07,
+            "output_cost_per_mil_tokens": 0.5,
+            "input_cache_read_cost_per_mil_tokens": 0.006,
             "endpoints": [
               "inference-net"
             ],
@@ -46918,8 +47453,8 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 0.08,
-            "output_cost_per_mil_tokens": 0.33,
+            "input_cost_per_mil_tokens": 0.1,
+            "output_cost_per_mil_tokens": 0.4,
             "input_cache_read_cost_per_mil_tokens": 0.006,
             "endpoints": [
               "relace"
@@ -47200,9 +47735,9 @@
   "qwen/qwen3.6-27b": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.249,
-    "output_cost_per_mil_tokens": 2.43,
-    "input_cache_read_cost_per_mil_tokens": 0.09462,
+    "input_cost_per_mil_tokens": 0.45,
+    "output_cost_per_mil_tokens": 3.2,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -47914,21 +48449,6 @@
     "output_cost_per_mil_tokens": 3,
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "pricing": {
-      "openrouter": {
-        "fast": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 6,
-            "input_cache_read_cost_per_mil_tokens": 0.06,
-            "endpoints": [
-              "particle-ai/mxfp4/fast"
-            ]
-          }
-        ],
-        "priority": {
-          "alias": "fast"
-        }
-      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -47964,17 +48484,16 @@
             "input_cache_read_cost_per_mil_tokens": 0.027,
             "endpoints": [
               "inference-net"
-            ],
-            "inference_geo": "us"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.9,
             "output_cost_per_mil_tokens": 2.7,
             "input_cache_read_cost_per_mil_tokens": 0.027,
             "endpoints": [
-              "inference-net",
-              "pareto"
-            ]
+              "inference-net"
+            ],
+            "inference_geo": "us"
           },
           {
             "input_cost_per_mil_tokens": 1,
@@ -49708,9 +50227,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.21,
-    "output_cost_per_mil_tokens": 0.6,
-    "input_cache_read_cost_per_mil_tokens": 0.025,
+    "input_cost_per_mil_tokens": 0.084,
+    "output_cost_per_mil_tokens": 0.24,
+    "input_cache_read_cost_per_mil_tokens": 0.01,
     "pricing": {
       "openrouter": {
         "standard": [
@@ -49749,9 +50268,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.105,
-    "output_cost_per_mil_tokens": 0.3,
-    "input_cache_read_cost_per_mil_tokens": 0.0125,
+    "input_cost_per_mil_tokens": 0.042,
+    "output_cost_per_mil_tokens": 0.12,
+    "input_cache_read_cost_per_mil_tokens": 0.005,
     "pricing": {
       "openrouter": {
         "standard": [
@@ -50378,8 +50897,8 @@
     },
     "providers": {
       "openrouter": {
-        "max_input_tokens": 1000000,
-        "max_output_tokens": 524288
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
       },
       "vercel_ai_gateway": {
         "max_input_tokens": 1000000,
@@ -53572,45 +54091,6 @@
       "vercel_ai_gateway"
     ]
   },
-  "meta/muse-spark-1.3-contributor": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.2,
-    "input_cache_read_cost_per_mil_tokens": 0.002,
-    "pricing": {
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.1,
-            "output_cost_per_mil_tokens": 0.2,
-            "input_cache_read_cost_per_mil_tokens": 0.002
-          }
-        ]
-      }
-    },
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      },
-      "vercel_ai_gateway": {
-        "retirement_date": "2026-12-16",
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 1048576
-      }
-    },
-    "displayName": "Muse Spark 1.3 Contributor",
-    "reasoning": true,
-    "parent": "meta/muse-spark-1.3",
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
-    "available_providers": [
-      "openrouter",
-      "vercel_ai_gateway"
-    ]
-  },
   "meta/muse-spark-open": {
     "format": "openai",
     "flavor": "chat",
@@ -53659,45 +54139,6 @@
     },
     "displayName": "Muse Spark Open",
     "reasoning": true,
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 943718,
-    "available_providers": [
-      "openrouter",
-      "vercel_ai_gateway"
-    ]
-  },
-  "meta/muse-spark-1.2-contributor": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.1,
-    "output_cost_per_mil_tokens": 0.2,
-    "input_cache_read_cost_per_mil_tokens": 0.002,
-    "pricing": {
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.1,
-            "output_cost_per_mil_tokens": 0.2,
-            "input_cache_read_cost_per_mil_tokens": 0.002
-          }
-        ]
-      }
-    },
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
-      },
-      "vercel_ai_gateway": {
-        "retirement_date": "2026-12-16",
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 1048576
-      }
-    },
-    "displayName": "Muse Spark 1.2 Contributor",
-    "reasoning": true,
-    "parent": "meta/muse-spark-1.2",
     "max_input_tokens": 1048576,
     "max_output_tokens": 943718,
     "available_providers": [
@@ -53895,9 +54336,9 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 4.224,
-            "output_cost_per_mil_tokens": 18.692,
-            "input_cache_read_cost_per_mil_tokens": 0.283,
+            "input_cost_per_mil_tokens": 3.07,
+            "output_cost_per_mil_tokens": 13.582,
+            "input_cache_read_cost_per_mil_tokens": 0.205,
             "endpoints": [
               "particle-ai/mxfp4/fast"
             ]
@@ -53919,7 +54360,7 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.1995,
+            "input_cost_per_mil_tokens": 0.1966,
             "output_cost_per_mil_tokens": 8,
             "input_cache_read_cost_per_mil_tokens": 0.19,
             "endpoints": [
@@ -53927,9 +54368,9 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 3.5,
-            "output_cost_per_mil_tokens": 16,
-            "input_cache_read_cost_per_mil_tokens": 0.25,
+            "input_cost_per_mil_tokens": 2.25,
+            "output_cost_per_mil_tokens": 12,
+            "input_cache_read_cost_per_mil_tokens": 0.225,
             "endpoints": [
               "primalabs/fast"
             ]
@@ -54016,9 +54457,9 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 1.682,
-            "output_cost_per_mil_tokens": 11.012,
-            "input_cache_read_cost_per_mil_tokens": 0.211,
+            "input_cost_per_mil_tokens": 1.503,
+            "output_cost_per_mil_tokens": 9.836,
+            "input_cache_read_cost_per_mil_tokens": 0.188,
             "endpoints": [
               "morph"
             ]
@@ -55605,13 +56046,13 @@
     "providers": {
       "openrouter": {
         "max_input_tokens": 262144,
-        "max_output_tokens": 117964
+        "max_output_tokens": 235929
       }
     },
     "displayName": "Qwen3 235B A22B Instruct (2507)",
     "parent": "qwen/qwen3-235b-a22b",
     "max_input_tokens": 262144,
-    "max_output_tokens": 117964,
+    "max_output_tokens": 235929,
     "available_providers": [
       "openrouter"
     ]
@@ -55733,12 +56174,12 @@
     "providers": {
       "openrouter": {
         "max_input_tokens": 262144,
-        "max_output_tokens": 32768
+        "max_output_tokens": 235929
       }
     },
     "displayName": "Qwen3 VL 235B A22B Instruct",
     "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 235929,
     "available_providers": [
       "openrouter"
     ]
@@ -55967,7 +56408,20 @@
               "deepinfra/fp8/flex"
             ]
           }
-        ]
+        ],
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 0.21,
+            "output_cost_per_mil_tokens": 1.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "endpoints": [
+              "deepinfra/fp8/priority"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        }
       }
     },
     "providers": {
@@ -56094,9 +56548,9 @@
         ],
         "flex": [
           {
-            "input_cost_per_mil_tokens": 0.06,
-            "output_cost_per_mil_tokens": 0.45,
-            "input_cache_read_cost_per_mil_tokens": 0.054,
+            "input_cost_per_mil_tokens": 0.052,
+            "output_cost_per_mil_tokens": 0.392,
+            "input_cache_read_cost_per_mil_tokens": 0.047,
             "endpoints": [
               "primeintellect/flex"
             ]
@@ -56313,21 +56767,6 @@
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 65536,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "qwen/qwen3.8-flash-next": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0.15,
-    "output_cost_per_mil_tokens": 0.5,
-    "input_cache_read_cost_per_mil_tokens": 0.03,
-    "displayName": "Qwen3.8 Flash Next",
-    "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 32768,
     "available_providers": [
       "openrouter"
     ]
@@ -56619,8 +57058,7 @@
             "input_cost_per_mil_tokens": 0.14,
             "output_cost_per_mil_tokens": 0.4,
             "endpoints": [
-              "friendli",
-              "novita"
+              "friendli"
             ]
           },
           {
@@ -56640,13 +57078,13 @@
         "max_output_tokens": 235929
       },
       "vercel_ai_gateway": {
-        "max_input_tokens": 262144,
+        "max_input_tokens": 256000,
         "max_output_tokens": 131072
       }
     },
     "displayName": "Gemma 4 31B IT",
     "reasoning": true,
-    "max_input_tokens": 262144,
+    "max_input_tokens": 256000,
     "max_output_tokens": 131072,
     "available_providers": [
       "openrouter",
@@ -57333,7 +57771,7 @@
           {
             "input_cost_per_mil_tokens": 0.32,
             "output_cost_per_mil_tokens": 2.8,
-            "input_cache_read_cost_per_mil_tokens": 0.064,
+            "input_cache_read_cost_per_mil_tokens": 0.085,
             "endpoints": [
               "inference-net"
             ]
@@ -57341,7 +57779,7 @@
           {
             "input_cost_per_mil_tokens": 0.32,
             "output_cost_per_mil_tokens": 2.8,
-            "input_cache_read_cost_per_mil_tokens": 0.064,
+            "input_cache_read_cost_per_mil_tokens": 0.085,
             "endpoints": [
               "inference-net"
             ],
@@ -57569,16 +58007,16 @@
           },
           {
             "input_cost_per_mil_tokens": 0.1,
-            "output_cost_per_mil_tokens": 0.35,
-            "input_cache_read_cost_per_mil_tokens": 0.029,
+            "output_cost_per_mil_tokens": 0.4,
+            "input_cache_read_cost_per_mil_tokens": 0.026,
             "endpoints": [
               "inference-net"
             ]
           },
           {
             "input_cost_per_mil_tokens": 0.1,
-            "output_cost_per_mil_tokens": 0.35,
-            "input_cache_read_cost_per_mil_tokens": 0.029,
+            "output_cost_per_mil_tokens": 0.4,
+            "input_cache_read_cost_per_mil_tokens": 0.026,
             "endpoints": [
               "inference-net"
             ],
@@ -63069,6 +63507,10 @@
             "output_cost_per_mil_tokens": 44,
             "input_cache_read_cost_per_mil_tokens": 0.44,
             "input_cache_write_cost_per_mil_tokens": 11,
+            "endpoints": [
+              "bedrock",
+              "openai"
+            ],
             "inference_geo": "us",
             "max_input_tokens": 272000
           },
@@ -63077,6 +63519,10 @@
             "output_cost_per_mil_tokens": 66,
             "input_cache_read_cost_per_mil_tokens": 0.88,
             "input_cache_write_cost_per_mil_tokens": 22,
+            "endpoints": [
+              "bedrock",
+              "openai"
+            ],
             "inference_geo": "us",
             "min_input_tokens": 272001
           }
@@ -63618,6 +64064,48 @@
     "displayName": "Mistral Small",
     "max_input_tokens": 262144,
     "max_output_tokens": 4000,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
+  "mistral/mistral-5-flash": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.21,
+    "output_cost_per_mil_tokens": 0.6,
+    "input_cache_read_cost_per_mil_tokens": 0.025,
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      }
+    },
+    "displayName": "Mistral 5 Flash",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 262144,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
+  "mistral/mistral-5-nano": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.105,
+    "output_cost_per_mil_tokens": 0.3,
+    "input_cache_read_cost_per_mil_tokens": 0.0125,
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      }
+    },
+    "displayName": "Mistral 5 Nano",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 262144,
     "available_providers": [
       "vercel_ai_gateway"
     ]
@@ -65154,6 +65642,44 @@
       }
     },
     "displayName": "DeepSeek V4.1 Flash 1017 Fast",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 262144,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
+  "deepseek/deepseek-v4.1-flash-1214-fast": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.5,
+    "output_cost_per_mil_tokens": 2,
+    "input_cache_read_cost_per_mil_tokens": 0.01,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.5,
+            "output_cost_per_mil_tokens": 2,
+            "input_cache_read_cost_per_mil_tokens": 0.01
+          },
+          {
+            "input_cost_per_mil_tokens": 0.5,
+            "output_cost_per_mil_tokens": 2,
+            "input_cache_read_cost_per_mil_tokens": 0.01,
+            "inference_geo": "us"
+          }
+        ]
+      }
+    },
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144
+      }
+    },
+    "displayName": "DeepSeek V4.1 Flash 1214 Fast",
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 262144,

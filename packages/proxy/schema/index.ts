@@ -2063,6 +2063,8 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "us.anthropic.claude-sonnet-5-5": ["bedrock"],
   "publishers/anthropic/models/claude-sonnet-5-5": ["vertex"],
   "publishers/anthropic/models/claude-opus-5-5": ["vertex"],
+  "us.openai.gpt-6.3-astra": ["bedrock"],
+  "global.openai.gpt-6.3-astra": ["bedrock"],
   "openai.gpt-6.2-astra": ["bedrock"],
   "us.openai.gpt-6.2-astra": ["bedrock"],
   "global.openai.gpt-6.2-astra": ["bedrock"],

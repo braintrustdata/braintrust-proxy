@@ -713,6 +713,24 @@ export const AvailableEndpointTypes = {
     expect(Object.keys(parsed)).toEqual(["gpt-4o"]);
   });
 
+  it("skips Anthropic-managed Google Cloud models during the LiteLLM sync", () => {
+    const parsed = parseRemoteModelList({
+      "anthropic_google_cloud/claude-opus-5-5": {
+        litellm_provider: "anthropic_google_cloud",
+        mode: "chat",
+      },
+      "anthropic_google_cloud/claude-opus-latest": {},
+      "claude-sonnet-5-5": { litellm_provider: "anthropic_google_cloud" },
+      "claude-opus-5-5": { litellm_provider: "anthropic" },
+      "vertex_ai/claude-opus-5-5": { litellm_provider: "vertex_ai" },
+    });
+
+    expect(Object.keys(parsed)).toEqual([
+      "claude-opus-5-5",
+      "vertex_ai/claude-opus-5-5",
+    ]);
+  });
+
   it("adds deterministic equivalent model groups for provider-native model ids", () => {
     const models = applyEquivalentModels({
       "claude-sonnet-4-6": {

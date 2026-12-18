@@ -537,7 +537,11 @@ export function parseRemoteModelList(jsonData: unknown): LiteLLMModelList {
   }
   return Object.fromEntries(
     Object.entries(liteLLMModelListSchema.parse(jsonData)).filter(
-      ([name, model]) => !isVercelAiGatewayLiteLLMModel(name, model),
+      ([name, model]) =>
+        !isVercelAiGatewayLiteLLMModel(name, model) &&
+        // This route requires a Google Cloud endpoint and credentials.
+        !name.toLowerCase().startsWith("anthropic_google_cloud/") &&
+        model.litellm_provider?.toLowerCase() !== "anthropic_google_cloud",
     ),
   );
 }

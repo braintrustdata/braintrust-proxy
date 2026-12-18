@@ -36918,6 +36918,17 @@
       "openrouter"
     ]
   },
+  "gemini-4-helium": {
+    "format": "google",
+    "flavor": "chat",
+    "displayName": "Gemini 4 Helium",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "google"
+    ]
+  },
   "gemini-helium": {
     "format": "google",
     "flavor": "chat",

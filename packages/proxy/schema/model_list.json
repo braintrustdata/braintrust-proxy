@@ -18105,6 +18105,173 @@
       "vertex"
     ]
   },
+  "publishers/google/models/gemini-helium": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.075,
+    "pricing": {
+      "vertex": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "input_audio_cost_per_mil_tokens": 1.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.075,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_until": "2027-01-11"
+          },
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "input_cache_write_cost_per_mil_tokens": 1.875,
+            "input_audio_cost_per_mil_tokens": 1.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.075,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_from": "2027-01-12"
+          },
+          {
+            "input_cost_per_mil_tokens": 1.65,
+            "output_cost_per_mil_tokens": 8.25,
+            "input_cache_read_cost_per_mil_tokens": 0.0825,
+            "input_audio_cost_per_mil_tokens": 1.65,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.0825,
+            "supported_regions": [
+              "us"
+            ],
+            "valid_until": "2027-01-11"
+          },
+          {
+            "input_cost_per_mil_tokens": 1.65,
+            "output_cost_per_mil_tokens": 8.25,
+            "input_cache_read_cost_per_mil_tokens": 0.0825,
+            "input_cache_write_cost_per_mil_tokens": 2.0625,
+            "input_audio_cost_per_mil_tokens": 1.65,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.0825,
+            "supported_regions": [
+              "us"
+            ],
+            "valid_from": "2027-01-12"
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.135,
+            "input_audio_cost_per_mil_tokens": 2.7,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.135,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_until": "2027-01-11"
+          },
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.135,
+            "input_cache_write_cost_per_mil_tokens": 3.375,
+            "input_audio_cost_per_mil_tokens": 2.7,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.135,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_from": "2027-01-12"
+          },
+          {
+            "input_cost_per_mil_tokens": 2.97,
+            "output_cost_per_mil_tokens": 14.85,
+            "input_cache_read_cost_per_mil_tokens": 0.1485,
+            "input_audio_cost_per_mil_tokens": 2.97,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.1485,
+            "supported_regions": [
+              "us"
+            ],
+            "valid_until": "2027-01-11"
+          },
+          {
+            "input_cost_per_mil_tokens": 2.97,
+            "output_cost_per_mil_tokens": 14.85,
+            "input_cache_read_cost_per_mil_tokens": 0.1485,
+            "input_cache_write_cost_per_mil_tokens": 3.7125,
+            "input_audio_cost_per_mil_tokens": 2.97,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.1485,
+            "supported_regions": [
+              "us"
+            ],
+            "valid_from": "2027-01-12"
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "input_audio_cost_per_mil_tokens": 0.75,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.0375,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_until": "2027-01-11"
+          },
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "input_cache_write_cost_per_mil_tokens": 0.9375,
+            "input_audio_cost_per_mil_tokens": 0.75,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.0375,
+            "supported_regions": [
+              "global"
+            ],
+            "valid_from": "2027-01-12"
+          },
+          {
+            "input_cost_per_mil_tokens": 0.825,
+            "output_cost_per_mil_tokens": 4.125,
+            "input_cache_read_cost_per_mil_tokens": 0.04125,
+            "input_audio_cost_per_mil_tokens": 0.825,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.04125,
+            "supported_regions": [
+              "us"
+            ],
+            "valid_until": "2027-01-11"
+          },
+          {
+            "input_cost_per_mil_tokens": 0.825,
+            "output_cost_per_mil_tokens": 4.125,
+            "input_cache_read_cost_per_mil_tokens": 0.04125,
+            "input_cache_write_cost_per_mil_tokens": 1.03125,
+            "input_audio_cost_per_mil_tokens": 0.825,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.04125,
+            "supported_regions": [
+              "us"
+            ],
+            "valid_from": "2027-01-12"
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Helium",
+    "reasoning": true,
+    "locations": [
+      "global",
+      "us"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "vertex"
+    ]
+  },
   "publishers/google/models/gemini-4-hydrogen": {
     "format": "google",
     "flavor": "chat",
@@ -36703,6 +36870,101 @@
       "databricks-gemini-4-carbon",
       "google/gemini-4-carbon",
       "publishers/google/models/gemini-4-carbon"
+    ],
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "available_providers": [
+      "google",
+      "openrouter"
+    ]
+  },
+  "gemini-helium": {
+    "format": "google",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.075,
+    "pricing": {
+      "google": {
+        "standard": [
+          {
+            "input_audio_cost_per_mil_tokens": 1.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "input_audio_cost_per_mil_tokens": 0.75,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.0375
+          }
+        ],
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "input_audio_cost_per_mil_tokens": 0.75,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.0375
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.135,
+            "input_audio_cost_per_mil_tokens": 2.7,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.135
+          }
+        ]
+      },
+      "openrouter": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "input_audio_cost_per_mil_tokens": 1.5,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ],
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "input_audio_cost_per_mil_tokens": 0.75,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.0375,
+            "endpoints": [
+              "google-ai-studio/flex"
+            ]
+          }
+        ],
+        "fast": [
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.135,
+            "input_audio_cost_per_mil_tokens": 2.7,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.135,
+            "endpoints": [
+              "google-ai-studio/priority"
+            ]
+          }
+        ],
+        "priority": {
+          "alias": "fast"
+        }
+      }
+    },
+    "displayName": "Gemini Helium",
+    "reasoning": true,
+    "fallback_models": [
+      "google/gemini-helium",
+      "publishers/google/models/gemini-helium"
     ],
     "max_input_tokens": 1048576,
     "max_output_tokens": 65536,
@@ -64812,6 +65074,48 @@
     "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 1000000,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
+  "google/gemini-helium": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
+    "input_cache_read_cost_per_mil_tokens": 0.075,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "flex": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "endpoints": [
+              "google"
+            ]
+          }
+        ],
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.135
+          }
+        ]
+      }
+    },
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576
+      }
+    },
+    "displayName": "Gemini Helium",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 1048576,
     "available_providers": [
       "vercel_ai_gateway"
     ]

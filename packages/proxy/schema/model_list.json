@@ -36921,6 +36921,8 @@
   "gemini-4-helium": {
     "format": "google",
     "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.5,
+    "output_cost_per_mil_tokens": 7.5,
     "displayName": "Gemini 4 Helium",
     "reasoning": true,
     "max_input_tokens": 1048576,

@@ -55116,8 +55116,36 @@
     "input_cache_write_cost_per_mil_tokens": 2.5,
     "input_cache_write_5m_cost_per_mil_tokens": 2.5,
     "input_cache_write_1h_cost_per_mil_tokens": 4,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1,
+            "input_cache_write_cost_per_mil_tokens": 2.5
+          },
+          {
+            "input_cost_per_mil_tokens": 2.2,
+            "output_cost_per_mil_tokens": 11,
+            "input_cache_read_cost_per_mil_tokens": 0.11,
+            "input_cache_write_cost_per_mil_tokens": 2.75,
+            "endpoints": [
+              "anthropic",
+              "bedrock",
+              "vertexAnthropic"
+            ],
+            "inference_geo": "us"
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      },
+      "vercel_ai_gateway": {
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000
       }
@@ -55127,7 +55155,8 @@
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "available_providers": [
-      "openrouter"
+      "openrouter",
+      "vercel_ai_gateway"
     ]
   },
   "anthropic/claude-sonnet-5.5": {
@@ -55204,8 +55233,31 @@
     "input_cache_write_cost_per_mil_tokens": 5,
     "input_cache_write_5m_cost_per_mil_tokens": 5,
     "input_cache_write_1h_cost_per_mil_tokens": 8,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "input_cache_write_cost_per_mil_tokens": 5
+          },
+          {
+            "input_cost_per_mil_tokens": 4.4,
+            "output_cost_per_mil_tokens": 22,
+            "input_cache_read_cost_per_mil_tokens": 0.22,
+            "input_cache_write_cost_per_mil_tokens": 5.5,
+            "inference_geo": "us"
+          }
+        ]
+      }
+    },
     "providers": {
       "openrouter": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      },
+      "vercel_ai_gateway": {
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000
       }
@@ -55215,7 +55267,8 @@
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "available_providers": [
-      "openrouter"
+      "openrouter",
+      "vercel_ai_gateway"
     ]
   },
   "anthropic/claude-opus-5.5": {
@@ -66355,6 +66408,28 @@
       "vercel_ai_gateway"
     ]
   },
+  "anthropic/claude-opus-5.6-batch": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 2,
+    "output_cost_per_mil_tokens": 10,
+    "input_cache_read_cost_per_mil_tokens": 0.1,
+    "input_cache_write_cost_per_mil_tokens": 2.5,
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Opus 5.6 (Batch)",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
   "anthropic/claude-opus-5.5-batch": {
     "format": "openai",
     "flavor": "chat",
@@ -66460,6 +66535,28 @@
       }
     },
     "displayName": "Claude Sonnet 5 (Batch)",
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
+  "anthropic/claude-sonnet-5.6-batch": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 5,
+    "input_cache_read_cost_per_mil_tokens": 0.05,
+    "input_cache_write_cost_per_mil_tokens": 1.25,
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000
+      }
+    },
+    "displayName": "Claude Sonnet 5.6 (Batch)",
     "reasoning": true,
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,

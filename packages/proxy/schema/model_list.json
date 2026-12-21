@@ -54399,6 +54399,17 @@
       "vercel_ai_gateway"
     ]
   },
+  "muse-glimmer-1.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "displayName": "Muse Glimmer 1.5",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "available_providers": [
+      "ollama"
+    ]
+  },
   "moonshotai/kimi-k3.1-pro": {
     "format": "openai",
     "flavor": "chat",

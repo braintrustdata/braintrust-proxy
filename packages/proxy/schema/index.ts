@@ -659,6 +659,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "google/gemini-omni-1.1-flash": ["openrouter"],
   "prime-intellect/intellect-4": ["openrouter"],
   "meta/muse-glimmer-1.5": ["openrouter", "vercel_ai_gateway"],
+  "muse-glimmer-1.5": ["ollama"],
   "nex-agi/nex-ic": ["openrouter"],
   "juice/juice-1": ["openrouter", "vercel_ai_gateway"],
   "qwen/qwen3.8-flash-next": [],

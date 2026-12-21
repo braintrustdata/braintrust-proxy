@@ -22187,8 +22187,15 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 920000,
+        "max_output_tokens": 130000
+      }
+    },
     "displayName": "GPT-6.3 Astra",
     "reasoning": true,
+    "max_input_tokens": 920000,
     "max_output_tokens": 130000,
     "available_providers": [
       "bedrock"
@@ -22225,8 +22232,15 @@
         ]
       }
     },
+    "providers": {
+      "bedrock": {
+        "max_input_tokens": 920000,
+        "max_output_tokens": 130000
+      }
+    },
     "displayName": "GPT-6.3 Astra",
     "reasoning": true,
+    "max_input_tokens": 920000,
     "max_output_tokens": 130000,
     "available_providers": [
       "bedrock"
@@ -33287,16 +33301,17 @@
             "input_cache_read_cost_per_mil_tokens": 0.12,
             "endpoints": [
               "baseten"
-            ]
+            ],
+            "inference_geo": "us"
           },
           {
             "input_cost_per_mil_tokens": 0.6,
             "output_cost_per_mil_tokens": 2.4,
             "input_cache_read_cost_per_mil_tokens": 0.12,
             "endpoints": [
-              "baseten"
-            ],
-            "inference_geo": "us"
+              "baseten",
+              "fireworks"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 0.5,
@@ -34719,6 +34734,7 @@
         "max_output_tokens": 262144
       },
       "vercel_ai_gateway": {
+        "retired": true,
         "max_input_tokens": 256000,
         "max_output_tokens": 256000
       }
@@ -34726,12 +34742,12 @@
     "displayName": "Inkling",
     "reasoning": true,
     "deprecation_date": "2026-10-16",
-    "max_input_tokens": 256000,
+    "retired": false,
+    "max_input_tokens": 1048576,
     "max_output_tokens": 32768,
     "available_providers": [
       "together",
-      "openrouter",
-      "vercel_ai_gateway"
+      "openrouter"
     ]
   },
   "mistral-5-0-flash": {
@@ -37084,11 +37100,39 @@
             "endpoints": [
               "google-ai-studio/priority"
             ]
+          },
+          {
+            "input_cost_per_mil_tokens": 2.7,
+            "output_cost_per_mil_tokens": 13.5,
+            "input_cache_read_cost_per_mil_tokens": 0.135,
+            "endpoints": [
+              "google-vertex/global/priority"
+            ]
           }
         ],
         "priority": {
           "alias": "fast"
-        }
+        },
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "endpoints": [
+              "google-vertex/global"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "google": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576
+      },
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536
       }
     },
     "displayName": "Gemini Helium",
@@ -43254,9 +43298,9 @@
         ],
         "flex": [
           {
-            "input_cost_per_mil_tokens": 0.06,
-            "output_cost_per_mil_tokens": 1.95,
-            "input_cache_read_cost_per_mil_tokens": 0.05,
+            "input_cost_per_mil_tokens": 0.059,
+            "output_cost_per_mil_tokens": 1.901,
+            "input_cache_read_cost_per_mil_tokens": 0.049,
             "endpoints": [
               "primeintellect/flex"
             ]
@@ -44924,17 +44968,17 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 2.73,
-            "output_cost_per_mil_tokens": 8.58,
-            "input_cache_read_cost_per_mil_tokens": 0.273,
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.21,
             "endpoints": [
               "baseten/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 2.73,
-            "output_cost_per_mil_tokens": 8.58,
-            "input_cache_read_cost_per_mil_tokens": 0.273,
+            "input_cost_per_mil_tokens": 2.1,
+            "output_cost_per_mil_tokens": 6.6,
+            "input_cache_read_cost_per_mil_tokens": 0.21,
             "endpoints": [
               "baseten/fast"
             ]
@@ -45619,14 +45663,6 @@
             "endpoints": [
               "morph"
             ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.45,
-            "output_cost_per_mil_tokens": 12.2894,
-            "input_cache_read_cost_per_mil_tokens": 0.3,
-            "endpoints": [
-              "relace"
-            ]
           }
         ],
         "fast": [
@@ -46172,24 +46208,125 @@
     "retired": true,
     "available_providers": []
   },
-  "quiverai/arrow-2.5": {
+  "moonshotai/kimi-k2": {
     "format": "openai",
     "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 0,
-    "output_cost_per_mil_tokens": 0,
+    "input_cost_per_mil_tokens": 0.57,
+    "output_cost_per_mil_tokens": 2.3,
     "pricing": {
       "vercel_ai_gateway": {
         "standard": [
           {
-            "input_cost_per_mil_tokens": 0,
-            "output_cost_per_mil_tokens": 0,
-            "input_cache_read_cost_per_mil_tokens": 0,
+            "input_cost_per_mil_tokens": 0.57,
+            "output_cost_per_mil_tokens": 2.3
+          }
+        ]
+      }
+    },
+    "providers": {
+      "vercel_ai_gateway": {
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 131072
+      },
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 100352
+      }
+    },
+    "displayName": "Kimi K2 0711",
+    "retired": true,
+    "available_providers": []
+  },
+  "z-ai/glm-5-turbo": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1.2,
+    "output_cost_per_mil_tokens": 4,
+    "input_cache_read_cost_per_mil_tokens": 0.24,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 202752,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "GLM 5 Turbo",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "openai/o1": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 15,
+    "output_cost_per_mil_tokens": 60,
+    "input_cache_read_cost_per_mil_tokens": 7.5,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 15,
+            "output_cost_per_mil_tokens": 60,
+            "input_cache_read_cost_per_mil_tokens": 7.5,
             "input_cache_write_cost_per_mil_tokens": 0
           }
         ]
       }
     },
+    "providers": {
+      "vercel_ai_gateway": {
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
+      }
+    },
+    "displayName": "o1",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "openai/o4-mini": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.1,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.275,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.1,
+            "output_cost_per_mil_tokens": 4.4,
+            "input_cache_read_cost_per_mil_tokens": 0.275,
+            "input_cache_write_cost_per_mil_tokens": 0
+          }
+        ]
+      }
+    },
+    "providers": {
+      "vercel_ai_gateway": {
+        "retired": true,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 100000
+      }
+    },
+    "displayName": "o4-mini",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "quiverai/arrow-2.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 4,
+    "output_cost_per_mil_tokens": 20,
+    "input_cache_read_cost_per_mil_tokens": 0.4,
+    "input_cache_write_cost_per_mil_tokens": 5,
     "providers": {
       "vercel_ai_gateway": {
         "max_input_tokens": 131072,
@@ -46300,39 +46437,6 @@
       "vercel_ai_gateway"
     ]
   },
-  "moonshotai/kimi-k2": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.57,
-    "output_cost_per_mil_tokens": 2.3,
-    "pricing": {
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.57,
-            "output_cost_per_mil_tokens": 2.3
-          }
-        ]
-      }
-    },
-    "providers": {
-      "openrouter": {
-        "retired": true,
-        "max_input_tokens": 131072,
-        "max_output_tokens": 100352
-      },
-      "vercel_ai_gateway": {
-        "max_input_tokens": 131072,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "Kimi K2 0711",
-    "max_input_tokens": 131072,
-    "max_output_tokens": 131072,
-    "available_providers": [
-      "vercel_ai_gateway"
-    ]
-  },
   "tencent/hy4-preview": {
     "format": "openai",
     "flavor": "chat",
@@ -46368,6 +46472,35 @@
     "max_output_tokens": 64000,
     "available_providers": [
       "vercel_ai_gateway"
+    ]
+  },
+  "nex-agi/nex-ic": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.6,
+    "output_cost_per_mil_tokens": 2.4,
+    "input_cache_read_cost_per_mil_tokens": 0.012,
+    "displayName": "Nex-IC",
+    "reasoning": true,
+    "max_input_tokens": 262144,
+    "max_output_tokens": 235929,
+    "available_providers": [
+      "openrouter"
+    ]
+  },
+  "prime-intellect/intellect-4": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.1,
+    "output_cost_per_mil_tokens": 0.4,
+    "input_cache_read_cost_per_mil_tokens": 0.01,
+    "displayName": "INTELLECT-4",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 131072,
+    "available_providers": [
+      "openrouter"
     ]
   },
   "juice/juice-1": {
@@ -46898,18 +47031,10 @@
         "fast": [
           {
             "input_cost_per_mil_tokens": 0.02,
-            "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.015,
+            "output_cost_per_mil_tokens": 0.1,
+            "input_cache_read_cost_per_mil_tokens": 0.014,
             "endpoints": [
               "relace/prime"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.8,
-            "output_cost_per_mil_tokens": 3.2,
-            "input_cache_read_cost_per_mil_tokens": 0.016,
-            "endpoints": [
-              "particle-ai/us/fast"
             ]
           },
           {
@@ -46921,27 +47046,35 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.27,
-            "output_cost_per_mil_tokens": 1.08,
-            "input_cache_read_cost_per_mil_tokens": 0.005,
+            "input_cost_per_mil_tokens": 0.585,
+            "output_cost_per_mil_tokens": 2.365,
+            "input_cache_read_cost_per_mil_tokens": 0.045,
             "endpoints": [
               "morph/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.35,
-            "output_cost_per_mil_tokens": 1.4,
-            "input_cache_read_cost_per_mil_tokens": 0.007,
+            "input_cost_per_mil_tokens": 0.28,
+            "output_cost_per_mil_tokens": 1.1,
+            "input_cache_read_cost_per_mil_tokens": 0.01,
             "endpoints": [
-              "doubleword/us/fast"
+              "inference-net/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.35,
-            "output_cost_per_mil_tokens": 1.4,
-            "input_cache_read_cost_per_mil_tokens": 0.007,
+            "input_cost_per_mil_tokens": 0.28,
+            "output_cost_per_mil_tokens": 1.1,
+            "input_cache_read_cost_per_mil_tokens": 0.01,
             "endpoints": [
-              "doubleword/fast"
+              "inference-net/fast"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.9,
+            "output_cost_per_mil_tokens": 3.65,
+            "input_cache_read_cost_per_mil_tokens": 0.085,
+            "endpoints": [
+              "inferact-vllm/fast"
             ]
           }
         ],
@@ -46983,8 +47116,8 @@
         ],
         "batch": [
           {
-            "input_cost_per_mil_tokens": 0.05,
-            "output_cost_per_mil_tokens": 0.2,
+            "input_cost_per_mil_tokens": 0.045,
+            "output_cost_per_mil_tokens": 0.191,
             "input_cache_read_cost_per_mil_tokens": 0.002,
             "endpoints": [
               "morph/fp8"
@@ -47425,14 +47558,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.006,
             "endpoints": [
               "relace"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.15,
-            "output_cost_per_mil_tokens": 0.6,
-            "input_cache_read_cost_per_mil_tokens": 0.01,
-            "endpoints": [
-              "runinfra"
             ]
           },
           {
@@ -48416,6 +48541,18 @@
     "output_cost_per_mil_tokens": 3,
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "pricing": {
+      "openrouter": {
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.5,
+            "output_cost_per_mil_tokens": 1.5,
+            "input_cache_read_cost_per_mil_tokens": 0.015,
+            "endpoints": [
+              "morph/fp4"
+            ]
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -48469,14 +48606,6 @@
             "endpoints": [
               "morph",
               "wafer"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.8,
-            "output_cost_per_mil_tokens": 2.5,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "endpoints": [
-              "relace"
             ]
           }
         ]
@@ -48747,35 +48876,24 @@
   "nvidia/nemotron-3.5-lightning": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.03,
-    "output_cost_per_mil_tokens": 0.15,
-    "input_cache_read_cost_per_mil_tokens": 0.006,
+    "input_cost_per_mil_tokens": 0.025,
+    "output_cost_per_mil_tokens": 0.1,
+    "input_cache_read_cost_per_mil_tokens": 0.005,
     "pricing": {
       "vercel_ai_gateway": {
         "standard": [
           {
             "input_cost_per_mil_tokens": 0.06,
             "output_cost_per_mil_tokens": 0.16,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "endpoints": [
-              "deepinfra"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.05,
-            "output_cost_per_mil_tokens": 0.15,
-            "input_cache_read_cost_per_mil_tokens": 0.01,
-            "endpoints": [
-              "runinfra"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.03
           }
         ]
       }
     },
     "providers": {
       "openrouter": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 943718
+        "max_input_tokens": 262144,
+        "max_output_tokens": 235929
       },
       "vercel_ai_gateway": {
         "max_input_tokens": 262144,
@@ -49110,9 +49228,9 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.02,
-            "output_cost_per_mil_tokens": 0.84,
-            "input_cache_read_cost_per_mil_tokens": 0.019,
+            "input_cost_per_mil_tokens": 0.03,
+            "output_cost_per_mil_tokens": 0.3,
+            "input_cache_read_cost_per_mil_tokens": 0.0285,
             "endpoints": [
               "relace/prime"
             ]
@@ -49231,7 +49349,7 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.045,
+            "input_cost_per_mil_tokens": 0.04,
             "output_cost_per_mil_tokens": 0.4,
             "input_cache_read_cost_per_mil_tokens": 0.004,
             "endpoints": [
@@ -49269,14 +49387,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.02,
             "endpoints": [
               "relace"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.14,
-            "output_cost_per_mil_tokens": 0.58,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "endpoints": [
-              "runinfra"
             ]
           }
         ],
@@ -49575,7 +49685,7 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.142,
+            "input_cost_per_mil_tokens": 0.12,
             "output_cost_per_mil_tokens": 0.4,
             "input_cache_read_cost_per_mil_tokens": 0.036,
             "endpoints": [
@@ -50633,8 +50743,6 @@
               "digitalocean",
               "fireworks",
               "minimax",
-              "nebius",
-              "novita",
               "parasail",
               "togetherai"
             ]
@@ -50737,17 +50845,18 @@
         "max_output_tokens": 131072
       },
       "vercel_ai_gateway": {
+        "retired": true,
         "max_input_tokens": 204800,
         "max_output_tokens": 131072
       }
     },
     "displayName": "MiniMax M2.7",
     "reasoning": true,
+    "retired": false,
     "max_input_tokens": 196608,
     "max_output_tokens": 131072,
     "available_providers": [
-      "openrouter",
-      "vercel_ai_gateway"
+      "openrouter"
     ]
   },
   "minimax/minimax-m3": {
@@ -50828,7 +50937,7 @@
     "providers": {
       "openrouter": {
         "max_input_tokens": 1048576,
-        "max_output_tokens": 524288
+        "max_output_tokens": 943718
       },
       "vercel_ai_gateway": {
         "max_input_tokens": 1000000,
@@ -50838,7 +50947,7 @@
     "displayName": "MiniMax M3",
     "reasoning": true,
     "max_input_tokens": 1000000,
-    "max_output_tokens": 524288,
+    "max_output_tokens": 943718,
     "available_providers": [
       "openrouter",
       "vercel_ai_gateway"
@@ -51066,9 +51175,9 @@
   "z-ai/glm-4.7": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.6,
-    "output_cost_per_mil_tokens": 2.2,
-    "input_cache_read_cost_per_mil_tokens": 0.11,
+    "input_cost_per_mil_tokens": 0.4,
+    "output_cost_per_mil_tokens": 1.75,
+    "input_cache_read_cost_per_mil_tokens": 0.08,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -51116,9 +51225,9 @@
   "z-ai/glm-5": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 1,
-    "output_cost_per_mil_tokens": 3.2,
-    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "input_cost_per_mil_tokens": 0.6,
+    "output_cost_per_mil_tokens": 1.92,
+    "input_cache_read_cost_per_mil_tokens": 0.12,
     "providers": {
       "openrouter": {
         "max_input_tokens": 204800,
@@ -51128,26 +51237,6 @@
     "displayName": "GLM-5",
     "reasoning": true,
     "max_input_tokens": 204800,
-    "max_output_tokens": 131072,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
-  "z-ai/glm-5-turbo": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 1.2,
-    "output_cost_per_mil_tokens": 4,
-    "input_cache_read_cost_per_mil_tokens": 0.24,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 202752,
-        "max_output_tokens": 131072
-      }
-    },
-    "displayName": "GLM 5 Turbo",
-    "reasoning": true,
-    "max_input_tokens": 202752,
     "max_output_tokens": 131072,
     "available_providers": [
       "openrouter"
@@ -54273,6 +54362,43 @@
       "vercel_ai_gateway"
     ]
   },
+  "meta/muse-glimmer-1.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 0.3,
+    "output_cost_per_mil_tokens": 1.2,
+    "input_cache_read_cost_per_mil_tokens": 0.04,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.3,
+            "output_cost_per_mil_tokens": 1.2,
+            "input_cache_read_cost_per_mil_tokens": 0.04
+          }
+        ]
+      }
+    },
+    "providers": {
+      "openrouter": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 943718
+      },
+      "vercel_ai_gateway": {
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576
+      }
+    },
+    "displayName": "Muse Glimmer 1.5",
+    "reasoning": true,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 943718,
+    "available_providers": [
+      "openrouter",
+      "vercel_ai_gateway"
+    ]
+  },
   "moonshotai/kimi-k3.1-pro": {
     "format": "openai",
     "flavor": "chat",
@@ -54288,7 +54414,7 @@
         "fast": [
           {
             "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 7,
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "endpoints": [
               "inference-net/us/fast"
@@ -54296,18 +54422,10 @@
           },
           {
             "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 7,
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "endpoints": [
               "inference-net/fast"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 3.07,
-            "output_cost_per_mil_tokens": 13.582,
-            "input_cache_read_cost_per_mil_tokens": 0.205,
-            "endpoints": [
-              "particle-ai/mxfp4/fast"
             ]
           },
           {
@@ -54327,17 +54445,17 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.1966,
+            "input_cost_per_mil_tokens": 1.5,
             "output_cost_per_mil_tokens": 8,
-            "input_cache_read_cost_per_mil_tokens": 0.19,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
             "endpoints": [
               "relace/prime"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 2.25,
-            "output_cost_per_mil_tokens": 12,
-            "input_cache_read_cost_per_mil_tokens": 0.225,
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
             "endpoints": [
               "primalabs/fast"
             ]
@@ -54358,6 +54476,16 @@
             "input_cache_read_cost_per_mil_tokens": 0.1,
             "endpoints": [
               "sail-research/fp4"
+            ]
+          }
+        ],
+        "ultrafast": [
+          {
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 25,
+            "input_cache_read_cost_per_mil_tokens": 0.5,
+            "endpoints": [
+              "fireworks/ultrafast"
             ]
           }
         ]
@@ -54424,9 +54552,9 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 1.503,
-            "output_cost_per_mil_tokens": 9.836,
-            "input_cache_read_cost_per_mil_tokens": 0.188,
+            "input_cost_per_mil_tokens": 1.882,
+            "output_cost_per_mil_tokens": 8.98,
+            "input_cache_read_cost_per_mil_tokens": 0.227,
             "endpoints": [
               "morph"
             ]
@@ -54507,24 +54635,14 @@
         "standard": [
           {
             "input_cost_per_mil_tokens": 0.6,
-            "output_cost_per_mil_tokens": 3,
-            "endpoints": [
-              "bedrock"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.6,
-            "output_cost_per_mil_tokens": 3,
-            "input_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "novita"
-            ]
+            "output_cost_per_mil_tokens": 3
           }
         ]
       }
     },
     "providers": {
       "openrouter": {
+        "retirement_date": "2027-01-26",
         "max_input_tokens": 262144,
         "max_output_tokens": 235929
       },
@@ -56515,9 +56633,9 @@
         ],
         "flex": [
           {
-            "input_cost_per_mil_tokens": 0.052,
-            "output_cost_per_mil_tokens": 0.392,
-            "input_cache_read_cost_per_mil_tokens": 0.047,
+            "input_cost_per_mil_tokens": 0.06,
+            "output_cost_per_mil_tokens": 0.45,
+            "input_cache_read_cost_per_mil_tokens": 0.054,
             "endpoints": [
               "primeintellect/flex"
             ]
@@ -56727,7 +56845,17 @@
         ],
         "priority": {
           "alias": "fast"
-        }
+        },
+        "batch": [
+          {
+            "input_cost_per_mil_tokens": 0.03,
+            "output_cost_per_mil_tokens": 0.18,
+            "input_cache_read_cost_per_mil_tokens": 0.002,
+            "endpoints": [
+              "morph/fp8"
+            ]
+          }
+        ]
       }
     },
     "displayName": "Qwen4 35B A3B",
@@ -57062,19 +57190,12 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.09,
-    "output_cost_per_mil_tokens": 0.27,
-    "input_cache_read_cost_per_mil_tokens": 0.045,
+    "input_cost_per_mil_tokens": 0.075,
+    "output_cost_per_mil_tokens": 0.225,
+    "input_cache_read_cost_per_mil_tokens": 0.0375,
     "pricing": {
       "vercel_ai_gateway": {
         "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.13,
-            "output_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "novita"
-            ]
-          },
           {
             "input_cost_per_mil_tokens": 0.13,
             "output_cost_per_mil_tokens": 0.4,
@@ -57753,9 +57874,9 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 1.042,
-            "output_cost_per_mil_tokens": 4.864,
-            "input_cache_read_cost_per_mil_tokens": 0.211,
+            "input_cost_per_mil_tokens": 1.8,
+            "output_cost_per_mil_tokens": 5.8,
+            "input_cache_read_cost_per_mil_tokens": 0.18,
             "endpoints": [
               "morph"
             ]
@@ -57774,14 +57895,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.14,
             "endpoints": [
               "relace"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 1.3,
-            "output_cost_per_mil_tokens": 4.2,
-            "input_cache_read_cost_per_mil_tokens": 0.13,
-            "endpoints": [
-              "runinfra"
             ]
           },
           {
@@ -58046,22 +58159,6 @@
               "particle"
             ],
             "inference_geo": "us"
-          },
-          {
-            "input_cost_per_mil_tokens": 0.07,
-            "output_cost_per_mil_tokens": 0.25,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "endpoints": [
-              "relace"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.11,
-            "output_cost_per_mil_tokens": 0.45,
-            "input_cache_read_cost_per_mil_tokens": 0.03,
-            "endpoints": [
-              "runinfra"
-            ]
           },
           {
             "input_cost_per_mil_tokens": 0.19,
@@ -59101,19 +59198,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0,
-    "output_cost_per_mil_tokens": 0,
-    "pricing": {
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0,
-            "output_cost_per_mil_tokens": 0,
-            "input_cache_read_cost_per_mil_tokens": 0
-          }
-        ]
-      }
-    },
+    "input_cost_per_mil_tokens": 0.05,
+    "output_cost_per_mil_tokens": 0.25,
+    "input_cache_read_cost_per_mil_tokens": 0.005,
     "providers": {
       "vercel_ai_gateway": {
         "max_input_tokens": 4194304,
@@ -59245,8 +59332,7 @@
             "output_cost_per_mil_tokens": 1.2,
             "input_cache_read_cost_per_mil_tokens": 0.04,
             "endpoints": [
-              "baseten",
-              "togetherai"
+              "baseten"
             ]
           },
           {
@@ -63346,39 +63432,6 @@
       "vercel_ai_gateway"
     ]
   },
-  "openai/o1": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 15,
-    "output_cost_per_mil_tokens": 60,
-    "input_cache_read_cost_per_mil_tokens": 7.5,
-    "pricing": {
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 15,
-            "output_cost_per_mil_tokens": 60,
-            "input_cache_read_cost_per_mil_tokens": 7.5,
-            "input_cache_write_cost_per_mil_tokens": 0
-          }
-        ]
-      }
-    },
-    "providers": {
-      "vercel_ai_gateway": {
-        "max_input_tokens": 200000,
-        "max_output_tokens": 100000
-      }
-    },
-    "displayName": "o1",
-    "reasoning": true,
-    "max_input_tokens": 200000,
-    "max_output_tokens": 100000,
-    "available_providers": [
-      "vercel_ai_gateway"
-    ]
-  },
   "openai/o3-mini": {
     "format": "openai",
     "flavor": "chat",
@@ -63404,39 +63457,6 @@
       }
     },
     "displayName": "o3-mini",
-    "reasoning": true,
-    "max_input_tokens": 200000,
-    "max_output_tokens": 100000,
-    "available_providers": [
-      "vercel_ai_gateway"
-    ]
-  },
-  "openai/o4-mini": {
-    "format": "openai",
-    "flavor": "chat",
-    "multimodal": true,
-    "input_cost_per_mil_tokens": 1.1,
-    "output_cost_per_mil_tokens": 4.4,
-    "input_cache_read_cost_per_mil_tokens": 0.275,
-    "pricing": {
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.1,
-            "output_cost_per_mil_tokens": 4.4,
-            "input_cache_read_cost_per_mil_tokens": 0.275,
-            "input_cache_write_cost_per_mil_tokens": 0
-          }
-        ]
-      }
-    },
-    "providers": {
-      "vercel_ai_gateway": {
-        "max_input_tokens": 200000,
-        "max_output_tokens": 100000
-      }
-    },
-    "displayName": "o4-mini",
     "reasoning": true,
     "max_input_tokens": 200000,
     "max_output_tokens": 100000,
@@ -64100,26 +64120,6 @@
     "flavor": "chat",
     "input_cost_per_mil_tokens": 0.22,
     "output_cost_per_mil_tokens": 0.22,
-    "pricing": {
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.22,
-            "output_cost_per_mil_tokens": 0.22,
-            "endpoints": [
-              "bedrock"
-            ]
-          },
-          {
-            "input_cost_per_mil_tokens": 0.02,
-            "output_cost_per_mil_tokens": 0.05,
-            "endpoints": [
-              "novita"
-            ]
-          }
-        ]
-      }
-    },
     "providers": {
       "vercel_ai_gateway": {
         "max_input_tokens": 128000,
@@ -65280,6 +65280,22 @@
     "input_cache_read_cost_per_mil_tokens": 0.075,
     "pricing": {
       "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075
+          },
+          {
+            "input_cost_per_mil_tokens": 1.65,
+            "output_cost_per_mil_tokens": 8.25,
+            "input_cache_read_cost_per_mil_tokens": 0.0825,
+            "endpoints": [
+              "vertex"
+            ],
+            "inference_geo": "us"
+          }
+        ],
         "flex": [
           {
             "input_cost_per_mil_tokens": 0.75,
@@ -65415,14 +65431,20 @@
         ],
         "fast": [
           {
-            "input_cost_per_mil_tokens": 5.4,
-            "output_cost_per_mil_tokens": 27,
-            "input_cache_read_cost_per_mil_tokens": 0.27
+            "input_cost_per_mil_tokens": 6,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.3,
+            "endpoints": [
+              "vertex"
+            ]
           },
           {
             "input_cost_per_mil_tokens": 5.94,
             "output_cost_per_mil_tokens": 29.7,
             "input_cache_read_cost_per_mil_tokens": 0.297,
+            "endpoints": [
+              "vertex"
+            ],
             "inference_geo": "us"
           }
         ]
@@ -65446,24 +65468,21 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 5.4,
-    "output_cost_per_mil_tokens": 27,
-    "input_cache_read_cost_per_mil_tokens": 0.27,
+    "input_cost_per_mil_tokens": 6,
+    "output_cost_per_mil_tokens": 30,
+    "input_cache_read_cost_per_mil_tokens": 0.3,
     "pricing": {
       "vercel_ai_gateway": {
         "standard": [
           {
-            "input_cost_per_mil_tokens": 5.4,
-            "output_cost_per_mil_tokens": 27,
-            "input_cache_read_cost_per_mil_tokens": 0.27
+            "input_cost_per_mil_tokens": 6,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.3
           },
           {
             "input_cost_per_mil_tokens": 5.94,
             "output_cost_per_mil_tokens": 29.7,
             "input_cache_read_cost_per_mil_tokens": 0.297,
-            "endpoints": [
-              "vertex"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -65677,6 +65696,9 @@
             "input_cost_per_mil_tokens": 0.5,
             "output_cost_per_mil_tokens": 2,
             "input_cache_read_cost_per_mil_tokens": 0.01,
+            "endpoints": [
+              "baseten"
+            ],
             "inference_geo": "us"
           }
         ]
@@ -66777,9 +66799,6 @@
             "output_cost_per_mil_tokens": 3,
             "input_cache_read_cost_per_mil_tokens": 0.05,
             "input_cache_write_cost_per_mil_tokens": 0.625,
-            "endpoints": [
-              "alibaba"
-            ],
             "max_input_tokens": 255999
           },
           {
@@ -66787,17 +66806,7 @@
             "output_cost_per_mil_tokens": 6,
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_cache_write_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "alibaba"
-            ],
             "min_input_tokens": 256000
-          },
-          {
-            "input_cost_per_mil_tokens": 0.5,
-            "output_cost_per_mil_tokens": 3,
-            "endpoints": [
-              "togetherai"
-            ]
           }
         ]
       }
@@ -67021,14 +67030,6 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.15,
-            "output_cost_per_mil_tokens": 1.5,
-            "input_cache_read_cost_per_mil_tokens": 0.04,
-            "endpoints": [
-              "runinfra"
-            ]
-          },
-          {
             "input_cost_per_mil_tokens": 0.5,
             "output_cost_per_mil_tokens": 3,
             "input_cache_read_cost_per_mil_tokens": 0.1,
@@ -67221,16 +67222,40 @@
     "input_cost_per_mil_tokens": 0.06,
     "output_cost_per_mil_tokens": 0.36,
     "input_cache_read_cost_per_mil_tokens": 0.003,
-    "input_cache_write_cost_per_mil_tokens": 0.075,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.06,
+            "output_cost_per_mil_tokens": 0.36,
+            "input_cache_read_cost_per_mil_tokens": 0.003,
+            "input_cache_write_cost_per_mil_tokens": 0.075,
+            "endpoints": [
+              "alibaba"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 0.06,
+            "output_cost_per_mil_tokens": 0.36,
+            "input_cache_read_cost_per_mil_tokens": 0.003,
+            "endpoints": [
+              "callstack",
+              "deepinfra",
+              "modal"
+            ]
+          }
+        ]
+      }
+    },
     "providers": {
       "vercel_ai_gateway": {
-        "max_input_tokens": 1000000,
+        "max_input_tokens": 1048576,
         "max_output_tokens": 262144
       }
     },
     "displayName": "Qwen 4 35B A3B",
     "reasoning": true,
-    "max_input_tokens": 1000000,
+    "max_input_tokens": 1048576,
     "max_output_tokens": 262144,
     "available_providers": [
       "vercel_ai_gateway"

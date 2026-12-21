@@ -72,14 +72,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Report AWS Bedrock catalog differences
-        continue-on-error: true
-        timeout-minutes: 5
-        run: |
-          set -euo pipefail
-          pnpm exec tsx packages/proxy/scripts/reconcile_bedrock_models.ts |
-            tee -a "$GITHUB_STEP_SUMMARY"
-
       # Reconcile against provider model lists and direct probes using
       # provider secrets resolved centrally from Braintrust.
       - name: Reconcile provider model lists
@@ -140,6 +132,17 @@ jobs:
           read -r -a selected <<< "$providers"
           pnpm exec tsx packages/proxy/scripts/sync_models.ts sync-selected-providers \
             --provider "${selected[@]}" --write --litellm-snapshot "$RUNNER_TEMP/litellm-models.json"
+
+      - name: Sync verified AWS Bedrock profile pricing
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          printf '[]\n' > "$RUNNER_TEMP/verified-bedrock-prices.json"
+          pnpm exec tsx packages/proxy/scripts/reconcile_bedrock_models.ts --write \
+            --litellm-snapshot "$RUNNER_TEMP/litellm-models.json" \
+            --verified-output "$RUNNER_TEMP/verified-bedrock-prices.json" |
+            tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Sync Baseten models from /v1/models
         env:
@@ -230,6 +233,7 @@ jobs:
             --before "$RUNNER_TEMP/model_list.post-lifecycle.json" \
             --after "packages/proxy/schema/model_list.json" \
             --output "$RUNNER_TEMP/sync-model-changed.json" \
+            --verified-bedrock-prices "$RUNNER_TEMP/verified-bedrock-prices.json" \
             --enrichment-output "$RUNNER_TEMP/sync-model-enrichment.json" \
             --github-output "$GITHUB_OUTPUT"
 
@@ -372,7 +376,7 @@ jobs:
 
       - name: Validate model schema
         if: ${{ steps.changes.outputs.changed == 'true' }}
-        run: pnpm exec vitest run packages/proxy/schema/models.test.ts packages/proxy/schema/index.test.ts packages/proxy/scripts/sync_models.test.ts packages/proxy/scripts/sync_vercel.test.ts packages/proxy/scripts/sync_typesafe.test.ts packages/proxy/scripts/collect_changed_model_ids.test.ts packages/proxy/scripts/model_deprecation.test.ts
+        run: pnpm exec vitest run packages/proxy/schema/models.test.ts packages/proxy/schema/index.test.ts packages/proxy/scripts/sync_models.test.ts packages/proxy/scripts/sync_vercel.test.ts packages/proxy/scripts/sync_typesafe.test.ts packages/proxy/scripts/collect_changed_model_ids.test.ts packages/proxy/scripts/model_deprecation.test.ts packages/proxy/scripts/reconcile_bedrock_models.test.ts
 
       - name: Check model display names
         id: display_names

@@ -27,6 +27,7 @@ type EnrichmentTask = {
 export function collectEnrichmentTasks(
   before: Record<string, StoredModelSpec>,
   after: Record<string, StoredModelSpec>,
+  verifiedBedrockPrices: ReadonlySet<string> = new Set(),
 ): EnrichmentTask[] {
   const tasks: EnrichmentTask[] = [];
   for (const model of collectChangedModelIds(before, after)) {
@@ -45,12 +46,13 @@ export function collectEnrichmentTasks(
     const providers = entry.available_providers ?? [];
     const pricingProviders = providers.filter(
       (provider) =>
-        standardPriceChanged ||
-        !previous?.available_providers?.includes(provider) ||
-        !isDeepStrictEqual(
-          entry.pricing?.[provider],
-          previous.pricing?.[provider],
-        ),
+        !(provider === "bedrock" && verifiedBedrockPrices.has(model)) &&
+        (standardPriceChanged ||
+          !previous?.available_providers?.includes(provider) ||
+          !isDeepStrictEqual(
+            entry.pricing?.[provider],
+            previous.pricing?.[provider],
+          )),
     );
     const verifyOpenAITokenLimits =
       providers.includes("openai") &&
@@ -105,6 +107,11 @@ async function main(): Promise<void> {
       type: "string",
       describe: "Optional path for field-level enrichment tasks",
     })
+    .option("verified-bedrock-prices", {
+      type: "string",
+      describe:
+        "Path to the model IDs with pricing verified by the Bedrock sync",
+    })
     .strict()
     .help()
     .parseAsync();
@@ -122,8 +129,15 @@ async function main(): Promise<void> {
     JSON.stringify(changedModelIds, null, 2) + "\n",
   );
 
+  const verifiedBedrockPrices = argv.verifiedBedrockPrices
+    ? new Set<string>(
+        JSON.parse(
+          await fs.promises.readFile(argv.verifiedBedrockPrices, "utf8"),
+        ),
+      )
+    : undefined;
   const enrichmentTasks = argv.enrichmentOutput
-    ? collectEnrichmentTasks(before, after)
+    ? collectEnrichmentTasks(before, after, verifiedBedrockPrices)
     : [];
   if (argv.enrichmentOutput) {
     await fs.promises.writeFile(

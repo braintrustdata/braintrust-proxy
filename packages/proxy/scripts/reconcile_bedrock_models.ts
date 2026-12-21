@@ -1,12 +1,19 @@
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { getDirectModelEndpointTypes } from "../schema";
-import type { ModelSpec } from "../schema/models";
+import type {
+  StoredModelSpec as ModelSpec,
+  PricingRate,
+} from "../schema/models";
 
 const AWS_GUIDE = "https://docs.aws.amazon.com/bedrock/latest/userguide/";
 const PROFILE_PREFIX =
   /^(?:global|us|eu|apac|au|jp|in|ca|sa|us-gov(?:-west|-east)?)\./;
 const MODEL_ID = /^[\w-]+\.[\w.:-]+$/;
+const OPENAI_PROFILE = /^(us|global)\.openai\.(gpt-[\w.-]+)$/;
+const CARD_PATH = /^model-card-[\w-]+\.html$/;
+const MODEL_LIST = new URL("../schema/model_list.json", import.meta.url);
 
 const plainText = (html: string) =>
   html
@@ -15,6 +22,8 @@ const plainText = (html: string) =>
     .trim();
 const supported = (html: string) => /\balt=["']supported["']/i.test(html);
 const column = (row: string[], index: number) => row[index] ?? "";
+const supportsModality = (html: string, modality: string) =>
+  supported(html) && plainText(html).replace(/ — Yes$/, "") === modality;
 
 function tables(html: string) {
   return Array.from(
@@ -27,6 +36,81 @@ function tables(html: string) {
         ),
       ),
   );
+}
+
+const rateColumns = {
+  input_cost_per_mil_tokens: "Input",
+  output_cost_per_mil_tokens: "Output",
+  input_cache_read_cost_per_mil_tokens: "Input — cache read",
+  input_cache_write_cost_per_mil_tokens: "Input — 30-minute cache write",
+  input_cache_write_30m_cost_per_mil_tokens: "Input — 30-minute cache write",
+} as const;
+
+function parseCommercialRates(html: string, option: string) {
+  const pricing = html.match(
+    /<h2\b[^>]*>\s*Pricing\s*<\/h2>([\s\S]*?)(?=<h2\b|$)/i,
+  )?.[1];
+  if (
+    !pricing ||
+    !plainText(pricing).includes("All prices are in USD per 1 million tokens.")
+  )
+    return;
+  const bands = Array.from(
+    pricing.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3\b|$)/gi),
+  ).filter(([, title]) =>
+    plainText(title).startsWith("Standard — Commercial Regions"),
+  );
+  if (bands.length !== 2) return;
+
+  const short = bands.find(([, title]) =>
+    /^Standard — Commercial Regions, short context \(\d+K input tokens or fewer\)$/.test(
+      plainText(title),
+    ),
+  );
+  const long = bands.find(([, title]) =>
+    /^Standard — Commercial Regions, long context \(more than \d+K input tokens\)$/.test(
+      plainText(title),
+    ),
+  );
+  if (!short || !long) return;
+  const boundary = (title: string) =>
+    Number(plainText(title).match(/(\d+)K input tokens/)?.[1]) * 1000;
+  const limit = boundary(short[1]);
+  if (!Number.isSafeInteger(limit) || limit <= 0 || limit !== boundary(long[1]))
+    return;
+
+  const readRates = (section: string) => {
+    const [table, ...others] = tables(section);
+    if (!table || others.length) return;
+    const [header, ...rows] = table.map((row) => row.map(plainText));
+    if (!header || new Set(header).size !== header.length) return;
+    const options = rows.filter(
+      (row) => row[header.indexOf("Inference option")] === option,
+    );
+    if (options.length !== 1) return;
+    const rates: PricingRate = {};
+    for (const [key, label] of Object.entries(rateColumns) as [
+      keyof typeof rateColumns,
+      string,
+    ][]) {
+      const value = options[0][header.indexOf(label)];
+      if (!value || !/^\$\d+(?:\.\d+)?$/.test(value)) return;
+      const rate = Number(value.slice(1));
+      if (!Number.isFinite(rate)) return;
+      rates[key] = rate;
+    }
+    return rates;
+  };
+  const shortRates = readRates(short[2]);
+  const longRates = readRates(long[2]);
+  if (!shortRates || !longRates) return;
+  return {
+    base: shortRates,
+    standard: [
+      { ...shortRates, max_input_tokens: limit },
+      { ...longRates, min_input_tokens: limit + 1 },
+    ],
+  };
 }
 
 export function parseBedrockCard(html: string) {
@@ -47,10 +131,9 @@ export function parseBedrockCard(html: string) {
   const modalHeaders = modalities?.[0].map(plainText) ?? [];
   const outputColumn = modalHeaders.indexOf("Output Modalities");
   const apiColumn = modalHeaders.indexOf("APIs supported");
-  const textOutput = modalities?.slice(1).some((row) => {
-    const cell = column(row, outputColumn);
-    return plainText(cell) === "Text" && supported(cell);
-  });
+  const textOutput = modalities
+    ?.slice(1)
+    .some((row) => supportsModality(column(row, outputColumn), "Text"));
   const converseTable = allTables.find(([cells]) =>
     cells?.some((cell) => plainText(cell) === "Converse"),
   );
@@ -73,9 +156,39 @@ export function parseBedrockCard(html: string) {
   const ids = new Set<string>();
   const runtimeChatIds = new Set<string>();
   const callableIds = new Set<string>();
+  const pricedProfiles = new Map<
+    string,
+    ReturnType<typeof parseCommercialRates>
+  >();
+  const runtimeApiSection = html.match(
+    /<p>\s*<b>APIs supported on\s*<code\b[^>]*>bedrock-runtime<\/code>\s*<\/b>\s*<\/p>([\s\S]*?<\/table>)/i,
+  )?.[1];
+  const [runtimeApiHeader, runtimeApiSupport] =
+    tables(runtimeApiSection ?? "")[0] ?? [];
+  const chatCompletions =
+    runtimeApiHeader &&
+    runtimeApiSupport &&
+    supported(
+      column(
+        runtimeApiSupport,
+        runtimeApiHeader.map(plainText).indexOf("Chat Completions"),
+      ),
+    );
+  const maxOutputTokens = Number(
+    html
+      .match(/<b>Max output tokens:<\/b>\s*([\d,]+)(?: tokens)?\s*<\/p>/i)?.[1]
+      .replace(/,/g, ""),
+  );
+  const inputColumn = modalHeaders.indexOf("Input Modalities");
+  const imageInput = Boolean(
+    modalities
+      ?.slice(1)
+      .some((row) => supportsModality(column(row, inputColumn), "Image")),
+  );
   for (const row of rows) {
     const cell = (name: string) => column(row, headers.indexOf(name));
     const base = plainText(cell("Model ID"));
+    const runtime = plainText(cell("Endpoint")) === "bedrock-runtime";
     if (MODEL_ID.test(base)) ids.add(base);
     const profiles = ["Geo inference ID", "Global inference ID"].flatMap(
       (name) =>
@@ -83,6 +196,20 @@ export function parseBedrockCard(html: string) {
           (id) => PROFILE_PREFIX.test(id),
         ),
     );
+    if (lifecycle === "Active" && runtime) {
+      for (const id of profiles) {
+        const scope = id.match(OPENAI_PROFILE)?.[1];
+        if (!scope || id.slice(scope.length + 1) !== base) continue;
+        const option = scope === "us" ? "Geo CRIS" : "Global CRIS";
+        const profileColumn =
+          scope === "us" ? "Geo inference ID" : "Global inference ID";
+        const rates =
+          textOutput && chatCompletions && plainText(cell(profileColumn)) === id
+            ? parseCommercialRates(html, option)
+            : undefined;
+        pricedProfiles.set(id, pricedProfiles.has(id) ? undefined : rates);
+      }
+    }
     const callable = [
       ...profiles,
       ...(MODEL_ID.test(base) &&
@@ -93,17 +220,21 @@ export function parseBedrockCard(html: string) {
     for (const id of profiles) ids.add(id);
     for (const id of callable) {
       callableIds.add(id);
-      if (
-        plainText(cell("Endpoint")) === "bedrock-runtime" &&
-        textOutput &&
-        converse
-      ) {
+      if (runtime && textOutput && converse) {
         runtimeChatIds.add(id);
       }
     }
   }
   if (!ids.size) throw new Error("No AWS model IDs found");
-  return { lifecycle, ids, callableIds, runtimeChatIds };
+  return {
+    lifecycle,
+    ids,
+    callableIds,
+    runtimeChatIds,
+    pricedProfiles,
+    maxOutputTokens,
+    imageInput,
+  };
 }
 
 function dateOnly(value: string) {
@@ -150,6 +281,107 @@ type Catalog = Pick<
   "available_providers" | "retired" | "deprecation_date" | "providers"
 >;
 type Card = ReturnType<typeof parseBedrockCard>;
+
+type SourcedCard = Card & { source: string };
+
+function canRefreshStandardPricing(
+  standard: NonNullable<
+    NonNullable<ModelSpec["pricing"]>["bedrock"]
+  >["standard"],
+) {
+  if (standard == null) return true;
+  if (!Array.isArray(standard) || standard.length !== 2) return false;
+  const [short, long] = standard;
+  const allowed = new Set([
+    ...Object.keys(rateColumns),
+    "min_input_tokens",
+    "max_input_tokens",
+  ]);
+  return (
+    typeof short.max_input_tokens === "number" &&
+    long.min_input_tokens === short.max_input_tokens + 1 &&
+    short.min_input_tokens == null &&
+    long.max_input_tokens == null &&
+    standard.every((row) =>
+      Object.keys(row).every((field) => allowed.has(field)),
+    )
+  );
+}
+
+export function syncBedrockProfiles(
+  cards: SourcedCard[],
+  models: Record<string, ModelSpec>,
+  today: string,
+) {
+  const catalog = { ...models };
+  const changed: string[] = [];
+  const verified: string[] = [];
+  const review: string[] = [];
+  const candidates = new Map<string, SourcedCard[]>();
+  for (const card of cards) {
+    for (const id of card.pricedProfiles.keys()) {
+      const sources = candidates.get(id) ?? [];
+      sources.push(card);
+      candidates.set(id, sources);
+    }
+  }
+
+  for (const [id, sources] of candidates) {
+    const [card] = sources;
+    const rates = card.pricedProfiles.get(id);
+    const existing = models[id];
+    const canonical = models[id.match(OPENAI_PROFILE)![2]];
+    const provider = existing?.providers?.bedrock;
+    const retired =
+      provider?.retired ??
+      (provider?.retirement_date != null && provider.retirement_date <= today);
+    if (existing?.retired || retired) continue;
+    if (
+      sources.length !== 1 ||
+      !rates ||
+      (existing
+        ? existing.format !== "openai" ||
+          existing.flavor !== "chat" ||
+          existing.available_providers?.length !== 1 ||
+          existing.available_providers[0] !== "bedrock" ||
+          !canRefreshStandardPricing(existing.pricing?.bedrock?.standard)
+        : !canonical?.displayName ||
+          canonical.retired ||
+          canonical.format !== "openai" ||
+          canonical.flavor !== "chat" ||
+          !Number.isSafeInteger(card.maxOutputTokens) ||
+          card.maxOutputTokens <= 0)
+    ) {
+      review.push(
+        `${id} — verify the profile or pricing manually (${sources.map(({ source }) => source).join(", ")})`,
+      );
+      continue;
+    }
+    const model: ModelSpec = existing ?? {
+      format: "openai",
+      flavor: "chat",
+      multimodal: card.imageInput,
+      displayName: canonical.displayName,
+      reasoning: canonical.reasoning,
+      max_output_tokens: card.maxOutputTokens,
+      available_providers: ["bedrock"],
+    };
+    const updated: ModelSpec = {
+      ...model,
+      ...rates.base,
+      pricing: {
+        ...model.pricing,
+        bedrock: { ...model.pricing?.bedrock, standard: rates.standard },
+      },
+    };
+    verified.push(id);
+    if (!isDeepStrictEqual(existing, updated)) {
+      catalog[id] = updated;
+      changed.push(`${id} — ${card.source}`);
+    }
+  }
+  return { catalog, changed, verified, review };
+}
 
 export function reconcileBedrock(
   cards: Card[],
@@ -243,38 +475,66 @@ async function fetchGuidePage(page: string) {
 }
 
 async function main() {
+  const { values } = parseArgs({
+    options: {
+      write: { type: "boolean" },
+      "litellm-snapshot": { type: "string" },
+      "verified-output": { type: "string" },
+    },
+  });
   const [index, legacy] = await Promise.all([
     fetchGuidePage("model-cards.html"),
     fetchGuidePage("model-lifecycle-legacy.html"),
   ]);
-  const links = Array.from(
-    new Set(
-      Array.from(
-        index.matchAll(/\bhref=["'](?:\.\/)?(model-card-[\w-]+\.html)["']/gi),
-        ([, link]) => link,
-      ),
+  const links = new Set(
+    Array.from(
+      index.matchAll(/\bhref=["'](?:\.\/)?(model-card-[\w-]+\.html)["']/gi),
+      ([, link]) => link,
     ),
   );
-  if (!links.length) throw new Error("No linked AWS model cards found");
-  const cards: Card[] = [];
-  for (let offset = 0; offset < links.length; offset += 10) {
+  if (!links.size) throw new Error("No linked AWS model cards found");
+  const snapshotPath = values["litellm-snapshot"];
+  if (snapshotPath) {
+    const snapshot: Record<
+      string,
+      { source?: string; litellm_provider?: string }
+    > = JSON.parse(await readFile(snapshotPath, "utf8"));
+    for (const { source, litellm_provider } of Object.values(snapshot)) {
+      if (
+        !litellm_provider?.startsWith("bedrock") ||
+        !source?.startsWith(AWS_GUIDE)
+      )
+        continue;
+      const page = source.slice(AWS_GUIDE.length);
+      if (CARD_PATH.test(page)) links.add(page);
+    }
+  }
+  const pages = [...links];
+  const cards: SourcedCard[] = [];
+  const failures: string[] = [];
+  for (let offset = 0; offset < pages.length; offset += 10) {
     cards.push(
-      ...(await Promise.all(
-        links.slice(offset, offset + 10).map(async (link) => {
-          try {
-            return parseBedrockCard(await fetchGuidePage(link));
-          } catch (error) {
-            throw new Error(`AWS model card ${link}: ${String(error)}`);
-          }
-        }),
-      )),
+      ...(
+        await Promise.all(
+          pages.slice(offset, offset + 10).map(async (link) => {
+            const source = new URL(link, AWS_GUIDE).href;
+            try {
+              return [
+                { ...parseBedrockCard(await fetchGuidePage(link)), source },
+              ];
+            } catch (error) {
+              failures.push(`${source} — ${String(error)}`);
+              return [];
+            }
+          }),
+        )
+      ).flat(),
     );
   }
-  const models: Record<string, Catalog> = JSON.parse(
-    await readFile(
-      new URL("../schema/model_list.json", import.meta.url),
-      "utf8",
-    ),
+  if (!cards.length)
+    throw new Error(`Could not read AWS model cards: ${failures.join("; ")}`);
+  const models: Record<string, ModelSpec> = JSON.parse(
+    await readFile(MODEL_LIST, "utf8"),
   );
   const catalog = new Map(
     Object.entries(models).filter(
@@ -284,16 +544,37 @@ async function main() {
         getDirectModelEndpointTypes(id).includes("bedrock"),
     ),
   );
+  const today = new Date().toISOString().slice(0, 10);
   const { missing, unsupported, stale } = reconcileBedrock(
     cards,
     parseBedrockLifecycle(legacy),
     catalog,
-    new Date().toISOString().slice(0, 10),
+    today,
   );
+  const sync = syncBedrockProfiles(cards, models, today);
+  if (values.write && sync.changed.length) {
+    const { canonicalizeLocalModelsContent } = await import("./sync_models");
+    const { canonicalContent } = canonicalizeLocalModelsContent(
+      JSON.stringify(sync.catalog),
+    );
+    await writeFile(MODEL_LIST, canonicalContent);
+  }
+  const verifiedOutput = values["verified-output"];
+  if (values.write && verifiedOutput) {
+    await writeFile(verifiedOutput, JSON.stringify(sync.verified) + "\n");
+  }
   console.log(
-    `## AWS Bedrock catalog report\n\nRead ${cards.length} AWS model cards. No catalog changes. Published routes do not imply account access.\n`,
+    `## AWS Bedrock catalog report\n\nRead ${cards.length} AWS model cards. Published routes do not imply account access.\n`,
   );
   for (const [title, items] of [
+    [
+      values.write
+        ? "Profiles priced from AWS"
+        : "Proposed profile pricing changes",
+      sync.changed,
+    ],
+    ["Profile pricing needs review", sync.review],
+    ["Model cards that could not be read", failures.sort()],
     ["Missing but supported (active Runtime Converse text)", missing],
     ["Documented but unsupported or unknown", unsupported],
     ["Stale lifecycle or undocumented catalog IDs (review only)", stale],

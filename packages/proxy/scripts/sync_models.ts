@@ -404,6 +404,7 @@ const liteLLMModelDetailSchema = z
     cache_creation_input_token_cost: z.number().optional(), // from LiteLLM, maps to input_cache_write
     cache_read_input_token_cost: z.number().optional(), // from LiteLLM, maps to input_cache_read
     litellm_provider: z.string().optional(),
+    source: z.string().optional().catch(undefined),
     // Accept the known modes but tolerate any new value LiteLLM
     // introduces (e.g. "guardrail"): one unknown mode must not fail the whole
     // record-parse and break the entire sync.

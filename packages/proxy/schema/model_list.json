@@ -2239,7 +2239,6 @@
     },
     "displayName": "GPT-6.2 Cyber",
     "reasoning": true,
-    "description": "Text-only model available through the OpenAI Responses API for organizations with Daybreak Red and model-specific approval.",
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "available_providers": [

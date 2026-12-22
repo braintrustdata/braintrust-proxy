@@ -2131,6 +2131,8 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "xai/grok-4.6": [],
   "xai/grok-4.7": [],
   "fishaudio/realtime-1-mini": [],
+  "gemini-live-1": [],
+  "gemini-live-duplex-1": [],
   "google/gemini-live-duplex-1": [],
   "muse-realtime-voice-1.0": [],
   "meta/muse-realtime-voice-1.0": [],

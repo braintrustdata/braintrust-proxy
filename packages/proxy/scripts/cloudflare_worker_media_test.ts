@@ -1,5 +1,6 @@
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -150,14 +151,15 @@ function startWrangler({
   proxyPackageRoot: string;
   tempDir: string;
 }): WranglerProcess {
-  const command = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+  const requireFromCloudflare = createRequire(
+    join(cloudflarePackageRoot, "package.json"),
+  );
+  const wranglerCli = requireFromCloudflare.resolve("wrangler/bin/wrangler.js");
+  // Launch Wrangler directly so shutdown signals reach its CLI instead of pnpm's shell shim.
   const child = spawn(
-    command,
+    process.execPath,
     [
-      "--dir",
-      cloudflarePackageRoot,
-      "exec",
-      "wrangler",
+      wranglerCli,
       "dev",
       "--remote",
       "--config",
@@ -175,6 +177,7 @@ function startWrangler({
       "--show-interactive-dev-session=false",
     ],
     {
+      cwd: cloudflarePackageRoot,
       env: {
         ...process.env,
         CLOUDFLARE_API_TOKEN: cloudflareApiToken,

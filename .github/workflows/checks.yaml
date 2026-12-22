@@ -115,6 +115,7 @@ jobs:
 
   cloudflare-worker-media:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     needs: build
     steps:
       - name: Check Cloudflare credentials

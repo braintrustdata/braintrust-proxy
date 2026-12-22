@@ -217,6 +217,14 @@ jobs:
           # source for vercel_ai_gateway IDs and prices. No API key required.
           pnpm exec tsx packages/proxy/scripts/sync_models.ts sync-vercel --write
 
+      - name: Refresh official LiveKit Inference prices
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          pnpm exec tsx packages/proxy/scripts/sync_models.ts sync-livekit-pricing --write |
+            tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Canonicalize before planning enrichment
         run: |
           if ! git diff --quiet -- packages/proxy/schema/model_list.json packages/proxy/schema/index.ts; then

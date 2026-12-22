@@ -2114,6 +2114,22 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "us.anthropic.claude-mythos-5-2": ["bedrock"],
   "global.amazon.ergo-1.0": ["bedrock"],
   "us.amazon.ergo-1.0": ["bedrock"],
+  "deepseek-ai/deepseek-v4.1-flash-1017": [],
+  "google/gemini-3-flash-preview": [],
+  "google/gemini-3.7-flash": [],
+  "openai/chat-latest": [],
+  "openai/gpt-5.1": [],
+  "xai/grok-4.20-0309-non-reasoning": [],
+  "xai/grok-4.20-0309-reasoning": [],
+  "xai/grok-4.20-multi-agent-0309": [],
+  "xai/grok-4.3": [],
+  "xai/grok-4.5": [],
+  "xai/grok-4.6": [],
+  "xai/grok-4.7": [],
+  "fishaudio/realtime-1-mini": [],
+  "google/gemini-live-duplex-1": [],
+  "meta/muse-realtime-voice-1.0": [],
+  "rime/prism": [],
 };
 
 const modelEndpointAvailableModels = getAvailableModels();

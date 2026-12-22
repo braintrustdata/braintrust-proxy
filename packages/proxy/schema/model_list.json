@@ -37219,6 +37219,51 @@
       "google"
     ]
   },
+  "gemini-live-1": {
+    "format": "google",
+    "flavor": "live",
+    "multimodal": true,
+    "pricing": {
+      "google": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 4.5,
+            "input_cache_read_cost_per_mil_tokens": 0.0375,
+            "input_audio_cost_per_mil_tokens": 3,
+            "output_audio_cost_per_mil_tokens": 12,
+            "input_audio_cache_read_cost_per_mil_tokens": 0.15
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Live 1",
+    "reasoning": true,
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "available_providers": []
+  },
+  "gemini-live-duplex-1": {
+    "format": "google",
+    "flavor": "live",
+    "multimodal": true,
+    "pricing": {
+      "google": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "audio_duration_cost_per_second": 0.0015,
+            "audio_standby_cost_per_second": 0.0003333333333333333
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Live Duplex 1",
+    "reasoning": true,
+    "available_providers": []
+  },
   "gemini-4-neon": {
     "format": "google",
     "flavor": "chat",

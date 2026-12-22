@@ -512,6 +512,32 @@ it("prices Muse Realtime Voice for each billing provider without adding voice ro
   expect(getModelEndpointTypes(namespacedId)).toEqual([]);
 });
 
+it("prices Gemini Live models for direct Google calls without adding voice routes", () => {
+  const models = getAvailableModels();
+  expect(models["gemini-live-1"].pricing?.google?.standard).toEqual([
+    {
+      input_cost_per_mil_tokens: 0.75,
+      output_cost_per_mil_tokens: 4.5,
+      input_cache_read_cost_per_mil_tokens: 0.0375,
+      input_audio_cost_per_mil_tokens: 3,
+      output_audio_cost_per_mil_tokens: 12,
+      input_audio_cache_read_cost_per_mil_tokens: 0.15,
+    },
+  ]);
+  // Google bills Duplex for session time and thinking tokens, so one rate has both.
+  expect(models["gemini-live-duplex-1"].pricing?.google?.standard).toEqual([
+    {
+      input_cost_per_mil_tokens: 1.5,
+      output_cost_per_mil_tokens: 7.5,
+      input_cache_read_cost_per_mil_tokens: 0.075,
+      audio_duration_cost_per_second: 0.09 / 60,
+      audio_standby_cost_per_second: 0.02 / 60,
+    },
+  ]);
+  expect(getModelEndpointTypes("gemini-live-1")).toEqual([]);
+  expect(getModelEndpointTypes("gemini-live-duplex-1")).toEqual([]);
+});
+
 it("routes Vertex only through publishers/ IDs that have a bare twin", () => {
   const models = getAvailableModels();
   const twins = Object.keys(models).filter(

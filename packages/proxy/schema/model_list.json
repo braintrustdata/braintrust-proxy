@@ -60311,15 +60311,6 @@
             "input_cache_write_cost_per_mil_tokens": 0
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.1,
-            "output_cost_per_mil_tokens": 0.4,
-            "input_cache_read_cost_per_mil_tokens": 0.025
-          }
-        ]
       }
     },
     "providers": {
@@ -68262,23 +68253,6 @@
     "displayName": "ChatGPT Latest",
     "available_providers": []
   },
-  "openai/gpt-5.1": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 0.125
-          }
-        ]
-      }
-    },
-    "displayName": "GPT-5.1",
-    "available_providers": []
-  },
   "xai/grok-4.20-0309-non-reasoning": {
     "format": "openai",
     "flavor": "chat",
@@ -68372,7 +68346,7 @@
         "standard": [
           {
             "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 6,
             "input_cache_read_cost_per_mil_tokens": 0.5
           }
         ]
@@ -68389,7 +68363,7 @@
         "standard": [
           {
             "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
+            "output_cost_per_mil_tokens": 6,
             "input_cache_read_cost_per_mil_tokens": 0.5
           }
         ]
@@ -68405,7 +68379,13 @@
       "livekit": {
         "standard": [
           {
-            "audio_duration_cost_per_second": 0
+            "audio_duration_cost_per_second": 0,
+            "valid_from": "2026-12-14T00:00:00Z",
+            "valid_until": "2027-01-13T08:00:00Z"
+          },
+          {
+            "audio_duration_cost_per_second": 0.0003333333333333333,
+            "valid_from": "2027-01-13T08:00:00Z"
           }
         ]
       }
@@ -68441,21 +68421,6 @@
       }
     },
     "displayName": "Muse Realtime Voice 1.0",
-    "available_providers": []
-  },
-  "rime/prism": {
-    "format": "openai",
-    "flavor": "realtime",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "audio_duration_cost_per_second": 0.0013333333333333333
-          }
-        ]
-      }
-    },
-    "displayName": "Prism",
     "available_providers": []
   }
 }

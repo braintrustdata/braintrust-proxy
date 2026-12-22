@@ -2118,7 +2118,6 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "google/gemini-3-flash-preview": [],
   "google/gemini-3.7-flash": [],
   "openai/chat-latest": [],
-  "openai/gpt-5.1": [],
   "xai/grok-4.20-0309-non-reasoning": [],
   "xai/grok-4.20-0309-reasoning": [],
   "xai/grok-4.20-multi-agent-0309": [],
@@ -2129,7 +2128,6 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "fishaudio/realtime-1-mini": [],
   "google/gemini-live-duplex-1": [],
   "meta/muse-realtime-voice-1.0": [],
-  "rime/prism": [],
 };
 
 const modelEndpointAvailableModels = getAvailableModels();

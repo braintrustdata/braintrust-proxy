@@ -28,6 +28,11 @@ import {
   isSupportedTranslatedModelName,
   translateToBraintrust,
 } from "./model_name_translation";
+import {
+  fetchLiveKitPricing,
+  LIVEKIT_PRICING_URL,
+  refreshLiveKitPrices,
+} from "./sync_livekit";
 import deprecatedModelIds from "./deprecated_model_ids.json";
 import {
   getProviderMappingForModel,
@@ -5749,6 +5754,34 @@ async function main() {
         }),
       async (argv) => {
         await syncVercelModelsCommand(argv);
+      },
+    )
+    .command(
+      "sync-livekit-pricing",
+      "Refresh existing LiveKit Inference standard prices from the public pricing page",
+      (y) => y.option("write", { type: "boolean", default: false }),
+      async ({ write }) => {
+        console.log("Fetching LiveKit prices from:", LIVEKIT_PRICING_URL);
+        const source = await fetchLiveKitPricing();
+        const catalog = await readLocalModels(LOCAL_MODEL_LIST_PATH);
+        const { models, changed, skipped } = refreshLiveKitPrices(
+          catalog,
+          source,
+        );
+        console.log(
+          `LiveKit prices to update (${changed.length}): ${changed.join(", ") || "none"}`,
+        );
+        if (skipped.length) {
+          console.warn(
+            `Left LiveKit prices for manual review: ${skipped.join(", ")}`,
+          );
+        }
+        if (write && changed.length) {
+          await fs.promises.writeFile(
+            LOCAL_MODEL_LIST_PATH,
+            JSON.stringify(models, null, 2) + "\n",
+          );
+        }
       },
     )
     .command(

@@ -39,7 +39,7 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.12"
   },
-  "packageManager": "pnpm@10.33.0",
+  "packageManager": "pnpm@10.34.10",
   "resolutions": {
     "handlebars": "4.7.10",
     "protobufjs": "7.5.8",

@@ -29,7 +29,8 @@ Batch API support and synchronous service-tier support are separate checks.
   Omit unknown prices; zero is a published price, not a placeholder.
   A missing provider/tier pair means support is unverified; it does not fall back to another tier or the top-level standard prices.
 - Record every documented condition using `endpoints`, `supported_regions`, `inference_geo`, `deployment_type`, `model_version`, `min_input_tokens`, `max_input_tokens`, `valid_from`, and `valid_until` as applicable.
-  Omit `endpoints` from the default rate for a direct provider so SDK spans can be priced without a host.
+  Add `endpoints` only when a provider can serve the model through multiple endpoints and the applicable rate depends on which endpoint served the request.
+  Omit `endpoints` from a direct provider's default rate so SDK spans can be priced without a host.
   Keep endpoint-specific overrides for documented differences, such as OpenAI's regional premiums.
   For forwarding gateways and providers with endpoint-specific offerings, scope rates to the verified routes unless the rate applies across all eligible routes for that model and tier.
   Prompt-length limits and UTC date bounds are inclusive.

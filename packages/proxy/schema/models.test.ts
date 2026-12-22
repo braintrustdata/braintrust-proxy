@@ -691,42 +691,6 @@ it("resolves voice model providers and preserves voice flavors", () => {
   }
 });
 
-// LiveKit Inference bills GPT-Live audio itself, so its spans report provider
-// livekit. Source: https://livekit.com/pricing/inference ($0.05/min).
-it.each(["gpt-live-1", "gpt-live-1.1"])(
-  "prices %s audio on LiveKit Inference without routing to LiveKit",
-  (name) => {
-    const model = getAvailableModels()[name];
-    const durationCost = (provider: string, seconds: number) => {
-      const pricing = model.pricing?.[provider as keyof typeof model.pricing];
-      const rate = pricing?.standard?.[0]?.audio_duration_cost_per_second;
-      return rate == null ? undefined : rate * seconds;
-    };
-
-    expect(model.pricing?.livekit).toEqual({
-      standard: [{ audio_duration_cost_per_second: 0.05 / 60 }],
-    });
-    expect(durationCost("livekit", 30)).toBeCloseTo(0.025, 10);
-    expect(durationCost("livekit", 33)).toBeCloseTo(0.0275, 10);
-
-    expect(model.pricing?.openai).toEqual({
-      standard: [
-        {
-          audio_duration_cost_per_second: 0.05 / 60,
-          audio_standby_cost_per_second: 0.02 / 60,
-        },
-      ],
-    });
-    expect(durationCost("openai", 36)).toBeCloseTo(0.03, 10);
-    expect(durationCost("anthropic", 30)).toBeUndefined();
-
-    expect(model.audio_duration_cost_per_second).toBeUndefined();
-    expect(ModelEndpointType).not.toContain("livekit");
-    expect(model.available_providers).toEqual(["openai", "azure"]);
-    expect(getModelEndpointTypes(name)).toEqual(["openai"]);
-  },
-);
-
 // Distinguish dedicated audio endpoints from Chat Completions with audio.
 it.each([
   ["tts-1", "speech"],

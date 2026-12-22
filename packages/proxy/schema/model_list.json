@@ -11140,6 +11140,9 @@
     },
     "displayName": "GPT Chat Latest",
     "reasoning": true,
+    "fallback_models": [
+      "openai/chat-latest"
+    ],
     "max_input_tokens": 272000,
     "max_output_tokens": 128000,
     "available_providers": [
@@ -36683,6 +36686,7 @@
     "reasoning_budget": true,
     "deprecation_date": "2026-10-08",
     "fallback_models": [
+      "google/gemini-3.7-flash",
       "publishers/google/models/gemini-3.7-flash"
     ],
     "max_input_tokens": 1048576,
@@ -38815,6 +38819,7 @@
     "reasoning": true,
     "reasoning_budget": true,
     "fallback_models": [
+      "google/gemini-3-flash-preview",
       "publishers/google/models/gemini-3-flash-preview"
     ],
     "supported_regions": [
@@ -40276,6 +40281,26 @@
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "pricing": {
       "xAI": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "endpoints": [
+              "api.x.ai"
+            ],
+            "max_input_tokens": 199999
+          },
+          {
+            "input_cost_per_mil_tokens": 2.5,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.4,
+            "endpoints": [
+              "api.x.ai"
+            ],
+            "min_input_tokens": 200000
+          }
+        ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 1,
@@ -40326,6 +40351,9 @@
     },
     "displayName": "Grok 4.20 Multi-Agent (0309)",
     "reasoning": true,
+    "fallback_models": [
+      "xai/grok-4.20-multi-agent-0309"
+    ],
     "max_input_tokens": 1000000,
     "max_output_tokens": 1000000,
     "available_providers": [
@@ -40455,6 +40483,26 @@
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "pricing": {
       "xAI": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "endpoints": [
+              "api.x.ai"
+            ],
+            "max_input_tokens": 199999
+          },
+          {
+            "input_cost_per_mil_tokens": 2.5,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.4,
+            "endpoints": [
+              "api.x.ai"
+            ],
+            "min_input_tokens": 200000
+          }
+        ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 1,
@@ -40504,6 +40552,9 @@
       }
     },
     "displayName": "Grok 4.20 (Non-Reasoning)",
+    "fallback_models": [
+      "xai/grok-4.20-0309-non-reasoning"
+    ],
     "max_input_tokens": 1000000,
     "max_output_tokens": 1000000,
     "available_providers": [
@@ -40519,6 +40570,26 @@
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "pricing": {
       "xAI": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "endpoints": [
+              "api.x.ai"
+            ],
+            "max_input_tokens": 199999
+          },
+          {
+            "input_cost_per_mil_tokens": 2.5,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.4,
+            "endpoints": [
+              "api.x.ai"
+            ],
+            "min_input_tokens": 200000
+          }
+        ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 1,
@@ -40569,6 +40640,9 @@
     },
     "displayName": "Grok 4.20 Reasoning (0309)",
     "reasoning": true,
+    "fallback_models": [
+      "xai/grok-4.20-0309-reasoning"
+    ],
     "max_input_tokens": 1000000,
     "max_output_tokens": 1000000,
     "available_providers": [
@@ -40742,7 +40816,8 @@
     "displayName": "Grok 4.5",
     "reasoning": true,
     "fallback_models": [
-      "spacexai/grok-4.5"
+      "spacexai/grok-4.5",
+      "xai/grok-4.5"
     ],
     "max_input_tokens": 500000,
     "max_output_tokens": 450000,
@@ -40854,7 +40929,8 @@
     "reasoning": true,
     "parent": "grok-4.3-latest",
     "fallback_models": [
-      "spacexai/grok-4.3"
+      "spacexai/grok-4.3",
+      "xai/grok-4.3"
     ],
     "max_input_tokens": 1000000,
     "max_output_tokens": 900000,
@@ -41388,7 +41464,8 @@
     "displayName": "Grok 4.6",
     "reasoning": true,
     "fallback_models": [
-      "spacexai/grok-4.6"
+      "spacexai/grok-4.6",
+      "xai/grok-4.6"
     ],
     "max_input_tokens": 500000,
     "max_output_tokens": 450000,
@@ -41505,7 +41582,8 @@
     "displayName": "Grok 4.7",
     "reasoning": true,
     "fallback_models": [
-      "spacexai/grok-4.7"
+      "spacexai/grok-4.7",
+      "xai/grok-4.7"
     ],
     "max_input_tokens": 500000,
     "max_output_tokens": 450000,
@@ -48007,6 +48085,9 @@
     "displayName": "DeepSeek V4.1 Flash 1017",
     "reasoning": true,
     "parent": "deepseek/deepseek-v4.1-flash",
+    "fallback_models": [
+      "deepseek-ai/deepseek-v4.1-flash-1017"
+    ],
     "max_input_tokens": 1048576,
     "max_output_tokens": 262144,
     "available_providers": [
@@ -68408,6 +68489,21 @@
     "displayName": "Gemini Live Duplex 1",
     "available_providers": []
   },
+  "muse-realtime-voice-1.0": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "meta": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0003333333333333333
+          }
+        ]
+      }
+    },
+    "displayName": "Muse Realtime Voice 1.0",
+    "available_providers": []
+  },
   "meta/muse-realtime-voice-1.0": {
     "format": "openai",
     "flavor": "realtime",
@@ -68416,6 +68512,13 @@
         "standard": [
           {
             "audio_duration_cost_per_second": 0.0003333333333333333
+          }
+        ]
+      },
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0003334
           }
         ]
       }

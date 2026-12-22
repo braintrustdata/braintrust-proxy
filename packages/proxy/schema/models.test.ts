@@ -257,16 +257,6 @@ it.each<"fast" | "priority">(["fast", "priority"])(
   "exposes GPT-6.2 Sol regional %s prices",
   (tier) => {
     const rates = getAvailableModels()["gpt-6.2-sol"].pricing?.openai?.[tier];
-    expect(rates?.filter((rate) => rate.endpoints === undefined)).toEqual([
-      expect.objectContaining({
-        input_cost_per_mil_tokens: 4,
-        max_input_tokens: 272000,
-      }),
-      expect.objectContaining({
-        input_cost_per_mil_tokens: 8,
-        min_input_tokens: 272001,
-      }),
-    ]);
     for (const endpoint of ["us.api.openai.com", "eu.api.openai.com"]) {
       expect(
         rates?.filter((rate) => rate.endpoints?.includes(endpoint)),

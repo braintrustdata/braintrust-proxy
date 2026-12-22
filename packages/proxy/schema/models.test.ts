@@ -356,8 +356,10 @@ it("preserves provider prices and their conditions throughout the catalog", () =
       const providerRetired =
         models[name].providers?.[provider as ModelEndpointType]?.retired ===
         true;
-      // LiveKit Inference is priced but never routed by the proxy.
-      const pricingOnly = provider === "livekit";
+      const pricingOnly =
+        provider === "livekit" ||
+        (models[name].available_providers?.length === 0 &&
+          getDirectModelEndpointTypes(name).length === 0);
       if (!retiredWithoutRoutes && !providerRetired && !pricingOnly) {
         expect(models[name].available_providers, name).toContain(provider);
       }
@@ -491,6 +493,23 @@ it("keeps equivalent model references within the catalog", () => {
       ).toBeDefined();
     }
   }
+});
+
+it("prices Muse Realtime Voice for each billing provider without adding voice routes", () => {
+  const models = getAvailableModels();
+  const directId = "muse-realtime-voice-1.0";
+  const namespacedId = "meta/muse-realtime-voice-1.0";
+  expect(models[directId].pricing?.meta?.standard).toEqual([
+    { audio_duration_cost_per_second: 0.02 / 60 },
+  ]);
+  expect(models[namespacedId].pricing?.livekit?.standard).toEqual([
+    { audio_duration_cost_per_second: 0.02 / 60 },
+  ]);
+  expect(models[namespacedId].pricing?.vercel_ai_gateway?.standard).toEqual([
+    { audio_duration_cost_per_second: 0.0003334 },
+  ]);
+  expect(getModelEndpointTypes(directId)).toEqual([]);
+  expect(getModelEndpointTypes(namespacedId)).toEqual([]);
 });
 
 it("routes Vertex only through publishers/ IDs that have a bare twin", () => {

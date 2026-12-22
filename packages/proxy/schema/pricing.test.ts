@@ -167,6 +167,7 @@ describe("dynamic model pricing", () => {
             pricing: {
               ...stored.pricing,
               openai: { ...stored.pricing?.openai, future_tier: rates },
+              livekit: { standard: rates },
               future_provider: { standard: rates },
             },
           },
@@ -183,7 +184,10 @@ describe("dynamic model pricing", () => {
 
     const models = getAvailableModels();
     expect(models["remote-model"]).toEqual({
-      ...ModelSchema.parse(stored),
+      ...ModelSchema.parse({
+        ...stored,
+        pricing: { ...stored.pricing, livekit: { standard: rates } },
+      }),
       future_metadata: "preserved",
       providers: { openai: { max_input_tokens: 4096, future_metadata: true } },
       endpoint_types: ["openai"],

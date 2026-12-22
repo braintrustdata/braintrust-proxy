@@ -8,7 +8,6 @@ import {
   ModelEndpointType,
   ModelSchema,
   ModelPricingSchema,
-  PricingOnlyProviders,
   PricingTiers,
   normalizeModelNameForCost,
 } from "./models";
@@ -357,9 +356,8 @@ it("preserves provider prices and their conditions throughout the catalog", () =
       const providerRetired =
         models[name].providers?.[provider as ModelEndpointType]?.retired ===
         true;
-      const pricingOnly = (PricingOnlyProviders as readonly string[]).includes(
-        provider,
-      );
+      // LiveKit Inference is priced but never routed by the proxy.
+      const pricingOnly = provider === "livekit";
       if (!retiredWithoutRoutes && !providerRetired && !pricingOnly) {
         expect(models[name].available_providers, name).toContain(provider);
       }
@@ -723,16 +721,11 @@ it.each(["gpt-live-1", "gpt-live-1.1"])(
     expect(durationCost("anthropic", 30)).toBeUndefined();
 
     expect(model.audio_duration_cost_per_second).toBeUndefined();
+    expect(ModelEndpointType).not.toContain("livekit");
     expect(model.available_providers).toEqual(["openai", "azure"]);
     expect(getModelEndpointTypes(name)).toEqual(["openai"]);
   },
 );
-
-it("keeps pricing-only providers out of the routing provider list", () => {
-  for (const provider of PricingOnlyProviders) {
-    expect(ModelEndpointType as readonly string[]).not.toContain(provider);
-  }
-});
 
 // Distinguish dedicated audio endpoints from Chat Completions with audio.
 it.each([

@@ -61,15 +61,10 @@ export const ModelEndpointType = [
 ] as const;
 export type ModelEndpointType = (typeof ModelEndpointType)[number];
 
-// Billing surfaces that the catalog prices but the proxy does not route to.
-// SDK instrumentation reports these as the span's provider, for example
-// LiveKit Inference, so cost estimates need their rates.
-export const PricingOnlyProviders = ["livekit"] as const;
-export const PricingProvider = [
-  ...ModelEndpointType,
-  ...PricingOnlyProviders,
-] as const;
-export type PricingProvider = (typeof PricingProvider)[number];
+// Pricing keys: routed providers plus billing surfaces the proxy does not
+// route to. LiveKit Inference bills GPT-Live audio itself, and SDK
+// instrumentation reports it as provider livekit.
+const pricingProviders = [...ModelEndpointType, "livekit"] as const;
 
 export const PricingTiers = [
   "standard",
@@ -168,12 +163,12 @@ const providerPricingSchema = z
   });
 
 export const StoredModelPricingSchema = z.record(
-  z.enum(PricingProvider),
+  z.enum(pricingProviders),
   providerPricingSchema,
 );
 
 export const ModelPricingSchema = z.record(
-  z.enum(PricingProvider),
+  z.enum(pricingProviders),
   providerPricingSchema.transform((tiers) => {
     const resolved: Partial<Record<PricingTier, PricingRate[]>> = {};
     for (const tier of PricingTiers) {
@@ -312,7 +307,7 @@ const remoteEndpointTypesSchema = z
 
 const remoteModelSchema = ModelSchema.extend({
   pricing: dropUnknownKeys(
-    PricingProvider,
+    pricingProviders,
     dropUnknownKeys(PricingTiers, z.unknown()),
   )
     .pipe(ModelPricingSchema)

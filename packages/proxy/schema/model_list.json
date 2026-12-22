@@ -45273,17 +45273,17 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "input_cost_per_mil_tokens": 1.617,
+            "output_cost_per_mil_tokens": 5.082,
+            "input_cache_read_cost_per_mil_tokens": 0.1617,
             "endpoints": [
               "baseten/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 2.1,
-            "output_cost_per_mil_tokens": 6.6,
-            "input_cache_read_cost_per_mil_tokens": 0.21,
+            "input_cost_per_mil_tokens": 1.617,
+            "output_cost_per_mil_tokens": 5.082,
+            "input_cache_read_cost_per_mil_tokens": 0.1617,
             "endpoints": [
               "baseten/fast"
             ]
@@ -47422,17 +47422,17 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.38,
-            "output_cost_per_mil_tokens": 1.5,
-            "input_cache_read_cost_per_mil_tokens": 0.035,
+            "input_cost_per_mil_tokens": 0.45,
+            "output_cost_per_mil_tokens": 1.8,
+            "input_cache_read_cost_per_mil_tokens": 0.042,
             "endpoints": [
               "inference-net/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.38,
-            "output_cost_per_mil_tokens": 1.5,
-            "input_cache_read_cost_per_mil_tokens": 0.035,
+            "input_cost_per_mil_tokens": 0.45,
+            "output_cost_per_mil_tokens": 1.8,
+            "input_cache_read_cost_per_mil_tokens": 0.042,
             "endpoints": [
               "inference-net/fast"
             ]
@@ -47493,7 +47493,7 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.045,
-            "output_cost_per_mil_tokens": 0.196,
+            "output_cost_per_mil_tokens": 0.194,
             "input_cache_read_cost_per_mil_tokens": 0.002,
             "endpoints": [
               "morph/fp8"
@@ -47625,7 +47625,7 @@
           {
             "input_cost_per_mil_tokens": 0.1,
             "output_cost_per_mil_tokens": 0.4,
-            "input_cache_read_cost_per_mil_tokens": 0.006,
+            "input_cache_read_cost_per_mil_tokens": 0.002,
             "endpoints": [
               "relace"
             ]
@@ -47725,9 +47725,9 @@
         },
         "fast": [
           {
-            "input_cost_per_mil_tokens": 0.6,
-            "output_cost_per_mil_tokens": 2.4,
-            "input_cache_read_cost_per_mil_tokens": 0.014,
+            "input_cost_per_mil_tokens": 0.78,
+            "output_cost_per_mil_tokens": 3.12,
+            "input_cache_read_cost_per_mil_tokens": 0.0182,
             "endpoints": [
               "baseten/fast"
             ]
@@ -48929,8 +48929,8 @@
       "openrouter": {
         "batch": [
           {
-            "input_cost_per_mil_tokens": 0.5,
-            "output_cost_per_mil_tokens": 1.5,
+            "input_cost_per_mil_tokens": 0.474,
+            "output_cost_per_mil_tokens": 1.439,
             "input_cache_read_cost_per_mil_tokens": 0.015,
             "endpoints": [
               "morph/fp4"
@@ -48985,11 +48985,18 @@
             "inference_geo": "us"
           },
           {
+            "input_cost_per_mil_tokens": 0.876,
+            "output_cost_per_mil_tokens": 2.659,
+            "input_cache_read_cost_per_mil_tokens": 0.03,
+            "endpoints": [
+              "morph"
+            ]
+          },
+          {
             "input_cost_per_mil_tokens": 1,
             "output_cost_per_mil_tokens": 3,
             "input_cache_read_cost_per_mil_tokens": 0.03,
             "endpoints": [
-              "morph",
               "wafer"
             ]
           }
@@ -50430,9 +50437,9 @@
   "deepseek/deepseek-v4-pro": {
     "format": "openai",
     "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.73529,
-    "output_cost_per_mil_tokens": 1.5099,
-    "input_cache_read_cost_per_mil_tokens": 0.21,
+    "input_cost_per_mil_tokens": 0.888188,
+    "output_cost_per_mil_tokens": 1.5082,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
     "pricing": {
       "openrouter": {
         "flex": [
@@ -54799,7 +54806,7 @@
         "fast": [
           {
             "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 7,
+            "output_cost_per_mil_tokens": 8,
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "endpoints": [
               "inference-net/us/fast"
@@ -54807,7 +54814,7 @@
           },
           {
             "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 7,
+            "output_cost_per_mil_tokens": 8,
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "endpoints": [
               "inference-net/fast"
@@ -54945,9 +54952,9 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 1.675,
-            "output_cost_per_mil_tokens": 10.816,
-            "input_cache_read_cost_per_mil_tokens": 0.207,
+            "input_cost_per_mil_tokens": 1.685,
+            "output_cost_per_mil_tokens": 11.013,
+            "input_cache_read_cost_per_mil_tokens": 0.211,
             "endpoints": [
               "morph"
             ]
@@ -54978,9 +54985,9 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 1.5,
+            "input_cost_per_mil_tokens": 0.7,
             "output_cost_per_mil_tokens": 8,
-            "input_cache_read_cost_per_mil_tokens": 0.2,
+            "input_cache_read_cost_per_mil_tokens": 0.13,
             "endpoints": [
               "relace"
             ]
@@ -55527,6 +55534,10 @@
             "output_cost_per_mil_tokens": 22,
             "input_cache_read_cost_per_mil_tokens": 0.22,
             "input_cache_write_cost_per_mil_tokens": 5.5,
+            "endpoints": [
+              "anthropic",
+              "bedrock"
+            ],
             "inference_geo": "us"
           }
         ]
@@ -57684,9 +57695,9 @@
     "format": "openai",
     "flavor": "chat",
     "multimodal": true,
-    "input_cost_per_mil_tokens": 0.06375,
-    "output_cost_per_mil_tokens": 0.19125,
-    "input_cache_read_cost_per_mil_tokens": 0.031875,
+    "input_cost_per_mil_tokens": 0.075,
+    "output_cost_per_mil_tokens": 0.225,
+    "input_cache_read_cost_per_mil_tokens": 0.0375,
     "pricing": {
       "vercel_ai_gateway": {
         "standard": [
@@ -58384,9 +58395,9 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.25,
+            "input_cost_per_mil_tokens": 0.0698,
             "output_cost_per_mil_tokens": 1.32,
-            "input_cache_read_cost_per_mil_tokens": 0.14,
+            "input_cache_read_cost_per_mil_tokens": 0.0703,
             "endpoints": [
               "relace"
             ]

@@ -637,9 +637,45 @@ async function loadMetaFamily(family: string) {
   return models;
 }
 
+const capabilitySupport = z.object({ supported: z.boolean() }).nullish();
+const anthropicModelMetadata = z.object({
+  id: z.string(),
+  capabilities: z
+    .object({
+      image_input: capabilitySupport,
+      thinking: capabilitySupport,
+    })
+    .nullish(),
+});
+
+async function loadAnthropicModel(model: string) {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key || !model.startsWith("claude-")) return undefined;
+  const response = await fetch(
+    `https://api.anthropic.com/v1/models/${encodeURIComponent(model)}`,
+    {
+      headers: { "anthropic-version": "2023-06-01", "x-api-key": key },
+      redirect: "error",
+      signal: AbortSignal.timeout(15_000),
+    },
+  );
+  checkEvidenceResponse(response);
+  if (!response.ok) return undefined;
+  const metadata = anthropicModelMetadata.safeParse(await response.json());
+  // The Models API can resolve an alias to a different ID.
+  if (metadata.success && metadata.data.id === model) {
+    return metadata.data.capabilities;
+  }
+  return undefined;
+}
+
 export function providerCapabilityLookup() {
   type Metadata = z.infer<typeof modelMetadata>;
   const cache = new Map<string, Promise<Map<string, Metadata> | undefined>>();
+  const anthropicModels = new Map<
+    string,
+    ReturnType<typeof loadAnthropicModel>
+  >();
   async function load(provider: string) {
     const endpoint = capabilityModelLists.get(provider);
     if (!endpoint) return undefined;
@@ -667,6 +703,17 @@ export function providerCapabilityLookup() {
     }
     if (flag !== "multimodal" && flag !== "reasoning" && flag !== "o1_like") {
       return undefined;
+    }
+    if (provider === "anthropic") {
+      let result = anthropicModels.get(model);
+      if (!result) {
+        result = loadAnthropicModel(model);
+        anthropicModels.set(model, result);
+      }
+      const capabilities = await result;
+      return flag === "multimodal"
+        ? capabilities?.image_input?.supported
+        : capabilities?.thinking?.supported;
     }
     if (provider === "xAI" && flag !== "multimodal") return undefined;
     const key =

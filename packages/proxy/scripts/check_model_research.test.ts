@@ -512,6 +512,118 @@ describe("checkModelCapabilities", () => {
   });
 });
 
+describe("Anthropic capability evidence", () => {
+  const model = "claude-sonnet-5-6";
+  const catalog = {
+    [model]: {
+      available_providers: ["anthropic"],
+      multimodal: true,
+      reasoning: true,
+    },
+  };
+  const url = `https://api.anthropic.com/v1/models/${model}`;
+  const capabilities = {
+    image_input: { supported: true },
+    thinking: { supported: true },
+  };
+
+  it("verifies both flags from one exact-model lookup without quoted evidence", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    const fetch = vi.fn(async () => Response.json({ id: model, capabilities }));
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(
+      checkModelCapabilities({}, catalog, [], providerCapabilityLookup()),
+    ).resolves.toBeUndefined();
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
+      url,
+      expect.objectContaining({
+        headers: {
+          "anthropic-version": "2023-06-01",
+          "x-api-key": "test-key",
+        },
+        redirect: "error",
+      }),
+    );
+  });
+
+  it.each([
+    { id: "claude-opus-5-6", capabilities },
+    { id: model, capabilities: null },
+  ])(
+    "rejects a generic thinking quote when exact model metadata is unavailable: %j",
+    async (body) => {
+      vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+      vi.stubGlobal("fetch", async () => Response.json(body));
+
+      await expect(
+        checkModelCapabilities(
+          {},
+          { [model]: { ...catalog[model], multimodal: false } },
+          [
+            {
+              model,
+              provider: "anthropic",
+              surface: "Claude API",
+              capability: "reasoning",
+              supported: true,
+              source:
+                "https://platform.claude.com/docs/en/about-claude/models/overview",
+              quote:
+                "| Thinking | Adaptive (always on) | Adaptive (always on) |",
+            },
+          ],
+          providerCapabilityLookup(),
+        ),
+      ).rejects.toThrow("missing exact-provider evidence for reasoning");
+    },
+  );
+
+  it("rejects an explicitly unsupported capability", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    vi.stubGlobal("fetch", async () =>
+      Response.json({
+        id: model,
+        capabilities: { ...capabilities, thinking: { supported: false } },
+      }),
+    );
+    await expect(
+      checkModelCapabilities({}, catalog, [], providerCapabilityLookup()),
+    ).rejects.toThrow(`${model} @ anthropic: reasoning is unsupported`);
+  });
+
+  it("accepts an exact provider quote when no API key is configured", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    const source =
+      "https://platform.claude.com/docs/en/about-claude/models/overview";
+    const quote = `${model} supports extended thinking.`;
+    const fetch = vi.fn(async () => new Response(quote));
+    vi.stubGlobal("fetch", fetch);
+    await expect(
+      checkModelCapabilities(
+        {},
+        { [model]: { ...catalog[model], multimodal: false } },
+        [
+          {
+            model,
+            provider: "anthropic",
+            surface: "Claude API",
+            capability: "reasoning",
+            supported: true,
+            source,
+            quote,
+          },
+        ],
+        providerCapabilityLookup(),
+      ),
+    ).resolves.toBeUndefined();
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
+      new URL(source),
+      expect.anything(),
+    );
+  });
+});
+
 describe("providerCapabilityLookup", () => {
   it.each([
     [

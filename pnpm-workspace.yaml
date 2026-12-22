@@ -2,22 +2,35 @@ packages:
   - apis/*
   - packages/*
 
-ignoredBuiltDependencies:
-  - braintrust
-  - "@parcel/watcher"
-  - bufferutil
-  - es5-ext
-  - esbuild
-  - msw
-  - protobufjs
-  - sharp
-  - utf-8-validate
-  - workerd
+allowBuilds:
+  "braintrust": false
+  "@parcel/watcher": false
+  "bufferutil": false
+  "es5-ext": false
+  "esbuild": false
+  "msw": false
+  "protobufjs": false
+  "sharp": false
+  "utf-8-validate": false
+  "workerd": false
 
+engineStrict: true
 strictDepBuilds: true
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
-# Ignore the check for packages published more than 30 days ago (pnpm 10.27+)
+# Ignore the check for packages published more than 30 days ago
 # Useful for older packages that pre-date provenance support
 trustPolicyIgnoreAfter: 43200 # minutes (30 days)
 minimumReleaseAge: 4320 # 3 days (in minutes)
+
+overrides:
+  handlebars: 4.7.10
+  protobufjs: 7.5.8
+  zod: 3.25.34
+  "postcss": "^8.5.23"
+  "qs": "^6.15.1"
+  "path-to-regexp@<1": "^0.1.13"
+  "ws": ">=8.20.1"
+  "sharp@<0.35.5": "^0.35.5"
+  "undici@>=7 <7.30.4": "^7.30.4"
+  "esbuild@>=0.27.3 <0.28.1": "^0.28.1"

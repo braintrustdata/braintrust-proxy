@@ -14,7 +14,7 @@ repos:
               .*pnpm-lock.yaml|
               .*fixtures.ts
           )$
-        args: ["-L rouge,coo,couldn,unsecure,afterall"]
+        args: ["-L rouge,coo,couldn,unsecure,afterall,rime"]
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: v3.3.2
     hooks:

@@ -65,7 +65,6 @@ describe("Relace Open Models", () => {
             input_cost_per_mil_tokens: input,
             output_cost_per_mil_tokens: output,
             input_cache_read_cost_per_mil_tokens: cachedInput,
-            endpoints: ["models.relace.ai"],
           },
         ],
       });

@@ -16,9 +16,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -28,9 +25,6 @@
             "input_cache_write_cost_per_mil_tokens": 20,
             "input_cache_write_30m_cost_per_mil_tokens": 20,
             "input_cache_write_12h_cost_per_mil_tokens": 40,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -39,18 +33,12 @@
             "input_cost_per_mil_tokens": 16,
             "output_cost_per_mil_tokens": 80,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 32,
             "output_cost_per_mil_tokens": 120,
             "input_cache_read_cost_per_mil_tokens": 1.6,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -92,9 +80,6 @@
             "input_cache_write_12h_cost_per_mil_tokens": 20,
             "input_audio_cost_per_mil_tokens": 8,
             "input_audio_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -106,9 +91,6 @@
             "input_cache_write_12h_cost_per_mil_tokens": 40,
             "input_audio_cost_per_mil_tokens": 8,
             "input_audio_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           },
           {
@@ -150,9 +132,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -162,9 +141,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -176,9 +152,6 @@
             "input_cache_write_cost_per_mil_tokens": 20,
             "input_cache_write_30m_cost_per_mil_tokens": 20,
             "input_cache_write_12h_cost_per_mil_tokens": 40,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -188,9 +161,6 @@
             "input_cache_write_cost_per_mil_tokens": 40,
             "input_cache_write_30m_cost_per_mil_tokens": 40,
             "input_cache_write_12h_cost_per_mil_tokens": 80,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           },
           {
@@ -364,9 +334,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -376,9 +343,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -390,9 +354,6 @@
             "input_cache_write_cost_per_mil_tokens": 20,
             "input_cache_write_30m_cost_per_mil_tokens": 20,
             "input_cache_write_12h_cost_per_mil_tokens": 40,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -402,9 +363,6 @@
             "input_cache_write_cost_per_mil_tokens": 40,
             "input_cache_write_30m_cost_per_mil_tokens": 40,
             "input_cache_write_12h_cost_per_mil_tokens": 80,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           },
           {
@@ -443,9 +401,6 @@
             "input_cache_write_cost_per_mil_tokens": 30,
             "input_cache_write_30m_cost_per_mil_tokens": 30,
             "input_cache_write_12h_cost_per_mil_tokens": 60,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000,
             "valid_until": "2027-02-28"
           },
@@ -456,9 +411,6 @@
             "input_cache_write_cost_per_mil_tokens": 60,
             "input_cache_write_30m_cost_per_mil_tokens": 60,
             "input_cache_write_12h_cost_per_mil_tokens": 120,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001,
             "valid_until": "2027-02-28"
           },
@@ -469,9 +421,6 @@
             "input_cache_write_cost_per_mil_tokens": 60,
             "input_cache_write_30m_cost_per_mil_tokens": 60,
             "input_cache_write_12h_cost_per_mil_tokens": 120,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000,
             "valid_from": "2027-03-01"
           },
@@ -482,9 +431,6 @@
             "input_cache_write_cost_per_mil_tokens": 120,
             "input_cache_write_30m_cost_per_mil_tokens": 120,
             "input_cache_write_12h_cost_per_mil_tokens": 240,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001,
             "valid_from": "2027-03-01"
           }
@@ -688,9 +634,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -700,9 +643,6 @@
             "input_cache_write_cost_per_mil_tokens": 20,
             "input_cache_write_30m_cost_per_mil_tokens": 20,
             "input_cache_write_12h_cost_per_mil_tokens": 40,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -711,18 +651,12 @@
             "input_cost_per_mil_tokens": 16,
             "output_cost_per_mil_tokens": 80,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 32,
             "output_cost_per_mil_tokens": 120,
             "input_cache_read_cost_per_mil_tokens": 1.6,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -761,9 +695,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -773,9 +704,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -784,18 +712,12 @@
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 20,
             "input_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 8,
             "output_cost_per_mil_tokens": 30,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -837,9 +759,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -849,9 +768,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -863,9 +779,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -875,9 +788,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           },
           {
@@ -918,9 +828,6 @@
             "input_cache_write_cost_per_mil_tokens": 7.5,
             "input_cache_write_30m_cost_per_mil_tokens": 7.5,
             "input_cache_write_12h_cost_per_mil_tokens": 15,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000,
             "valid_until": "2027-02-28"
           },
@@ -931,9 +838,6 @@
             "input_cache_write_cost_per_mil_tokens": 15,
             "input_cache_write_30m_cost_per_mil_tokens": 15,
             "input_cache_write_12h_cost_per_mil_tokens": 30,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001,
             "valid_until": "2027-02-28"
           },
@@ -944,9 +848,6 @@
             "input_cache_write_cost_per_mil_tokens": 15,
             "input_cache_write_30m_cost_per_mil_tokens": 15,
             "input_cache_write_12h_cost_per_mil_tokens": 30,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000,
             "valid_from": "2027-03-01"
           },
@@ -957,9 +858,6 @@
             "input_cache_write_cost_per_mil_tokens": 30,
             "input_cache_write_30m_cost_per_mil_tokens": 30,
             "input_cache_write_12h_cost_per_mil_tokens": 60,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001,
             "valid_from": "2027-03-01"
           }
@@ -1151,9 +1049,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1163,9 +1058,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1177,9 +1069,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1189,9 +1078,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1203,9 +1089,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1215,9 +1098,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           },
           {
@@ -1256,9 +1136,6 @@
             "input_cache_write_cost_per_mil_tokens": 15,
             "input_cache_write_30m_cost_per_mil_tokens": 15,
             "input_cache_write_12h_cost_per_mil_tokens": 30,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1268,9 +1145,6 @@
             "input_cache_write_cost_per_mil_tokens": 30,
             "input_cache_write_30m_cost_per_mil_tokens": 30,
             "input_cache_write_12h_cost_per_mil_tokens": 60,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ]
@@ -1483,18 +1357,12 @@
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 15,
             "input_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1503,18 +1371,12 @@
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 20,
             "input_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 8,
             "output_cost_per_mil_tokens": 30,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1553,9 +1415,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1565,9 +1424,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1576,18 +1432,12 @@
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 15,
             "input_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1629,9 +1479,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.625,
             "input_cache_write_30m_cost_per_mil_tokens": 0.625,
             "input_cache_write_12h_cost_per_mil_tokens": 1.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1641,9 +1488,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1655,9 +1499,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.625,
             "input_cache_write_30m_cost_per_mil_tokens": 0.625,
             "input_cache_write_12h_cost_per_mil_tokens": 1.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1667,9 +1508,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1681,9 +1519,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1693,9 +1528,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1874,9 +1706,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.25,
             "input_cache_write_30m_cost_per_mil_tokens": 6.25,
             "input_cache_write_12h_cost_per_mil_tokens": 12.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1886,9 +1715,6 @@
             "input_cache_write_cost_per_mil_tokens": 12.5,
             "input_cache_write_30m_cost_per_mil_tokens": 12.5,
             "input_cache_write_12h_cost_per_mil_tokens": 25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1900,9 +1726,6 @@
             "input_cache_write_cost_per_mil_tokens": 6.25,
             "input_cache_write_30m_cost_per_mil_tokens": 6.25,
             "input_cache_write_12h_cost_per_mil_tokens": 12.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1912,9 +1735,6 @@
             "input_cache_write_cost_per_mil_tokens": 12.5,
             "input_cache_write_30m_cost_per_mil_tokens": 12.5,
             "input_cache_write_12h_cost_per_mil_tokens": 25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1926,9 +1746,6 @@
             "input_cache_write_cost_per_mil_tokens": 25,
             "input_cache_write_30m_cost_per_mil_tokens": 25,
             "input_cache_write_12h_cost_per_mil_tokens": 50,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1938,9 +1755,6 @@
             "input_cache_write_cost_per_mil_tokens": 50,
             "input_cache_write_30m_cost_per_mil_tokens": 50,
             "input_cache_write_12h_cost_per_mil_tokens": 100,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -1955,9 +1769,6 @@
             "input_cache_write_cost_per_mil_tokens": 75,
             "input_cache_write_30m_cost_per_mil_tokens": 75,
             "input_cache_write_12h_cost_per_mil_tokens": 150,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -1967,9 +1778,6 @@
             "input_cache_write_cost_per_mil_tokens": 150,
             "input_cache_write_30m_cost_per_mil_tokens": 150,
             "input_cache_write_12h_cost_per_mil_tokens": 300,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ]
@@ -2197,18 +2005,12 @@
             "input_cost_per_mil_tokens": 10,
             "output_cost_per_mil_tokens": 50,
             "input_cache_read_cost_per_mil_tokens": 1,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 20,
             "output_cost_per_mil_tokens": 75,
             "input_cache_read_cost_per_mil_tokens": 2,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2217,18 +2019,12 @@
             "input_cost_per_mil_tokens": 20,
             "output_cost_per_mil_tokens": 100,
             "input_cache_read_cost_per_mil_tokens": 2,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 40,
             "output_cost_per_mil_tokens": 150,
             "input_cache_read_cost_per_mil_tokens": 4,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2373,9 +2169,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.125,
             "input_cache_write_30m_cost_per_mil_tokens": 0.125,
             "input_cache_write_12h_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -2385,9 +2178,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.25,
             "input_cache_write_30m_cost_per_mil_tokens": 0.25,
             "input_cache_write_12h_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2396,18 +2186,12 @@
             "input_cost_per_mil_tokens": 0.2,
             "output_cost_per_mil_tokens": 1,
             "input_cache_read_cost_per_mil_tokens": 0.02,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 0.4,
             "output_cost_per_mil_tokens": 1.5,
             "input_cache_read_cost_per_mil_tokens": 0.04,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2449,9 +2233,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.0625,
             "input_cache_write_30m_cost_per_mil_tokens": 0.0625,
             "input_cache_write_12h_cost_per_mil_tokens": 0.125,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -2461,9 +2242,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.125,
             "input_cache_write_30m_cost_per_mil_tokens": 0.125,
             "input_cache_write_12h_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2475,9 +2253,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.0625,
             "input_cache_write_30m_cost_per_mil_tokens": 0.0625,
             "input_cache_write_12h_cost_per_mil_tokens": 0.125,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -2487,9 +2262,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.125,
             "input_cache_write_30m_cost_per_mil_tokens": 0.125,
             "input_cache_write_12h_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2501,9 +2273,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.25,
             "input_cache_write_30m_cost_per_mil_tokens": 0.25,
             "input_cache_write_12h_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -2513,9 +2282,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.5,
             "input_cache_write_30m_cost_per_mil_tokens": 0.5,
             "input_cache_write_12h_cost_per_mil_tokens": 1,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           },
           {
@@ -2761,9 +2527,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -2773,9 +2536,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2787,9 +2547,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -2799,9 +2556,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -2813,9 +2567,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -2825,9 +2576,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3027,9 +2775,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3039,9 +2784,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ]
@@ -3111,9 +2853,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.125,
             "input_cache_write_30m_cost_per_mil_tokens": 0.125,
             "input_cache_write_12h_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3123,9 +2862,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.25,
             "input_cache_write_30m_cost_per_mil_tokens": 0.25,
             "input_cache_write_12h_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3137,9 +2873,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.125,
             "input_cache_write_30m_cost_per_mil_tokens": 0.125,
             "input_cache_write_12h_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3149,9 +2882,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.25,
             "input_cache_write_30m_cost_per_mil_tokens": 0.25,
             "input_cache_write_12h_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3163,9 +2893,6 @@
             "input_cache_write_cost_per_mil_tokens": 0.5,
             "input_cache_write_30m_cost_per_mil_tokens": 0.5,
             "input_cache_write_12h_cost_per_mil_tokens": 1,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3175,9 +2902,6 @@
             "input_cache_write_cost_per_mil_tokens": 1,
             "input_cache_write_30m_cost_per_mil_tokens": 1,
             "input_cache_write_12h_cost_per_mil_tokens": 2,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3361,9 +3085,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3373,9 +3094,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3387,9 +3105,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000,
             "valid_until": "2026-11-30"
           },
@@ -3400,9 +3115,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001,
             "valid_until": "2026-11-30"
           }
@@ -3415,9 +3127,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000,
             "valid_until": "2026-11-30"
           },
@@ -3428,9 +3137,6 @@
             "input_cache_write_cost_per_mil_tokens": 20,
             "input_cache_write_30m_cost_per_mil_tokens": 20,
             "input_cache_write_12h_cost_per_mil_tokens": 40,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001,
             "valid_until": "2026-11-30"
           }
@@ -3631,9 +3337,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3643,9 +3346,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3657,9 +3357,6 @@
             "input_cache_write_cost_per_mil_tokens": 1.25,
             "input_cache_write_30m_cost_per_mil_tokens": 1.25,
             "input_cache_write_12h_cost_per_mil_tokens": 2.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3669,9 +3366,6 @@
             "input_cache_write_cost_per_mil_tokens": 2.5,
             "input_cache_write_30m_cost_per_mil_tokens": 2.5,
             "input_cache_write_12h_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3683,9 +3377,6 @@
             "input_cache_write_cost_per_mil_tokens": 5,
             "input_cache_write_30m_cost_per_mil_tokens": 5,
             "input_cache_write_12h_cost_per_mil_tokens": 10,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
@@ -3695,9 +3386,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_30m_cost_per_mil_tokens": 10,
             "input_cache_write_12h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3887,18 +3575,12 @@
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 15,
             "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 22.5,
             "input_cache_read_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3907,18 +3589,12 @@
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 15,
             "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 22.5,
             "input_cache_read_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -3927,9 +3603,6 @@
             "input_cost_per_mil_tokens": 12.5,
             "output_cost_per_mil_tokens": 75,
             "input_cache_read_cost_per_mil_tokens": 1.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           }
         ],
@@ -4074,9 +3747,6 @@
           {
             "input_cost_per_mil_tokens": 15,
             "output_cost_per_mil_tokens": 90,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           }
         ],
@@ -4084,9 +3754,6 @@
           {
             "input_cost_per_mil_tokens": 15,
             "output_cost_per_mil_tokens": 90,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           }
         ]
@@ -4183,18 +3850,12 @@
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 15,
             "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 22.5,
             "input_cache_read_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ]
@@ -4232,9 +3893,6 @@
           {
             "input_cost_per_mil_tokens": 15,
             "output_cost_per_mil_tokens": 90,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           }
         ]
@@ -4274,18 +3932,12 @@
             "input_cost_per_mil_tokens": 1.25,
             "output_cost_per_mil_tokens": 7.5,
             "input_cache_read_cost_per_mil_tokens": 0.13,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 11.25,
             "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -4294,18 +3946,12 @@
             "input_cost_per_mil_tokens": 1.25,
             "output_cost_per_mil_tokens": 7.5,
             "input_cache_read_cost_per_mil_tokens": 0.13,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 11.25,
             "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -4314,9 +3960,6 @@
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 30,
             "input_cache_read_cost_per_mil_tokens": 0.5,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           }
         ],
@@ -4447,30 +4090,21 @@
           {
             "input_cost_per_mil_tokens": 0.375,
             "output_cost_per_mil_tokens": 2.25,
-            "input_cache_read_cost_per_mil_tokens": 0.0375,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0375
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.375,
             "output_cost_per_mil_tokens": 2.25,
-            "input_cache_read_cost_per_mil_tokens": 0.0375,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0375
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 1.5,
             "output_cost_per_mil_tokens": 9,
-            "input_cache_read_cost_per_mil_tokens": 0.15,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.15
           }
         ],
         "priority": {
@@ -4553,20 +4187,14 @@
           {
             "input_cost_per_mil_tokens": 0.1,
             "output_cost_per_mil_tokens": 0.625,
-            "input_cache_read_cost_per_mil_tokens": 0.01,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.01
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.1,
             "output_cost_per_mil_tokens": 0.625,
-            "input_cache_read_cost_per_mil_tokens": 0.01,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.01
           }
         ]
       },
@@ -4634,17 +4262,11 @@
           {
             "input_cost_per_mil_tokens": 15,
             "output_cost_per_mil_tokens": 90,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 30,
             "output_cost_per_mil_tokens": 135,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ],
@@ -4652,17 +4274,11 @@
           {
             "input_cost_per_mil_tokens": 15,
             "output_cost_per_mil_tokens": 90,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 30,
             "output_cost_per_mil_tokens": 135,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ]
@@ -4758,10 +4374,7 @@
           {
             "input_cost_per_mil_tokens": 0.375,
             "output_cost_per_mil_tokens": 2.25,
-            "input_cache_read_cost_per_mil_tokens": 0.0375,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0375
           }
         ]
       }
@@ -4799,10 +4412,7 @@
           {
             "input_cost_per_mil_tokens": 0.1,
             "output_cost_per_mil_tokens": 0.625,
-            "input_cache_read_cost_per_mil_tokens": 0.01,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.01
           }
         ]
       }
@@ -4843,18 +4453,12 @@
             "input_cost_per_mil_tokens": 1.25,
             "output_cost_per_mil_tokens": 7.5,
             "input_cache_read_cost_per_mil_tokens": 0.13,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 11.25,
             "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ]
@@ -4892,17 +4496,11 @@
           {
             "input_cost_per_mil_tokens": 15,
             "output_cost_per_mil_tokens": 90,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "max_input_tokens": 272000
           },
           {
             "input_cost_per_mil_tokens": 30,
             "output_cost_per_mil_tokens": 135,
-            "endpoints": [
-              "api.openai.com"
-            ],
             "min_input_tokens": 272001
           }
         ]
@@ -4969,10 +4567,7 @@
           {
             "input_cost_per_mil_tokens": 3.5,
             "output_cost_per_mil_tokens": 28,
-            "input_cache_read_cost_per_mil_tokens": 0.35,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.35
           }
         ],
         "priority": {
@@ -5039,30 +4634,21 @@
           {
             "input_cost_per_mil_tokens": 0.875,
             "output_cost_per_mil_tokens": 7,
-            "input_cache_read_cost_per_mil_tokens": 0.0875,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0875
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.875,
             "output_cost_per_mil_tokens": 7,
-            "input_cache_read_cost_per_mil_tokens": 0.0875,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0875
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 3.5,
             "output_cost_per_mil_tokens": 28,
-            "input_cache_read_cost_per_mil_tokens": 0.35,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.35
           }
         ],
         "priority": {
@@ -5211,10 +4797,7 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 10.5,
-            "output_cost_per_mil_tokens": 84,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 84
           }
         ]
       },
@@ -5270,10 +4853,7 @@
           {
             "input_cost_per_mil_tokens": 0.875,
             "output_cost_per_mil_tokens": 7,
-            "input_cache_read_cost_per_mil_tokens": 0.0875,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0875
           }
         ]
       }
@@ -5337,30 +4917,21 @@
           {
             "input_cost_per_mil_tokens": 0.625,
             "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.0625,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0625
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.625,
             "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.0625,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0625
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 20,
-            "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.25
           }
         ],
         "priority": {
@@ -5588,10 +5159,7 @@
           {
             "input_cost_per_mil_tokens": 0.625,
             "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.0625,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0625
           }
         ]
       }
@@ -5631,30 +5199,21 @@
           {
             "input_cost_per_mil_tokens": 0.625,
             "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.0625,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0625
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.625,
             "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.0625,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0625
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 20,
-            "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.25
           }
         ],
         "priority": {
@@ -5779,30 +5338,21 @@
           {
             "input_cost_per_mil_tokens": 0.125,
             "output_cost_per_mil_tokens": 1,
-            "input_cache_read_cost_per_mil_tokens": 0.0125,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0125
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.125,
             "output_cost_per_mil_tokens": 1,
-            "input_cache_read_cost_per_mil_tokens": 0.0125,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0125
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 0.45,
             "output_cost_per_mil_tokens": 3.6,
-            "input_cache_read_cost_per_mil_tokens": 0.045,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.045
           }
         ],
         "priority": {
@@ -5874,20 +5424,14 @@
           {
             "input_cost_per_mil_tokens": 0.025,
             "output_cost_per_mil_tokens": 0.2,
-            "input_cache_read_cost_per_mil_tokens": 0.0025,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0025
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.025,
             "output_cost_per_mil_tokens": 0.2,
-            "input_cache_read_cost_per_mil_tokens": 0.0025,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0025
           }
         ]
       },
@@ -5954,10 +5498,7 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 7.5,
-            "output_cost_per_mil_tokens": 60,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 60
           }
         ]
       },
@@ -6061,10 +5602,7 @@
           {
             "input_cost_per_mil_tokens": 0.625,
             "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.0625,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0625
           }
         ]
       }
@@ -6104,10 +5642,7 @@
           {
             "input_cost_per_mil_tokens": 0.125,
             "output_cost_per_mil_tokens": 1,
-            "input_cache_read_cost_per_mil_tokens": 0.0125,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0125
           }
         ]
       }
@@ -6147,10 +5682,7 @@
           {
             "input_cost_per_mil_tokens": 0.025,
             "output_cost_per_mil_tokens": 0.2,
-            "input_cache_read_cost_per_mil_tokens": 0.0025,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0025
           }
         ]
       }
@@ -6189,20 +5721,14 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 1,
-            "output_cost_per_mil_tokens": 4,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 4
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 3.5,
             "output_cost_per_mil_tokens": 14,
-            "input_cache_read_cost_per_mil_tokens": 0.875,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.875
           }
         ],
         "priority": {
@@ -6262,20 +5788,14 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.2,
-            "output_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 0.8
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 0.7,
             "output_cost_per_mil_tokens": 2.8,
-            "input_cache_read_cost_per_mil_tokens": 0.175,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.175
           }
         ],
         "priority": {
@@ -6579,20 +6099,14 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 5,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 5
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 4.25,
             "output_cost_per_mil_tokens": 17,
-            "input_cache_read_cost_per_mil_tokens": 2.125,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 2.125
           }
         ],
         "priority": {
@@ -6696,20 +6210,14 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.075,
-            "output_cost_per_mil_tokens": 0.3,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 0.3
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 0.25,
             "output_cost_per_mil_tokens": 1,
-            "input_cache_read_cost_per_mil_tokens": 0.125,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.125
           }
         ],
         "priority": {
@@ -7854,10 +7362,7 @@
           {
             "input_cost_per_mil_tokens": 0.55,
             "output_cost_per_mil_tokens": 2.2,
-            "input_cache_read_cost_per_mil_tokens": 0.138,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.138
           }
         ]
       }
@@ -7960,10 +7465,7 @@
           {
             "input_cost_per_mil_tokens": 0.55,
             "output_cost_per_mil_tokens": 2.2,
-            "input_cache_read_cost_per_mil_tokens": 0.138,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.138
           }
         ]
       }
@@ -8004,29 +7506,20 @@
           {
             "input_cost_per_mil_tokens": 1,
             "output_cost_per_mil_tokens": 4,
-            "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.25
           }
         ],
         "batch": [
           {
             "input_cost_per_mil_tokens": 1,
-            "output_cost_per_mil_tokens": 4,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 4
           }
         ],
         "fast": [
           {
             "input_cost_per_mil_tokens": 3.5,
             "output_cost_per_mil_tokens": 14,
-            "input_cache_read_cost_per_mil_tokens": 0.875,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.875
           }
         ],
         "priority": {
@@ -8148,10 +7641,7 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 10,
-            "output_cost_per_mil_tokens": 40,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "output_cost_per_mil_tokens": 40
           }
         ]
       }
@@ -8259,10 +7749,7 @@
           {
             "input_cost_per_mil_tokens": 1,
             "output_cost_per_mil_tokens": 4,
-            "input_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "api.openai.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.25
           }
         ]
       }
@@ -17366,10 +16853,7 @@
           {
             "input_cost_per_mil_tokens": 0.075,
             "output_cost_per_mil_tokens": 0.3,
-            "input_cache_read_cost_per_mil_tokens": 0.075,
-            "endpoints": [
-              "api.groq.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.075
           }
         ]
       },
@@ -17475,10 +16959,7 @@
           {
             "input_cost_per_mil_tokens": 0.0375,
             "output_cost_per_mil_tokens": 0.15,
-            "input_cache_read_cost_per_mil_tokens": 0.0375,
-            "endpoints": [
-              "api.groq.com"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0375
           }
         ]
       },
@@ -24708,9 +24189,6 @@
             "input_cache_write_cost_per_mil_tokens": 20,
             "input_cache_write_5m_cost_per_mil_tokens": 20,
             "input_cache_write_1h_cost_per_mil_tokens": 32,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -24720,9 +24198,6 @@
             "input_cache_write_cost_per_mil_tokens": 22,
             "input_cache_write_5m_cost_per_mil_tokens": 22,
             "input_cache_write_1h_cost_per_mil_tokens": 35.2,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -25090,9 +24565,6 @@
             "input_cache_write_cost_per_mil_tokens": 10,
             "input_cache_write_5m_cost_per_mil_tokens": 10,
             "input_cache_write_1h_cost_per_mil_tokens": 16,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -25102,9 +24574,6 @@
             "input_cache_write_cost_per_mil_tokens": 11,
             "input_cache_write_5m_cost_per_mil_tokens": 11,
             "input_cache_write_1h_cost_per_mil_tokens": 17.6,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -25175,9 +24644,6 @@
             "input_cache_write_cost_per_mil_tokens": 12.5,
             "input_cache_write_5m_cost_per_mil_tokens": 12.5,
             "input_cache_write_1h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global"
           },
           {
@@ -25187,9 +24653,6 @@
             "input_cache_write_cost_per_mil_tokens": 13.75,
             "input_cache_write_5m_cost_per_mil_tokens": 13.75,
             "input_cache_write_1h_cost_per_mil_tokens": 22,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us"
           }
         ]
@@ -25632,9 +25095,6 @@
             "input_cache_write_cost_per_mil_tokens": 12.5,
             "input_cache_write_5m_cost_per_mil_tokens": 12.5,
             "input_cache_write_1h_cost_per_mil_tokens": 20,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "global",
             "valid_until": "2026-11-29"
           },
@@ -25645,9 +25105,6 @@
             "input_cache_write_cost_per_mil_tokens": 13.75,
             "input_cache_write_5m_cost_per_mil_tokens": 13.75,
             "input_cache_write_1h_cost_per_mil_tokens": 22,
-            "endpoints": [
-              "api.anthropic.com"
-            ],
             "inference_geo": "us",
             "valid_until": "2026-11-29"
           }
@@ -32858,10 +32315,7 @@
           {
             "input_cost_per_mil_tokens": 0.5,
             "output_cost_per_mil_tokens": 2,
-            "input_cache_read_cost_per_mil_tokens": 0.05,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.05
           }
         ]
       }
@@ -32903,10 +32357,7 @@
           {
             "input_cost_per_mil_tokens": 0.45,
             "output_cost_per_mil_tokens": 3,
-            "input_cache_read_cost_per_mil_tokens": 0.09,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.09
           }
         ]
       }
@@ -34075,10 +33526,7 @@
           {
             "input_cost_per_mil_tokens": 0.2,
             "output_cost_per_mil_tokens": 0.6,
-            "input_cache_read_cost_per_mil_tokens": 0.008,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.008
           }
         ]
       }
@@ -34287,10 +33735,7 @@
           {
             "input_cost_per_mil_tokens": 0.2,
             "output_cost_per_mil_tokens": 0.6,
-            "input_cache_read_cost_per_mil_tokens": 0.008,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.008
           }
         ]
       }
@@ -34337,10 +33782,7 @@
           {
             "input_cost_per_mil_tokens": 0.07,
             "output_cost_per_mil_tokens": 0.14,
-            "input_cache_read_cost_per_mil_tokens": 0.014,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.014
           }
         ]
       }
@@ -36742,9 +36184,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.0375,
             "input_audio_cost_per_mil_tokens": 0.375,
             "input_audio_cache_read_cost_per_mil_tokens": 0.0375,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-12-31"
           },
           {
@@ -36753,9 +36192,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.075,
             "input_audio_cost_per_mil_tokens": 0.75,
             "input_audio_cache_read_cost_per_mil_tokens": 0.075,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2027-01-01"
           }
         ],
@@ -36766,9 +36202,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.135,
             "input_audio_cost_per_mil_tokens": 1.35,
             "input_audio_cache_read_cost_per_mil_tokens": 0.135,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-12-31"
           },
           {
@@ -36777,9 +36210,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.27,
             "input_audio_cost_per_mil_tokens": 2.7,
             "input_audio_cache_read_cost_per_mil_tokens": 0.27,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2027-01-01"
           }
         ]
@@ -36917,9 +36347,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.05,
             "input_audio_cost_per_mil_tokens": 1,
             "input_audio_cache_read_cost_per_mil_tokens": 0.05,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-11-30"
           },
           {
@@ -36928,9 +36355,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.1,
             "input_audio_cost_per_mil_tokens": 2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2026-12-01"
           }
         ],
@@ -36941,9 +36365,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.18,
             "input_audio_cost_per_mil_tokens": 3.6,
             "input_audio_cache_read_cost_per_mil_tokens": 0.18,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-11-30"
           },
           {
@@ -36952,9 +36373,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.36,
             "input_audio_cost_per_mil_tokens": 7.2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.36,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2026-12-01"
           }
         ]
@@ -37142,9 +36560,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.05,
             "input_audio_cost_per_mil_tokens": 1,
             "input_audio_cache_read_cost_per_mil_tokens": 0.05,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-11-30"
           },
           {
@@ -37153,9 +36568,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.1,
             "input_audio_cost_per_mil_tokens": 2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2026-12-01"
           }
         ],
@@ -37166,9 +36578,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.18,
             "input_audio_cost_per_mil_tokens": 3.6,
             "input_audio_cache_read_cost_per_mil_tokens": 0.18,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-11-30"
           },
           {
@@ -37177,9 +36586,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.36,
             "input_audio_cost_per_mil_tokens": 7.2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.36,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2026-12-01"
           }
         ]
@@ -37723,9 +37129,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.0375,
             "input_audio_cost_per_mil_tokens": 0.375,
             "input_audio_cache_read_cost_per_mil_tokens": 0.0375,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-12-31"
           },
           {
@@ -37734,9 +37137,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.075,
             "input_audio_cost_per_mil_tokens": 0.75,
             "input_audio_cache_read_cost_per_mil_tokens": 0.075,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2027-01-01"
           }
         ],
@@ -37747,9 +37147,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.135,
             "input_audio_cost_per_mil_tokens": 1.35,
             "input_audio_cache_read_cost_per_mil_tokens": 0.135,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-12-31"
           },
           {
@@ -37758,9 +37155,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.27,
             "input_audio_cost_per_mil_tokens": 2.7,
             "input_audio_cache_read_cost_per_mil_tokens": 0.27,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_from": "2027-01-01"
           }
         ]
@@ -37957,10 +37351,7 @@
             "output_cost_per_mil_tokens": 1.25,
             "input_cache_read_cost_per_mil_tokens": 0.015,
             "input_audio_cost_per_mil_tokens": 0.15,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.015,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.015
           }
         ],
         "priority": [
@@ -37969,10 +37360,7 @@
             "output_cost_per_mil_tokens": 4.5,
             "input_cache_read_cost_per_mil_tokens": 0.05,
             "input_audio_cost_per_mil_tokens": 0.54,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.05,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.05
           }
         ]
       },
@@ -38099,10 +37487,7 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.75,
-            "output_cost_per_mil_tokens": 3.75,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "output_cost_per_mil_tokens": 3.75
           }
         ]
       }
@@ -38148,10 +37533,7 @@
             "output_cost_per_mil_tokens": 0.75,
             "input_cache_read_cost_per_mil_tokens": 0.0125,
             "input_audio_cost_per_mil_tokens": 0.25,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.025,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.025
           }
         ],
         "priority": [
@@ -38160,10 +37542,7 @@
             "output_cost_per_mil_tokens": 2.7,
             "input_cache_read_cost_per_mil_tokens": 0.045,
             "input_audio_cost_per_mil_tokens": 0.9,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.09,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.09
           }
         ]
       },
@@ -38259,10 +37638,7 @@
         "batch": [
           {
             "input_cost_per_mil_tokens": 0.125,
-            "output_cost_per_mil_tokens": 0.75,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "output_cost_per_mil_tokens": 0.75
           }
         ]
       }
@@ -38324,9 +37700,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_audio_cost_per_mil_tokens": 1,
             "input_audio_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "max_input_tokens": 200000
           },
           {
@@ -38335,9 +37708,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.4,
             "input_audio_cost_per_mil_tokens": 2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "min_input_tokens": 200001
           }
         ],
@@ -38348,9 +37718,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.36,
             "input_audio_cost_per_mil_tokens": 3.6,
             "input_audio_cache_read_cost_per_mil_tokens": 0.36,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "max_input_tokens": 200000
           },
           {
@@ -38359,9 +37726,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.72,
             "input_audio_cost_per_mil_tokens": 7.2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.72,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "min_input_tokens": 200001
           }
         ]
@@ -38614,9 +37978,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.2,
             "input_audio_cost_per_mil_tokens": 1,
             "input_audio_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "max_input_tokens": 200000
           },
           {
@@ -38625,9 +37986,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.4,
             "input_audio_cost_per_mil_tokens": 2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "min_input_tokens": 200001
           }
         ],
@@ -38638,9 +37996,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.36,
             "input_audio_cost_per_mil_tokens": 3.6,
             "input_audio_cache_read_cost_per_mil_tokens": 0.36,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "max_input_tokens": 200000
           },
           {
@@ -38649,9 +38004,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.72,
             "input_audio_cost_per_mil_tokens": 7.2,
             "input_audio_cache_read_cost_per_mil_tokens": 0.72,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "min_input_tokens": 200001
           }
         ]
@@ -38701,10 +38053,7 @@
             "output_cost_per_mil_tokens": 1.5,
             "input_cache_read_cost_per_mil_tokens": 0.05,
             "input_audio_cost_per_mil_tokens": 0.5,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.1
           }
         ],
         "priority": [
@@ -38713,10 +38062,7 @@
             "output_cost_per_mil_tokens": 5.4,
             "input_cache_read_cost_per_mil_tokens": 0.09,
             "input_audio_cost_per_mil_tokens": 1.8,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.18,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.18
           }
         ]
       },
@@ -38944,9 +38290,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.03,
             "input_audio_cost_per_mil_tokens": 0.5,
             "input_audio_cache_read_cost_per_mil_tokens": 0.1,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-11-30"
           }
         ],
@@ -38957,9 +38300,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.054,
             "input_audio_cost_per_mil_tokens": 1.8,
             "input_audio_cache_read_cost_per_mil_tokens": 0.18,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "valid_until": "2026-11-30"
           }
         ]
@@ -39140,10 +38480,7 @@
             "output_cost_per_mil_tokens": 0.2,
             "input_cache_read_cost_per_mil_tokens": 0.01,
             "input_audio_cost_per_mil_tokens": 0.15,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.03,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.03
           }
         ],
         "priority": [
@@ -39152,10 +38489,7 @@
             "output_cost_per_mil_tokens": 0.72,
             "input_cache_read_cost_per_mil_tokens": 0.018,
             "input_audio_cost_per_mil_tokens": 0.54,
-            "input_audio_cache_read_cost_per_mil_tokens": 0.054,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ]
+            "input_audio_cache_read_cost_per_mil_tokens": 0.054
           }
         ]
       },
@@ -39331,9 +38665,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.125,
             "input_audio_cost_per_mil_tokens": 0.625,
             "input_audio_cache_read_cost_per_mil_tokens": 0.125,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "max_input_tokens": 200000,
             "valid_until": "2026-11-30"
           },
@@ -39343,9 +38674,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.25,
             "input_audio_cost_per_mil_tokens": 1.25,
             "input_audio_cache_read_cost_per_mil_tokens": 0.25,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "min_input_tokens": 200001,
             "valid_until": "2026-11-30"
           }
@@ -39357,9 +38685,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.225,
             "input_audio_cost_per_mil_tokens": 2.25,
             "input_audio_cache_read_cost_per_mil_tokens": 0.225,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "max_input_tokens": 200000,
             "valid_until": "2026-11-30"
           },
@@ -39369,9 +38694,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.45,
             "input_audio_cost_per_mil_tokens": 4.5,
             "input_audio_cache_read_cost_per_mil_tokens": 0.45,
-            "endpoints": [
-              "generativelanguage.googleapis.com"
-            ],
             "min_input_tokens": 200001,
             "valid_until": "2026-11-30"
           }
@@ -40286,18 +39608,12 @@
             "input_cost_per_mil_tokens": 1.25,
             "output_cost_per_mil_tokens": 2.5,
             "input_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 5,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40306,18 +39622,12 @@
             "input_cost_per_mil_tokens": 1,
             "output_cost_per_mil_tokens": 2,
             "input_cache_read_cost_per_mil_tokens": 0.16,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 4,
             "input_cache_read_cost_per_mil_tokens": 0.32,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40326,18 +39636,12 @@
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 5,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -40488,18 +39792,12 @@
             "input_cost_per_mil_tokens": 1.25,
             "output_cost_per_mil_tokens": 2.5,
             "input_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 5,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40508,18 +39806,12 @@
             "input_cost_per_mil_tokens": 1,
             "output_cost_per_mil_tokens": 2,
             "input_cache_read_cost_per_mil_tokens": 0.16,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 4,
             "input_cache_read_cost_per_mil_tokens": 0.32,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40528,18 +39820,12 @@
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 5,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -40575,18 +39861,12 @@
             "input_cost_per_mil_tokens": 1.25,
             "output_cost_per_mil_tokens": 2.5,
             "input_cache_read_cost_per_mil_tokens": 0.2,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 5,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40595,18 +39875,12 @@
             "input_cost_per_mil_tokens": 1,
             "output_cost_per_mil_tokens": 2,
             "input_cache_read_cost_per_mil_tokens": 0.16,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 4,
             "input_cache_read_cost_per_mil_tokens": 0.32,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40615,18 +39889,12 @@
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 5,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -40766,18 +40034,12 @@
             "input_cost_per_mil_tokens": 1.6,
             "output_cost_per_mil_tokens": 4.8,
             "input_cache_read_cost_per_mil_tokens": 0.24,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 3.2,
             "output_cost_per_mil_tokens": 9.6,
             "input_cache_read_cost_per_mil_tokens": 0.48,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40786,18 +40048,12 @@
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 12,
             "input_cache_read_cost_per_mil_tokens": 0.6,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 8,
             "output_cost_per_mil_tokens": 24,
             "input_cache_read_cost_per_mil_tokens": 1.2,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -40878,18 +40134,12 @@
             "input_cost_per_mil_tokens": 1,
             "output_cost_per_mil_tokens": 2,
             "input_cache_read_cost_per_mil_tokens": 0.16,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 4,
             "input_cache_read_cost_per_mil_tokens": 0.32,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -40898,18 +40148,12 @@
             "input_cost_per_mil_tokens": 2.5,
             "output_cost_per_mil_tokens": 5,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 5,
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -41267,18 +40511,12 @@
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 4,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 8,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -41414,18 +40652,12 @@
             "input_cost_per_mil_tokens": 1.6,
             "output_cost_per_mil_tokens": 4.8,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 3.2,
             "output_cost_per_mil_tokens": 9.6,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -41434,18 +40666,12 @@
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 12,
             "input_cache_read_cost_per_mil_tokens": 1,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 8,
             "output_cost_per_mil_tokens": 24,
             "input_cache_read_cost_per_mil_tokens": 2,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -41532,18 +40758,12 @@
             "input_cost_per_mil_tokens": 1.6,
             "output_cost_per_mil_tokens": 4.8,
             "input_cache_read_cost_per_mil_tokens": 0.4,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 3.2,
             "output_cost_per_mil_tokens": 9.6,
             "input_cache_read_cost_per_mil_tokens": 0.8,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ],
@@ -41552,18 +40772,12 @@
             "input_cost_per_mil_tokens": 4,
             "output_cost_per_mil_tokens": 12,
             "input_cache_read_cost_per_mil_tokens": 1,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "max_input_tokens": 199999
           },
           {
             "input_cost_per_mil_tokens": 8,
             "output_cost_per_mil_tokens": 24,
             "input_cache_read_cost_per_mil_tokens": 2,
-            "endpoints": [
-              "api.x.ai"
-            ],
             "min_input_tokens": 200000
           }
         ]
@@ -45309,10 +44523,7 @@
           {
             "input_cost_per_mil_tokens": 0.075,
             "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.0075,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0075
           }
         ]
       }
@@ -45447,10 +44658,7 @@
           {
             "input_cost_per_mil_tokens": 0.75,
             "output_cost_per_mil_tokens": 2.4,
-            "input_cache_read_cost_per_mil_tokens": 0.075,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.075
           }
         ]
       }
@@ -45527,10 +44735,7 @@
           {
             "input_cost_per_mil_tokens": 0.4,
             "output_cost_per_mil_tokens": 4,
-            "input_cache_read_cost_per_mil_tokens": 0.08,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.08
           }
         ]
       }
@@ -45956,10 +45161,7 @@
           {
             "input_cost_per_mil_tokens": 2,
             "output_cost_per_mil_tokens": 14,
-            "input_cache_read_cost_per_mil_tokens": 0.3,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.3
           }
         ]
       },
@@ -46180,10 +45382,7 @@
           {
             "input_cost_per_mil_tokens": 0.0277,
             "output_cost_per_mil_tokens": 1.28,
-            "input_cache_read_cost_per_mil_tokens": 0.0277,
-            "endpoints": [
-              "models.relace.ai"
-            ]
+            "input_cache_read_cost_per_mil_tokens": 0.0277
           }
         ]
       }

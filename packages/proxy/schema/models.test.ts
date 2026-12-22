@@ -356,7 +356,9 @@ it("preserves provider prices and their conditions throughout the catalog", () =
       const providerRetired =
         models[name].providers?.[provider as ModelEndpointType]?.retired ===
         true;
-      if (!retiredWithoutRoutes && !providerRetired) {
+      // LiveKit Inference is priced but never routed by the proxy.
+      const pricingOnly = provider === "livekit";
+      if (!retiredWithoutRoutes && !providerRetired && !pricingOnly) {
         expect(models[name].available_providers, name).toContain(provider);
       }
       for (const [tier, prices] of Object.entries(tiers)) {

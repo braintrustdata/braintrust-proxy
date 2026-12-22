@@ -61,6 +61,11 @@ export const ModelEndpointType = [
 ] as const;
 export type ModelEndpointType = (typeof ModelEndpointType)[number];
 
+// Pricing keys: routed providers plus billing surfaces the proxy does not
+// route to. LiveKit Inference bills GPT-Live audio itself, and SDK
+// instrumentation reports it as provider livekit.
+const pricingProviders = [...ModelEndpointType, "livekit"] as const;
+
 export const PricingTiers = [
   "standard",
   "flex",
@@ -158,12 +163,12 @@ const providerPricingSchema = z
   });
 
 export const StoredModelPricingSchema = z.record(
-  z.enum(ModelEndpointType),
+  z.enum(pricingProviders),
   providerPricingSchema,
 );
 
 export const ModelPricingSchema = z.record(
-  z.enum(ModelEndpointType),
+  z.enum(pricingProviders),
   providerPricingSchema.transform((tiers) => {
     const resolved: Partial<Record<PricingTier, PricingRate[]>> = {};
     for (const tier of PricingTiers) {
@@ -200,7 +205,7 @@ export const ModelSchema = z.object({
     .optional()
     .describe("Use this catalog model's standard prices for missing prices."),
   pricing: ModelPricingSchema.nullish().describe(
-    "Verified USD prices per million tokens or per second of audio, as indicated by each field, keyed by the resolved provider and pricing tier. Each rate applies only to its endpoint, region, inference geography, deployment, model version, prompt length, and inclusive UTC date bounds. Missing prices are unknown, not zero. Missing non-standard tiers have no verified support and do not fall back to standard prices. Top-level price fields hold default standard prices; pricing.standard can specify conditional standard rates. Tier names are pricing categories, not provider API parameter values; use the tier actually served, not merely requested.",
+    "Verified USD prices per million tokens or per second of audio, as indicated by each field, keyed by the resolved provider and pricing tier. Pricing-only providers, such as livekit, are billing surfaces that the proxy does not route to. Each rate applies only to its endpoint, region, inference geography, deployment, model version, prompt length, and inclusive UTC date bounds. Missing prices are unknown, not zero. Missing non-standard tiers have no verified support and do not fall back to standard prices. Top-level price fields hold default standard prices; pricing.standard can specify conditional standard rates. Tier names are pricing categories, not provider API parameter values; use the tier actually served, not merely requested.",
   ),
   providers: z
     .record(z.enum(ModelEndpointType), ProviderMetadataSchema)
@@ -302,7 +307,7 @@ const remoteEndpointTypesSchema = z
 
 const remoteModelSchema = ModelSchema.extend({
   pricing: dropUnknownKeys(
-    ModelEndpointType,
+    pricingProviders,
     dropUnknownKeys(PricingTiers, z.unknown()),
   )
     .pipe(ModelPricingSchema)

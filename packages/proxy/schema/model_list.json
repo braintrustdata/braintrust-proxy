@@ -7748,6 +7748,13 @@
             "audio_standby_cost_per_second": 0.0003333333333333333
           }
         ]
+      },
+      "livekit": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0008333333333333334
+          }
+        ]
       }
     },
     "displayName": "GPT-Live 1.1",
@@ -7765,6 +7772,13 @@
           {
             "audio_duration_cost_per_second": 0.0008333333333333334,
             "audio_standby_cost_per_second": 0.0003333333333333333
+          }
+        ]
+      },
+      "livekit": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0008333333333333334
           }
         ]
       }

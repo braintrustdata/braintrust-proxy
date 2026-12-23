@@ -310,6 +310,31 @@ it("retains provider-specific batch cache prices and context boundaries", () => 
   );
 });
 
+it.each([
+  { id: "gpt-5.5-2026-04-23", batch: [2.5, 15], fast: [12.5, 75] },
+  { id: "gpt-5.5-pro-2026-04-23", batch: [15, 90] },
+  { id: "gpt-5.4-2026-03-05", batch: [1.25, 7.5], fast: [5, 30] },
+  { id: "gpt-5.4-mini-2026-03-17", batch: [0.375, 2.25], fast: [1.5, 9] },
+  { id: "gpt-5.4-nano-2026-03-17", batch: [0.1, 0.625] },
+  { id: "gpt-5.2-2025-12-11", batch: [0.875, 7], fast: [3.5, 28] },
+  { id: "gpt-5.1-2025-11-13", batch: [0.625, 5], fast: [2.5, 20] },
+  { id: "gpt-4.1-2025-04-14", batch: [1, 4], fast: [3.5, 14] },
+  { id: "gpt-4.1-mini-2025-04-14", batch: [0.2, 0.8], fast: [0.7, 2.8] },
+  { id: "gpt-4o-2024-08-06", batch: [1.25, 5], fast: [4.25, 17] },
+  { id: "gpt-4o-mini-2024-07-18", batch: [0.075, 0.3], fast: [0.25, 1] },
+])("prices OpenAI batch and fast tiers for $id", ({ id, batch, fast }) => {
+  const pricing = getAvailableModels()[id].pricing?.openai;
+  const rates = (tier: "batch" | "fast" | "priority") => {
+    const rate = pricing?.[tier]?.[0];
+    return (
+      rate && [rate.input_cost_per_mil_tokens, rate.output_cost_per_mil_tokens]
+    );
+  };
+  expect(rates("batch")).toEqual(batch);
+  expect(rates("fast")).toEqual(fast);
+  expect(rates("priority")).toEqual(fast);
+});
+
 it("uses OpenRouter batch endpoint prices independently of direct providers", () => {
   const models = getAvailableModels();
   const pricing = models["gpt-5.4"].pricing!;

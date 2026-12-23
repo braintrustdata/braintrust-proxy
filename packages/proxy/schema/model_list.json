@@ -6347,7 +6347,7 @@
       "openai": {
         "standard": [
           {
-            "input_audio_cost_per_mil_tokens": 1.25
+            "input_audio_cost_per_mil_tokens": 3
           }
         ]
       }
@@ -6538,7 +6538,7 @@
       "openai": {
         "standard": [
           {
-            "input_audio_cost_per_mil_tokens": 2.5,
+            "input_audio_cost_per_mil_tokens": 6,
             "audio_duration_cost_per_second": 0.0001
           }
         ]
@@ -6573,7 +6573,7 @@
       "openai": {
         "standard": [
           {
-            "input_audio_cost_per_mil_tokens": 2.5
+            "input_audio_cost_per_mil_tokens": 6
           }
         ]
       }
@@ -6607,7 +6607,7 @@
       "openai": {
         "standard": [
           {
-            "input_audio_cost_per_mil_tokens": 1.25
+            "input_audio_cost_per_mil_tokens": 3
           }
         ]
       }
@@ -6689,7 +6689,7 @@
       "openai": {
         "standard": [
           {
-            "input_audio_cost_per_mil_tokens": 1.25
+            "input_audio_cost_per_mil_tokens": 3
           }
         ]
       }

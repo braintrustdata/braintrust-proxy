@@ -11451,7 +11451,7 @@
     },
     "providers": {
       "fireworks": {
-        "max_input_tokens": 262144
+        "max_input_tokens": 1048576
       }
     },
     "displayName": "Qwen4 Max",
@@ -11459,7 +11459,7 @@
       "qwen/qwen4-max",
       "Qwen/Qwen4-Max"
     ],
-    "max_input_tokens": 262144,
+    "max_input_tokens": 1048576,
     "available_providers": [
       "fireworks"
     ]
@@ -46456,6 +46456,342 @@
       "ollama"
     ]
   },
+  "nousresearch/hermes-4-405b": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 1,
+    "output_cost_per_mil_tokens": 3,
+    "input_cache_read_cost_per_mil_tokens": 0.2,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 117964
+      }
+    },
+    "displayName": "Hermes 4 405B",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "nvidia/nemotron-3-nano-30b-a3b": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.06,
+    "output_cost_per_mil_tokens": 0.24,
+    "input_cache_read_cost_per_mil_tokens": 0.012,
+    "providers": {
+      "openrouter": {
+        "retired": true,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 228000
+      }
+    },
+    "displayName": "Nemotron 3 Nano 30B A3B",
+    "reasoning": true,
+    "retired": true,
+    "available_providers": []
+  },
+  "deepseek-ai/deepseek-v4.1-flash-1017": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.3,
+            "output_cost_per_mil_tokens": 1.2,
+            "input_cache_read_cost_per_mil_tokens": 0.007
+          }
+        ]
+      }
+    },
+    "displayName": "DeepSeek V4.1 Flash 1017",
+    "available_providers": []
+  },
+  "google/gemini-3-flash-preview": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.5,
+            "output_cost_per_mil_tokens": 3,
+            "input_cache_read_cost_per_mil_tokens": 0.05
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 3 Flash Preview",
+    "available_providers": []
+  },
+  "google/gemini-3.7-flash": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini 3.7 Flash",
+    "available_providers": []
+  },
+  "openai/chat-latest": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.5
+          }
+        ]
+      }
+    },
+    "displayName": "ChatGPT Latest",
+    "available_providers": []
+  },
+  "xai/grok-4.20-0309-non-reasoning": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      }
+    },
+    "displayName": "Grok 4.20",
+    "available_providers": []
+  },
+  "xai/grok-4.20-0309-reasoning": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      }
+    },
+    "displayName": "Grok 4.20 Reasoning",
+    "available_providers": []
+  },
+  "xai/grok-4.20-multi-agent-0309": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      }
+    },
+    "displayName": "Grok 4.20 Multi-Agent",
+    "available_providers": []
+  },
+  "xai/grok-4.3": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      }
+    },
+    "displayName": "Grok 4.3",
+    "available_providers": []
+  },
+  "xai/grok-4.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 6,
+            "input_cache_read_cost_per_mil_tokens": 0.3
+          }
+        ]
+      }
+    },
+    "displayName": "Grok 4.5",
+    "available_providers": []
+  },
+  "xai/grok-4.6": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 6,
+            "input_cache_read_cost_per_mil_tokens": 0.5
+          }
+        ]
+      }
+    },
+    "displayName": "Grok 4.6",
+    "available_providers": []
+  },
+  "xai/grok-4.7": {
+    "format": "openai",
+    "flavor": "chat",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 6,
+            "input_cache_read_cost_per_mil_tokens": 0.5
+          }
+        ]
+      }
+    },
+    "displayName": "Grok 4.7",
+    "available_providers": []
+  },
+  "fishaudio/realtime-1-mini": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0,
+            "valid_from": "2026-12-14T00:00:00Z",
+            "valid_until": "2027-01-13T08:00:00Z"
+          },
+          {
+            "audio_duration_cost_per_second": 0.0003333333333333333,
+            "valid_from": "2027-01-13T08:00:00Z"
+          }
+        ]
+      }
+    },
+    "displayName": "Realtime 1 Mini",
+    "available_providers": []
+  },
+  "google/gemini-live-duplex-1": {
+    "format": "google",
+    "flavor": "live",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0015
+          }
+        ]
+      }
+    },
+    "displayName": "Gemini Live Duplex 1",
+    "available_providers": []
+  },
+  "muse-realtime-voice-1.0": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "meta": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0003333333333333333
+          }
+        ]
+      }
+    },
+    "displayName": "Muse Realtime Voice 1.0",
+    "available_providers": []
+  },
+  "meta/muse-realtime-voice-1.0": {
+    "format": "openai",
+    "flavor": "realtime",
+    "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0003333333333333333
+          }
+        ]
+      },
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "audio_duration_cost_per_second": 0.0003334
+          }
+        ]
+      }
+    },
+    "displayName": "Muse Realtime Voice 1.0",
+    "available_providers": []
+  },
+  "upstage/solar-mini-4.5": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.03,
+    "output_cost_per_mil_tokens": 0.12,
+    "input_cache_read_cost_per_mil_tokens": 0.003,
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 524288,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Solar Mini 4.5",
+    "reasoning": true,
+    "max_input_tokens": 524288,
+    "max_output_tokens": 131072,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
+  "upstage/solar-pro-4": {
+    "format": "openai",
+    "flavor": "chat",
+    "input_cost_per_mil_tokens": 0.15,
+    "output_cost_per_mil_tokens": 0.6,
+    "input_cache_read_cost_per_mil_tokens": 0.03,
+    "providers": {
+      "vercel_ai_gateway": {
+        "max_input_tokens": 524288,
+        "max_output_tokens": 131072
+      }
+    },
+    "displayName": "Solar Pro 4",
+    "reasoning": true,
+    "max_input_tokens": 524288,
+    "max_output_tokens": 131072,
+    "available_providers": [
+      "vercel_ai_gateway"
+    ]
+  },
   "quiverai/arrow-2.5": {
     "format": "openai",
     "flavor": "chat",
@@ -47240,17 +47576,17 @@
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.45,
-            "output_cost_per_mil_tokens": 1.8,
-            "input_cache_read_cost_per_mil_tokens": 0.042,
+            "input_cost_per_mil_tokens": 0.522,
+            "output_cost_per_mil_tokens": 2.1,
+            "input_cache_read_cost_per_mil_tokens": 0.047,
             "endpoints": [
               "inference-net/us/fast"
             ]
           },
           {
-            "input_cost_per_mil_tokens": 0.45,
-            "output_cost_per_mil_tokens": 1.8,
-            "input_cache_read_cost_per_mil_tokens": 0.042,
+            "input_cost_per_mil_tokens": 0.522,
+            "output_cost_per_mil_tokens": 2.1,
+            "input_cache_read_cost_per_mil_tokens": 0.047,
             "endpoints": [
               "inference-net/fast"
             ]
@@ -47310,9 +47646,9 @@
         ],
         "batch": [
           {
-            "input_cost_per_mil_tokens": 0.045,
-            "output_cost_per_mil_tokens": 0.194,
-            "input_cache_read_cost_per_mil_tokens": 0.002,
+            "input_cost_per_mil_tokens": 0.027,
+            "output_cost_per_mil_tokens": 0.102,
+            "input_cache_read_cost_per_mil_tokens": 0.001,
             "endpoints": [
               "morph/fp8"
             ]
@@ -47449,9 +47785,17 @@
             ]
           },
           {
+            "input_cost_per_mil_tokens": 0.09,
+            "output_cost_per_mil_tokens": 0.3,
+            "input_cache_read_cost_per_mil_tokens": 0.006,
+            "endpoints": [
+              "sail-research"
+            ]
+          },
+          {
             "input_cost_per_mil_tokens": 0.27,
             "output_cost_per_mil_tokens": 1.08,
-            "input_cache_read_cost_per_mil_tokens": 0.006,
+            "input_cache_read_cost_per_mil_tokens": 0.0054,
             "endpoints": [
               "subconscious"
             ]
@@ -47543,9 +47887,9 @@
         },
         "fast": [
           {
-            "input_cost_per_mil_tokens": 0.78,
-            "output_cost_per_mil_tokens": 3.12,
-            "input_cache_read_cost_per_mil_tokens": 0.0182,
+            "input_cost_per_mil_tokens": 0.6,
+            "output_cost_per_mil_tokens": 2.4,
+            "input_cache_read_cost_per_mil_tokens": 0.014,
             "endpoints": [
               "baseten/fast"
             ]
@@ -47699,16 +48043,16 @@
           },
           {
             "input_cost_per_mil_tokens": 0.07,
-            "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.006,
+            "output_cost_per_mil_tokens": 0.491,
+            "input_cache_read_cost_per_mil_tokens": 0.007,
             "endpoints": [
               "inference-net"
             ]
           },
           {
             "input_cost_per_mil_tokens": 0.07,
-            "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.006,
+            "output_cost_per_mil_tokens": 0.491,
+            "input_cache_read_cost_per_mil_tokens": 0.007,
             "endpoints": [
               "inference-net"
             ],
@@ -47929,6 +48273,7 @@
     },
     "providers": {
       "openrouter": {
+        "retirement_date": "2027-01-19",
         "max_input_tokens": 1048576,
         "max_output_tokens": 943718
       },
@@ -48574,26 +48919,6 @@
       "openrouter"
     ]
   },
-  "nousresearch/hermes-4-405b": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 1,
-    "output_cost_per_mil_tokens": 3,
-    "input_cache_read_cost_per_mil_tokens": 0.2,
-    "providers": {
-      "openrouter": {
-        "max_input_tokens": 131072,
-        "max_output_tokens": 117964
-      }
-    },
-    "displayName": "Hermes 4 405B",
-    "reasoning": true,
-    "max_input_tokens": 131072,
-    "max_output_tokens": 117964,
-    "available_providers": [
-      "openrouter"
-    ]
-  },
   "thedrummer/unslopnemo-12b": {
     "format": "openai",
     "flavor": "chat",
@@ -48750,8 +49075,8 @@
       "openrouter": {
         "batch": [
           {
-            "input_cost_per_mil_tokens": 0.474,
-            "output_cost_per_mil_tokens": 1.439,
+            "input_cost_per_mil_tokens": 0.448,
+            "output_cost_per_mil_tokens": 1.357,
             "input_cache_read_cost_per_mil_tokens": 0.015,
             "endpoints": [
               "morph/fp4"
@@ -48806,8 +49131,8 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 0.876,
-            "output_cost_per_mil_tokens": 2.659,
+            "input_cost_per_mil_tokens": 0.896,
+            "output_cost_per_mil_tokens": 2.713,
             "input_cache_read_cost_per_mil_tokens": 0.03,
             "endpoints": [
               "morph"
@@ -49120,20 +49445,6 @@
     "available_providers": [
       "openrouter",
       "vercel_ai_gateway"
-    ]
-  },
-  "nvidia/nemotron-3-nano-30b-a3b": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 0.06,
-    "output_cost_per_mil_tokens": 0.24,
-    "input_cache_read_cost_per_mil_tokens": 0.012,
-    "displayName": "Nemotron 3 Nano 30B A3B",
-    "reasoning": true,
-    "max_input_tokens": 262144,
-    "max_output_tokens": 228000,
-    "available_providers": [
-      "openrouter"
     ]
   },
   "nvidia/nemotron-3-super-120b-a12b": {
@@ -50763,6 +51074,7 @@
     },
     "providers": {
       "openrouter": {
+        "retired": true,
         "max_input_tokens": 262144,
         "max_output_tokens": 32768
       },
@@ -50773,10 +51085,10 @@
     },
     "displayName": "Ling-3.0-flash",
     "reasoning": true,
+    "retired": false,
     "max_input_tokens": 256000,
     "max_output_tokens": 32000,
     "available_providers": [
-      "openrouter",
       "vercel_ai_gateway"
     ]
   },
@@ -51190,14 +51502,14 @@
         "max_output_tokens": 943718
       },
       "vercel_ai_gateway": {
-        "max_input_tokens": 1000000,
-        "max_output_tokens": 262144
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 1048576
       }
     },
     "displayName": "MiniMax M4",
     "reasoning": true,
-    "max_input_tokens": 1000000,
-    "max_output_tokens": 262144,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 943718,
     "available_providers": [
       "openrouter",
       "vercel_ai_gateway"
@@ -51772,9 +52084,21 @@
       "vercel_ai_gateway": {
         "standard": [
           {
+            "input_cost_per_mil_tokens": 0.834,
+            "output_cost_per_mil_tokens": 2.501,
+            "input_cache_read_cost_per_mil_tokens": 0.042,
+            "endpoints": [
+              "deepinfra",
+              "togetherai"
+            ]
+          },
+          {
             "input_cost_per_mil_tokens": 0.417,
             "output_cost_per_mil_tokens": 1.2505,
-            "input_cache_read_cost_per_mil_tokens": 0.021
+            "input_cache_read_cost_per_mil_tokens": 0.021,
+            "endpoints": [
+              "tencent"
+            ]
           }
         ]
       }
@@ -51785,14 +52109,14 @@
         "max_output_tokens": 943718
       },
       "vercel_ai_gateway": {
-        "max_input_tokens": 1024000,
-        "max_output_tokens": 64000
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 131072
       }
     },
     "displayName": "Hy4",
     "reasoning": true,
-    "max_input_tokens": 1024000,
-    "max_output_tokens": 64000,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 131072,
     "available_providers": [
       "openrouter",
       "vercel_ai_gateway"
@@ -53092,6 +53416,15 @@
           }
         ]
       },
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.2,
+            "output_cost_per_mil_tokens": 1.25,
+            "input_cache_read_cost_per_mil_tokens": 0.02
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -53129,15 +53462,6 @@
             "endpoints": [
               "openai"
             ]
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.2,
-            "output_cost_per_mil_tokens": 1.25,
-            "input_cache_read_cost_per_mil_tokens": 0.02
           }
         ]
       }
@@ -53255,6 +53579,15 @@
               "openai"
             ],
             "min_input_tokens": 272001
+          }
+        ]
+      },
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.1,
+            "output_cost_per_mil_tokens": 0.5,
+            "input_cache_read_cost_per_mil_tokens": 0.01
           }
         ]
       },
@@ -53383,15 +53716,6 @@
             "min_input_tokens": 272001
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.1,
-            "output_cost_per_mil_tokens": 0.5,
-            "input_cache_read_cost_per_mil_tokens": 0.01
-          }
-        ]
       }
     },
     "providers": {
@@ -53491,6 +53815,15 @@
             "input_cache_read_cost_per_mil_tokens": 0.04,
             "input_cache_write_cost_per_mil_tokens": 0.5,
             "min_input_tokens": 272001
+          }
+        ]
+      },
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.2,
+            "output_cost_per_mil_tokens": 1.2,
+            "input_cache_read_cost_per_mil_tokens": 0.02
           }
         ]
       },
@@ -53617,15 +53950,6 @@
             ],
             "inference_geo": "us",
             "min_input_tokens": 272000
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.2,
-            "output_cost_per_mil_tokens": 1.2,
-            "input_cache_read_cost_per_mil_tokens": 0.02
           }
         ]
       }
@@ -54358,7 +54682,7 @@
     "output_cost_per_mil_tokens": 4.25,
     "input_cache_read_cost_per_mil_tokens": 0.15,
     "pricing": {
-      "vercel_ai_gateway": {
+      "livekit": {
         "standard": [
           {
             "input_cost_per_mil_tokens": 1.25,
@@ -54367,7 +54691,7 @@
           }
         ]
       },
-      "livekit": {
+      "vercel_ai_gateway": {
         "standard": [
           {
             "input_cost_per_mil_tokens": 1.25,
@@ -54809,9 +55133,9 @@
             "inference_geo": "us"
           },
           {
-            "input_cost_per_mil_tokens": 1.685,
-            "output_cost_per_mil_tokens": 11.013,
-            "input_cache_read_cost_per_mil_tokens": 0.211,
+            "input_cost_per_mil_tokens": 1.447,
+            "output_cost_per_mil_tokens": 9.31,
+            "input_cache_read_cost_per_mil_tokens": 0.178,
             "endpoints": [
               "morph"
             ]
@@ -54950,6 +55274,14 @@
           "alias": "fast"
         }
       },
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.95,
+            "output_cost_per_mil_tokens": 4
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -54983,14 +55315,6 @@
             "endpoints": [
               "parasail"
             ]
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.95,
-            "output_cost_per_mil_tokens": 4
           }
         ]
       }
@@ -56291,6 +56615,7 @@
     "input_cache_read_cost_per_mil_tokens": 0.25,
     "displayName": "Qwen3.8 2.4T A95B",
     "reasoning": true,
+    "retirement_date": "2027-01-19",
     "max_input_tokens": 1000000,
     "max_output_tokens": 52429,
     "available_providers": [
@@ -57517,6 +57842,15 @@
           }
         ]
       },
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.4,
+            "output_cost_per_mil_tokens": 1.2,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -57535,21 +57869,12 @@
             ]
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.4,
-            "output_cost_per_mil_tokens": 1.2,
-            "input_cache_read_cost_per_mil_tokens": 0.2
-          }
-        ]
       }
     },
     "providers": {
       "openrouter": {
         "max_input_tokens": 262144,
-        "max_output_tokens": 235929
+        "max_output_tokens": 262141
       },
       "vercel_ai_gateway": {
         "max_input_tokens": 256000,
@@ -59883,6 +60208,15 @@
     "output_cost_per_mil_tokens": 8,
     "input_cache_read_cost_per_mil_tokens": 0.5,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 8,
+            "input_cache_read_cost_per_mil_tokens": 0.5
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -59910,15 +60244,6 @@
             "endpoints": [
               "openai"
             ]
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 8,
-            "input_cache_read_cost_per_mil_tokens": 0.5
           }
         ]
       }
@@ -59996,6 +60321,15 @@
     "output_cost_per_mil_tokens": 1.6,
     "input_cache_read_cost_per_mil_tokens": 0.1,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.4,
+            "output_cost_per_mil_tokens": 1.6,
+            "input_cache_read_cost_per_mil_tokens": 0.1
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -60023,15 +60357,6 @@
             "endpoints": [
               "openai"
             ]
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.4,
-            "output_cost_per_mil_tokens": 1.6,
-            "input_cache_read_cost_per_mil_tokens": 0.1
           }
         ]
       }
@@ -60141,6 +60466,15 @@
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 1.25,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2.5,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 1.25
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -60177,15 +60511,6 @@
             "endpoints": [
               "openai"
             ]
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2.5,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 1.25
           }
         ]
       }
@@ -60269,6 +60594,15 @@
     "output_cost_per_mil_tokens": 0.6,
     "input_cache_read_cost_per_mil_tokens": 0.075,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.15,
+            "output_cost_per_mil_tokens": 0.6,
+            "input_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -60305,15 +60639,6 @@
             "endpoints": [
               "openai"
             ]
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.15,
-            "output_cost_per_mil_tokens": 0.6,
-            "input_cache_read_cost_per_mil_tokens": 0.075
           }
         ]
       }
@@ -60397,6 +60722,15 @@
     "output_cost_per_mil_tokens": 10,
     "input_cache_read_cost_per_mil_tokens": 0.13,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.25,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.13
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -60404,15 +60738,6 @@
             "output_cost_per_mil_tokens": 10,
             "input_cache_read_cost_per_mil_tokens": 0.13,
             "input_cache_write_cost_per_mil_tokens": 0
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 0.13
           }
         ]
       }
@@ -60472,6 +60797,15 @@
     "output_cost_per_mil_tokens": 2,
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.25,
+            "output_cost_per_mil_tokens": 2,
+            "input_cache_read_cost_per_mil_tokens": 0.03
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -60479,15 +60813,6 @@
             "output_cost_per_mil_tokens": 2,
             "input_cache_read_cost_per_mil_tokens": 0.03,
             "input_cache_write_cost_per_mil_tokens": 0
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.25,
-            "output_cost_per_mil_tokens": 2,
-            "input_cache_read_cost_per_mil_tokens": 0.03
           }
         ]
       }
@@ -60514,6 +60839,15 @@
     "output_cost_per_mil_tokens": 0.4,
     "input_cache_read_cost_per_mil_tokens": 0.01,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.05,
+            "output_cost_per_mil_tokens": 0.4,
+            "input_cache_read_cost_per_mil_tokens": 0.01
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -60521,15 +60855,6 @@
             "output_cost_per_mil_tokens": 0.4,
             "input_cache_read_cost_per_mil_tokens": 0.01,
             "input_cache_write_cost_per_mil_tokens": 0
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.05,
-            "output_cost_per_mil_tokens": 0.4,
-            "input_cache_read_cost_per_mil_tokens": 0.01
           }
         ]
       }
@@ -60935,6 +61260,15 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.25,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2.5,
+            "output_cost_per_mil_tokens": 15,
+            "input_cache_read_cost_per_mil_tokens": 0.25
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -61043,15 +61377,6 @@
             "inference_geo": "us"
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2.5,
-            "output_cost_per_mil_tokens": 15,
-            "input_cache_read_cost_per_mil_tokens": 0.25
-          }
-        ]
       }
     },
     "providers": {
@@ -61153,6 +61478,15 @@
     "output_cost_per_mil_tokens": 4.5,
     "input_cache_read_cost_per_mil_tokens": 0.075,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 4.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -61219,15 +61553,6 @@
               "openai"
             ],
             "inference_geo": "us"
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.75,
-            "output_cost_per_mil_tokens": 4.5,
-            "input_cache_read_cost_per_mil_tokens": 0.075
           }
         ]
       }
@@ -61428,6 +61753,15 @@
     "output_cost_per_mil_tokens": 30,
     "input_cache_read_cost_per_mil_tokens": 0.5,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.5
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -61526,15 +61860,6 @@
               "openai"
             ],
             "inference_geo": "us"
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 5,
-            "output_cost_per_mil_tokens": 30,
-            "input_cache_read_cost_per_mil_tokens": 0.5
           }
         ]
       }
@@ -61829,6 +62154,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.5,
     "input_cache_write_cost_per_mil_tokens": 6.25,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 5,
+            "output_cost_per_mil_tokens": 30,
+            "input_cache_read_cost_per_mil_tokens": 0.5
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -61952,15 +62286,6 @@
             ],
             "inference_geo": "us",
             "min_input_tokens": 272000
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 5,
-            "output_cost_per_mil_tokens": 30,
-            "input_cache_read_cost_per_mil_tokens": 0.5
           }
         ]
       }
@@ -62088,6 +62413,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "input_cache_write_cost_per_mil_tokens": 2.5,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 12,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -62211,15 +62545,6 @@
             ],
             "inference_geo": "us",
             "min_input_tokens": 272000
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 12,
-            "input_cache_read_cost_per_mil_tokens": 0.2
           }
         ]
       }
@@ -62765,6 +63090,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "input_cache_write_cost_per_mil_tokens": 2.5,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -62888,15 +63222,6 @@
             ],
             "inference_geo": "us",
             "min_input_tokens": 272001
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 0.2
           }
         ]
       }
@@ -63024,6 +63349,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.1,
     "input_cache_write_cost_per_mil_tokens": 2.5,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -63169,15 +63503,6 @@
             "min_input_tokens": 272001
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 0.1
-          }
-        ]
       }
     },
     "providers": {
@@ -63303,6 +63628,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.05,
     "input_cache_write_cost_per_mil_tokens": 1.25,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1,
+            "output_cost_per_mil_tokens": 5,
+            "input_cache_read_cost_per_mil_tokens": 0.05
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -63428,15 +63762,6 @@
             "min_input_tokens": 272001
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1,
-            "output_cost_per_mil_tokens": 5,
-            "input_cache_read_cost_per_mil_tokens": 0.05
-          }
-        ]
       }
     },
     "providers": {
@@ -63520,6 +63845,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.4,
     "input_cache_write_cost_per_mil_tokens": 10,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 8,
+            "output_cost_per_mil_tokens": 40,
+            "input_cache_read_cost_per_mil_tokens": 0.4
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -63645,15 +63979,6 @@
             "min_input_tokens": 272001
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 8,
-            "output_cost_per_mil_tokens": 40,
-            "input_cache_read_cost_per_mil_tokens": 0.4
-          }
-        ]
       }
     },
     "providers": {
@@ -63737,6 +64062,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.1,
     "input_cache_write_cost_per_mil_tokens": 2.5,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 10,
+            "input_cache_read_cost_per_mil_tokens": 0.1
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -63860,15 +64194,6 @@
               "openai"
             ],
             "min_input_tokens": 272001
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 10,
-            "input_cache_read_cost_per_mil_tokens": 0.1
           }
         ]
       }
@@ -64005,6 +64330,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.4,
     "input_cache_write_cost_per_mil_tokens": 10,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 8,
+            "output_cost_per_mil_tokens": 40,
+            "input_cache_read_cost_per_mil_tokens": 0.4
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -64108,15 +64442,6 @@
             ],
             "inference_geo": "us",
             "min_input_tokens": 272001
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 8,
-            "output_cost_per_mil_tokens": 40,
-            "input_cache_read_cost_per_mil_tokens": 0.4
           }
         ]
       }
@@ -65277,6 +65602,15 @@
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "input_audio_cost_per_mil_tokens": 0.5,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.25,
+            "output_cost_per_mil_tokens": 1.5,
+            "input_cache_read_cost_per_mil_tokens": 0.025
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65307,15 +65641,6 @@
             "input_cost_per_mil_tokens": 0.45,
             "output_cost_per_mil_tokens": 2.7,
             "input_cache_read_cost_per_mil_tokens": 0.045
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.25,
-            "output_cost_per_mil_tokens": 1.5,
-            "input_cache_read_cost_per_mil_tokens": 0.025
           }
         ]
       }
@@ -65364,6 +65689,15 @@
     "output_cost_per_mil_tokens": 12,
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 2,
+            "output_cost_per_mil_tokens": 12,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65429,15 +65763,6 @@
             "min_input_tokens": 200001
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 12,
-            "input_cache_read_cost_per_mil_tokens": 0.2
-          }
-        ]
       }
     },
     "providers": {
@@ -65501,6 +65826,15 @@
     "output_cost_per_mil_tokens": 9,
     "input_cache_read_cost_per_mil_tokens": 0.15,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 9,
+            "input_cache_read_cost_per_mil_tokens": 0.15
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65529,15 +65863,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.27
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.5,
-            "output_cost_per_mil_tokens": 9,
-            "input_cache_read_cost_per_mil_tokens": 0.15
-          }
-        ]
       }
     },
     "providers": {
@@ -65562,6 +65887,15 @@
     "output_cost_per_mil_tokens": 2.5,
     "input_cache_read_cost_per_mil_tokens": 0.03,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.3,
+            "output_cost_per_mil_tokens": 2.5,
+            "input_cache_read_cost_per_mil_tokens": 0.03
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65591,15 +65925,6 @@
             "input_cost_per_mil_tokens": 0.54,
             "output_cost_per_mil_tokens": 4.5,
             "input_cache_read_cost_per_mil_tokens": 0.054
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.3,
-            "output_cost_per_mil_tokens": 2.5,
-            "input_cache_read_cost_per_mil_tokens": 0.03
           }
         ]
       }
@@ -65707,6 +66032,15 @@
     "output_cost_per_mil_tokens": 3.75,
     "input_cache_read_cost_per_mil_tokens": 0.075,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 0.75,
+            "output_cost_per_mil_tokens": 3.75,
+            "input_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65736,15 +66070,6 @@
             "input_cost_per_mil_tokens": 1.35,
             "output_cost_per_mil_tokens": 6.75,
             "input_cache_read_cost_per_mil_tokens": 0.135
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.75,
-            "output_cost_per_mil_tokens": 3.75,
-            "input_cache_read_cost_per_mil_tokens": 0.075
           }
         ]
       }
@@ -65829,6 +66154,15 @@
     "output_cost_per_mil_tokens": 20,
     "input_cache_read_cost_per_mil_tokens": 0.2,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 4,
+            "output_cost_per_mil_tokens": 20,
+            "input_cache_read_cost_per_mil_tokens": 0.2
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65863,15 +66197,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.36
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 4,
-            "output_cost_per_mil_tokens": 20,
-            "input_cache_read_cost_per_mil_tokens": 0.2
-          }
-        ]
       }
     },
     "providers": {
@@ -65896,6 +66221,15 @@
     "output_cost_per_mil_tokens": 7.5,
     "input_cache_read_cost_per_mil_tokens": 0.075,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65928,15 +66262,6 @@
             "input_cost_per_mil_tokens": 2.7,
             "output_cost_per_mil_tokens": 13.5,
             "input_cache_read_cost_per_mil_tokens": 0.135
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.5,
-            "output_cost_per_mil_tokens": 7.5,
-            "input_cache_read_cost_per_mil_tokens": 0.075
           }
         ]
       }
@@ -65963,6 +66288,15 @@
     "output_cost_per_mil_tokens": 7.5,
     "input_cache_read_cost_per_mil_tokens": 0.075,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 7.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -65997,15 +66331,6 @@
             "input_cache_read_cost_per_mil_tokens": 0.135
           }
         ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.5,
-            "output_cost_per_mil_tokens": 7.5,
-            "input_cache_read_cost_per_mil_tokens": 0.075
-          }
-        ]
       }
     },
     "providers": {
@@ -66030,6 +66355,15 @@
     "output_cost_per_mil_tokens": 15,
     "input_cache_read_cost_per_mil_tokens": 0.15,
     "pricing": {
+      "livekit": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 3,
+            "output_cost_per_mil_tokens": 15,
+            "input_cache_read_cost_per_mil_tokens": 0.15
+          }
+        ]
+      },
       "vercel_ai_gateway": {
         "standard": [
           {
@@ -66081,15 +66415,6 @@
               "vertex"
             ],
             "inference_geo": "us"
-          }
-        ]
-      },
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 3,
-            "output_cost_per_mil_tokens": 15,
-            "input_cache_read_cost_per_mil_tokens": 0.15
           }
         ]
       }
@@ -67978,6 +68303,29 @@
     "output_cost_per_mil_tokens": 4.5,
     "input_cache_read_cost_per_mil_tokens": 0.075,
     "input_cache_write_cost_per_mil_tokens": 1.875,
+    "pricing": {
+      "vercel_ai_gateway": {
+        "standard": [
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 4.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "input_cache_write_cost_per_mil_tokens": 1.875,
+            "endpoints": [
+              "alibaba"
+            ]
+          },
+          {
+            "input_cost_per_mil_tokens": 1.5,
+            "output_cost_per_mil_tokens": 4.5,
+            "input_cache_read_cost_per_mil_tokens": 0.075,
+            "endpoints": [
+              "fireworks"
+            ]
+          }
+        ]
+      }
+    },
     "providers": {
       "vercel_ai_gateway": {
         "max_input_tokens": 1000000,
@@ -67991,265 +68339,5 @@
     "available_providers": [
       "vercel_ai_gateway"
     ]
-  },
-  "deepseek-ai/deepseek-v4.1-flash-1017": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.3,
-            "output_cost_per_mil_tokens": 1.2,
-            "input_cache_read_cost_per_mil_tokens": 0.007
-          }
-        ]
-      }
-    },
-    "displayName": "DeepSeek V4.1 Flash 1017",
-    "available_providers": []
-  },
-  "google/gemini-3-flash-preview": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.5,
-            "output_cost_per_mil_tokens": 3,
-            "input_cache_read_cost_per_mil_tokens": 0.05
-          }
-        ]
-      }
-    },
-    "displayName": "Gemini 3 Flash Preview",
-    "available_providers": []
-  },
-  "google/gemini-3.7-flash": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 0.75,
-            "output_cost_per_mil_tokens": 3.75,
-            "input_cache_read_cost_per_mil_tokens": 0.075
-          }
-        ]
-      }
-    },
-    "displayName": "Gemini 3.7 Flash",
-    "available_providers": []
-  },
-  "openai/chat-latest": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 5,
-            "output_cost_per_mil_tokens": 30,
-            "input_cache_read_cost_per_mil_tokens": 0.5
-          }
-        ]
-      }
-    },
-    "displayName": "ChatGPT Latest",
-    "available_providers": []
-  },
-  "xai/grok-4.20-0309-non-reasoning": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 2.5,
-            "input_cache_read_cost_per_mil_tokens": 0.2
-          }
-        ]
-      }
-    },
-    "displayName": "Grok 4.20",
-    "available_providers": []
-  },
-  "xai/grok-4.20-0309-reasoning": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 2.5,
-            "input_cache_read_cost_per_mil_tokens": 0.2
-          }
-        ]
-      }
-    },
-    "displayName": "Grok 4.20 Reasoning",
-    "available_providers": []
-  },
-  "xai/grok-4.20-multi-agent-0309": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 2.5,
-            "input_cache_read_cost_per_mil_tokens": 0.2
-          }
-        ]
-      }
-    },
-    "displayName": "Grok 4.20 Multi-Agent",
-    "available_providers": []
-  },
-  "xai/grok-4.3": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 1.25,
-            "output_cost_per_mil_tokens": 2.5,
-            "input_cache_read_cost_per_mil_tokens": 0.2
-          }
-        ]
-      }
-    },
-    "displayName": "Grok 4.3",
-    "available_providers": []
-  },
-  "xai/grok-4.5": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 6,
-            "input_cache_read_cost_per_mil_tokens": 0.3
-          }
-        ]
-      }
-    },
-    "displayName": "Grok 4.5",
-    "available_providers": []
-  },
-  "xai/grok-4.6": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 6,
-            "input_cache_read_cost_per_mil_tokens": 0.5
-          }
-        ]
-      }
-    },
-    "displayName": "Grok 4.6",
-    "available_providers": []
-  },
-  "xai/grok-4.7": {
-    "format": "openai",
-    "flavor": "chat",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "input_cost_per_mil_tokens": 2,
-            "output_cost_per_mil_tokens": 6,
-            "input_cache_read_cost_per_mil_tokens": 0.5
-          }
-        ]
-      }
-    },
-    "displayName": "Grok 4.7",
-    "available_providers": []
-  },
-  "fishaudio/realtime-1-mini": {
-    "format": "openai",
-    "flavor": "realtime",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "audio_duration_cost_per_second": 0,
-            "valid_from": "2026-12-14T00:00:00Z",
-            "valid_until": "2027-01-13T08:00:00Z"
-          },
-          {
-            "audio_duration_cost_per_second": 0.0003333333333333333,
-            "valid_from": "2027-01-13T08:00:00Z"
-          }
-        ]
-      }
-    },
-    "displayName": "Realtime 1 Mini",
-    "available_providers": []
-  },
-  "google/gemini-live-duplex-1": {
-    "format": "google",
-    "flavor": "live",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "audio_duration_cost_per_second": 0.0015
-          }
-        ]
-      }
-    },
-    "displayName": "Gemini Live Duplex 1",
-    "available_providers": []
-  },
-  "muse-realtime-voice-1.0": {
-    "format": "openai",
-    "flavor": "realtime",
-    "pricing": {
-      "meta": {
-        "standard": [
-          {
-            "audio_duration_cost_per_second": 0.0003333333333333333
-          }
-        ]
-      }
-    },
-    "displayName": "Muse Realtime Voice 1.0",
-    "available_providers": []
-  },
-  "meta/muse-realtime-voice-1.0": {
-    "format": "openai",
-    "flavor": "realtime",
-    "pricing": {
-      "livekit": {
-        "standard": [
-          {
-            "audio_duration_cost_per_second": 0.0003333333333333333
-          }
-        ]
-      },
-      "vercel_ai_gateway": {
-        "standard": [
-          {
-            "audio_duration_cost_per_second": 0.0003334
-          }
-        ]
-      }
-    },
-    "displayName": "Muse Realtime Voice 1.0",
-    "available_providers": []
   }
 }

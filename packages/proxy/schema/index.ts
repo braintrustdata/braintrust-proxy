@@ -1420,6 +1420,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "accounts/fireworks/models/minimax-m3": ["fireworks"],
   "accounts/fireworks/models/minimax-m4": ["fireworks"],
   "accounts/fireworks/models/rune": ["fireworks"],
+  "accounts/fireworks/models/drex": ["fireworks"],
   "accounts/fireworks/models/glm-5p2": ["fireworks"],
   "accounts/fireworks/models/glm-5": ["fireworks"],
   "accounts/fireworks/models/minimax-m2p5": ["fireworks"],

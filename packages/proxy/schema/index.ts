@@ -2029,6 +2029,7 @@ export const AvailableEndpointTypes: { [name: string]: ModelEndpointType[] } = {
   "databricks-grok-4-6": ["databricks"],
   "databricks-glm-5-3-flash": ["databricks"],
   "accounts/fireworks/models/glm-5p3": ["fireworks"],
+  "accounts/fireworks/models/glm-5p4": ["fireworks"],
   "accounts/fireworks/models/glm-5p3-flash": ["fireworks"],
   "accounts/fireworks/models/glm-5p3-spot": ["fireworks"],
   "Qwen/Qwen3.8-Flash": ["together"],

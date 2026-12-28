@@ -11201,25 +11201,6 @@
       "fireworks"
     ]
   },
-  "accounts/fireworks/models/glm-5p4": {
-    "format": "openai",
-    "flavor": "chat",
-    "input_cost_per_mil_tokens": 1.4,
-    "output_cost_per_mil_tokens": 4.4,
-    "input_cache_read_cost_per_mil_tokens": 0.26,
-    "providers": {
-      "fireworks": {
-        "max_input_tokens": 1048576,
-        "max_output_tokens": 128000
-      }
-    },
-    "displayName": "GLM 5.4",
-    "max_input_tokens": 1048576,
-    "max_output_tokens": 128000,
-    "available_providers": [
-      "fireworks"
-    ]
-  },
   "accounts/fireworks/models/glm-5p3": {
     "format": "openai",
     "flavor": "chat",
@@ -11286,6 +11267,43 @@
     "reasoning": true,
     "max_input_tokens": 1048576,
     "max_output_tokens": 128000,
+    "available_providers": [
+      "fireworks"
+    ]
+  },
+  "accounts/fireworks/models/glm-5p4": {
+    "format": "openai",
+    "flavor": "chat",
+    "multimodal": true,
+    "input_cost_per_mil_tokens": 1.4,
+    "output_cost_per_mil_tokens": 4.4,
+    "input_cache_read_cost_per_mil_tokens": 0.26,
+    "pricing": {
+      "fireworks": {
+        "priority": [
+          {
+            "input_cost_per_mil_tokens": 1.75,
+            "output_cost_per_mil_tokens": 5.5,
+            "input_cache_read_cost_per_mil_tokens": 0.325,
+            "endpoints": [
+              "api.fireworks.ai"
+            ]
+          }
+        ]
+      }
+    },
+    "providers": {
+      "fireworks": {
+        "max_input_tokens": 1048576
+      }
+    },
+    "displayName": "GLM 5.4",
+    "fallback_models": [
+      "z-ai/glm-5.4",
+      "zai/glm-5.4",
+      "zai-glm-5-4"
+    ],
+    "max_input_tokens": 1048576,
     "available_providers": [
       "fireworks"
     ]

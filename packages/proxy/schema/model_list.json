@@ -41415,6 +41415,14 @@
       "openrouter"
     ]
   },
+  "grok-5-beta": {
+    "format": "openai",
+    "flavor": "chat",
+    "displayName": "Grok 5 Beta",
+    "available_providers": [
+      "xAI"
+    ]
+  },
   "databricks-claude-opus-5-5": {
     "format": "openai",
     "flavor": "chat",
